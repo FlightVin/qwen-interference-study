@@ -67,14 +67,25 @@ decision, 2026-11-21):
 | Allowed | Why |
 |---|---|
 | `bin/mx ...`, `bin/mx-watch ...`, `bin/mx-test` | the harness. `bin/mx submit` spends credits, inside the guards above |
-| file edits (`Edit`, `Write`) | records, recipes and code change all the time |
-| `git status`, `git log`, `git diff`, `git add`, `git commit`, `git push` | agents commit to `main` and push after every change |
+| file edits (`Edit`, `Write`, `NotebookEdit`) | records, recipes and code change all the time |
+| `WebSearch`, `WebFetch` | literature and documentation |
+| every `git` command | agents commit to `main` and push after every change; `git pull --rebase` after a rejected push; worktrees for subagents |
 | every `modal` command | data upload, app and Volume management, logs, billing |
-| `bash -n`, `date` | syntax check of a recipe; timestamps |
+| `python`, `pytest`, `pip`, `uv`, `bash`, `sh` | unit tests, CPU tests with the fake model, analysis and figure scripts, local packages |
+| common shell tools (`ls`, `cat`, `grep`, `find`, `sed`, `awk`, `jq`, `cp`, `mv`, `rm`, `mkdir`, `tar`, `shasum`, ...) | inspecting results, moving files, hashing datasets |
+| `latexmk`, `pdflatex`, `bibtex` | building a report |
 
-A prompt no longer stands between an agent and these actions, so the rules in `harness/agent.md` are what binds
-it: paid work only through `bin/mx submit`, no deleted Volumes, no force-push, no edits to a frozen study. The
-hard limit on spending is the workspace budget on Modal. Remove a line from the file to get its prompt back.
+**Still asks first** (the `ask` list wins over the allow list): `git push --force`, `git reset --hard`,
+`git clean`, `git branch -D`, recursive `rm`, `modal volume delete`, `modal token`, `modal profile activate`.
+None of these is needed for research, and each can destroy work or data that cannot be rebuilt cheaply.
+
+**Not pre-approved:** `ssh`, `scp`, `rsync` (the one-time copy of the phase-2 datasets from Babel will prompt),
+`curl`, `wget`, `sudo`, `brew`, `conda`.
+
+A prompt no longer stands between an agent and almost any action. `python` and `bash` can run anything, so the
+`ask` list guards against mistakes, not against a determined agent. What binds an agent is `harness/agent.md`:
+paid work only through `bin/mx submit`, no deleted Volumes, no force-push, no edits to a frozen study. The hard
+limit on spending is the workspace budget on Modal. Remove a line from the file to get its prompt back.
 
 ## Previous phases
 
