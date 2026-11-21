@@ -1,0 +1,24 @@
+[runner] attempt 1 of at most 3; used 0 s of 600 s
+[2026-11-21 20:44:50] [+0s] ===== MX JOB START =====
+[2026-11-21 20:44:50] [+0s] study=Nov-21-2026-00-vineeth-modal-example-selftest exp=mx-smoke-resume sha=e40421372fb855a66d8fdf87d914363eb595fd85 attempt=1 host=modal
+[2026-11-21 20:44:50] [+0s] PHASE first -- running
+[2026-11-21 20:44:50] [+0s] PHASE first -- ok
+[2026-11-21 20:44:50] [+0s] PHASE crash-once -- running
+waiting 25 s so that a background commit of the Volume includes the marker
+[runner] attempt 2 of at most 3; used 0 s of 600 s
+[2026-11-21 20:45:22] [+0s] ===== MX JOB START =====
+[2026-11-21 20:45:22] [+0s] study=Nov-21-2026-00-vineeth-modal-example-selftest exp=mx-smoke-resume sha=e40421372fb855a66d8fdf87d914363eb595fd85 attempt=2 host=modal
+[2026-11-21 20:45:22] [+0s] *** RESTART: attempt 2 (finished phases are skipped) ***
+[2026-11-21 20:45:22] [+0s] PHASE first -- already complete, skipping
+[2026-11-21 20:45:23] [+1s] PHASE crash-once -- already complete, skipping
+[2026-11-21 20:45:23] [+1s] PHASE report -- running
+{"attempt": 2, "first_phase_ran_in_attempt": 1, "resumed": true}
+[2026-11-21 20:45:23] [+1s] PHASE report -- ok
+[2026-11-21 20:45:23] [+1s] ===== MX JOB END  status=0  elapsed=1s =====
+[2026-11-21 20:45:23] [+1s] all phases complete; distillates in /mx/results/Nov-21-2026-00-vineeth-modal-example-selftest/mx-smoke-resume/e404213-be3e333:
+[2026-11-21 20:45:23] [+1s]   drwxr-xr-x 1 root root    0 Nov 21 20:45 .
+[2026-11-21 20:45:23] [+1s]   drwxr-xr-x 1 root root    0 Nov 21 20:44 ..
+[2026-11-21 20:45:23] [+1s]   -rw-r--r-- 1 root root 4131 Nov 21 20:45 job.sh
+[2026-11-21 20:45:23] [+1s]   -rw-r--r-- 1 root root  551 Nov 21 20:45 mx-run.json
+[2026-11-21 20:45:23] [+1s]   -rw-r--r-- 1 root root   65 Nov 21 20:45 resume.json
+[runner] job script ended with status 0

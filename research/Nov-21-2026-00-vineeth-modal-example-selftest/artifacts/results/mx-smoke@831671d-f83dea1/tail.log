@@ -1,0 +1,33 @@
+[runner] attempt 1 of at most 4; used 0 s of 300 s
+[2026-11-21 20:46:39] [+0s] ===== MX JOB START =====
+[2026-11-21 20:46:39] [+0s] study=Nov-21-2026-00-vineeth-modal-example-selftest exp=mx-smoke sha=831671d818f48389a376bacbf445c13637379762 attempt=1 host=modal
+[2026-11-21 20:46:39] [+0s] PHASE pin -- running
+{
+ "pinned": true,
+ "sha": "831671d818f48389a376bacbf445c13637379762",
+ "attempt": 1,
+ "python": "3.12.16",
+ "cwd": "/code/831671d818f48389a376bacbf445c13637379762",
+ "volumes": {
+  "/mx": true,
+  "/data": true,
+  "/hf": true
+ },
+ "top_level": [
+  ".gitignore",
+  ".gitmodules",
+  ".mx-extracted",
+  "bin",
+  "envs",
+  "harness",
+  "mx.toml"
+ ]
+}[2026-11-21 20:46:39] [+0s] PHASE pin -- ok
+[2026-11-21 20:46:39] [+0s] ===== MX JOB END  status=0  elapsed=0s =====
+[2026-11-21 20:46:39] [+0s] all phases complete; distillates in /mx/results/Nov-21-2026-00-vineeth-modal-example-selftest/mx-smoke/831671d-f83dea1:
+[2026-11-21 20:46:39] [+0s]   drwxr-xr-x 1 root root    0 Nov 21 20:46 .
+[2026-11-21 20:46:39] [+0s]   drwxr-xr-x 1 root root    0 Nov 21 20:46 ..
+[2026-11-21 20:46:39] [+0s]   -rw-r--r-- 1 root root 4234 Nov 21 20:46 job.sh
+[2026-11-21 20:46:39] [+0s]   -rw-r--r-- 1 root root  387 Nov 21 20:46 mx-run.json
+[2026-11-21 20:46:39] [+0s]   -rw-r--r-- 1 root root  346 Nov 21 20:46 pin.json
+[runner] job script ended with status 0

@@ -1,0 +1,21 @@
+{
+ "study": "Nov-21-2026-00-vineeth-modal-example-selftest",
+ "expid": "env-grpo-import",
+ "sha": "5e97e6f9cb710ed099d0488e3ff3f98f1b306473",
+ "expsha": "cd01578088ec55618ed4fa4eafc8d412b197eeccadad0a917284936738af0594",
+ "attempts": [
+  {
+   "n": 1,
+   "start": 1795294538.581321,
+   "seconds": 19.1,
+   "state": "COMPLETED",
+   "gpu": null,
+   "call_id": "fc-01M7ZY96V9TFYRCNDBGCYH4SEP",
+   "status": 0,
+   "end": 1795294557.7219672
+  }
+ ],
+ "state": "COMPLETED",
+ "status": 0,
+ "used_s": 19.1
+}

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Offline unit tests of the harness (no Modal call). Run after every change under harness/.
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PY="${MX_PYTHON:-$(dirname "$(command -v modal)")/python}"
+export PYTHONDONTWRITEBYTECODE=1
+exec "$PY" "$HERE/harness/tests/test_offline.py" "$@"

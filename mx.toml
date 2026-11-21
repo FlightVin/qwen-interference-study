@@ -1,0 +1,23 @@
+# Project configuration of the Modal harness (`bin/mx`). Tracked in git.
+# A study can override the [defaults] values in research/<ID>/artifacts/study.toml.
+
+[project]
+name = "qis"              # prefix of every Modal app name: qis-<study short name>
+owner = "vineeth"         # used in study IDs: <Mon-DD-YYYY>-<NN>-<owner>-modal-<label>
+modal_environment = ""    # empty: the default environment of the active Modal profile
+push_on_submit = false    # true: `mx submit` pushes the current branch to origin first
+
+[volumes]                 # Modal Volumes (v2), created by `mx setup`
+mx = "qis-mx"             # harness: pinned code, logs, results, run scratch   -> /mx
+data = "qis-data"         # PROJ_DATA: datasets, checkpoints, weights          -> /data
+hf = "qis-hf"             # Hugging Face cache                                 -> /hf
+
+[defaults]
+env = "base"              # image name in envs/images.py
+time = "01:00:00"         # total compute time of one experiment, over all attempts
+cpu = 2
+memory_mib = 4096
+max_attempts = 4          # the runner refuses to start attempt 5 (guards against crash loops)
+harvest_max_kb = 2048     # per-experiment cap on files copied to the laptop
+budget_usd = 25.0         # per study; `mx submit` refuses a run that could exceed it
+max_active_gpu_runs = 4   # per study

@@ -1,0 +1,16 @@
+{
+ "study": "Nov-21-2026-00-vineeth-modal-example-selftest",
+ "expid": "t-sleep",
+ "sha": "11e07bbc086b0b3f5c41482d5d912f5807c2ff48",
+ "expsha": "9115a9155c8a2517b55b9d77572d641695b5ab8ebcfe1f327098f9fdd5e42d34",
+ "attempts": [
+  {
+   "n": 1,
+   "start": 1795294026.207648,
+   "seconds": 62.6,
+   "state": "RUNNING",
+   "gpu": null,
+   "call_id": "fc-01M7ZXSEPD0P5N2VHGN9BG6M1X"
+  }
+ ]
+}

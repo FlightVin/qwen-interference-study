@@ -1,0 +1,16 @@
+[runner] attempt 1 of at most 4; used 0 s of 600 s
+[2026-11-21 20:55:39] [+0s] ===== MX JOB START =====
+[2026-11-21 20:55:39] [+0s] study=Nov-21-2026-00-vineeth-modal-example-selftest exp=env-grpo-import sha=5e97e6f9cb710ed099d0488e3ff3f98f1b306473 attempt=1 host=modal
+[2026-11-21 20:55:39] [+0s] PHASE imports -- running
+{'python': '3.12.15', 'torch': '2.13.0+cu130', 'cuda_build': '13.0', 'transformers': '5.10.4', 'vllm': '0.31.0', 'math_verify': '0.9.0', 'reasoning_gym': '0.1.25', 'cuda_available': False}
+224 /mx/results/Nov-21-2026-00-vineeth-modal-example-selftest/env-grpo-import/5e97e6f-cd01578/pip-freeze.txt
+[2026-11-21 20:55:57] [+18s] PHASE imports -- ok
+[2026-11-21 20:55:57] [+18s] ===== MX JOB END  status=0  elapsed=18s =====
+[2026-11-21 20:55:57] [+18s] all phases complete; distillates in /mx/results/Nov-21-2026-00-vineeth-modal-example-selftest/env-grpo-import/5e97e6f-cd01578:
+[2026-11-21 20:55:57] [+18s]   drwxr-xr-x 1 root root    0 Nov 21 20:55 .
+[2026-11-21 20:55:57] [+18s]   drwxr-xr-x 1 root root    0 Nov 21 20:55 ..
+[2026-11-21 20:55:57] [+18s]   -rw-r--r-- 1 root root 4220 Nov 21 20:55 job.sh
+[2026-11-21 20:55:57] [+18s]   -rw-r--r-- 1 root root  395 Nov 21 20:55 mx-run.json
+[2026-11-21 20:55:57] [+18s]   -rw-r--r-- 1 root root 4653 Nov 21 20:55 pip-freeze.txt
+[2026-11-21 20:55:57] [+18s]   -rw-r--r-- 1 root root  198 Nov 21 20:55 versions.json
+[runner] job script ended with status 0

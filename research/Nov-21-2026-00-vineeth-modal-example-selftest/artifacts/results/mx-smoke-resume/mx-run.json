@@ -1,0 +1,29 @@
+{
+ "study": "Nov-21-2026-00-vineeth-modal-example-selftest",
+ "expid": "mx-smoke-resume",
+ "sha": "2a2ddf049a6894d62f671a1ca17190aa16e9ab70",
+ "expsha": "be3e333615978e6e9849ee509541e8788206beea430902d8c37e4ade7d638239",
+ "attempts": [
+  {
+   "n": 1,
+   "start": 1795294817.8640318,
+   "seconds": 31.3,
+   "state": "CRASHED",
+   "gpu": null,
+   "call_id": "fc-01M7ZYHK02VMKT620N54RKCVGF"
+  },
+  {
+   "n": 2,
+   "start": 1795294857.9439695,
+   "seconds": 2.8,
+   "state": "COMPLETED",
+   "gpu": null,
+   "call_id": "fc-01M7ZYHK02VMKT620N54RKCVGF",
+   "status": 0,
+   "end": 1795294860.7142172
+  }
+ ],
+ "state": "COMPLETED",
+ "status": 0,
+ "used_s": 34.1
+}

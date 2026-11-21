@@ -1,0 +1,18 @@
+[runner] attempt 1 of at most 4; used 0 s of 480 s
+[2026-11-21 20:47:08] [+0s] ===== MX JOB START =====
+[2026-11-21 20:47:08] [+0s] study=Nov-21-2026-00-vineeth-modal-example-selftest exp=t-sleep sha=11e07bbc086b0b3f5c41482d5d912f5807c2ff48 attempt=1 host=modal
+[2026-11-21 20:47:08] [+0s] PHASE sleep -- running
+tick 1
+tick 2
+tick 3
+tick 4
+tick 5
+tick 6
+tick 7
+tick 8
+tick 9
+tick 10
+tick 11
+tick 12
+tick 13
+[runner] interrupted (InputCancellation): wrote .mx-preempt-notice; the job has 20 s to stop

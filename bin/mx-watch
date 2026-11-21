@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# mx-watch: deterministic monitor. Run it as a BACKGROUND task; it exits when a run fails,
+# completes, or a group completes, and prints one line per event. It never decides anything.
+exec "$(dirname "${BASH_SOURCE[0]}")/mx" watch "$@"

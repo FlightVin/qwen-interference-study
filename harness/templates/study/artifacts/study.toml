@@ -1,0 +1,9 @@
+# Machine-readable settings of this study, read by `bin/mx`.
+id = "{{ID}}"
+short = "{{SHORT}}"          # Modal app: <project>-{{SHORT}}
+created = "{{DATE}}"
+status = "active"            # "frozen" after the final report: mx then refuses submissions
+
+budget_usd = {{BUDGET}}          # owner's limit for this study; `mx submit` enforces it
+max_active_gpu_runs = {{MAXGPU}}
+# Optional overrides of mx.toml [defaults]: env, time, cpu, memory_mib, max_attempts, harvest_max_kb

@@ -1,0 +1,20 @@
+[runner] attempt 1 of at most 4; used 0 s of 300 s
+[2026-11-21 20:44:55] [+0s] ===== MX JOB START =====
+[2026-11-21 20:44:55] [+0s] study=Nov-21-2026-00-vineeth-modal-example-selftest exp=mx-smoke-gpu sha=e40421372fb855a66d8fdf87d914363eb595fd85 attempt=1 host=modal
+[2026-11-21 20:44:55] [+0s] PHASE gpu -- running
+Tesla T4, 3 MiB, 15360 MiB, 620.70.06
+{
+ "gpu": "Tesla T4",
+ "memory_used": "3 MiB",
+ "memory_total": "15360 MiB",
+ "driver": "620.70.06",
+ "idle": true
+}[2026-11-21 20:44:55] [+0s] PHASE gpu -- ok
+[2026-11-21 20:44:55] [+0s] ===== MX JOB END  status=0  elapsed=0s =====
+[2026-11-21 20:44:55] [+0s] all phases complete; distillates in /mx/results/Nov-21-2026-00-vineeth-modal-example-selftest/mx-smoke-gpu/e404213-6bc4f81:
+[2026-11-21 20:44:55] [+0s]   drwxr-xr-x 1 root root    0 Nov 21 20:44 .
+[2026-11-21 20:44:55] [+0s]   drwxr-xr-x 1 root root    0 Nov 21 20:44 ..
+[2026-11-21 20:44:55] [+0s]   -rw-r--r-- 1 root root  116 Nov 21 20:44 gpu.json
+[2026-11-21 20:44:55] [+0s]   -rw-r--r-- 1 root root 3848 Nov 21 20:44 job.sh
+[2026-11-21 20:44:55] [+0s]   -rw-r--r-- 1 root root  409 Nov 21 20:44 mx-run.json
+[runner] job script ended with status 0

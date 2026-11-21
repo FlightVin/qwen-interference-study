@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# mx: the Modal harness CLI. Runs harness/mx/cli.py with the Python that has the `modal` package.
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if [ -z "${MX_PYTHON:-}" ]; then
+    M="$(command -v modal || true)"
+    [ -n "$M" ] || { echo "mx: \`modal\` is not on PATH; activate the conda base environment or set MX_PYTHON" >&2; exit 2; }
+    MX_PYTHON="$(dirname "$M")/python"
+fi
+export PYTHONPATH="$HERE/harness${PYTHONPATH:+:$PYTHONPATH}" PYTHONDONTWRITEBYTECODE=1
+exec "$MX_PYTHON" -m mx.cli "$@"

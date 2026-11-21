@@ -1,0 +1,20 @@
+[runner] attempt 1 of at most 4; used 0 s of 480 s
+[2026-11-21 20:49:30] [+0s] ===== MX JOB START =====
+[2026-11-21 20:49:30] [+0s] study=Nov-21-2026-00-vineeth-modal-example-selftest exp=t-sleep sha=5e97e6f9cb710ed099d0488e3ff3f98f1b306473 attempt=1 host=modal
+[2026-11-21 20:49:30] [+0s] PHASE sleep -- running
+tick 1
+tick 2
+tick 3
+tick 4
+tick 5
+tick 6
+tick 7
+tick 8
+[runner] interrupted (InputCancellation): wrote .mx-preempt-notice; the job has 20 s to stop
+tick 9
+tick 10
+tick 11
+tick 12
+Terminated
+[2026-11-21 20:50:29] [+59s] *** SIGTERM from the runner. Durable state is on the Volumes.
+[2026-11-21 20:50:29] [+59s] ===== MX JOB END  status=143  elapsed=59s =====

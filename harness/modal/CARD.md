@@ -1,0 +1,92 @@
+# Modal card — facts the orchestrator must not forget
+
+Purpose: the prices, limits and traps of Modal that decide how an experiment is written and what it
+costs. Read it at every session start. Every line has a source and a date. Add a dated line when you
+measure something new; correct a line by replacing it and noting the date.
+
+Account: Modal profile `vineeth-bhat`, environment `main`, client 1.6.4 (2026-11-21).
+
+## Prices (list price, USD)
+
+Source: `modal billing rates`, 2026-11-21. `mx submit` reads the current rates at every submission, so
+this table is for planning only.
+
+| Resource | Price | Note |
+|---|---|---|
+| T4 (16 GB) | 0.59 / h | self-tests only |
+| L4 (24 GB) | 0.80 / h | |
+| A10 (24 GB) | 1.10 / h | |
+| **L40S (48 GB)** | **1.95 / h** | the GPU of the previous phases (Babel); default for GRPO runs |
+| A100 40 GB / 80 GB | 2.10 / 2.50 / h | 80 GB: the phase-2 dataset screening ran here |
+| H100 (80 GB) | 3.95 / h | |
+| H200 (141 GB) | 4.54 / h | |
+| B200 | 6.25 / h | |
+| CPU | 0.0473 / core / h | |
+| Memory | 0.008 / GiB / h | |
+| Volume storage | 0.09 / GiB / month | a 21 GB checkpoint kept for a month costs 1.89 |
+
+One L40S run with 8 cores and 64 GiB costs 2.84 / h. Reference from the midway report: one 128-round
+run took 7–17 h on a Babel L40S, so 20–48 USD per run at that speed. Measure the speed on Modal with a
+canary before you forecast a fleet.
+
+## Limits and behaviour
+
+| Fact | Source |
+|---|---|
+| One execution attempt lasts at most 24 h. A new attempt starts a new timeout. | docs `timeouts`, 2026-11-21 |
+| Every Function can be preempted. Modal sends an interrupt, allows about 30 s, then restarts the Function on the same input. GPU Functions cannot be made non-preemptible. | docs `preemption` |
+| A container that crashes (for example out of memory) is rescheduled, for a deployed app without limit. The runner therefore refuses attempt `attempts+1`. | docs `retries`; self-test `mx-smoke-resume`, 2026-11-21 |
+| Volume changes are committed in the background every few seconds and at container exit. A container sees the Volume as it was when the container started. Two writers of one file: the last one wins. | docs `volumes` |
+| The result of a call can be read for 7 days. `mx status` therefore records terminal states in the ledger. Run `mx status` or `mx harvest` at least once in the week after a run ends. | docs `job-queue` |
+| A redeploy does not stop running calls (rolling strategy). | docs `managing-deployments`; verified with run `t-sleep`, 2026-11-21 |
+| `mx cancel` reaches the job as an interrupt; the job gets 20 s, then SIGTERM. | verified with run `t-sleep`, 2026-11-21 |
+| Billing reports carry the app tags `project` and `study`; `mx cost --metered` sums them. They lag by up to about an hour. | `modal billing report --tag-names`, 2026-11-21 |
+| Workspace budgets and spend limits are set on the Usage & Billing page by the workspace owner. They are the hard stop behind the harness's own guard. Environment budgets need a Team plan. | docs `budgets` |
+
+## Measured on this account
+
+| Date | What | Value |
+|---|---|---|
+| 2026-11-21 | CPU container: time from `mx submit` to the first log line | 4–8 s |
+| 2026-11-21 | T4 container: time from `mx submit` to completion of `mx-smoke-gpu` | under 60 s |
+| 2026-11-21 | First build of the `base` image | 8 s |
+| 2026-11-21 | First build of the `grpo` image (CUDA 12.9 devel, vllm 0.31.0) | about 4.5 min, inside `mx submit` |
+| 2026-11-21 | Restart after a killed container (`mx-smoke-resume`) | attempt 2 started 32 s after the kill |
+
+<!-- Add here: seconds and USD per GRPO round on each GPU type, model download time, preemptions seen. -->
+
+## What the cost estimate leaves out
+
+`mx cost` multiplies the run time of the job script by the list price of the requested resources. It
+does not count container start-up, image pulls, the wait for a GPU, or storage. For a short run the
+metered cost is several times the estimate; for a run of hours the two agree closely. Use
+`mx cost --metered` for the true number, and record it at the end of the study.
+
+## Traps
+
+- **A phase that downloads the model on every attempt wastes GPU time.** Keep `HF_HOME=/hf` (the
+  default) so that the download happens once. Check the first canary's log for a second download.
+- **Do not write checkpoints to `$MX_RUNDIR` or `$MX_RESULTS`.** The mx Volume is for small files.
+  Checkpoints go to `$PROJ_DATA/<study>/runs/<run>/`.
+- **Write to a temporary name, then rename.** A preempted container can leave a half-written file, and
+  a background commit can capture it.
+- **`time=` is a cost limit.** A run that needs 9 h with `time=24:00:00` blocks 15 h of budget in the
+  guard until it ends.
+- **vLLM and the trainer share one GPU.** The phase-2 code runs both in one process and puts vLLM to
+  sleep during the update. It peaked near 39 GiB on a 48 GB L40S. Check the peak in the canary before
+  you raise batch sizes.
+- **The laptop is on Python 3.14; images are on 3.12.** Arguments that cross the boundary must be plain
+  data (dict, list, str, numbers). The harness sends only such data.
+
+## Useful Modal commands (read-only)
+
+```
+modal app list                         apps and their state
+modal app logs qis-<short> --tail 200  raw app logs (fallback when `mx logs` has nothing yet)
+modal volume ls qis-data [path]        what is on a Volume
+modal billing report --for today --tag-names project,study --show-resources
+modal billing rates
+```
+
+Data moves with `modal volume put qis-data <local> <remote>` and `modal volume get`. Uploading is not
+pinned by the harness: record the SHA-256 of every dataset you upload in FINDINGS.md.
