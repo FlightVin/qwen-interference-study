@@ -59,22 +59,22 @@ Each study has one ID: `<Mon-DD-YYYY>-<NN>-<owner>-modal-<label>`. The table is 
 
 The harness estimates cost from list prices. Set the workspace budget on Modal as the limit that cannot be passed.
 
-## Optional: fewer permission prompts
+## Pre-approved commands
 
-An agent asks before each `bin/mx` command unless you allow it. To let a study run unattended, add rules like
-these to `.claude/settings.json` yourself. `bin/mx submit` spends credits, inside the guards above.
+`.claude/settings.json` lets an agent run these without a prompt, so that a study can run unattended (owner
+decision, 2026-11-21):
 
-```json
-{
-  "permissions": {
-    "allow": [
-      "Bash(bin/mx *)", "Bash(bin/mx-watch *)", "Bash(bin/mx-test*)",
-      "Bash(git status*)", "Bash(git log *)", "Bash(git diff *)",
-      "Bash(modal app list*)", "Bash(modal app logs *)", "Bash(modal volume ls *)", "Bash(modal billing *)"
-    ]
-  }
-}
-```
+| Allowed | Why |
+|---|---|
+| `bin/mx ...`, `bin/mx-watch ...`, `bin/mx-test` | the harness. `bin/mx submit` spends credits, inside the guards above |
+| file edits (`Edit`, `Write`) | records, recipes and code change all the time |
+| `git status`, `git log`, `git diff`, `git add`, `git commit`, `git push` | agents commit to `main` and push after every change |
+| every `modal` command | data upload, app and Volume management, logs, billing |
+| `bash -n`, `date` | syntax check of a recipe; timestamps |
+
+A prompt no longer stands between an agent and these actions, so the rules in `harness/agent.md` are what binds
+it: paid work only through `bin/mx submit`, no deleted Volumes, no force-push, no edits to a frozen study. The
+hard limit on spending is the workspace budget on Modal. Remove a line from the file to get its prompt back.
 
 ## Previous phases
 

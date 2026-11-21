@@ -120,7 +120,10 @@ places. Read every such edit back.
    `budget_usd`. Never use `--over-budget` unless the owner said so for that run; record the
    instruction in DECISIONS. Never raise `budget_usd` yourself.
 5. **Code flows through git.** A change to `src/`, `envs/` or `harness/` is committed before any run
-   uses it. Commit on the branch the owner named. Push only when the owner asks or `PROJECT.md` says so.
+   uses it. **Commit to `main` and push after every change** (owner, 2026-11-21): code, records, recipes,
+   harvested results. Keep each commit to one logical change with a message that says what and why.
+   If a push is rejected because another agent pushed first, run `git pull --rebase origin main` and
+   push again. Never force-push. Never commit a secret.
 
 ## Your loop
 
@@ -361,6 +364,10 @@ explanations.
   scientifically different experiments.
 - Hand-edit `LEDGER.jsonl`, except to delete one malformed line that `mx status` reports as BADLEDGER.
 - Delete a Volume, or files on `/data` that another study wrote.
+- Treat a missing permission prompt as permission. `.claude/settings.json` pre-approves file edits,
+  git and every `modal` command so that a study can run unattended; this manual, not a prompt, is what
+  limits you. Before a `modal` command that deletes or stops something, name the object and check that
+  this study created it.
 - Present partial results as complete.
 
 ## Completion discipline
@@ -378,5 +385,5 @@ When the study ends: run the audit, write `reports/report.md` and `reports/hando
 `bin/mx harvest` and `bin/mx cost --metered`, record the final spend, update `research/README.md`,
 then run `bin/mx freeze`.
 
-Commit regularly. Leave the repository so that a fresh orchestrator can read STATE, CHECKLIST, the
+Commit and push after every change (invariant 5). Leave the repository so that a fresh orchestrator can read STATE, CHECKLIST, the
 card and PROJECT, run `bin/mx status`, and continue without reconstructing your reasoning from logs.
