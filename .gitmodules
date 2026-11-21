@@ -1,0 +1,12 @@
+[submodule "previous-phases/qwen-interference-study-phase-1"]
+	path = previous-phases/qwen-interference-study-phase-1
+	url = git@github.com:FlightVin/qwen-interference-study-phase-1.git
+[submodule "previous-phases/qwen-interference-study-phase-2"]
+	path = previous-phases/qwen-interference-study-phase-2
+	url = git@github.com:FlightVin/qwen-interference-study-phase-2.git
+[submodule "previous-phases/minigrid-study"]
+	path = previous-phases/minigrid-study
+	url = git@github.com:FlightVin/minigrid-study.git
+[submodule "previous-phases/preliminary-BC2RL-experiments"]
+	path = previous-phases/preliminary-BC2RL-experiments
+	url = git@github.com:FlightVin/preliminary-BC2RL-experiments.git
