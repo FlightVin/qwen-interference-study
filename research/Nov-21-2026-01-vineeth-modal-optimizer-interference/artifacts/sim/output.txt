@@ -1,0 +1,40 @@
+
+A. Easy companion, 4x larger gradient, goes quiet at step 64 of 192 (hard-only = 1.00)
+  shared           b2=0.999  hard progress  0.25 (sd 0.03)   companion progress  0.97
+  shared           b2=0.95   hard progress  0.32 (sd 0.04)   companion progress  1.06
+  shared_noclip    b2=0.999  hard progress  0.17 (sd 0.03)   companion progress  0.98
+  shared_noclip    b2=0.95   hard progress  0.22 (sd 0.03)   companion progress  1.09
+  alternate        b2=0.999  hard progress  0.26 (sd 0.02)   companion progress  0.65
+  alternate        b2=0.95   hard progress  0.32 (sd 0.03)   companion progress  0.70
+  energy_eq        b2=0.999  hard progress  1.01 (sd 0.03)   companion progress  1.01
+  energy_eq        b2=0.95   hard progress  1.03 (sd 0.04)   companion progress  1.03
+  per_task         b2=0.999  hard progress  1.00 (sd 0.02)   companion progress  1.00
+  per_task         b2=0.95   hard progress  0.98 (sd 0.04)   companion progress  1.12
+  per_task_event   b2=0.999  hard progress  0.64 (sd 0.05)   companion progress  0.87
+  per_task_event   b2=0.95   hard progress  0.64 (sd 0.05)   companion progress  0.86
+
+B. Hard companion: rare arrivals forever (f_c = 0.4), 4x larger gradient
+  shared           b2=0.999  hard progress  0.39 (sd 0.06)   companion progress  0.91
+  shared_noclip    b2=0.999  hard progress  0.25 (sd 0.05)   companion progress  0.96
+  alternate        b2=0.999  hard progress  0.34 (sd 0.04)   companion progress  0.63
+  energy_eq        b2=0.999  hard progress  0.98 (sd 0.02)   companion progress  0.98
+  per_task         b2=0.999  hard progress  1.00 (sd 0.02)   companion progress  1.00
+  per_task_event   b2=0.999  hard progress  0.66 (sd 0.04)   companion progress  0.65
+
+C. Same-size companion (rho = 1), like the related set
+  shared           b2=0.999  hard progress  0.56 (sd 0.03)   companion progress  0.80
+  per_task         b2=0.999  hard progress  1.00 (sd 0.02)   companion progress  1.00
+
+D. Companion 4x SMALLER (as if long answers dominated): who is taxed flips
+  shared           b2=0.999  hard progress  0.93 (sd 0.01)   companion progress  0.33
+  per_task         b2=0.999  hard progress  1.00 (sd 0.02)   companion progress  1.00
+
+E. Hard-only: progress vs arrival rate f (relative to f = 1). sqrt(f) and f for comparison
+  f= 1.0: standard Adam 1.00   step-only-on-arrival 1.00   sqrt(f)=1.00  f=1.00
+  f= 0.5: standard Adam 0.71   step-only-on-arrival 0.52   sqrt(f)=0.71  f=0.50
+  f=0.25: standard Adam 0.50   step-only-on-arrival 0.26   sqrt(f)=0.50  f=0.25
+  f= 0.1: standard Adam 0.28   step-only-on-arrival 0.10   sqrt(f)=0.32  f=0.10
+
+F. Hard progress per 32-step window, easy companion that goes quiet at step 64 (hard-only = 1.00)
+  b2=0.999: 0.15  0.12  0.28  0.36  0.39  0.45
+  b2=0.95: 0.15  0.13  0.36  0.58  0.66  0.77
