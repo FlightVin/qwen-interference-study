@@ -383,3 +383,20 @@
   Truncation grows with learning in h too; usep's is about twice h's in the same blocks.
 - 2026-11-23 harvested `s01-u-s4-x64` job `fc-01M83V3ZBRY49DKH80YCDP7BNE` sha `8d2a500` recipe `b7826ba` state COMPLETED used 0:52:36 (est. $2.972) -> `artifacts/results/s01-u-s4-x64/` (13 files, 1574.9 KB)
 - 2026-11-23 harvested `s01-h-s4-x64` job `fc-01M83TRF8PX77GV1K7F7KTPFPT` sha `8d2a500` recipe `6d0d65c` state COMPLETED used 1:04:58 (est. $3.671) -> `artifacts/results/s01-h-s4-x64/` (13 files, 1275.4 KB)
+- 2026-11-23 harvested `s01-usep-s4-x64` job `fc-01M83W1HJTM45WEAQXJPFDWDGW` sha `8d2a500` recipe `47d08d1` state COMPLETED used 1:01:27 (est. $3.472) -> `artifacts/results/s01-usep-s4-x64/` (13 files, 1579.9 KB)
+- **F24 (2026-11-23, 3 seeds) — on rounds 49–64 (window added by owner instruction of 2026-11-22) separate states
+  recover the slowdown in 1 of 3 seeds; in seed 4 they recover none of it although the hard step stays restored.
+  H3 on this window: undecided.** Runs `s01-{h,u,usep}-s{2,3,4}-x64` (rounds 1–64 each once).
+  | Rounds 49–64 (%) | h | u | usep | h − u | (usep − u)/(h − u) | likelihood ratio |
+  |---|---|---|---|---|---|---|
+  | seed 2 | 15.0 | 4.2 | 18.6 | 10.8 | 1.32 | 2.27 |
+  | seed 3 | 22.7 | 7.8 | 17.8 | 14.8 | 0.67 | 0.81 |
+  | seed 4 | 19.1 | 10.0 | 8.5 | 9.2 | −0.16 | 3.50 |
+  usep s4 per block: success 2.1, 5.5, 5.3, 6.4, 6.1, 9.2, 8.4, 8.6%; R 1.12, 1.00, 1.19, 1.22, 1.00, 1.07, 0.83, 0.85;
+  answer length 2.2k → 4.3k tokens. The gap h − u widens from rounds 33–48 to 49–64 in all three seeds (6.1 → 10.8,
+  8.6 → 14.8, 7.4 → 9.2). **Combined reading (2026-11-23):** the step cut is sufficient to produce the slowdown (H2,
+  F21, one seed so far), and separate states restore the step in every seed, but restoring the step restores learning
+  in only some seeds (33–48: 2 of 3; 49–64: 1 of 3). Either the take-off of hard learning varies so much by seed that
+  three seeds cannot resolve the effect (N = 9.3; h itself spans 15.0–22.7% in 49–64; usep 8.5–18.6%), or something
+  in the joint run besides the step size also holds hard math back (candidates: the puzzle updates' direct effect;
+  the larger total step; the longer, more often truncated answers of usep). The data so far do not separate these.
