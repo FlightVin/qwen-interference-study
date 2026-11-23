@@ -1,41 +1,35 @@
 # STATE — study `Nov-22-2026-01-vineeth-modal-optimizer-interference` — keep under ~60 lines; rewrite in place
-Updated: 2026-11-23 04:25 EST
+Updated: 2026-11-23 08:05 EST
 
 ## Objective
 Test whether Adam's shared state causes the slowdown of hard math by easy (and hard) word puzzles under GRPO,
 and whether separate optimizer states per task remove it (PROJECT.md H1–H7; 22 runs; $250; results by 11-27).
 
-## Established
-- Slowdown reproduced (seeds 2, 3; both windows): h − u = 6.1, 8.6 (rounds 33–48); 10.8, 14.8 (49–64) points (F14, F18).
-- H1: hard update in u = 0.13–0.32 of h, within 2× of √(share), all blocks both seeds once the step-1 split
-  artifact is excluded (D23); pre-set: supported s2, undecided s3 (block 1 = 0.79 from that artifact).
-- H3 (decisive test, rounds 33–48): supported in both seeds — usep 16.9 / 14.6 vs h 9.7 / 14.5, u 3.6 / 5.9 (F18).
-  Validity check and the puzzle-training condition miss (F16, F18). Seed 2 usep > h by 7.2 (> N = 4.8).
-- H7 supported (unoclip R 0.11/0.22; ualt 0.20/0.37; F15). H4 undecided by rule; β2 = 0.95 does not lift the cut
-  (F17). Hard puzzles get learned (F13): H5 premise fails; uh s2 slows by 3.9 only; uhsep restores (0.95).
-- H2 (seed 2): hyoked (hard alone, step cut to u's size) = u within 1 point in both windows; short answers
-  without puzzles → "behaviour" explanation ruled out for s2 (F21). Validity fails 1/8 blocks → hyoked2 (D24).
-- H3 window 49–64 undecided (1 of 2 seeds recovers; F20). H5 undecided by pre-set rules, update sizes as
-  predicted (F22). H6 supported on update size, learning barely changed (F19). H1 supported in s4 too.
-- Probes fall as skill rises (F12): likelihood gain measures change, not progress.
-- All Adam state fp32 (F10). Base evaluation F11. Pools F9.
+## Established (seeds 2–4 unless stated)
+- Slowdown reproduced in every seed and both windows: h − u = 6.1/8.6/7.4 (rounds 33–48), 10.8/14.8/9.2 (49–64).
+- H1 supported s2, s4; s3 undecided only through the step-1 split artifact (D23; also lifts u-s4 block 1, F29).
+- H2 supported in the valid seed (s3, −0.6); s2 hyoked/hyoked2 within 1.2 points but validity fails (F21, F26, F27).
+- H3: rounds 33–48 supported (recovery 2.19/1.02/0.33); 49–64 undecided (1.32/0.67/−0.16) (F18, F20, F24).
+- H4 undecided (β2 0.95 no help, F17); H5 undecided, R(uh) ≈ 0.3, uhsep restores, hard puzzles are learned (F13, F22);
+  H6 supported on update size (F19); H7 supported (F15).
+- Dose (F25, F28): lr ×0.5 stalls (3.8%), ×1 9.7%, ×2 8.1% and −9 points MATH-500.
+- Scope (F29, independent review): all learning effects are training fit; held-out hard pass@1 (rounds 40–64)
+  h 5.1, u 3.5, usep 5.1 (base 2.3, noise ±2) — unresolved.
+- All Adam state fp32 (F10).
 
 ## Uncertain
-- H2 confirmation: hyoked s3, hyoked2 s2 (running).
-- How hard learning depends on step size (knee or graded?) — follow-up F-dose (D25): hlr05, hlr2.
-- Why usep exceeds h in seed 2: larger total step, help from puzzle updates, or noise (seed 4 + a follow-up).
-- usep answers grow longest (4.1–4.3k tokens): behaviour as a competing explanation.
+- Whether separate states restore learning on average (F-core-more, seeds 5–6 running; u-s6 harvested).
+- Separate states change clipping together with the state; not separated.
 
 ## Decisions (and why)
-- A100-80GB for all runs; expected total ~$145 (D18). Pools built (F9); easy probes (F7); canary passed (F8).
-- Owner 2026-11-23: all Adam state fp32 (verified for every run, F10); two-hour reviews a–g in
-  `log/reviews.md` until freeze — scheduled as a session cron job; **a new session must re-create it**.
-- `hyoked` seed 2 is released as soon as `h` and `u` seed 2 finish (review 1).
+- A100-80GB for all runs (D18). Owner: fp32 Adam state; two-hour reviews (session cron job, every 2 h at :17;
+  **a new session must re-create it**); runs to 64 (D19); cap 24 active runs (D22).
+- Follow-ups: F-dose (D25), F-core-more seeds 5–6 at fc149e7 (D26).
 
 ## Blockers
 - None.
 
 ## Next actions
-1. After `s01-tests` passes: submit `s01-hlr05-s2`, `s01-hlr2-s2` (F-dose).
-2. Harvest usep s4, s4 extensions, hyoked s3, hyoked2 s2; F-entries; W&B batch 2.
-3. Figures and report results section as results arrive; audit before the report.
+1. Harvest h/u/usep s5, h/usep s6 as each ends; check rounds; analysis per F-core-more's rule; F30.
+2. W&B batch: hlr05, hlr2, hyoked-s3, hyoked2-s2, seeds 5–6.
+3. Final report wording; audit; handover; delete kept checkpoints; cost; README; freeze; CronDelete.
