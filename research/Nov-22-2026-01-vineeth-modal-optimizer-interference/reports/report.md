@@ -29,11 +29,21 @@ gradients and divides the step by its square root. If two tasks share this avera
 and frequent fills the denominator, and the other task's step shrinks. The fix this suggests is to keep a separate
 Adam state for each task, an idea first proposed for supervised multi-task learning as AdaTask (Section 9).
 
-The study asks four questions. Does a shared Adam state cut the step of the task with smaller gradients, by the
-amount the arithmetic predicts? Is that cut enough, on its own, to slow hard-math learning? Do separate states remove
-the slowdown? And does any of this carry over from the problems the model trains on to unseen problems? It answers
-the first two clearly, the third on the training problems, and the fourth only in the negative sense that the slowdown
-itself was not measurable on unseen problems in this horizon.
+The study asks four questions:
+
+1. **Does a shared Adam state cut the step of the task with smaller gradients, by the amount the arithmetic
+   predicts?** Yes. With easy puzzles, hard math's update shrank to 0.13–0.38 of its size alone, and the measured
+   step stayed within a factor of two of the square-root-of-share prediction in 87 of 90 blocks across old and new
+   runs (Sections 4.2 and 5).
+2. **Is that cut enough, on its own, to slow hard-math learning?** Yes, as far as this design can show. Hard math
+   trained alone, with its learning rate cut to the same size, stalled like joint training in both seeds tested
+   (Section 4.3).
+3. **Do separate states remove the slowdown?** On the problems the model trains on, on average, yes. Separate states
+   restored the step in every seed, and over five seeds hard-math training success averaged 13.1%, against 11.9% for
+   hard math alone and 4.6% with a shared state. One seed lagged, and the pre-set test is undecided because two of its
+   conditions failed (Section 4.5).
+4. **Does any of this carry over to unseen problems?** Not measurably at 48–64 rounds. On held-out problems the
+   slowdown itself was too small to detect, so there was no deficit for separate states to repair (Section 6).
 
 ## 2. Background and hypothesis
 
