@@ -1,0 +1,106 @@
+{
+ "round": 2,
+ "sets": {
+  "hard_heldout": {
+   "n_items": 4,
+   "attempts": 8,
+   "pass@k": {
+    "1": 0.1875,
+    "2": 0.3214285,
+    "4": 0.4964285,
+    "8": 0.75
+   },
+   "mean_tokens": 11.325000000000001,
+   "truncation_rate": 0.0,
+   "unboxed_rate": 1.0,
+   "success_within_tokens": {
+    "1024": 0.1875,
+    "2048": 0.1875,
+    "4096": 0.1875,
+    "8192": 0.1875
+   },
+   "per_problem_correct": {
+    "omni-1321": 1,
+    "omni-1510": 4,
+    "omni-2617": 0,
+    "omni-3380": 1
+   }
+  },
+  "easy_heldout": {
+   "n_items": 4,
+   "attempts": 8,
+   "pass@k": {
+    "1": 0.46875,
+    "2": 0.6875,
+    "4": 0.85714275,
+    "8": 1.0
+   },
+   "mean_tokens": 12.05,
+   "truncation_rate": 0.0,
+   "unboxed_rate": 1.0,
+   "success_within_tokens": {
+    "1024": 0.46875,
+    "2048": 0.46875,
+    "4096": 0.46875,
+    "8192": 0.46875
+   },
+   "per_problem_correct": {
+    "rgv2-word_sorting-L1-s1001-033": 3,
+    "rgv2-word_sorting-L2-s1002-016": 5,
+    "rgv2-word_sorting-L1-s2001-030": 6,
+    "rgv2-word_sorting-L2-s1002-039": 1
+   }
+  },
+  "hardpz_heldout": {
+   "n_items": 4,
+   "attempts": 8,
+   "pass@k": {
+    "1": 0.21875,
+    "2": 0.40178575,
+    "4": 0.6785712500000001,
+    "8": 1.0
+   },
+   "mean_tokens": 12.05,
+   "truncation_rate": 0.0,
+   "unboxed_rate": 1.0,
+   "success_within_tokens": {
+    "1024": 0.21875,
+    "2048": 0.21875,
+    "4096": 0.21875,
+    "8192": 0.21875
+   },
+   "per_problem_correct": {
+    "rgv2-word_sorting-L1-s1001-033": 1,
+    "rgv2-word_sorting-L2-s1002-016": 2,
+    "rgv2-word_sorting-L1-s2001-030": 3,
+    "rgv2-word_sorting-L2-s1002-039": 1
+   }
+  },
+  "math500": {
+   "n_items": 4,
+   "attempts": 4,
+   "pass@k": {
+    "1": 0.4375,
+    "2": 0.74999975,
+    "4": 1.0
+   },
+   "mean_tokens": 10.375,
+   "truncation_rate": 0.0,
+   "unboxed_rate": 1.0,
+   "success_within_tokens": {
+    "1024": 0.4375,
+    "2048": 0.4375,
+    "4096": 0.4375,
+    "8192": 0.4375
+   },
+   "per_problem_correct": {
+    "test/intermediate_algebra/1714.json": 2,
+    "test/intermediate_algebra/431.json": 2,
+    "test/algebra/1214.json": 1,
+    "test/algebra/988.json": 2
+   }
+  }
+ },
+ "missing_sets": [],
+ "seconds": 0.0
+}

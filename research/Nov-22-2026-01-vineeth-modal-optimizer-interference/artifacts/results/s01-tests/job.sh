@@ -93,6 +93,16 @@ phase e2e 'test -f $MX_RUNDIR/e2e.ok' '
     touch $MX_RUNDIR/e2e.ok
 '
 
+phase early-preempt 'test -f $MX_RUNDIR/early.ok' '
+    # interrupted before the first checkpoint: the rerun must restart from round 1 and keep the partial record aside
+    python src/scripts/train.py --fake --arm h --seed 5 --rounds 3 --ckpt-every 8 --stop-after 1 --no-wandb --run early-test > $MX_RUNDIR/early1.log 2>&1 || { tail -30 $MX_RUNDIR/early1.log; exit 1; }
+    rm -f $RI_STUDY_DATA/runs/early-test/ckpt.pt $RI_STUDY_DATA/runs/early-test/ckpt_log.jsonl
+    python src/scripts/train.py --fake --arm h --seed 5 --rounds 3 --ckpt-every 8 --no-wandb --run early-test > $MX_RUNDIR/early2.log 2>&1 || { tail -30 $MX_RUNDIR/early2.log; exit 1; }
+    grep -E "restarting from round 1|DONE" $MX_RUNDIR/early2.log
+    ls $RI_STUDY_DATA/runs/early-test/ | grep before-first-ckpt
+    touch $MX_RUNDIR/early.ok
+'
+
 phase resume 'test -f $MX_RESULTS/e2e.json' '
     python src/scripts/train.py --fake --arm usep --seed 3 --rounds 3 --ckpt-every 2 --stop-after 2 --no-wandb --run resume-test > $MX_RUNDIR/resume1.log 2>&1 || { tail -30 $MX_RUNDIR/resume1.log; exit 1; }
     python src/scripts/train.py --fake --arm usep --seed 3 --rounds 3 --ckpt-every 2 --no-wandb --run resume-test > $MX_RUNDIR/resume2.log 2>&1 || { tail -30 $MX_RUNDIR/resume2.log; exit 1; }
