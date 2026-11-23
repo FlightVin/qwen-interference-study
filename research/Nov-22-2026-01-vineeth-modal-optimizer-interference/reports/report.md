@@ -1,447 +1,957 @@
-# Report — study s01: does Adam's shared state make word puzzles slow hard math under GRPO?
+# One Adam State, Two Tasks: How a Shared Optimizer Slows Hard-Math Learning in GRPO, and What Separate States Repair
 
-Status: **final draft of 2026-11-23 13:30 EST**, after the final audit (F32) and all re-evaluations (F33, F34).
-Every number comes from `artifacts/FINDINGS.md` (F-numbers) or `reports/tables/`; every claim states its seeds.
-"Exploratory" means one seed or a rule chosen after seeing the data; "confirmed" means the pre-set test of
-PROJECT.md section 2 was met. Where the pre-set rule and the numbers disagree, both are reported and the rule's
-verdict stands.
+## Abstract
 
-## 1. Answer in brief
+When a language model is post-trained with reinforcement learning on several tasks at once, a task can learn more
+slowly than it does alone even when its gradients do not conflict with those of the other tasks. We test one
+explanation: Adam divides every weight's step by a running average of squared gradients, and when two tasks share
+that average, the task with the smaller gradients takes a smaller step. We trained Qwen3-1.7B with GRPO on hard
+competition math, alone and together with word puzzles, using either one shared Adam state or a separate Adam state
+per task. With one shared state, easy puzzles cut the hard-math step to about a fifth of its size alone, close to
+the square root of hard math's share of the squared gradient, and hard-math training success stalled in all five
+seeds. Cutting the learning rate of hard math trained alone by the same amount reproduced the stall. Separate
+states restored the step in every seed and, averaged over five seeds, restored learning on the training problems.
+On held-out problems the slowdown itself was not measurable after 48–64 rounds, so the repair could not be tested
+there. The pre-set test of the repair is undecided because two of its side conditions failed.
 
-**Two measures of learning, and what was tested.** *Training success* is the reward on the 32 hard problems the
-model trains on, each revisited every 8 rounds: it measures fit to those problems. *Held-out pass@1* is measured on 32
-unseen hard problems of the same source; at the end every final model was re-evaluated with 64 attempts per problem
-(F33). Every pre-set hypothesis test (H1–H7, PROJECT.md section 2) was defined on update size and on training success.
-Held-out performance was supporting evidence with no pass or fail rule, so the held-out result neither confirms nor
-refutes the mechanism. The held-out comparison and its power are given below the list.
+## 1. Introduction
 
-1. **The slowdown is real on the training problems.** With easy word puzzles, hard-math training success in rounds
-   33–48 was 3.6–5.9% against 9.7–14.5% for hard math alone, in all five seeds (gap 6.1–8.6 points; 9.2–14.8 in
-   rounds 49–64, seeds 2–4). On held-out problems the slowdown is not measurable at 48–64 rounds (below).
-   (F14, F18, F24, F30, F33)
-2. **The mechanism is the one proposed: Adam's shared divisor cuts the hard task's step.** The hard part of each
-   update in the joint run was 0.13–0.38 of its size alone; per real-gradient step 0.21–0.26 (D2). This follows the
-   law *hard step ≈ solo step × √(hard share)* within a factor of 2 in 87 of 90 shared-state blocks across old and new
-   runs and three companions (section 9). Pre-set H1: confirmed in seeds 2 and 4 (follow-up seed 5 too); seeds 3 and
-   6 miss only through an artifact of the first Adam step. (H1; F14, F16, D23, F29, F32)
-3. **The step cut alone is enough to stall learning.** Hard math alone, with its learning rate cut each round to the
-   joint run's hard step, stalled like the joint run (within 1.2 points, three runs, two seeds). Pre-set test met in
-   seed 3; seed 2 agrees but fails the per-block validity check. Hard success here sits near a floor, so this shows the
-   cut is sufficient for a stall, not that nothing else acts. (H2; F21, F26, F27)
-4. **Hard learning is sensitive to a smaller step on real-gradient steps.** Per real-gradient step, cuts to 0.21–0.50
-   of hard-alone stalled learning (u, yoked, lr × ½); keeping it at 0.95 while skipping zero-gradient steps did not;
-   doubling it gained nothing and cost 9 points of MATH-500. One seed for the dose runs. (F19, F25, F28, D2;
-   exploratory)
-5. **Separate Adam states restore the hard step in every seed and training-set learning on average; the pre-set
-   test is undecided.**
-   - Step restored: 0.86–1.07 of hard-alone per real-gradient step, all five seeds (D2).
-   - Training success, rounds 33–48, means over seeds 2–6: separate states 13.1%, alone 11.9%, shared 4.6%; recovery
-     of the gap 2.19, 1.02, 0.33, 1.33, 1.13 (F30). Same picture at the final weights: +9.6 points over the shared
-     state (F33).
-   - Held-out: there was no measurable held-out deficit to repair (below).
-   - Pre-set H3 (seeds 2–4): **undecided**. Its success component is met (2 of 3 seeds), but its validity check fails
-     in seeds 2 and 3, and so does its puzzle condition: easy-puzzle training success 7–8 points below puzzles-only
-     training (held-out puzzles within 5 points or above). (F32)
-6. **Seed 4, where separate states did not recover, looks like chance (exploratory).** Its hard step was restored
-   and its informative groups were as frequent as hard-alone's. The problem it was starting to learn was hit by a
-   gradient spike from one wrong answer's token (a property of the loss that hit hard-alone runs too) and regressed.
-   That event explains 16 of the 51-answer gap; the rest is spread over problems. (F31, D6)
-7. **With hard puzzles the same mechanism acts, more weakly.** The hard puzzles cut the hard step less (R ≈ 0.3, per
-   real-gradient step 0.29–0.36) and slowed hard math less (3.9 and 5.8 points); separate states restored the step
-   (0.95–1.00). Re-evaluated at round 48 with many attempts, separate states score +8.6 points above the shared state
-   on the training problems (mean of 2 seeds, interval [+4.0, +14.1]) and +0.3 on held-out problems ([−0.9, +1.7]).
-   The "never solved" premise was false: the hard puzzles were learned from 9% to about 55%. Pre-set H5 undecided.
-   (H5; F13, F22, F34)
+Multi-task reinforcement learning is now the usual way to post-train language models for reasoning: one policy is
+trained on mathematics, code, puzzles and other verifiable tasks in the same run. When one task learns more slowly
+in this mixture than alone, the usual suspects are conflicting gradients, unequal sampling, or interference through
+the shared data distribution. A previous study on this model and these tasks (the "main study" below) found that
+mixing easy word puzzles into hard-math training slowed hard-math learning substantially, although the gradients of
+the two tasks were nearly perpendicular. Perpendicular gradients cannot interfere through the gradient sum alone, so
+something else had to couple the tasks.
 
-**Held-out problems: what the study shows and what it does not.** Final weights, 32 held-out problems × 64
-attempts, five seeds (`reports/tables/heldout.md`, F33). Pass@1 differences in points:
+This report tests a specific candidate: the optimizer. Adam keeps, for every weight, a running average of squared
+gradients and divides the step by its square root. If two tasks share this average, a task whose gradients are large
+and frequent fills the denominator, and the other task's step shrinks. The fix this suggests is to keep a separate
+Adam state for each task, an idea first proposed for supervised multi-task learning as AdaTask (Section 9).
 
-| comparison | per seed (s2, s3, s4, s5, s6) | mean | 95% interval, problems resampled | 95% interval, seeds then problems |
+The study asks four questions. Does a shared Adam state cut the step of the task with smaller gradients, by the
+amount the arithmetic predicts? Is that cut enough, on its own, to slow hard-math learning? Do separate states remove
+the slowdown? And does any of this carry over from the problems the model trains on to unseen problems? It answers
+the first two clearly, the third on the training problems, and the fourth only in the negative sense that the slowdown
+itself was not measurable on unseen problems in this horizon.
+
+## 2. Background and hypothesis
+
+### 2.1 The mechanism
+
+![Figure 1](figures/paper/fig01_mechanism.png)
+
+*Figure 1. The mechanism, schematically (no data). Left: with one shared Adam state, the running average of squared
+gradients is filled mostly by the puzzle task, whose gradients are larger and arrive more often; dividing the hard-math
+momentum by its square root shrinks the hard-math step. Right: with a separate Adam state per task, each task is
+divided only by its own squared gradients, and each step has the size it would have if that task were trained alone.*
+
+Adam updates weight *i* by −lr · m̂ᵢ / (√v̂ᵢ + ε), where m is a running mean of the gradient and v a running mean of
+its square. When two tasks contribute gradients g_hard and g_puzzle, the momentum is a sum of the two tasks' momenta,
+so the hard-math part of the update is −lr · m̂_hard / √v̂. The second moment is not a sum in general, but if the two
+gradients are close to perpendicular and unrelated, their cross term averages out and v ≈ v_hard + v_puzzle. The
+hard-math step is then divided by √(v_hard + v_puzzle) instead of √v_hard, that is, multiplied by the square root of
+hard math's share of the squared gradient. If both tasks spread their squared gradients over the weights in similar
+proportions, this share is the same in every weight, which gives a simple law:
+
+> **hard-math step in joint training ≈ hard-math step alone × √(hard-math share of the squared gradient).**
+
+Section 5 derives the law in more detail and tests it against every run that logged the necessary quantities.
+
+### 2.2 The simulation
+
+Before any language-model training, we ran the arithmetic on synthetic gradients: 4,096 weights, 192 steps, 12 random
+seeds, a "hard" task that has a gradient on 40% of steps, and a companion task whose gradients are four times larger,
+arrive on every step, and become rarer after step 64. The two tasks' expected gradients are perpendicular, and there
+is no feedback from success to data. The measure is how far the weights move along the hard task's true direction,
+relative to the hard task trained alone.
+
+![Figure 2](figures/paper/fig02_simulation.png)
+
+*Figure 2. Simulation of two perpendicular gradient streams (12 seeds; error bars are standard deviations over seeds).
+With one shared Adam state the hard task progresses at a quarter of its solo rate; without gradient clipping the cut is
+stronger (0.17); taking turns between tasks (0.26) or a shorter second-moment memory (β2 = 0.95, 0.32) barely helps.
+Separate Adam states restore the solo rate exactly (1.00).*
+
+The simulation shows that the coupling needs neither gradient conflict nor clipping (Figure 2). It also predicts that
+removing the clip makes the cut stronger, because unclipped companion gradients enter the average at full size. It
+predicts that rescaling the two tasks to equal gradient size removes the cut as well as separate states do (1.01).
+Separate states that step only when their task has a gradient give a smaller gain (0.64), because they remove Adam's
+momentum steps between gradients. The simulation is arithmetic, not evidence about language models. Its role was to
+fix predictions before the experiments.
+
+### 2.3 Evidence in the main study's logs
+
+The main study had logged, for one seed, the exact split of each Adam update into its hard-math part and its companion
+part. We reanalysed these logs (128 rounds, seed 1) for two companions: easy word puzzles, and "related math" (other
+competition problems).
+
+![Figure 3](figures/paper/fig03_main_study_logs.png)
+
+*Figure 3. Main-study logs, seed 1, 128 rounds: the hard-math step in joint training relative to hard math alone
+(solid lines, per 8-round block, first round excluded), against the prediction √(hard-math share) (dashed). With easy
+puzzles the measured step is 0.15–0.51 of the solo step and follows the prediction from above; with related math it
+is 0.39–0.57 and follows the prediction closely.*
+
+With easy puzzles, the hard-math step was about a fifth of its solo size early on and rose slowly to about two fifths,
+tracking √(share) within a factor of two in all 16 blocks (Figure 3). With related math, the step was cut to about
+0.45, as predicted, yet hard-math success in that run equalled or exceeded hard math alone (26.3% against 24.0% over
+rounds 49–128). That observation already showed that a step cut does not by itself imply a slowdown, and it motivated
+the causal test of Section 4.3. One seed, exploratory.
+
+### 2.4 Hypotheses
+
+Seven hypotheses were fixed before the runs, each with a decisive test on update size, a supporting test on
+training success, and a refutation condition. In words:
+
+| | Hypothesis |
+|---|---|
+| H1 | With one shared Adam state, the hard-math step is its solo step times √(hard-math share). |
+| H2 | That step cut alone is sufficient to produce the slowdown. |
+| H3 | Separate Adam states per task remove the slowdown. |
+| H4 | The cut persists after the puzzles are mostly solved because the second-moment average has a long memory. |
+| H5 | A companion that is never solved suppresses hard math for the whole run; the task with smaller gradients pays. |
+| H6 | Alone, Adam boosts a task that rarely gets a gradient, by stepping on its momentum in between. |
+| H7 | Neither gradient clipping nor sharing a step between tasks is needed for the cut. |
+
+"Confirmed" in this report means the pre-set test was met; "exploratory" means one seed or a rule chosen after seeing
+the data; "undecided" means the result fell between the supported and refuted conditions of the pre-set rule.
+
+## 3. Setup
+
+**Model and algorithm.** Qwen3-1.7B at a pinned revision, trained with GRPO. Each round samples 4 hard-math problems and,
+in joint training, 4 puzzles, with 16 answers each, and takes 4 optimizer steps; one task group enters each step. A
+group contributes a gradient only if its 16 answers are mixed (some right, some wrong). The loss averages token terms
+within each answer, with a PPO-style ratio clip of 0.2, and is divided by a fixed constant of 32 in every run. The
+optimizer is AdamW (learning rate 2e-6, β1 0.9, β2 0.999, ε 1e-8, no weight decay) with a global gradient-norm clip at
+1.0. All Adam state is kept in 32-bit precision. Answers are capped at 8,192 tokens; a truncated answer earns no
+reward. Runs last 48 rounds; the three core setups of seeds 2–4 and the learning-rate-cut runs continue to 64.
+
+**Tasks.**
+- *Hard math*: 32 training problems from Omni-MATH that the base model solves about 2% of the time, revisited every
+  8 rounds; 32 disjoint held-out problems of the same difficulty.
+- *Easy word puzzles*: 64 problems (word sorting, letter jumble, spell backward) that the base model solves about 45% of the time.
+- *Hard word puzzles*: built for this study from the same generators at harder levels. We screened 2,611 candidates
+  with 16 answers each, gave 48 more answers to every candidate with 0–3 correct, and kept those with 3–5 correct of
+  64 (about 6%). This gave 64 training and 64 held-out puzzles; the grader was checked by hand on 24 answers per puzzle
+  type.
+
+![Figure 23](figures/paper/fig23_base_model.png)
+
+*Figure 23. The base model before any training, on every evaluation set (pass@1; problems × attempts in brackets).
+Hard math is solved 2.3% of the time on both the training and the held-out problems; easy puzzles 41.2%, hard puzzles
+5.9%, and the MATH-500 subset 76.0%. Every later number is read against these levels.*
+
+**The training setups.** Every setup has its own name, used throughout:
+
+| Name in this report | What is trained | Optimizer |
+|---|---|---|
+| hard math alone | hard math only | one Adam state |
+| shared state (easy or hard puzzles) | hard math + puzzles in every round | one Adam state for both tasks |
+| separate states (easy or hard puzzles) | hard math + puzzles in every round | one Adam state per task; each task's gradient clipped separately |
+| learning-rate cut | hard math only | learning rate cut each round to the size of the shared-state run's hard-math step (same seed) |
+| learning rate halved / doubled | hard math only | constant learning rate × ½ or × 2 |
+| no step without a hard gradient | hard math only | the optimizer is skipped on steps without a hard-math gradient |
+| β2 = 0.95 pair | hard math alone and shared state with easy puzzles | β2 = 0.95 instead of 0.999 |
+| no clipping | shared state with easy puzzles | no gradient-norm clip (12 rounds) |
+| one task per step | shared state with easy puzzles | each optimizer step sees one task only (8 steps per round, learning rate 1e-6, 12 rounds) |
+| puzzles alone (easy or hard) | puzzles only | one Adam state |
+
+Within a seed, all setups see the same hard-math problems in the same rounds and use the same sampling seeds.
+
+**What was measured.** Every round records success per task and the exact split of the applied update into a
+hard-math part and a puzzle part. It also records each task's gradient norm before and after clipping, the cumulative
+hard-math share of the squared gradient, and answer lengths. Evaluations run every 8 rounds on held-out sets with
+8 attempts per problem. At the end, the final weights were re-evaluated with 64 attempts per held-out problem and 32 per
+training problem.
+
+**Planned and added experiments.** The 22 runs fixed in advance were:
+- hard math alone, shared state and separate states with easy puzzles, seeds 2, 3 and 4;
+- the learning-rate cut, seeds 2 and 3;
+- shared and separate states with hard puzzles, seeds 2 and 3;
+- easy and hard puzzles alone;
+- the β2 = 0.95 pair;
+- no step without a hard gradient;
+- no clipping;
+- one task per step.
+
+A rerun of the learning-rate cut was pre-set as the remedy if its validity check failed. Added later were:
+- the extension of the core setups to round 64;
+- the learning-rate sweep;
+- seeds 5 and 6 of the core setups;
+- the held-out re-evaluation of the final weights;
+- the analysis of seed 4;
+- the re-evaluation of the hard-puzzle runs;
+- the diagnostics of the final audit.
+
+Section 4 states for each experiment whether it was planned. The hypotheses' tests use seeds 2–4. The core seeds
+5 and 6 were run with an analysis rule written before they started, and are reported beside the pre-set tests, not
+inside them.
+
+## 4. Results
+
+Hard-math success is reported as training success: the fraction of correct answers on the 32 training problems. It
+measures how well the model fits the problems it trains on, and Section 6 compares it with held-out problems. The
+pre-set tests use rounds 33–48; rounds 49–64 are a second window added during the study.
+
+### 4.1 With one shared Adam state, easy puzzles slow hard math in every seed
+
+*Planned (seeds 2–4); seeds 5–6 added.*
+
+![Figure 4](figures/paper/fig04_core_success.png)
+
+*Figure 4. Hard-math training success over 48 rounds for hard math alone, joint training with easy puzzles and one
+shared Adam state, and joint training with separate Adam states (bold: mean of seeds 2–6; thin: individual seeds;
+8-round moving average). The shaded window is where the pre-set tests are evaluated. With one shared state hard math
+stays near the base model; with separate states it learns like hard math alone.*
+
+With one shared Adam state, hard-math training success in rounds 33–48 was 3.6–5.9% in the five seeds, against
+9.7–14.5% for hard math alone. The gap was 6.1–8.6 points in every seed (Figure 4).
+
+![Figure 5](figures/paper/fig05_core_success_64.png)
+
+*Figure 5. The same three setups continued to round 64 (seeds 2–4; bold: mean; thin: seeds; 8-round moving average).
+The gap between hard math alone and the shared state widens in the second window (rounds 49–64).*
+
+The gap widened in rounds 49–64 to 9.2–14.8 points in each of seeds 2–4 (Figure 5). The slowdown is therefore not a
+transient delay within this horizon.
+
+### 4.2 The shared state cuts the hard-math step, as predicted
+
+*Planned.*
+
+![Figure 6](figures/paper/fig06_hard_step.png)
+
+*Figure 6. Size of the hard-math part of the applied update per round for the three core setups (bold: mean of seeds
+2–6; thin: seeds; 4-round moving average; round 1 omitted, where Adam's first step makes the split unreliable). With one
+shared state the hard-math step is a fraction of its size alone; with separate states it is the same as alone.*
+
+In joint training with one shared state, the hard-math part of the update was 0.13–0.38 of its size alone, per
+8-round block, across seeds (Figure 6). Measured only on steps that carry a hard-math gradient, it was 0.21–0.26.
+With separate states the same quantity was 0.86–1.07 of hard math alone, in every seed.
+
+![Figure 7](figures/paper/fig07_hard_share.png)
+
+*Figure 7. Hard math's share of all squared gradient that entered the shared Adam state, cumulative from the first
+step (log scale), with easy puzzles (5 seeds) and hard puzzles (2 seeds); bold: mean, thin: seeds. With easy puzzles
+hard math contributes 1–4%; with hard puzzles about 8–10%.*
+
+![Figure 9](figures/paper/fig09_gradient_size.png)
+
+*Figure 9. Gradient norm of each task before clipping (median over the steps on which the task has a gradient; bold:
+mean over seeds, thin: seeds; 8-round moving average). Puzzle gradients are four to six times larger than hard-math
+gradients, and above the clipping threshold, while hard-math gradients stay below it.*
+
+The share explains the size of the cut. With easy puzzles, hard math contributed only 1–4% of the squared gradient,
+so √(share) is 0.1–0.2 (Figure 7). Two things make the share small. Hard-math gradients are about five times smaller
+before clipping (median 0.44–0.49 against 2.63–3.26; Figure 9). And hard math has a gradient on fewer steps (36–41% of
+steps against 82–84%), because most groups of 16 hard-math answers are all wrong and carry no signal.
+
+**Verdict for H1.** The pre-set test asks that, in every seed, the step ratio stay at or below 0.5 in all blocks and
+within a factor of two of √(share) in at least five of six blocks. It is **confirmed in seeds 2 and 4**. In seed 3 one
+block fails only through an artifact of Adam's first step (Section 5.4), so seed 3 is **undecided**. Of the follow-up
+seeds, seed 5 meets the test and seed 6 fails it the same way as seed 3.
+
+### 4.3 The step cut alone reproduces the slowdown
+
+*Planned; one corrective rerun as pre-set.*
+
+To test whether the smaller step is sufficient, we trained hard math alone and cut its learning rate, round by round,
+so that its hard-math step matched the shared-state run of the same seed. No puzzles were present.
+
+![Figure 10](figures/paper/fig10_lr_cut.png)
+
+*Figure 10. Hard-math training success for hard math alone, joint training with a shared Adam state, and hard math
+alone with its learning rate cut to the shared-state step size (left: seed 2, with the corrected rerun; right: seed 3;
+8-round moving average, raw values faint). Without any puzzles, the learning-rate cut stalls exactly like the
+shared-state run.*
+
+In both seeds the learning-rate-cut run stalled like the shared-state run, within 1.2 points in all three runs
+(Figure 10). Without puzzles, it also kept the short answers of the shared-state run (2.2–2.5k tokens). The puzzles do
+not teach short answers; the small step does.
+
+![Figure 11](figures/paper/fig11_lr_cut_validity.png)
+
+*Figure 11. Why the learning-rate cut was rerun in seed 2. The pre-set validity check requires the cut run's hard-math
+step to match the shared-state run's within ±15% in every 8-round block (green band). In seed 2 the first run missed
+in block 5 (0.72, from 7 instead of 9 steps with a hard gradient); the corrected rerun overshot in the same block
+(1.21). Seed 3 passed in blocks 1–6.*
+
+The pre-set protocol required the cut run's step to match the shared-state run's within 15% in every block, and
+allowed one corrected rerun. In seed 2 the first run fell outside the band in one block, because it happened to draw
+fewer steps with a hard-math gradient. The rerun corrected the multiplier for each block and overshot in the same block
+(Figure 11). Its trajectory again matched the shared-state run (within 1.2 points). Under the rule, seed 2 is
+therefore **invalid**, although both of its trajectories agree. Seed 3 passed the check in the pre-set window, with
+the cut run 0.6 points below the shared-state run.
+
+**Verdict for H2.** The pre-set test is **met in seed 3**. Seed 2 agrees in two trajectories but is formally invalid.
+Hard-math success sits near the base model's level in all these runs, so this test shows that the cut is sufficient
+to produce a stall. It does not show that nothing else contributes.
+
+### 4.4 Learning depends steeply on the step taken when a gradient arrives
+
+*Added after the planned runs (one seed).*
+
+The learning-rate-cut result raised the question of how hard-math learning depends on step size. We trained hard math
+alone at half and at twice the learning rate. Together with the other single-task runs, these runs place the protocol's
+step on a dose–response curve.
+
+![Figure 12](figures/paper/fig12_dose_response.png)
+
+*Figure 12. Dose response, seed 2: hard-math training success in rounds 33–48 against the hard-math step on steps that
+carry a hard gradient, relative to hard math alone (log scale). Cuts to 0.21–0.50 of the solo step stall learning near
+the base model; keeping the step on gradient-carrying steps (0.95) while skipping the empty steps does not; doubling
+the step gains nothing.*
+
+Halving the learning rate stalled hard learning about as much as the five-fold cut (3.8% against 9.7%). Doubling it
+gained nothing (8.1%) and cost 9 points on MATH-500 (69.8% against 78.8%). What matters is the step taken on steps
+that carry a real hard-math gradient, not total movement (Figure 12). The run that skipped empty steps kept that step
+at 0.95 of the solo step and learned nearly as well (8.5%). The main study's related-math run had its step cut to
+about 0.45 without a slowdown, so the threshold is not sharp. All of this is one seed and exploratory.
+
+### 4.5 Separate Adam states restore the step, and training-set learning on average
+
+*Planned (seeds 2–4); seeds 5–6 added with a rule written in advance.*
+
+Figures 4 and 6 already show the main result. Separate states restore the hard-math step in every seed, and over
+seeds 2–6 hard-math training success in rounds 33–48 averaged 13.1% with separate states, 11.9% for hard math alone
+and 4.6% with one shared state. As a fraction of the gap between hard math alone and the shared state, separate states
+recovered 2.19, 1.02, 0.33, 1.33 and 1.13 in seeds 2–6. Every shared-state run lies below every other run.
+
+![Figure 13](figures/paper/fig13_puzzle_success.png)
+
+*Figure 13. Puzzle training success when puzzles are trained together with hard math (one shared state or separate
+states) and when they are trained alone (left: easy puzzles, 5 seeds joint and 1 seed alone; right: hard puzzles, 2
+seeds joint and 1 seed alone; bold: mean, thin: seeds; 8-round moving average). The puzzles learn in every setup;
+in joint training they end a few points below puzzles trained alone.*
+
+The puzzles keep learning with separate states, at the level of the shared-state run (Figure 13). Both joint setups
+end a few points below puzzles trained alone.
+
+**Verdict for H3.** The pre-set rule has three parts:
+- *Success component* (≥ 2 of 3 seeds recover ≥ 0.8 of the gap): met in seeds 2 and 3.
+- *Validity check* (the separate-state step within 0.8–1.25 of the solo step in ≥ 5 of 6 blocks): fails in seeds 2
+  (4 of 6 blocks) and 3 (3 of 6). The deviations follow the run-to-run variation in how many steps carry a hard
+  gradient, not the step per gradient.
+- *Puzzle condition* (easy-puzzle training success within 5 points of puzzles alone): fails in seeds 2 (−8.2 points)
+  and 3 (−7.0). On held-out puzzles it is met or exceeded.
+
+H3 is therefore **undecided** in the pre-set window. In the second window it is also **undecided**: recovery was 1.32,
+0.67 and −0.16 in seeds 2–4. We report the rule's verdict and do not override it.
+
+![Figure 17](figures/paper/fig17_length_truncation.png)
+
+*Figure 17. Hard-math answers in rounds 33–48 for the three core setups (bars: mean of seeds 2–6; points: seeds).
+Left: mean answer length. Right: share of answers cut off at the 8,192-token limit. Shared-state answers are short and
+almost never truncated; the setups that learn produce longer answers and lose up to a fifth of them to truncation.*
+
+Two competing explanations were checked:
+- *Behaviour.* Shared-state answers stay short (2.3–2.7k tokens) and are almost never truncated (Figure 17). The
+  learning-rate-cut runs show the same short answers without puzzles, so the puzzles do not teach this behaviour.
+  The setups that learn write longer answers, and the token cap removes part of their success: counted only over
+  answers that were not truncated, separate-state success becomes 19.9, 16.0, 7.8, 17.6 and 12.1% in seeds 2–6
+  (raw 16.9, 14.6, 7.6, 14.6, 11.5). The cap penalises the setups that learn; it does not change their order.
+- *Total step size.* Separate states take a total step about 1.4 times larger than the shared state. The puzzle part
+  of the update is nearly the same in both, so the extra total step is the restored hard-math step itself.
+  Separate states also clip each task separately, and these runs cannot separate the effect of the clip from that
+  of the state.
+
+### 4.6 Seed 4: a chance event, not a second mechanism
+
+*Added (analysis of existing logs, no new training).*
+
+In seed 4, separate states restored the hard-math step but recovered only a third of the gap (0.33). We asked from
+the logs alone whether something specific to separate states held hard math back.
+
+![Figure 18](figures/paper/fig18_per_problem.png)
+
+*Figure 18. Correct answers out of 16 at each visit, for the six hard-math problems learned most in seed 3, under hard
+math alone, separate states and one shared state. Learning is carried by a few problems that "take off", and which
+problems take off differs between setups of the same seed.*
+
+Learning in every run is carried by a few problems that take off: the three most-learned problems of hard math alone
+supply 40–47% of its correct answers in rounds 33–48. Which problems take off differs between setups of the same seed
+(Figure 18). In seed 4, the separate-state run had a step as large as hard math alone's, and as many informative groups
+before the gap opened.
+
+![Figure 19](figures/paper/fig19_seed4.png)
+
+*Figure 19. Seed 4. Left: correct answers out of 16 on the problem the separate-state run was starting to learn,
+under three setups; dotted lines mark two gradient spikes. Right: the separate-state run's hard-math gradient norm
+before clipping, one point per step (log scale). After the spike in round 29 the problem collapsed from 5 of 16 to
+0–1, while hard math alone went on to 15 of 16.*
+
+The problem it was starting to learn produced a gradient spike in round 29 (pre-clip norm 26.4, from one wrong
+answer's token whose importance ratio reached 457) and another in round 47 (28.3). Global clipping then scaled that
+group's gradient down 26-fold, and the problem regressed to 0–1 correct out of 16 at every later visit (Figure 19).
+Such spikes are a property of the loss: its ratio clip does not bound wrong-answer tokens whose ratio grows. They are
+not specific to separate states. 8 of the 11 spikes above 5 in the whole study came from this one problem, in
+several setups, and hard math alone in seed 2 regressed on it after a spike too.
+
+The event explains 16 of the 51 correct answers by which the separate-state run trailed hard math alone in rounds
+33–48. Removing that problem from all setups raises seed 4's recovery only from 0.33 to 0.44; removing each seed's
+three most-learned problems raises it to 0.61. The reading that seed 4 is chance plus one identifiable event is
+exploratory: it rests on one event, and the rule was chosen after seeing the data.
+
+### 4.7 Hard puzzles: the same mechanism, weaker
+
+*Planned; the re-evaluation was added.*
+
+The hard-puzzle companion was designed to be "never solved", so that its gradients would be large for the whole run.
+That premise turned out false. Trained alone, the hard puzzles went from 9% to about 55% training success in 48 rounds,
+and their gradients shrank as they were learned (Figure 13, right; Figure 9).
+
+![Figure 14](figures/paper/fig14_hard_puzzles.png)
+
+*Figure 14. Hard-math training success with hard puzzles as the companion (seeds 2–3; bold: mean, thin: seeds; 8-round
+moving average) for hard math alone, one shared state and separate states. The shared state slows hard math less
+than with easy puzzles, and separate states recover most of the gap.*
+
+With hard puzzles, hard math held a larger share of the squared gradient (about 8–10%; Figure 7). The shared state cut
+the hard-math step less, to about 0.3, or 0.29–0.36 per real-gradient step. Hard math slowed by 3.9 and 5.8 points in
+rounds 33–48. Separate states restored the step (0.95–1.00) and most of the learning (Figure 14).
+
+**Verdict for H5.** **Undecided.** Each seed fails a different condition of the pre-set rule:
+- seed 2: the first block's step is 0.57, above 0.5; and the slowdown of 3.9 points is below the noise floor of 9.3;
+- seed 3: hard-puzzle success is more than 5 points below puzzles alone, a cross-seed comparison.
+
+The never-solved premise behind H5 did not hold for this pool.
+
+### 4.8 A shorter second-moment memory does not lift the cut
+
+*Planned (one seed).*
+
+![Figure 20](figures/paper/fig20_beta2.png)
+
+*Figure 20. Hard-math step in joint training with easy puzzles and one shared state, relative to hard math alone with
+the same β2, per 8-round block (seed 2). With β2 = 0.95 the cut is the same as with the standard 0.999.*
+
+If the cut persisted only because the second moment remembers old puzzle gradients, a shorter memory should lift it
+once the puzzles are mostly solved. With β2 = 0.95 the hard-math step stayed at 0.15–0.35 of its solo size, as with
+0.999 (Figure 20). Hard-math success in that run gained nothing: the gap to hard math alone with β2 = 0.95 differed
+from the standard pair's by +0.1 points. The reason is that the easy puzzles keep producing mixed groups until about
+90% success, so their gradients keep arriving. **H4 is undecided**: its pre-set test needs blocks in which the easy
+puzzles have passed 85% success, and seed 2 never reached that within 48 rounds.
+
+### 4.9 Skipping steps without a hard gradient halves movement but not learning
+
+*Planned (one seed).*
+
+![Figure 21](figures/paper/fig21_skip_zero_gradient.png)
+
+*Figure 21. Hard math alone with the standard optimizer and with no optimizer step on steps that have no hard-math
+gradient (seed 2). Left: distance of the weights from the base model. Right: hard-math training success (8-round moving
+average, raw values faint). Skipping empty steps cuts movement by about a third to a half, but learning is similar.*
+
+Even alone, Adam moves the weights on steps without a gradient, through its momentum. Skipping those steps reduced the
+weights' distance from the base model to 0.75, against 1.07 (Figure 21). It lowered the update per gradient-carrying
+step in all six blocks, which meets the pre-set update-size test of **H6, supported** (one seed). Learning barely
+changed (8.5% against 9.7% in rounds 33–48). This result is the basis of the distinction in Section 4.4 between total
+movement and the step on gradient-carrying steps.
+
+### 4.10 Neither clipping nor sharing a step is needed for the cut
+
+*Planned (one seed, 12 rounds).*
+
+![Figure 22](figures/paper/fig22_clip_and_alternation.png)
+
+*Figure 22. Hard-math step relative to hard math alone in the first 12 rounds (seed 2) for joint training with easy
+puzzles and one shared state: standard, without gradient clipping, and with one task per optimizer step. Every variant
+cuts the step well below the pre-set limit of 0.5; without clipping the cut is strongest.*
+
+Without gradient clipping the cut was stronger: 0.11 in rounds 1–8 and 0.22 in rounds 9–12, against 0.15 for the
+standard shared state. Unclipped puzzle gradients enter the average at full size, as the simulation predicted. With one
+task per optimizer step the cut was weaker but still large: 0.20 and 0.37 (Figure 22). The shared second moment
+carries the puzzles' squared gradients into the hard-math steps even when the two tasks never share a step. **H7 is
+supported** (one seed).
+
+### 4.11 Summary of verdicts
+
+| Hypothesis | Pre-set verdict | Seeds | What carries it |
+|---|---|---|---|
+| H1, the step follows √(share) | **confirmed** in seeds 2 and 4; undecided in seed 3 (first-step artifact); follow-up: seed 5 supported, seed 6 undecided | 3 (+2) | step 0.13–0.38 of solo; within 2× of the prediction in 87 of 90 blocks |
+| H2, the cut is sufficient | **met** in seed 3; seed 2 consistent but invalid | 2 (3 runs) | learning-rate cut within 1.2 points of the shared state |
+| H3, separate states remove the slowdown | **undecided** in both windows (validity and puzzle condition fail in seeds 2–3) | 3 (+2) | step restored in all seeds; training-set success 13.1 vs 11.9 vs 4.6% over five seeds |
+| H4, memory keeps the cut | **undecided** (no late block) | 1 | β2 = 0.95 gives the same cut |
+| H5, hard companion | **undecided** | 2 | cut to ≈ 0.3; slowdown 3.9 and 5.8 points |
+| H6, Adam boosts a rare task alone | **supported** on update size | 1 | half the movement, similar learning |
+| H7, clip and step sharing not needed | **supported** | 1 | 0.11 / 0.22 without clip; 0.20 / 0.37 one task per step |
+
+## 5. The quantitative law
+
+### 5.1 Statement and derivation
+
+The law says: *the hard-math step in joint training ≈ the hard-math step alone × √(hard-math share)*. The hard-math step
+is the size of the hard-math part of the applied update, summed over the 32 optimizer steps of an 8-round block. The
+hard-math share is the fraction of all squared gradient norms entering the optimizer, after clipping and from the first
+step, that came from hard math. Section 2.1 gives the derivation. It needs four assumptions:
+- the two tasks' gradients are near-perpendicular;
+- both tasks spread their squared gradients over the weights in similar proportions;
+- ε is negligible;
+- the hard-math gradients in the two runs are comparable in size (they come from different policies, so the law is
+  tested per block, not per step).
+
+The cosine between the two tasks' gradients, on steps where both arrive, had a median magnitude of 0.014–0.020 and a
+90th percentile of at most 0.046, with a signed mean near zero. That is far from conflict, though 600–800 times larger
+than the cosine of two random directions in 1.7 billion weights. The gradients are near-perpendicular, not unrelated.
+
+*A worked example with round numbers.* A hard-math gradient of norm 0.5 arrives on one step in three; a puzzle gradient
+of norm 2.5 arrives on every step. Over three steps the squared norms are 0.25 and 3 × 6.25 = 18.75. The hard share is
+0.25 / 19 = 0.013, and √0.013 = 0.11: the hard-math step is about one ninth of its solo size. Clipping changes little,
+because it scales both parts of a step by the same factor.
+
+### 5.2 Test against every run with an update split
+
+![Figure 8](figures/paper/fig08_law.png)
+
+*Figure 8. The law tested: measured hard-math step relative to hard math alone (per 8-round block, first Adam step
+excluded) against the prediction √(hard-math share), for every run that logged the update split. Main-study runs:
+seed 1, 128 rounds. This study's runs: seeds 2–6. Separate-state runs are plotted at a prediction of 1. The dashed line
+is equality; the grey band is a factor of two either way. Across a tenfold range of predicted values, the measured
+step follows the prediction, mostly from above.*
+
+The test covers 90 shared-state blocks:
+- main-study easy puzzles and related math;
+- this study's easy puzzles: the shared state in five seeds, β2 = 0.95, no clipping, one task per step;
+- hard puzzles in two seeds.
+
+It also covers 48 separate-state blocks, where the predicted step is 1. The measured step was within a factor of two
+of the prediction in 87 of the 90 shared-state blocks with the first Adam step excluded, and in 85 of 90 with it
+(Figure 8). All 48 separate-state blocks lay within 0.72–1.34 of the predicted 1. Across setups the law follows the
+share over a tenfold range: easy puzzles 0.11–0.51, hard puzzles 0.21–0.47, related math 0.39–0.57.
+
+### 5.3 How well it holds, and where it does not
+
+- **Misses.** The three blocks outside a factor of two are the first blocks of the shared state in seeds 4 and 6
+  (ratios 2.46 and 2.47, where the prediction is smallest) and the second 4-round block without clipping (2.03).
+  Excluding the first four steps instead of one — the convention of the main-study analysis — puts every
+  shared-state block of this study within a factor of two. That choice was made after seeing the data.
+- **Offset.** With easy puzzles the measured step is above the prediction in almost every block: the median ratio
+  of measured to predicted is 1.27–1.60 per run, so the law overstates the cut by about a third. With hard puzzles
+  the offset is small (1.06–1.15); with related math the step is slightly below the prediction (0.94). A prediction
+  resolved by layer changes the predicted step by only 1–6%, so the uneven spread is not between layers. It may lie
+  within layers, for example if puzzle gradients concentrate in weights that hard math barely uses. This is untested.
+- **The β2 = 0.95 run.** There the right prediction is the share weighted by β2. Against it the ratio is 1.09–1.55
+  instead of 1.14–1.72.
+- **Within-run correlation.** Within a run, the step and the prediction correlate across blocks at 0.58–0.98 in nine
+  of ten runs with at least six blocks. Part of this is a shared upward trend over time: block-to-block changes
+  correlate at −0.19 to 0.91. The stronger evidence is across runs, where the prediction differs tenfold.
+
+### 5.4 The first-step artifact
+
+At Adam's first step the second moment equals the squared gradient exactly, so every weight moves by ±lr and the
+split of the update into two tasks is ill-conditioned: where the two gradients nearly cancel in a weight, both parts
+become large and opposite. In blocks that contain this step it inflates the measured ratio:
+- main-study related math, first block: 1.80 with the step, 0.40 without;
+- shared state, seed 3: 0.79 against 0.19;
+- shared state, seed 4: 0.44 against 0.13;
+- shared state, seed 6: 1.13 against 0.27.
+
+The pre-set H1 verdicts keep the first step; this section shows both.
+
+### 5.5 What the law does not claim, and who pays
+
+The law predicts the size of the step, not the amount of learning. A cut to about 0.2 stalled learning in the shared
+state and in the learning-rate-cut runs; a halved learning rate stalled it too; and a cut to about 0.45 in the main
+study's related-math run did not. The related-math case does not contradict the law, since the step was cut as
+predicted. It shows that a step cut need not cause a slowdown. It sits uneasily with the halved-learning-rate run;
+the two differ in seed, horizon and companion, and remain unresolved.
+
+In a shared state the task whose squared gradients sum to less loses most of its step, while the other task's step is
+barely touched. Here hard math pays for two reasons:
+- its gradient per step is about one fifth of the puzzles' (median 0.41–0.53 against 1.84–2.83 before clipping);
+- it carries a gradient on fewer steps (36–54% against 72–86%).
+
+Why the hard-math gradient is smaller is not established. Hard-math answers are about ten times longer (2,300–3,500
+tokens against 210–420), and the loss averages token terms within each answer, which would shrink the gradient of long
+answers if their token terms point in different directions. But a related study (Section 9) found no relation between
+answer length and gradient size across its tasks, so this explanation is a hypothesis.
+
+## 6. What the held-out results show and do not show
+
+Every pre-set test was defined on update size and on training success. Held-out performance was supporting evidence
+with no pass or fail rule, so the held-out result neither confirms nor refutes the mechanism.
+
+![Figure 15](figures/paper/fig15_final_weights.png)
+
+*Figure 15. Final weights of the three core setups re-evaluated with many attempts (seeds 2–6; final round 64 for seeds
+2–4 and 48 for seeds 5–6). Left: on the 32 problems trained on (32 attempts each). Right: on the 32 held-out problems
+(64 attempts each). Faint points are seeds; large points are means with 95% intervals from resampling problems. On the
+training problems both differences are about +10 points; on held-out problems both are within about 1 point of zero.*
+
+![Figure 16](figures/paper/fig16_heldout_over_training.png)
+
+*Figure 16. Held-out hard-math pass@1 at the routine evaluations every 8 rounds (32 problems × 8 attempts; bold: mean
+over seeds 2–6 up to round 48 and seeds 2–4 after; thin: seeds). All setups stay within a few points of the base
+model, and single evaluations are noisy.*
+
+On the training problems, hard math alone beat the shared state by +9.69 points at the final weights (95% interval
+over problems [+5.31, +14.61]), and separate states beat it by +9.63 ([+5.47, +14.12]). On held-out problems the
+differences were:
+
+| Comparison (held-out, pass@1 points) | Seeds 2, 3, 4, 5, 6 | Mean | 95% interval, problems resampled | 95% interval, seeds then problems |
 |---|---|---|---|---|
-| hard alone − shared state (the slowdown) | −0.2, −0.0, +3.4, +3.5, −0.1 | +1.30 | [+0.58, +2.08] | [−0.30, +3.13] |
-| separate states − shared state (the repair) | +0.7, +0.1, −2.0, +3.7, +1.1 | +0.72 | [−0.02, +1.50] | [−1.02, +2.57] |
-| same models, training problems: hard alone − shared | +6.2, +15.5, +9.5, +9.2, +8.1 | +9.69 | [+5.31, +14.61] | [+5.59, +14.51] |
-| same models, training problems: separate − shared | +12.9, +8.8, −2.3, +15.8, +13.0 | +9.63 | [+5.47, +14.12] | [+2.83, +15.72] |
+| hard math alone minus shared state (the slowdown) | −0.2, −0.0, +3.4, +3.5, −0.1 | +1.30 | [+0.58, +2.08] | [−0.30, +3.13] |
+| separate states minus shared state (the repair) | +0.7, +0.1, −2.0, +3.7, +1.1 | +0.72 | [−0.02, +1.50] | [−1.02, +2.57] |
 
-- *Reading.* On held-out problems the slowdown itself is not measurable at 48–64 rounds: hard alone exceeds the
-  shared state by +1.3 points on average, in 2 of 5 seeds. There was therefore no held-out deficit for separate
-  states to repair, and their +0.7 points is neither a repair nor a failure to repair.
-- *Power.* With 32 problems, 64 attempts per problem and 5 seeds, the smallest difference this comparison detects
-  with 80% power (two-sided α = 0.05) is about 1.1 points when problems are the unit, and 2.5–3.4 points when seeds
-  are treated as a random factor. Effects the size of the training-set gaps (~10 points) would have been seen
-  clearly; effects of 1–2 points, the size observed, cannot be told apart from none. Attempt sampling contributes an
-  SE of 0.28–0.30 of the 0.39–0.40 total, so more attempts alone would help little; more problems and more seeds would
-  help more.
-- *Limit.* The interference and its repair are established on the problems the model trains on. Whether they matter
-  for generalization to unseen problems is open.
-- *What would settle it (future work).* A longer horizon: the midway report of the main study saw held-out differences
-  at 128 rounds (owner, §15), against 48–64 here. More held-out problems (hundreds, so that a 1-point difference
-  is detectable). More seeds (the seed-to-seed spread dominates the uncertainty).
+The slowdown itself is not measurable on held-out problems at 48–64 rounds. Hard math alone exceeds the shared state by
+1.3 points on average, but in only two of five seeds (Figure 15). There was therefore no held-out deficit for separate
+states to repair, and their +0.7 points is neither a repair nor a failure to repair. The in-training evaluations tell
+the same story (Figure 16).
 
-**North star, plainly.**
-- *Easy puzzles — met for training-set performance.* Adam's shared state slows hard math on the problems it trains
-  on: it cuts the hard step about four- to five-fold, and that cut alone reproduces the stall. Separate optimizer
-  states give the full step back, keep the puzzles learning (somewhat below puzzles-only training), and over five
-  seeds bring training-set learning to the level of hard math alone. Beside this: in seed 4 separate states did not
-  recover (item 6), and the pre-set H3 rule is undecided because its validity check and puzzle condition fail in seeds
-  2 and 3 (F32). *Not shown for held-out performance:* at 48–64 rounds neither the slowdown nor its repair is
-  measurable on unseen problems (above).
-- *Hard puzzles.* The same mechanism, weaker: cut to about 0.3, slowdown 4–6 points in on-policy training success;
-  separate states restore the step and lift training-problem performance by +8.6 points (two seeds, re-evaluated);
-  on held-out problems +0.3 points, not measurable. Pre-set H5 undecided.
-- *Credit.* Separate per-task optimizer states are AdaTask's method (section 10); what is new here is the measured
-  mechanism and law in GRPO post-training of a language model.
+**Power.** With 32 problems, 64 attempts per problem and five seeds, the smallest difference this comparison detects
+with 80% power (two-sided, α = 0.05) is about 1.1 points when problems are the unit of resampling. It is 2.5–3.4 points
+when seeds are treated as random. Effects the size of the training-set gaps, about 10 points, would have been seen
+clearly; effects of 1–2 points, the size observed, cannot be told apart from none. Sampling of attempts contributes a
+standard error of 0.28–0.30 of the total 0.39–0.40. More attempts would therefore help little, and more problems and
+more seeds would help more.
 
-## 2. The question and the account
+![Figure 24](figures/paper/fig24_hard_puzzles_final_weights.png)
 
-In the main study, easy word puzzles trained together with hard math slowed GRPO learning on the math while the two
-tasks' gradients were perpendicular. The account: Adam divides each weight's step by the running size of that
-weight's gradients. With one shared state, that size includes the puzzles' larger gradients (2–3 against ~0.5 before
-clipping), so the hard task's step shrinks by about √(hard share). Separate Adam states per task should remove the
-cut. PROJECT.md section 2 turns this into seven tests (H1–H7), each with a decisive update-size test and a supporting
-success test.
+*Figure 24. The same re-evaluation for the hard-puzzle companion (round-48 weights, seeds 2–3): separate states minus
+one shared state. Faint points: seeds; large point: mean with a 95% interval over problems. On the training problems
+separate states lead by 8.6 points; on held-out problems by 0.3.*
 
-## 3. Method
+The hard-puzzle runs show the same pattern (Figure 24). Re-evaluated with many attempts, separate states scored 8.6
+points above the shared state on the training problems (mean of two seeds, interval [+4.0, +14.1]). On held-out
+problems they scored 0.3 points above it ([−0.9, +1.7]).
 
-Qwen3-1.7B (pinned revision), GRPO, 4 hard problems + 4 puzzles × 16 attempts per round, 4 optimizer steps per round,
-AdamW lr 2e-6 (β 0.9/0.999), global gradient-norm clip 1.0, loss divided by 32 in every run, 48 rounds (64 for `h`,
-`u`, `usep` and the yoked runs; owner, 2026-11-22). All Adam state fp32 (F10). One A100-80GB per run. Seeds 2, 3, 4
-for the core (5, 6 as follow-up); 2 or 1 seed elsewhere. Code ported from phase 2 with exact per-task gradients and
-an exact update split (IMPLEMENTATION-LOG); 26 unit tests, including the separate-state equivalence test, pass.
-Deviations from PROJECT.md: one, found by the final audit and recorded late (D31). Modal assigned either of two
-A100-80GB variants (PCIe, SXM4), and arms of one seed sometimes ran on different variants. At identical weights and
-sampling seeds the two variants give bit-identical samples (10 of 10 pairs, `reports/tables/diagnostics.md` D7), so the
-variant did not change the computation. Additions: rounds 49–64 (owner), `hyoked` to 64 rounds (D20), a
-step-1-excluded view of R (D23, exploratory), follow-ups F-dose and F-core-more (D25, D26), owner-requested extensions
-(held-out re-evaluation, seed-4 analysis, hard-puzzle re-evaluation; D27–D29), and the audit's diagnostics (F32).
+**The limit this sets.** The interference and its repair are established on the problems the model trains on. Whether
+they matter for generalization to unseen problems is open. Three changes would settle it:
+- a longer horizon (the main study saw held-out differences at 128 rounds, against 48–64 here);
+- hundreds of held-out problems, so that a 1-point difference becomes detectable;
+- more seeds, since the seed-to-seed spread dominates the uncertainty.
 
-## 4. Results per hypothesis
+## 7. Discussion
 
-| # | Claim | Verdict | Seeds | Key numbers |
-|---|---|---|---|---|
-| H1 | hard step ≈ solo step × √(hard share) | **supported** (s2, s4); undecided s3 (step-1 artifact only). Follow-up: s5 supported, s6 undecided (same artifact) | 3 (+2) | R 0.13–0.38 per block; R/S within [½, 2] in 34 of 36 blocks of seeds 2–6 with step 1 excluded (misses: block 1 of s4 and s6, 2.46 and 2.47) |
-| H2 | the step cut suffices | **supported** in the valid seed (s3, rounds 33–48); s2 consistent, formally invalid | 2 (3 runs) | yoked − u: −0.6 (s3), −0.9 and −1.2 (s2) |
-| H3 | separate states remove the slowdown | **undecided** on both windows by the full pre-set rule: the success component is met on 33–48 (2 of 3 seeds) but the validity check fails in s2, s3 and the puzzle condition fails in s2, s3 (F32) | 3 (+2) | recovery 2.19 / 1.02 / 0.33 (33–48); 1.32 / 0.67 / −0.16 (49–64); follow-up 1.33, 1.13 |
-| H4 | β2's memory keeps the cut | **undecided** (no late block by the pre-set rule) | 1 | β2 0.95 does not lift the cut; puzzles keep arriving |
-| H5 | holds for a hard companion | **undecided** (each seed fails a different condition) | 2 | R(uh) ≈ 0.3; R(uhsep) 0.85–1.13; gaps 3.9, 5.8 |
-| H6 | alone, Adam boosts a sparse task | **supported** on update size | 1 | update per arrival lower in 6/6 blocks; distance 0.70 × h |
-| H7 | clipping and step sharing are not the cause | **supported** | 1 | R 0.11/0.22 (no clip), 0.20/0.37 (one group per step) |
+**What the study establishes.** Under Adam, two tasks with near-perpendicular gradients are coupled through the
+shared per-weight divisor. The task with the smaller summed squared gradient takes a step reduced by about the square
+root of its share. In sparse-reward GRPO on hard problems, the step on gradient-carrying steps sits near a threshold:
+cuts to a quarter or a half stall learning in 48 rounds. A companion with larger, more frequent gradients is therefore
+enough to stop the hard task. The cut does not fade when the companion is mostly solved, because a companion at 85–90%
+success still produces mixed groups on most steps. Removing the shared divisor restores the step in every seed and,
+over five seeds, training-set learning on average. The one seed that lagged is explained, with the caveats of Section
+4.6, by a chance event. Learning in this regime is carried by a few problems that take off at random times, so
+seed-to-seed spread is large and single-seed comparisons mislead: the noise floor among the three core setups was
+9.3 points.
 
-Details: F14–F27. Figures: `reports/figures/J_hard_panels.png` (hard success per block, four comparisons),
-`R_vs_S.png`, `U_hard.png`, `hard_share.png`, `heldout_pass1.png`.
+**Optimizer choices for GRPO, ranked by the evidence here.**
+1. *Separate second moments per task (or per reward source)* — tested. Restores the hard-math step in every seed and
+   training-set learning on average over five seeds. Costs one extra Adam state (13.8 GB for this model).
+2. *Watch the step on gradient-carrying steps, not total movement* — tested, one seed. A halved learning rate stalls
+   hard learning; a doubled one gains nothing and costs general math; skipping empty steps halves movement without
+   stalling. The protocol's learning rate sits near the best value, so anything that shrinks one task's step pushes it
+   into the stalled region.
+3. *Clip each task's gradient separately, not one global clip* — tested only as part of separate states. A global clip
+   is not the cause of the cut, and removing it makes the cut stronger.
+4. *A shorter second-moment memory* — tested, one seed: no benefit while the companion keeps producing gradients.
+5. *Stepping only when a gradient arrives* — tested, one seed: halves movement; learning about unchanged.
+6. *Rescale the tasks to equal gradient size, or change loss averaging* — predicted only. The simulation shows that
+   equal gradient size removes the cut under one shared state. Token-level loss averaging, which weights long answers
+   more, should raise hard math's share; it was not tested.
 
-## 5. Competing explanations (`reports/tables/competing.md`)
+## 8. Limitations
 
-- **Behaviour.** In rounds 33–48 the shared-state runs give hard answers of 2.3–2.7k tokens; hard-alone runs vary more
-  (2.0–4.7k) and separate-state runs are longest (3.1–4.3k; `diagnostics.md` D10). The yoked runs, with no puzzles,
-  give the same short answers as `u`, so the puzzles do not teach them; they follow the small step (F21, F27). Long
-  answers are truncated at 8,192 tokens and earn nothing: among non-truncated attempts usep's success rises to
-  19.9/16.0/7.8/17.6/12.1% (raw 16.9/14.6/7.6/14.6/11.5) and h-s5's to 15.4% (raw 12.1); u is unchanged (≤ 1.2%
-  truncated) (D1). The cap therefore penalises the arms that learn; the ordering of arms does not change.
-- **Direct effect of puzzle updates on hard math.** The probe likelihood cannot answer this: it *falls* when hard math
-  is learned (h seeds 2–6: −0.04 to −0.18 over 48 rounds, F12, D10), so puzzles-alone's −0.008 shows neither harm nor
-  its absence. The valid evidence is behavioural and causal: hard math alone with the shared-state step size
-  (`hyoked`) stalls like `u` (H2), and with separate states the puzzle updates are still applied in full yet hard
-  learning matches hard-alone on average (F30). A small direct effect cannot be excluded.
-- **Total step size.** Separate states take a ~1.4× larger total step (4.7–5.0 vs 3.3–3.9), but the puzzle part is
-  nearly the same in `u` and `usep` (3.13–3.24 vs 3.15–3.69, rounds 1–48), so the extra total step is the restored
-  hard step itself (audit). Separate states also clip each task separately; these runs cannot separate the clip from
-  the state (F29).
-- **Seed variation.** The noise floor N (largest seed spread among h, u, usep in rounds 33–48) is 9.3 points, set by
-  `usep` (7.6–16.9%). h spans 9.7–14.5%. Take-off time of hard learning varies by seed. Sampling noise at identical
-  weights: arms whose sampling batch differs (h vs u) already differ by up to 3 of 64 correct answers at round 1 (D7).
-  Within-seed bootstraps over problems (audit, rounds 33–48): h − u > 0 in 5 of 5 seeds; usep − u > 0 in 4 of 5.
+- **Scope of models and tasks.** One model (Qwen3-1.7B) and one optimizer setting (one run at β2 = 0.95). Two puzzle
+  companions here, plus one math companion from the main study.
+- **Seeds and horizon.** 48–64 rounds. Five seeds for the core comparison, of which three for the pre-set tests; one
+  or two seeds elsewhere; no pooled tests.
+- **Pre-set checks stricter than the variation.** The validity checks were stricter than the run-to-run variation in
+  how many steps carry a hard-math gradient. H2 in seed 2 and H3 are therefore "invalid" or "undecided" by rule while
+  the success numbers agree with the account; we report both and keep the rule's verdict.
+- **Training fit, not held-out ability.** Training success measures fit to 32 problems revisited every 8 rounds. The
+  held-out re-evaluation is the measure of ability, and its power is limited (Section 6).
+- **Probe likelihoods.** The likelihood of stored reference solutions falls when hard math is learned (−0.04 to −0.18
+  over 48 rounds for hard math alone), so it measures distance from the base model's answer style, not skill. It is
+  not used as evidence of learning here.
+- **Truncation.** Answers longer than 8,192 tokens earn nothing, which penalises the setups that learn most.
+- **Floor effect.** Hard-math success sits near the base model's level in the stalled runs, so the sufficiency test
+  shows that the cut produces a stall, not that nothing else contributes.
+- **Exploratory analyses.** Most analyses beyond the pre-set tests were chosen after seeing the data and are
+  exploratory: the law's offset, the dose response, the seed-4 account, and the audit's diagnostics.
+- **One deviation.** Runs were placed on two variants of the A100-80GB card (PCIe and SXM4), sometimes within one
+  seed's comparison. At identical weights and sampling seeds the two variants produced bit-identical samples in 10 of
+  10 pairs, so the variant did not change the computation.
 
-## 6. What the study teaches about optimizer coupling
+## 9. Related work
 
-*Draft.* (1) Under Adam, two tasks with perpendicular gradients are coupled through the shared per-weight divisor; the
-task with the smaller gradients takes a step cut by about √(its share). (2) In sparse-reward GRPO on hard problems the
-step on real-gradient steps sits near a threshold. Measured per real-gradient step against hard-alone (D2): 0.21–0.34
-(u, hyoked) and 0.50 (lr × ½) stall learning; 0.95 (hevent) does not; 2.09 (lr × 2) gains nothing. One seed for the
-dose runs; the main-study Related run (cut to ~0.45 in block sums) did not stall, so the threshold is not sharp. (3) The cut does not fade when the companion is mostly solved,
-because a companion at 85–90% success still produces mixed groups in most steps (F17). (4) Removing the shared
-divisor restores the step but not, in every seed, the learning: something else, or seed-to-seed take-off variance
-larger than three seeds resolve, remains. With five seeds the second reading holds: usep's mean equals h's and the low
-seed is explained by a chance event (F30, F31). (5) Learning in sparse-reward GRPO is carried by a few problems that
-"take off"; which ones is random per run, so seed-to-seed spread is large and single-seed comparisons mislead.
+Each paper was read through its arXiv HTML full text, in part. We cite only what we read verbatim; Appendix B
+records the coverage.
 
-## 7. Optimizer choices for GRPO, ranked
+**AdaTask** (Yang et al., AAAI 2023) argues that with a shared adaptive optimizer, a task with larger accumulated
+squared gradients "would dominate both the overall accumulative gradients and the learning rate", so that a task
+trained jointly may be "optimized much slower" than alone. Its fix keeps a separate squared-gradient accumulator per
+task for every shared parameter, and for Adam also a separate first moment, summing the per-task updates. The evidence
+is supervised multi-task learning: synthetic regression, CityScapes depth and segmentation, and two recommendation
+datasets. It gives no quantitative law and has no reinforcement-learning or language-model experiments. Our
+separate-state setup is AdaTask's Adam variant, with a per-task gradient clip added.
 
-1. **Separate second moments per task (or per reward source)** — tested. Restores the hard step in every seed
-   (per real-gradient step 0.86–1.07 of hard-alone, D2); restores training-set learning on average over five seeds
-   (recovery ≥ 1 in 4 of 5); held-out: no measurable slowdown to repair at 48–64 rounds (section 1). Costs one extra Adam state (+13.8 GB here).
-2. **Watch the effective step on real-gradient steps, not total movement** — tested (F19, F25, F28, one seed). A 2×
-   smaller learning rate stalls hard learning; a 2× larger one gains nothing and costs general math; skipping
-   zero-gradient steps (half the movement) does not stall it. The protocol's lr sits near the best value, so any
-   mechanism that shrinks the step of one task (a shared divisor) pushes it into the stalled region.
-3. **Clipping per task instead of one global clip** — tested as part of separate states; a global clip is not the cause
-   (H7) and removing it makes the cut stronger.
-4. **Shorter β2 memory** — tested (one seed): no benefit while the companion keeps producing gradients.
-5. **Stepping only on arrivals** — tested (one seed): halves weight movement, learning about unchanged.
-6. **Loss averaging (per-token mean)** — predicted only: it makes short answers produce larger gradients (puzzles 2–3 vs
-   math ~0.5), which sets the share; changing it was out of scope.
+**Imbalanced gradients in multi-task RL post-training** (Wu et al.). With GRPO on Qwen2.5-3B/7B and Llama-3.2-3B over
+several task families, squared gradient norms differ between tasks by up to 33 times, and this is "not attributable"
+to differences in learning gains. Sampling tasks in proportion to gradient size does not help on average. The text we
+read does not discuss the optimizer's state; its reading that a large-gradient task is "effectively trained as if its
+learning rate were 5.7× higher" is the plain-gradient view. Under a shared Adam state our law gives the converse: a task
+with 33 times smaller squared gradients, arriving as often, would keep about √(1/34) ≈ 0.17 of its step. The paper also
+finds no relation between response length and gradient size, which weakens our length explanation (Section 5.5).
 
-## 8. Limits
+**SFT conflicts, RL coexists** (Zhu et al.). Under GRPO on DeepSeek-R1-Distill-Qwen-1.5B, cross-task gradient cosines
+average around 10⁻⁵, against 10⁻¹–1 under supervised fine-tuning, and RL interference is bounded by within-group
+variance. Their interference measure is built on raw gradients, and the parts we read never mention Adam. Our runs
+show that near-perpendicular gradients still couple through the shared second moment, which a cosine-based measure
+cannot see. Their remedy, training tasks separately and merging the weight changes, also separates the optimizer
+states; the parts we read do not discuss this.
 
-Five seeds for the core (three for the pre-set tests, two follow-up), one or two elsewhere; no pooled test. 48–64
-rounds. One model size (Qwen3-1.7B), two puzzle companions and one math companion (main study). The pre-set validity
-checks were stricter than the run-to-run variation of hard-gradient arrivals, so H2 (seed 2) and H3 are "invalid" or
-"undecided" by rule while the success numbers agree with the account; we report both and do not override the rule.
-Probe likelihoods measure distance from the base model's answer style, not skill (F12). Training success is fit to
-32 problems revisited every 8 rounds; the held-out re-evaluation (64 attempts, section 1) is the measure of ability.
-Individual in-training evaluations at 8 attempts do rise above base (h-s4 9.8% at round 64, usep-s2 9.4% at round 40,
-base 2.3%), but single evaluations are noisy. Answers longer than 8,192 tokens earn nothing, which penalises the arms
-that learn most (D1). Hard success sits near a floor (base 2.3%; u, hyoked, hlr05 at 2–6%), so H2 shows that the cut is
-sufficient for a stall, not that nothing else acts. Most analyses beyond the pre-set tests were chosen after seeing the
-data and are exploratory (D2–D9 of `diagnostics.md`, the law offset, the seed-4 account). One deviation: GPU variants
-(D31).
+**Multi-Task GRPO** (Ramesh et al.) reports that joint GRPO "often leads to imbalanced outcomes" and reweights tasks
+toward the worst one, with a sampler that keeps the intended task ratio after zero-gradient groups are filtered (Qwen-2.5-3B
+on Countdown, Zebra and ARC). Its explanation, that tasks with more zero-gradient groups contribute fewer updates, is one
+of the two inputs of our hard-math share. It does not analyse Adam's state.
 
-## 9. The quantitative law (owner instruction 2026-11-23, §13)
+**Loss aggregation** (λ-GRPO, Dr. GRPO, DAPO). GRPO averages token terms within each answer, so every answer carries
+the same total weight regardless of length. Dr. GRPO argues this favours short correct answers and penalises long wrong
+ones less. DAPO averages over all tokens of a group, so long answers carry more weight. λ-GRPO writes all three as one
+weighting and learns a length preference. None of the three discusses gradient size per task or the optimizer's state.
+Under token-level averaging the long hard-math answers would carry more weight and, by the law, take a larger step
+(predicted only).
 
-This section can be read on its own. Numbers come from `reports/tables/law.md` (built by `reports/build/law.py`
-from the harvested round records and from `reports/old_runs/old_runs.json`); figure `reports/figures/law_R_vs_S.png`.
+**Ray interference** (Schaul et al., 2019) explains learning plateaus by negative interference between objective
+components combined with on-policy coupling, in which progress on one component starves another of data. Interference
+there is defined on raw gradient cosines, and the optimizer is not analysed. Our mechanism needs no negative cosine. The
+two can act together: a stalled task produces fewer mixed groups and therefore fewer gradients.
 
-**The law.**   *hard step in a joint run ≈ hard step alone × √(hard share)*
+**POPE** (Qu et al., 2026) reports that mixing easy problems into hard-math GRPO lowers hard-set pass@1 from 13.55 to 8.22
+on Qwen3-4B-Instruct, attributes this to ray interference, and guides exploration with prefixes of reference solutions.
+It does not discuss the optimizer. Whether part of its effect is the shared-state step cut is not known; its easy
+problems are math, closer to our related-math case, where the cut was milder.
 
-- *Hard step*: the size (L2 norm) of the hard-math part of the update the optimizer applies to the weights, summed
-  over the 32 optimizer steps of an 8-round block. In a run trained on hard math alone, the whole update is the hard
-  step. In a joint run, the applied update is split exactly into a hard part and a puzzle part (IMPLEMENTATION-LOG).
-- *Hard share*: of all the squared gradient norms that entered the optimizer from the first step up to the end of the
-  block (after gradient clipping), the fraction that came from hard math: Σ‖g_hard‖² / (Σ‖g_hard‖² + Σ‖g_companion‖²).
-- *R* is the measured ratio (hard step of the joint run / hard step of hard math alone, same seed, same block, same
-  optimizer settings); *S* = √(hard share) is the prediction. The law says R ≈ S.
-
-**Derivation.** Adam updates weight i by −lr · m̂ᵢ / (√v̂ᵢ + ε), where m is a running mean of the gradient and v a
-running mean of its square (β1 = 0.9, β2 = 0.999). With two tasks the gradient is gᵢ = g_hard,ᵢ + g_comp,ᵢ.
-(1) m is linear, so m = m_hard + m_comp: the hard part of the update is −lr · m̂_hard,ᵢ / √v̂ᵢ. (2) v is not linear:
-vᵢ = v_hard,ᵢ + v_comp,ᵢ + 2·mean(g_hard,ᵢ g_comp,ᵢ). If the two tasks' gradients are perpendicular and unrelated, the
-cross term averages to about zero, so vᵢ ≈ v_hard,ᵢ + v_comp,ᵢ. (3) Alone, the hard task's update is
-−lr · m̂_hard,ᵢ / √v_hard,ᵢ. Jointly it is divided by √(v_hard,ᵢ + v_comp,ᵢ) instead, i.e. multiplied by
-√(v_hard,ᵢ / (v_hard,ᵢ + v_comp,ᵢ)), the square root of the hard share *in weight i*. (4) If both tasks spread their
-squared gradients over the weights in similar proportions, every weight's share equals the global share, and the hard
-step shrinks by √(hard share). With β2 = 0.999 and at most 256 steps, v is close to the cumulative mean, hence the
-cumulative share. Assumptions: (a) near-perpendicular gradients (measured |cosine| between the two tasks' gradients on steps
-where both arrive: median 0.014–0.020, 90th percentile ≤ 0.046, signed mean within ±0.008, in `u` seeds 2–6, `uh` seeds
-2–3 and `ub2`; `diagnostics.md` D9). These cosines are ~600–800× the chance scale for random directions in 1.7e9
-weights, so the gradients are not unrelated, but they are small enough for the cross term to be negligible; (b) similar spread over the weights; (c) ε negligible (√v̂ ≈ 2e-6 ≫ 1e-8);
-(d) the hard gradients themselves are comparable in the two runs (they come from different policies, so the test is
-per block, not per step).
-
-**Worked example (round numbers).** A hard-math gradient has norm 0.5 and arrives on one step in three (most hard
-groups have all answers wrong and give no gradient); a puzzle gradient has norm 2.5 and arrives on every step. Over
-three steps the hard squared norm is 0.25 and the puzzle squared norm 3 × 6.25 = 18.75. The hard share is
-0.25 / 19 = 0.013, √0.013 = 0.11: in the joint run the hard step is about one ninth of its size alone. (Clipping
-changes little: it scales both parts of a step by the same factor.) The measured values in this study are close to
-these: hard gradient median 0.44–0.49 on 36–41% of steps, puzzle gradient 2.63–3.26 on 82–84% of steps (`u` seeds 2–6,
-rounds 1–48; `diagnostics.md` D10), S = 0.05–0.12 in block 1.
-
-**Test.** Every run with an update split: the main study's Unrelated (easy puzzles) and Related (other math) runs,
-seed 1, 16 blocks of 128 rounds (the only old seed with the split); and this study's shared-state runs with easy
-puzzles (`u` seeds 2–6, `ub2`, `unoclip`, `ualt`) and hard puzzles (`uh` seeds 2–3). Separate-state runs (`usep`
-seeds 2–6, `uhsep` seeds 2–3) are included as the case "share = 1, predicted R = 1". The full table (run, seed, block,
-R, R without step 1, S, R/S) is `reports/tables/law.md`, 138 rows. Per run and seed, first Adam step excluded:
-
-| run (companion) | seed | blocks | S range | R/S range | median R/S | R/S within [½, 2] | R > S | corr(R, S) |
-|---|---|---|---|---|---|---|---|---|
-| main study Unrelated (easy puzzles) | 1 | 16 | 0.12–0.34 | 0.99–1.69 | 1.28 | 16/16 | 15/16 | 0.93 |
-| main study Related (other math) | 1 | 16 | 0.41–0.55 | 0.80–1.17 | 0.94 | 16/16 | 3/16 | 0.58 |
-| `u` (easy puzzles) | 2 | 8 | 0.12–0.23 | 0.97–1.59 | 1.42 | 8/8 | 7/8 | 0.73 |
-| `u` | 3 | 8 | 0.10–0.26 | 1.08–1.80 | 1.27 | 8/8 | 8/8 | 0.89 |
-| `u` | 4 | 8 | 0.05–0.24 | 1.39–2.46 | 1.60 | 7/8 | 8/8 | 0.95 |
-| `u` | 5 | 6 | 0.10–0.20 | 1.47–1.89 | 1.57 | 6/6 | 6/6 | 0.94 |
-| `u` | 6 | 6 | 0.11–0.20 | 1.02–2.47 | 1.37 | 5/6 | 6/6 | 0.14 |
-| `ub2` (easy, β2 0.95; ref. `hb2`) | 2 | 6 | 0.13–0.20 | 1.14–1.72 | 1.51 | 6/6 | 6/6 | 0.98 |
-| `unoclip` (easy, no clip; 12 rounds) | 2 | 2 | 0.09–0.11 | 1.18–2.03 | – | 1/2 | 2/2 | – |
-| `ualt` (easy, one task per step; 12 rounds) | 2 | 2 | 0.24–0.25 | 0.82–1.44 | – | 2/2 | 1/2 | – |
-| `uh` (hard puzzles) | 2 | 6 | 0.29–0.32 | 1.01–1.50 | 1.15 | 6/6 | 6/6 | 0.67 |
-| `uh` | 3 | 6 | 0.26–0.31 | 0.78–1.23 | 1.06 | 6/6 | 3/6 | 0.69 |
-| `usep` (separate states; predicted R = 1) | 2–6 | 36 | 1 | R 0.72–1.34 | 0.83–1.03 | 36/36 | – | – |
-| `uhsep` (separate states; predicted R = 1) | 2–3 | 12 | 1 | R 0.85–1.13 | 0.93–0.98 | 12/12 | – | – |
-
-**How well it holds.** (Step size only; exploratory in the sense of PROJECT.md: the pre-set H1 test used a band
-[½·S, 2·S] and R ≤ 0.5, and was met in seeds 2 and 4 — confirmed there — and in seed 3 only without step 1.)
-- Within a factor of 2 in 87 of the 90 shared-state blocks with the first Adam step excluded (85 of 90 with it).
-  The three misses are block 1 of `u` seeds 4 and 6 (R/S 2.46, 2.47, when S is smallest, 0.05 and 0.11) and the
-  second 4-round block of `unoclip` (2.03). How many early steps are excluded matters and was chosen after seeing the
-  data: excluding the first 4 steps, the convention of the old-run analysis (round 1), leaves every shared-state block
-  of this study within 2× (`diagnostics.md` D3). All 48 separate-state blocks are within 0.72–1.34 of the predicted 1.
-  For `ub2` (β2 = 0.95) the right prediction is the β2-weighted share; against it R/S is 1.09–1.55 instead of 1.14–1.72
-  (D4).
-- R/S ranges from 0.78 to 2.47 (step 1 excluded). Across runs the law follows the share over a tenfold range of S
-  (0.05 to 0.55): easy puzzles R = 0.11–0.51, hard puzzles 0.21–0.47, Related math 0.39–0.57 (step 1 excluded; figure).
-- Within a run, R correlates with S across blocks at 0.58–0.98 in 9 of 10 runs with ≥ 6 blocks; `u` seed 6 gives 0.14
-  (S varies only from 0.11 to 0.20 there). Part of this is a shared time trend (both rise over blocks): block-to-block
-  changes correlate at −0.19 to 0.91 (D5). The stronger evidence is across runs, where S differs tenfold.
-- **Systematic offset.** For easy puzzles R is *above* S in almost every block (median R/S 1.27–1.60 per run): the law
-  overstates the cut by about a third. For hard puzzles the offset is small (1.06–1.15); for Related math R is slightly
-  below S (median 0.94). The offset grows as the companion's share grows. A layer-resolved prediction (shares per layer
-  group, weighted by where the hard step goes) changes S by only 1–6% (`law.md`), so the uneven spread is not between
-  layers; it may be within layers (for example puzzle gradients concentrated in weights the hard task barely uses —
-  this would raise the hard task's per-weight share above the global one). Untested.
-- **The step-1 artifact.** At the very first Adam step, v̂ = g² exactly, so the update is ±lr in every weight and the
-  split into hard and puzzle parts is ill-conditioned: where the two gradients nearly cancel in a weight, both parts
-  become large and opposite. In blocks that contain step 1 this inflates R: main-study Related block 1 R = 1.80 (0.40
-  without round 1), `u` seed 3 0.79 (0.19), seed 4 0.44 (0.13), seed 6 1.13 (0.27) (DECISIONS D23, F29). It is a
-  property of the split, not of learning; the pre-set H1 verdict keeps it, this section shows both.
-
-**What the law does not claim.** It predicts the size of the hard step, not how much hard math is learned. What a
-given step cut did to learning in these runs (hard training success, rounds 33–48, seed 2 unless stated):
-- Hard math alone with its learning rate cut each round to the joint run's hard step (`hyoked`, R ≈ 0.2): 2.7% and
-  2.4% (two runs) vs 3.6% joint and 9.7% alone; seed 3: 5.3% vs 5.9% and 14.5% — the cut reproduces the slowdown
-  (F21, F26, F27; H2 confirmed in seed 3).
-- Constant learning rate ×0.5 (`hlr05`): 3.8% — stalled; ×2 (`hlr2`): 8.1% (no gain, MATH-500 −9 points) (F25, F28;
-  one seed).
-- Skipping the optimizer step whenever no hard gradient arrives (`hevent`): the total hard movement roughly halves
-  (distance from the base 0.75 vs 1.07) but the step on real-gradient steps is unchanged (0.95 of h, D2) and success is
-  8.5% vs 9.7% (F19, one seed). Per real-gradient step the cuts were: `u` 0.21–0.26, `hyoked` 0.23–0.34, `hlr05`
-  0.50 — all stalled; `hlr2` 2.09 — no gain (D2).
-- Main-study Related: the hard step was cut to ~0.45 (R = 0.39–0.48 in blocks 2–8; 0.39–0.57 over all 16 blocks),
-  yet hard success equalled or beat hard-alone
-  (rounds 49–128: 26.3% vs 24.0%, seed 1; F6). This does **not** contradict the law (the step was cut as predicted),
-  but it shows that a cut does not imply a slowdown. It sits uneasily with `hlr05`, where a halved learning rate did
-  stall learning; the two differ in seed, horizon (128 vs 48 rounds), and in that Related's companion is itself math,
-  whose updates may move hard math forward. One seed each; unresolved.
-- Separate states restored the step in every seed (R ≈ 1) and hard learning on average over five seeds, not in each
-  seed (F30, F31). Held-out problems: section 1 and F-heldout.
-
-**Who pays and why.** In a shared state the task whose squared gradient norms sum to less loses most of its step; the
-other task's step is barely touched (its share is near 1). Here hard math pays because (i) its per-step gradient norm is
-about one fifth of the puzzles' (median 0.41–0.53 vs 1.84–2.83 before clipping), and (ii) it produces a gradient on
-fewer steps (36–54% vs 72–86%): a group contributes only if its 16 answers are mixed, and hard math has 1.5–2.2 mixed
-groups of 4 per round against 2.9–3.4 for puzzles (`u`, `uh`, `usep` seeds 2–3, rounds 1–48). Why the per-step norm is
-smaller is not established: hard answers are ~10× longer (2,300–3,500 vs 210–420 tokens) and the loss averages token
-terms within each answer (GRPO's per-answer mean, then ÷ 32), which would shrink the gradient of long answers if their
-token terms point in different directions — but Wu et al. (section 10) report no meaningful relation between response
-length and gradient size across their tasks, so this explanation is a hypothesis (predicted only).
-
-**Limits.** One model (Qwen3-1.7B), one optimizer setting (AdamW, β2 0.999, lr 2e-6, global clip 1.0; one run at β2
-0.95), three task pairs (easy puzzles, hard puzzles, other math), 12–128 rounds. Five seeds for `u`, two for `uh`,
-one each for the main-study runs, `ub2`, `unoclip` and `ualt`. No pooled statistics. Confirmed (pre-set test): the
-step cut in `u` seeds 2 and 4 (H1). Exploratory: the size of the offset, the cross-share agreement (old runs, hard
-puzzles, `ub2`, `unoclip`, `ualt`), the layer-resolved check, and every statement on learning other than H2 seed 3.
-Related work on the same idea: section 10 (AdaTask states the qualitative mechanism; no paper we read gives the law).
-
-## 10. Related work (owner instruction 2026-11-23, §13)
-
-**How the papers were read.** Each paper was fetched on 2026-11-23 by a web-fetch agent, which reported quotes and
-section numbers. For every paper, the arXiv HTML full text could be read verbatim only in part, and no PDF body could
-be decoded. Statements below rest only on the verbatim parts; the coverage is given per paper. Claims about parts
-that were not read verbatim are not used.
-
-1. **AdaTask** — Yang et al., "AdaTask: A Task-Aware Adaptive Learning Rate Approach to Multi-Task Learning", AAAI
-   2023 (arXiv 2211.15055 v2; HTML read through Appendix C, about 80 of 96k characters). It argues that with a shared
-   adaptive optimizer, a task with larger accumulated squared gradients "would dominate both the overall accumulative
-   gradients and the learning rate", so that a task trained jointly gets "a much smaller learning rate … than in
-   training [it] alone" and "may be optimized much slower" (Introduction; Section 3, RQ3). Its fix keeps, for every
-   shared parameter, a separate squared-gradient accumulator per task for AdaGrad and RMSProp, and for Adam also a
-   separate first moment per task; the update is the sum of the per-task updates (Section 4, Eq. 5–7, Algorithm 2).
-   Evidence is supervised multi-task learning: a synthetic two-task regression, CityScapes depth and segmentation (MTAN,
-   Adam), and two recommendation datasets, three seeds each (Tables 1–4); for example, on CityScapes the dominated depth
-   task's error falls (Abs Err 0.0152 → 0.0128) and the average relative gain is +9.34% (Table 1). It gives no
-   quantitative law for how much a task's step shrinks, and it has no RL or language-model experiments. Our `usep`
-   is AdaTask's Adam variant (one m and one v per task, updates summed), plus a per-task gradient clip.
-2. **Imbalanced gradients** — Wu et al. (Meta), "Imbalanced Gradients in RL Post-Training of Multi-Task LLMs" (arXiv
-   2510.19178 v2; HTML read through Section 5 and Limitations; appendices not verbatim). With GRPO on Qwen2.5-3B/7B and
-   Llama-3.2-3B over math, code, Countdown, FinQA and arithmetic tasks sampled uniformly, the average squared gradient
-   norm differs strongly between tasks, "up to 33×" (Arithmetic, Figure 1), and "differences in gradient magnitude
-   across tasks cannot be attributed to differences in learning gains" (Section 3.1). Sampling tasks in proportion to
-   gradient size does not help on average (Table 1). Within a task the gradient norm tracks the advantage, but the paper
-   finds "no meaningful" relation with prompt or response length (Section 4), and it concludes the imbalance "likely
-   stems from inherent differences between tasks" (Section 5). The readable text names no optimizer and does not
-   discuss Adam's state; its learning-rate reading ("effectively trained as if its learning rate were 5.7× higher",
-   Section 2) is the plain-SGD view. Under a shared Adam state our law gives the opposite reading: a task with a
-   33× larger squared gradient, arriving as often, would leave the other task √(1/34) ≈ 0.17 of its step (section 9).
-   Their finding on length cautions against our length explanation of gradient size (section 9).
-3. **SFT conflicts, RL coexists** — Zhu et al., "SFT Conflicts, RL Coexists: A Theoretical and Empirical Analysis of
-   Multi-Task Learning Paradigms for LLMs" (arXiv 2608.03573 v2; HTML read verbatim for the abstract, Sections 1–3,
-   part of 4, and Appendices C.2.2–E.1; Section 5–7, Table 3 and the training details not verbatim). With GRPO on
-   DeepSeek-R1-Distill-Qwen-1.5B (math, science, logic, code), cross-task gradient cosine similarity under RL is
-   "negligible, averaging around 10⁻⁵" against 10⁻¹–1 under SFT (Section 3, Observation 2), and they bound RL
-   interference by the product of within-group variances: "interference in RL is variance-limited" (abstract; Appendix
-   C.2.2). Their remedy is to train tasks separately and merge the weight changes (Parallel-RL, Table 6). The text read
-   never mentions Adam or adaptive denominators. Their measure of interference is first-order and built on raw
-   gradients; our runs show that nearly perpendicular gradients (median |cos| ≈ 0.02) still couple through the shared
-   second moment, which a cosine-based measure cannot see. Parallel-RL, by training tasks separately, also separates
-   their optimizer states — a confound the paper does not discuss in the parts read.
-4. **MT-GRPO** — Ramesh et al., "Multi-Task GRPO: Reliable LLM Reasoning Across Tasks" (arXiv 2602.05547; v1 HTML
-   read through Section 8; appendices not verbatim; v3, ICML 2026, not read). Joint GRPO "often leads to imbalanced
-   outcomes, with some tasks dominating optimization while others stagnate" (abstract). The method reweights tasks
-   toward the worst task and its improvement (Section 3, Eq. 5–8), with a sampler that keeps the intended task ratio
-   after zero-gradient groups are filtered (Section 5). The explanation offered is task-dependent rates of
-   zero-gradient prompts: "the task producing informative gradients more frequently will contribute disproportionately
-   to parameter updates" (Section 5). Evidence: Qwen-2.5-3B on Countdown, Zebra and ARC (ReasoningGym); worst-task
-   accuracy +16% over GRPO and +6% over DAPO in the nine-task setting (Section 6.2). Adam's state is not analysed, and
-   the readable text does not test per-task optimizer states. Their arrival-rate argument is one of the two inputs of
-   our hard share (section 9); reweighting a task's loss by z also multiplies its squared gradients by z², so under a
-   shared Adam state reweighting acts on the step only through the square root of the share (predicted, untested).
-5. **Loss aggregation: λ-GRPO, Dr. GRPO, DAPO** — Wang et al., "λ-GRPO: Unifying the GRPO Frameworks with Learnable
-   Token Preferences" (arXiv 2510.06870 v2; read through Section 4); Liu et al., "Understanding R1-Zero-Like Training:
-   A Critical Perspective" (Dr. GRPO, arXiv 2503.20783 v2; read through the start of Section 3.2); Yu et al., "DAPO"
-   (arXiv 2503.14476 v2; read through Section 4.2). GRPO averages token losses within each answer (weight 1/|oᵢ|), so
-   every answer carries the same total weight whatever its length; Dr. GRPO argues this favours short correct answers
-   and penalises long wrong ones less ("This arises from dividing by |oᵢ|", Section 3.1) and removes the
-   normalisation; DAPO averages over all tokens of the group, so longer answers carry more weight (token-level loss,
-   Section 3.3; +1 point AIME24 in its ablation, Table 1). λ-GRPO writes all three as one weighting f(oᵢ) of the
-   token-mean objective (f = μ/|oᵢ| for GRPO, 1 for DAPO, μ for Dr. GRPO; Eq. 7–10) and learns a length preference.
-   None of the three discusses gradient size per task or the optimizer's state. This study uses the GRPO per-answer
-   mean; under DAPO's token-level aggregation the long hard answers would carry more weight, which should raise the
-   hard share and so the hard step (predicted only; section 7, item 6).
-6. **Ray interference** — Schaul, Borsa, Modayil, Pascanu, "Ray Interference: a Source of Plateaus in Deep
-   Reinforcement Learning" (arXiv 1904.11455; HTML read except Appendices B.5–C). Plateaus arise when (a) components of
-   the objective interfere negatively and (b) performance and learning progress are coupled, as in on-policy RL, where
-   "improvement in one component forces learning to stall or regress for the other components" (Section 1). Evidence
-   is analytical and simulated, in small contextual bandits; deep-RL plateaus (Atari) are a hypothesis (Section 4).
-   Interference is defined on raw gradients (cosine < 0, Definition 1); the optimizer is not analysed (one appendix
-   figure compares optimizers without discussion). Our mechanism needs no negative cosine: it couples perpendicular
-   gradients through the shared normaliser. The two can coexist; the coupling ingredient (b) is present in our runs too
-   (a stalled task produces fewer mixed groups and so fewer gradients).
-7. **POPE** — Qu, Setlur, Smith, Salakhutdinov, Kumar, "POPE: Learning to Reason on Hard Problems via Privileged
-   On-Policy Exploration" (arXiv 2601.18779; HTML read through Appendix F). On Qwen3-4B-Instruct with GRPO, adding easy
-   problems to hard ones lowers hard-set performance: pass@1 13.55 → 8.22 and pass@16 32.89 → 23.81 (Table 2), which
-   the paper attributes to ray interference: "optimization focuses on already-solvable problems in a way that actively
-   inhibits progress on harder ones" (abstract). The fix guides exploration on hard problems with prefixes of oracle
-   solutions. The optimizer and per-task gradient sizes are not discussed (learning rate 1e-6, Appendix E). This is the
-   same phenomenon we study, with easy and hard problems of one domain; whether part of it is the shared-state step cut
-   is not known — their easy problems are math, more like our Related case, where the cut was milder (S ≈ 0.45).
-8. **Further multi-task methods read.** *PopArt* (Hessel et al., arXiv 1809.04474; read through Section 4): in
-   multi-task deep RL the update size scales with each task's return scale ("both updates depend linearly on the scale
-   of returns"), so high-return games dominate; PopArt normalises value targets per task. The readable text does not
-   discuss the optimizer's statistics. *PCGrad* (Yu et al., arXiv 2001.06782; read through Section 4): it projects
-   gradients only when they conflict ("when gradients do not conflict, we do not change the gradients", Section 2.3),
-   so it leaves perpendicular gradients, our case, unchanged, and the result is then passed to Adam unchanged.
-   *GradNorm* (Chen et al., arXiv 1711.02257; read through Section 5.4): it tunes loss weights so that task gradient
-   norms move toward a common target; it uses Adam and states it is "insensitive to the optimizer chosen" (Section
-   5.1). Balancing raw gradient norms would also equalise Adam's share, so GradNorm would act on our mechanism
-   indirectly (predicted, untested).
+**PopArt, PCGrad and GradNorm.** PopArt normalises value targets per task because update size scales with each task's
+return scale. PCGrad projects gradients only when they conflict, so it leaves near-perpendicular gradients, our case,
+unchanged. GradNorm tunes loss weights so that task gradient norms move toward a common target. Balancing gradient norms
+would also equalise the Adam share, so GradNorm would act on our mechanism indirectly (predicted).
 
 | Paper | What it shows | What we add, or where we differ |
 |---|---|---|
-| AdaTask (2023) | Shared adaptive state lets the large-gradient task shrink the others' learning rate; separate per-task m and v fix it (supervised MTL) | The same mechanism measured in GRPO on an LLM; a quantitative law (√share) tested per block; a causal test (`hyoked`); the fix is theirs |
-| Wu et al. (Imbalanced gradients) | Up to 33× squared-gradient imbalance across tasks in GRPO, not explained by learning gains | How a shared Adam state turns an imbalance into a step cut for the small task; measured cut and learning cost |
-| Zhu et al. (SFT conflicts, RL coexists) | RL task gradients nearly orthogonal; interference variance-limited | Orthogonal gradients still interfere through the optimizer's second moment |
-| MT-GRPO | Tasks with more zero-gradient groups get under-trained; reweighting protects the worst task | Arrival rate enters our share; the step cut also needs gradient size, and acts even at equal weights |
-| λ-GRPO, Dr. GRPO, DAPO | Loss aggregation sets how answers of different length are weighted | Aggregation may set the gradient-size ratio between tasks and so the share (not tested) |
+| AdaTask | A shared adaptive state lets the large-gradient task shrink the others' learning rate; separate per-task states fix it (supervised) | The same mechanism measured in GRPO on a language model; a quantitative law tested per block; a causal test; the fix is theirs |
+| Wu et al. | Up to 33× squared-gradient imbalance across tasks in GRPO | How a shared Adam state turns an imbalance into a step cut for the smaller task |
+| Zhu et al. | RL task gradients nearly orthogonal; interference variance-limited | Orthogonal gradients still interfere through the optimizer's second moment |
+| Multi-Task GRPO | Tasks with more zero-gradient groups get under-trained | Arrival rate enters the share; the cut also needs gradient size and acts at equal task weights |
+| λ-GRPO, Dr. GRPO, DAPO | Loss aggregation sets how answers of different length are weighted | Aggregation may set the gradient-size ratio between tasks, and so the share (untested) |
 | Ray interference | Plateaus from negative interference plus on-policy coupling | A coupling that needs no negative cosine |
-| POPE | Easy problems mixed in stall hard problems in GRPO | One candidate mechanism, step size via the shared state (tested here only for puzzles and other-math companions) |
-| PopArt, PCGrad, GradNorm | Scale-driven dominance (PopArt, GradNorm); conflict-driven interference (PCGrad) | PCGrad is a no-op for perpendicular gradients; per-task normalisation of the optimizer state is the direct fix |
+| POPE | Easy problems mixed in stall hard problems in GRPO | One candidate mechanism, the step cut through the shared state |
+| PopArt, PCGrad, GradNorm | Scale-driven dominance; conflict-driven interference | PCGrad cannot help perpendicular gradients; per-task normalisation of the optimizer state is the direct fix |
 
-**What is and is not new here.**
-- *Already in prior work.* That a shared adaptive optimizer state lets the task with larger gradients shrink the
-  others' effective learning rate, and that per-task accumulators (and, for Adam, per-task first moments) fix it, is
-  AdaTask's argument and method (Section 3, RQ3; Section 4). Separate optimizer states are AdaTask's idea, not ours.
-  Large gradient-size differences between tasks in multi-task GRPO are documented by Wu et al.; the role of
-  zero-gradient groups by MT-GRPO; the slowing of hard problems by easy ones in GRPO by POPE; near-orthogonal RL task
-  gradients by Zhu et al.
-- *Not found in the papers we read.* (i) None of papers 1–3 attributes a slowdown in RL post-training to Adam's shared
-  second moment: AdaTask is supervised, Wu et al. and Zhu et al. do not mention Adam's state in the parts read. (ii) No
-  paper states a quantitative law for the step: AdaTask's argument is qualitative, and Wu et al.'s √33 ≈ 5.7 is a
-  plain-gradient analogy, not a law for adaptive optimizers. (iii) No paper tests separate optimizer states in RL
-  post-training of a language model. (iv) We found no causal test that a step cut alone reproduces the slowdown
-  (`hyoked`). (v) We found no prior statement that perpendicular task gradients still interfere through the optimizer
-  in GRPO. Each of these is limited by the search: eight papers and the three multi-task methods above, read in part
-  through a fetch agent, with no systematic literature search. A paper on adaptive optimizers in multi-task RL that we
-  did not read could contain any of them.
-- *Where prior work cautions us.* Wu et al. find no relation between response length and gradient size, which weakens
-  our length explanation of why hard math has small gradients (section 9). The main-study Related run and POPE's
-  same-domain easy problems both suggest that the size of the step cut does not alone predict how much learning is
-  lost (section 9).
+**What is and is not new.**
+- *Already in prior work.* That a shared adaptive state lets the larger-gradient task shrink the others' learning rate,
+  and that per-task states fix it, is AdaTask's argument and method; separate optimizer states are AdaTask's idea, not
+  ours. Large gradient imbalances in multi-task GRPO, the role of zero-gradient groups, the slowing of hard problems by
+  easy ones, and near-orthogonal RL task gradients are each documented in the papers above.
+- *Not found in the papers we read.* We found:
+  - no attribution of a slowdown in RL post-training to Adam's shared second moment;
+  - no quantitative law for the step;
+  - no test of separate optimizer states in RL post-training of a language model;
+  - no causal test that a step cut alone reproduces the slowdown;
+  - no prior statement that perpendicular task gradients still interfere through the optimizer in GRPO.
+
+  The search was limited to eight papers and three classic multi-task methods, read in part. A paper we did not read
+  could contain any of these.
+
+## 10. Conclusion
+
+When hard math and easy word puzzles share one Adam state under GRPO, the puzzles' larger and more frequent gradients
+fill the optimizer's divisor. The hard-math step shrinks to about the square root of hard math's share, roughly a fifth
+of its size alone. That cut alone is enough to stall hard-math learning on the training problems: hard math trained
+alone with the same small step stalls in the same way. Keeping a separate Adam state per task gives the full step back
+in every seed and, averaged over five seeds, brings training-set learning to the level of hard math trained alone; one
+seed lagged after a chance event. The pre-set test of this repair is undecided, because two of its side conditions
+failed. With hard puzzles the same mechanism acts more weakly. On unseen problems, neither the slowdown nor the repair
+is measurable after 48–64 rounds with 32 held-out problems. Whether this optimizer coupling matters for generalization
+is the main open question, and a longer horizon with many more held-out problems and seeds would settle it.
+
+---
+
+## Appendix A. Full tables
+
+**A.1 Core comparison, hard-math training success (%), per seed.** Recovery is (separate − shared) / (alone − shared).
+
+| Seed | Rounds | Hard math alone | Shared state | Separate states | Alone − shared | Separate − alone | Recovery |
+|---|---|---|---|---|---|---|---|
+| 2 | 33–48 | 9.7 | 3.6 | 16.9 | +6.1 | +7.2 | 2.19 |
+| 3 | 33–48 | 14.5 | 5.9 | 14.6 | +8.6 | +0.2 | 1.02 |
+| 4 | 33–48 | 12.6 | 5.2 | 7.6 | +7.4 | −5.0 | 0.33 |
+| 5 | 33–48 | 12.1 | 4.4 | 14.6 | +7.7 | +2.5 | 1.33 |
+| 6 | 33–48 | 10.6 | 3.8 | 11.5 | +6.8 | +0.9 | 1.13 |
+| mean 2–6 | 33–48 | 11.9 | 4.6 | 13.1 | +7.3 | +1.2 | — |
+| 2 | 49–64 | 15.0 | 4.2 | 18.6 | +10.8 | +3.5 | 1.32 |
+| 3 | 49–64 | 22.7 | 7.8 | 17.8 | +14.8 | −4.9 | 0.67 |
+| 4 | 49–64 | 19.1 | 10.0 | 8.5 | +9.2 | −10.6 | −0.16 |
+
+**A.2 Final-weights re-evaluation, pass@1 (%).**
+
+| Seed (final round) | Held-out: alone / shared / separate | Training problems: alone / shared / separate |
+|---|---|---|
+| 2 (64) | 3.5 / 3.7 / 4.4 | 14.8 / 8.7 / 21.6 |
+| 3 (64) | 4.7 / 4.7 / 4.9 | 25.9 / 10.4 / 19.1 |
+| 4 (64) | 9.1 / 5.7 / 3.7 | 21.9 / 12.4 / 10.1 |
+| 5 (48) | 6.9 / 3.5 / 7.1 | 15.3 / 6.2 / 22.0 |
+| 6 (48) | 3.0 / 3.1 / 4.2 | 12.6 / 4.5 / 17.5 |
+| hard puzzles, seed 2 (48), shared / separate | 4.1 / 5.7 | 5.8 / 13.8 |
+| hard puzzles, seed 3 (48), shared / separate | 7.0 / 6.1 | 10.8 / 20.1 |
+
+**A.3 Single-task and mechanism runs, seed 2, hard-math training success in rounds 33–48 (%).** Hard math alone 9.7;
+learning-rate cut 2.7 (first run), 2.4 (rerun); halved learning rate 3.8; doubled 8.1; no step without a hard gradient
+8.5; hard math alone with β2 = 0.95 12.2; shared state with β2 = 0.95 6.3. Seed 3: learning-rate cut 5.3 (shared state
+5.9, alone 14.5).
+
+**A.4 Step per gradient-carrying step, relative to hard math alone (rounds 1–48, first step excluded).**
+- Shared state with easy puzzles: 0.24, 0.26, 0.25, 0.26, 0.21 (seeds 2–6).
+- Separate states: 1.03, 0.86, 1.04, 1.07, 0.93.
+- Shared state with hard puzzles: 0.36, 0.29; separate states with hard puzzles: 0.95, 1.00.
+- Shared state with β2 = 0.95: 0.25.
+- Learning-rate cut: 0.23 (seed 2), 0.34 (seed 3); its rerun: 0.24.
+- Halved learning rate: 0.50; doubled: 2.09.
+- No step without a hard gradient: 0.95.
+
+The per-block law table (138 rows: run, seed, block, measured, predicted) and its per-run summary are in
+`reports/tables/law.md`.
+
+## Appendix B. Traceability
+
+| Claim | Finding | Result files |
+|---|---|---|
+| Simulation (Figure 2) | F1 | `artifacts/sim/output.txt` |
+| Main-study logs (Figure 3) | F4, F6 | `reports/old_runs/old_runs.json` |
+| Pools, probes, base model (Figure 23) | F7, F9, F11 | `artifacts/results/s01-pools/`, `s01-base-eval/` |
+| Protocol and precision | F8, F10 | `artifacts/results/s01-canary/` |
+| Puzzles alone | F12, F13 | `artifacts/results/s01-peasy-s2/`, `s01-phard-s2/` |
+| Slowdown and repair, seeds 2–4 (Figures 4, 5) | F14, F16, F18, F20, F23, F24 | `artifacts/results/s01-{h,u,usep}-s{2,3,4}[-x64]/` |
+| Seeds 5–6 (Figure 4) | F30 | `artifacts/results/s01-{h,u,usep}-s{5,6}/` |
+| No clipping, one task per step (Figure 22) | F15 | `s01-unoclip-s2/`, `s01-ualt-s2/` |
+| β2 = 0.95 (Figure 20) | F17 | `s01-ub2-s2/`, `s01-hb2-s2/` |
+| No step without a gradient (Figure 21) | F19 | `s01-hevent-s2/` |
+| Learning-rate cut and rerun (Figures 10, 11) | F21, F26, F27 | `s01-hyoked-s2/`, `s01-hyoked2-s2/`, `s01-hyoked-s3/` |
+| Hard puzzles (Figure 14) | F13, F22 | `s01-uh-s{2,3}/`, `s01-uhsep-s{2,3}/` |
+| Dose response (Figure 12) | F25, F28 | `s01-hlr05-s2/`, `s01-hlr2-s2/`; `reports/tables/diagnostics.md` (D2) |
+| Seed 4 (Figures 18, 19) | F31 | `reports/tables/seed4.md`, `diagnostics.md` (D6) |
+| Held-out caveat and verified numbers | F29 | `artifacts/audits/2026-11-23-independent-review.md` |
+| Audit corrections and diagnostics (Figure 17) | F32 | `artifacts/audits/2026-11-23-final-audit.md`, `reports/tables/diagnostics.md` |
+| Held-out re-evaluation (Figures 15, 16) | F33 | `artifacts/results/s01-hx-*/`, `reports/tables/heldout.md` |
+| Hard-puzzle re-evaluation (Figure 24) | F34 | `artifacts/results/s01-hx-hpz/` |
+| The law (Figure 8) | F6, F14, F22, F32 | `reports/tables/law.md`, `law.json` |
+| GPU variants | DECISIONS D31 | `artifacts/results/*/run.json` |
+| Related work, reading coverage | — | `artifacts/project-instructions.md` §13; report v1 section 10 (`reports/archive/report-v1.md`) |
+
+Every figure is rebuilt by `reports/build/paper_figs.py`, with colours and names from `reports/build/style.py`.
+
+## Appendix C. Run inventory
+
+Every job in the ledger: final state, rounds in its record, hours used, and estimated cost (run time × the list price
+recorded at submission; the provider's metered total was $270.58). Training runs are named
+`s01-<setup>-s<seed>`, with these setup codes:
+
+| Code | Setup |
+|---|---|
+| h | hard math alone |
+| u | shared state with easy puzzles |
+| usep | separate states with easy puzzles |
+| uh | shared state with hard puzzles |
+| uhsep | separate states with hard puzzles |
+| hyoked, hyoked2 | learning-rate cut, and its rerun |
+| hlr05, hlr2 | halved and doubled learning rate |
+| hevent | no step without a hard gradient |
+| hb2, ub2 | β2 = 0.95 pair |
+| unoclip | no clipping |
+| ualt | one task per step |
+| peasy, phard | puzzles alone |
+
+A `-x64` suffix is the continuation to round 64. `hx` jobs are re-evaluations; `wbx`, `wbup`, `hashes`, `tests`,
+`verify`, `canary`, `pools` and `mx-smoke` are exports, uploads, checks and harness tests. Three jobs produced nothing
+usable and were rerun:
+- the first `s01-pools` attempt (a generator parameter out of range);
+- the first `s01-hlr2-s2` attempt (preempted before its first checkpoint);
+- one `s01-tests` attempt (a non-idempotent test phase).
+
+The `s01-hx-s4` and `s01-hx-s5` jobs timed out after two of their three models, and `s01-hx-tail` completed them.
+
+| job | jobs submitted | final states | resource | rounds in the record | hours | estimated cost ($) |
+|---|---|---|---|---|---|---|
+| mx-smoke | 2 | COMPLETED | cpu | – | 0.00 | 0.00 |
+| mx-smoke-dep | 2 | COMPLETED | cpu | – | 0.00 | 0.00 |
+| mx-smoke-gpu | 2 | COMPLETED | T4 | – | 0.00 | 0.00 |
+| mx-smoke-resume | 2 | COMPLETED | cpu | – | 0.02 | 0.00 |
+| s01-base-eval | 1 | COMPLETED | A100-80GB | – | 0.15 | 0.46 |
+| s01-canary | 1 | COMPLETED | A100-80GB | 3 | 0.43 | 1.44 |
+| s01-h-s2 | 1 | COMPLETED | A100-80GB | 48 | 1.84 | 6.23 |
+| s01-h-s2-x64 | 1 | COMPLETED | A100-80GB | 64 | 0.81 | 2.74 |
+| s01-h-s3 | 1 | COMPLETED | A100-80GB | 48 | 1.46 | 4.95 |
+| s01-h-s3-x64 | 1 | COMPLETED | A100-80GB | 64 | 0.60 | 2.03 |
+| s01-h-s4 | 1 | COMPLETED | A100-80GB | 48 | 1.86 | 6.31 |
+| s01-h-s4-x64 | 1 | COMPLETED | A100-80GB | 64 | 1.08 | 3.67 |
+| s01-h-s5 | 1 | COMPLETED | A100-80GB | 48 | 2.51 | 8.51 |
+| s01-h-s6 | 1 | COMPLETED | A100-80GB | 48 | 1.78 | 6.02 |
+| s01-hashes | 1 | COMPLETED | cpu | – | 0.08 | 0.04 |
+| s01-hb2-s2 | 1 | COMPLETED | A100-80GB | 48 | 1.55 | 5.26 |
+| s01-hevent-s2 | 1 | COMPLETED | A100-80GB | 48 | 1.80 | 6.11 |
+| s01-hlr05-s2 | 1 | COMPLETED | A100-80GB | 48 | 1.45 | 4.91 |
+| s01-hlr2-s2 | 2 | COMPLETED, FAILED | A100-80GB | 48 | 1.80 | 6.09 |
+| s01-hx-hpz | 1 | COMPLETED | A100-80GB | – | 2.64 | 8.94 |
+| s01-hx-s2 | 1 | COMPLETED | A100-80GB | – | 1.90 | 6.44 |
+| s01-hx-s3 | 1 | COMPLETED | A100-80GB | – | 1.81 | 6.13 |
+| s01-hx-s4 | 1 | TIMEOUT | A100-80GB | – | 2.01 | 6.80 |
+| s01-hx-s5 | 1 | TIMEOUT | A100-80GB | – | 2.01 | 6.80 |
+| s01-hx-s6 | 1 | COMPLETED | A100-80GB | – | 1.46 | 4.96 |
+| s01-hx-tail | 1 | COMPLETED | A100-80GB | – | 1.66 | 5.64 |
+| s01-hyoked-s2 | 1 | COMPLETED | A100-80GB | 64 | 1.87 | 6.36 |
+| s01-hyoked-s3 | 1 | COMPLETED | A100-80GB | 64 | 2.13 | 7.21 |
+| s01-hyoked2-s2 | 1 | COMPLETED | A100-80GB | 64 | 1.88 | 6.38 |
+| s01-peasy-s2 | 1 | COMPLETED | A100-80GB | 48 | 0.75 | 2.54 |
+| s01-phard-s2 | 1 | COMPLETED | A100-80GB | 48 | 1.00 | 3.40 |
+| s01-pools | 2 | COMPLETED, FAILED | A100-80GB | – | 1.45 | 4.55 |
+| s01-tests | 6 | COMPLETED, FAILED | cpu | – | 0.55 | 0.28 |
+| s01-u-s2 | 1 | COMPLETED | A100-80GB | 48 | 1.71 | 5.81 |
+| s01-u-s2-x64 | 1 | COMPLETED | A100-80GB | 64 | 0.62 | 2.12 |
+| s01-u-s3 | 1 | COMPLETED | A100-80GB | 48 | 1.83 | 6.20 |
+| s01-u-s3-x64 | 1 | COMPLETED | A100-80GB | 64 | 0.65 | 2.20 |
+| s01-u-s4 | 1 | COMPLETED | A100-80GB | 48 | 1.95 | 6.61 |
+| s01-u-s4-x64 | 1 | COMPLETED | A100-80GB | 64 | 0.88 | 2.97 |
+| s01-u-s5 | 1 | COMPLETED | A100-80GB | 48 | 1.85 | 6.27 |
+| s01-u-s6 | 1 | COMPLETED | A100-80GB | 48 | 1.64 | 5.55 |
+| s01-ualt-s2 | 1 | COMPLETED | A100-80GB | 12 | 0.40 | 1.36 |
+| s01-ub2-s2 | 1 | COMPLETED | A100-80GB | 48 | 1.88 | 6.37 |
+| s01-uh-s2 | 1 | COMPLETED | A100-80GB | 48 | 1.89 | 6.42 |
+| s01-uh-s3 | 1 | COMPLETED | A100-80GB | 48 | 2.10 | 7.12 |
+| s01-uhsep-s2 | 1 | COMPLETED | A100-80GB | 48 | 2.68 | 9.10 |
+| s01-uhsep-s3 | 1 | COMPLETED | A100-80GB | 48 | 2.11 | 7.16 |
+| s01-unoclip-s2 | 1 | COMPLETED | A100-80GB | 12 | 0.41 | 1.38 |
+| s01-usep-s2 | 1 | COMPLETED | A100-80GB | 48 | 2.72 | 9.23 |
+| s01-usep-s2-x64 | 1 | COMPLETED | A100-80GB | 64 | 1.17 | 3.97 |
+| s01-usep-s3 | 1 | COMPLETED | A100-80GB | 48 | 2.61 | 8.87 |
+| s01-usep-s3-x64 | 1 | COMPLETED | A100-80GB | 64 | 1.07 | 3.63 |
+| s01-usep-s4 | 1 | COMPLETED | A100-80GB | 48 | 2.23 | 7.54 |
+| s01-usep-s4-x64 | 1 | COMPLETED | A100-80GB | 64 | 1.02 | 3.47 |
+| s01-usep-s5 | 1 | COMPLETED | A100-80GB | 48 | 2.54 | 8.61 |
+| s01-usep-s6 | 1 | COMPLETED | A100-80GB | 48 | 2.01 | 6.83 |
+| s01-verify-data | 1 | COMPLETED | cpu | – | 0.04 | 0.00 |
+| s01-verify-wandb | 1 | COMPLETED | cpu | – | 0.00 | 0.00 |
+| s01-wbup-01 | 1 | COMPLETED | cpu | – | 0.02 | 0.00 |
+| s01-wbx-01 … s01-wbx-08 | 9 | COMPLETED, FAILED | cpu | – | 0.00 | 0.00 |
+| **total** | | | | | | **270.01** |
+
+## Appendix D. Figures not used in this report
+
+All figures in `reports/figures/paper/` are used above. The other figures in `reports/figures/` were made for working
+notes and are superseded by the paper figures, which follow the readability rules:
+
+| File | Reason left out |
+|---|---|
+| J_hard.png, J_hard_panels.png | superseded by Figures 4, 5, 10, 14 (one message per figure) |
+| J_puzzle.png | superseded by Figure 13 |
+| U_hard.png, U_total.png | superseded by Figure 6; total step is stated in Section 4.5 |
+| R_vs_S.png, law_R_vs_S.png | superseded by Figure 8 |
+| hard_share.png | superseded by Figure 7 |
+| gnorm_hard_pre.png, gnorm_comp_pre.png, gnorm_hard_post.png | superseded by Figure 9 |
+| hard_tokens.png, hard_trunc.png | superseded by Figure 17 |
+| heldout_pass1.png | superseded by Figures 16 and 15 |
+| per_problem.png | superseded by Figure 18 |
+| lik_hard_train.png, lik_hard_heldout.png, lik_easy.png, lik_hardpz.png, proj_dH.png | probe likelihoods measure distance from the base model's answer style, not skill (Section 8) |
+| dist_base.png | weight distance is shown for the run where it matters (Figure 21) |
+| diag_step_exclusion.png | the step-exclusion sensitivity is stated in Section 5.3 |
+| wandb/round/*.png, wandb/step/*.png (168) | offline copies of every metric logged to Weights & Biases, kept as a backup of the online charts |
