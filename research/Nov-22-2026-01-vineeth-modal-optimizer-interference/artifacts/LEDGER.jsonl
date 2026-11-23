@@ -172,3 +172,17 @@
 {"event": "harvested", "harvest_kb": 1275.4, "harvested": "2026-11-23T10:17:02Z", "seq": 45}
 {"attempts": 1, "detail": null, "ended": "2026-11-23T10:35:50Z", "event": "final", "seq": 47, "state": "COMPLETED", "status": 0, "used_s": 3687.0}
 {"event": "harvested", "harvest_kb": 1579.9, "harvested": "2026-11-23T10:36:10Z", "seq": 47}
+{"app": "qis-nov22-01", "cpu": 2.0, "deps": [], "env": "grpo_wb", "expid": "s01-wbx-02", "expsha": "33b8fcfb12674fb5d609132b6548758a1a616d95bcd17a66aeec1beef3a5c3dd", "gate": false, "gpu": null, "gpu_count": 0, "jobid": "fc-01M83ZP5PGGXDN8ABCWQSTCBFS", "key": "c9b3625-33b8fcf", "max_attempts": 2, "memory_mib": 4096, "rate_usd_h": 0.1266, "seq": 57, "sha": "c9b36251dc884362be513735fa936368aa3b956a", "submitted": "2026-11-23T10:37:05Z", "time_s": 1800}
+{"app": "qis-nov22-01", "cpu": 2.0, "deps": [], "env": "grpo_wb", "expid": "s01-wbx-03", "expsha": "6e0a0c7f4fa012618301b8f3833b57d72f036adb9676c9163dfbc5e0a8bb103f", "gate": false, "gpu": null, "gpu_count": 0, "jobid": "fc-01M83ZP8Q4DF9M0P18SQEJDCDA", "key": "c9b3625-6e0a0c7", "max_attempts": 2, "memory_mib": 4096, "rate_usd_h": 0.1266, "seq": 58, "sha": "c9b36251dc884362be513735fa936368aa3b956a", "submitted": "2026-11-23T10:37:08Z", "time_s": 1800}
+{"app": "qis-nov22-01", "cpu": 2.0, "deps": [], "env": "grpo_wb", "expid": "s01-wbx-04", "expsha": "a90bd5e1bf18c23400bdae0c54217bfc7592f86023ba1494d0ca29771cce960b", "gate": false, "gpu": null, "gpu_count": 0, "jobid": "fc-01M83ZPC222Q0HMCEDBDH9CNG7", "key": "c9b3625-a90bd5e", "max_attempts": 2, "memory_mib": 4096, "rate_usd_h": 0.1266, "seq": 59, "sha": "c9b36251dc884362be513735fa936368aa3b956a", "submitted": "2026-11-23T10:37:12Z", "time_s": 1800}
+{"app": "qis-nov22-01", "cpu": 2.0, "deps": [], "env": "grpo_wb", "expid": "s01-wbx-05", "expsha": "7a58a989951367989a19b418a8780d22bed88330da577a870e0656e68770c21c", "gate": false, "gpu": null, "gpu_count": 0, "jobid": "fc-01M83ZPG3SZQ6B2771CNPMB500", "key": "c9b3625-7a58a98", "max_attempts": 2, "memory_mib": 4096, "rate_usd_h": 0.1266, "seq": 60, "sha": "c9b36251dc884362be513735fa936368aa3b956a", "submitted": "2026-11-23T10:37:16Z", "time_s": 1800}
+{"attempts": 1, "detail": null, "ended": "2026-11-23T10:37:50Z", "event": "final", "seq": 57, "state": "COMPLETED", "status": 0, "used_s": 9.5}
+{"attempts": 1, "detail": null, "ended": "2026-11-23T10:37:50Z", "event": "final", "seq": 58, "state": "COMPLETED", "status": 0, "used_s": 14.6}
+{"attempts": 1, "detail": null, "ended": "2026-11-23T10:37:51Z", "event": "final", "seq": 59, "state": "COMPLETED", "status": 0, "used_s": 12.2}
+{"attempts": 1, "detail": null, "ended": "2026-11-23T10:37:51Z", "event": "final", "seq": 60, "state": "COMPLETED", "status": 0, "used_s": 10.7}
+{"attempts": 1, "detail": null, "ended": "2026-11-23T10:53:20Z", "event": "final", "seq": 52, "state": "COMPLETED", "status": 0, "used_s": 5210.9}
+{"event": "harvested", "harvest_kb": 955.1, "harvested": "2026-11-23T10:53:43Z", "seq": 52}
+{"event": "harvested", "harvest_kb": 239.3, "harvested": "2026-11-23T10:53:58Z", "seq": 57}
+{"event": "harvested", "harvest_kb": 348.7, "harvested": "2026-11-23T10:54:12Z", "seq": 58}
+{"event": "harvested", "harvest_kb": 498.2, "harvested": "2026-11-23T10:54:26Z", "seq": 59}
+{"event": "harvested", "harvest_kb": 286.5, "harvested": "2026-11-23T10:54:41Z", "seq": 60}

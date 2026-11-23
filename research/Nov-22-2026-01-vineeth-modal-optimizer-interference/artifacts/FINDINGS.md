@@ -400,3 +400,26 @@
   three seeds cannot resolve the effect (N = 9.3; h itself spans 15.0–22.7% in 49–64; usep 8.5–18.6%), or something
   in the joint run besides the step size also holds hard math back (candidates: the puzzle updates' direct effect;
   the larger total step; the longer, more often truncated answers of usep). The data so far do not separate these.
+- 2026-11-23 harvested `s01-hlr05-s2` job `fc-01M83VM1TPA1GGG9DGB3BGRBWR` sha `1965bcc` recipe `769f606` state COMPLETED used 1:26:50 (est. $4.908) -> `artifacts/results/s01-hlr05-s2/` (11 files, 955.1 KB)
+- 2026-11-23 harvested `s01-wbx-02` job `fc-01M83ZP5PGGXDN8ABCWQSTCBFS` sha `c9b3625` recipe `33b8fcf` state COMPLETED used 0:00:09 (est. $0.000) -> `artifacts/results/s01-wbx-02/` (26 files, 239.3 KB)
+- 2026-11-23 harvested `s01-wbx-03` job `fc-01M83ZP8Q4DF9M0P18SQEJDCDA` sha `c9b3625` recipe `6e0a0c7` state COMPLETED used 0:00:14 (est. $0.001) -> `artifacts/results/s01-wbx-03/` (26 files, 348.7 KB)
+- 2026-11-23 harvested `s01-wbx-04` job `fc-01M83ZPC222Q0HMCEDBDH9CNG7` sha `c9b3625` recipe `a90bd5e` state COMPLETED used 0:00:12 (est. $0.000) -> `artifacts/results/s01-wbx-04/` (26 files, 498.2 KB)
+- 2026-11-23 harvested `s01-wbx-05` job `fc-01M83ZPG3SZQ6B2771CNPMB500` sha `c9b3625` recipe `7a58a98` state COMPLETED used 0:00:10 (est. $0.000) -> `artifacts/results/s01-wbx-05/` (26 files, 286.5 KB)
+- **F25 (2026-11-23, exploratory: one seed; F-dose, written before hlr2) — halving the learning rate stalls hard
+  learning as much as the five-fold cut, while removing only the zero-gradient steps (hevent) does not.** Runs
+  `s01-hlr05-s2` (lr 1e-6, 48 rounds once), `s01-h-s2`, `s01-hevent-s2`, `s01-hyoked-s2`, `s01-u-s2`.
+  | seed 2 | lr multiplier | Σ U_hard, rounds 1–48 | success 33–48 (%) | success per block 1–6 (%) |
+  |---|---|---|---|---|
+  | h | 1 | 3.45 | 9.7 | 3.3, 2.7, 3.1, 5.3, 7.6, 11.7 |
+  | hevent | 1, no step on zero gradient | 1.81 | 8.5 | 2.9, 4.1, 5.5, 8.2, 8.0, 9.0 |
+  | hlr05 | 0.5 | 1.67 | 3.8 | 2.5, 3.7, 2.9, 2.7, 3.7, 3.9 |
+  | hyoked | 0.12–0.37 (μ_r) | 0.73 | 2.7 | 2.7, 2.9, 2.3, 2.5, 2.5, 2.9 |
+  | u | shared state | 0.78 (hard part) | 3.6 | 2.7, 2.7, 4.3, 2.3, 3.5, 3.7 |
+  F-dose prediction (a) "graded, hlr05 midway (~5–7%)" and (b) "knee: hlr05 within N of h" — neither: hlr05 sits at the
+  floor with hyoked and u. h − hlr05 = 5.9 points (< N = 9.3, so formally unresolved), but the block pattern is the flat
+  stall of u and hyoked, not h's rise. Total movement does not predict learning (hevent 1.81 learns; hlr05 1.67 does
+  not): what matters is the step taken when a real hard gradient arrives — hevent keeps the full learning rate on those
+  steps and drops only the momentum drift on empty steps. Reading (exploratory): at lr 2e-6 this setup sits near a
+  threshold, below which hard GRPO learning on 32 problems does not take off within 48 rounds; any cut of ≥ 2× on the
+  real-gradient steps — by a smaller lr or by a shared Adam divisor — stalls it. This also explains why the old
+  Related runs (cut ~0.45) did not stall: their companions were math and moved hard math directly (F6).
