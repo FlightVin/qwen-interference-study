@@ -32,3 +32,36 @@ Rule: run every new generator configuration once on the laptop (scratch venv) be
 **g. Next 2 hours.** Read the first round lines of the three core runs; release seed 3 of `h`, `u`, `usep`;
 harvest the base evaluation; run the test suite once more for the fp32 test. Stop: no further code changes to
 the training path while seed 2/3 run, unless a run fails.
+
+## Review 2 — 2026-11-23 00:17 EST
+
+**a. Progress.** Since review 1 (23:17): base evaluation done (F11); owner raised the run cap to 24 (D22) and
+asked for the round-64 extension (D19); all six extensions, `hyoked` s2 (64 rounds) and seed 2 of the nine
+second-wave arms are submitted. Core seed 2 at rounds 24–33, seed 3 at 21–32. PROJECT §7 wants the planned runs
+finished by end of 11-25; at this rate they end around 06:00–08:00 on 11-23: **about 2 days ahead**.
+
+**b. Money.** Metered $35.77 (running containers included). Committed at full limits ~$175. Plan D21: expected
+~$176, worst ~$235. Fits; no cut needed (D21 trigger not reached).
+
+**c. Evidence (interim, seed 2, rounds 24–33; not tested).** H1: last 8 rounds U_hard(u)/U_hard(h) ≈ 0.016/0.072 =
+0.22 against S = √0.028 = 0.17 — in band, as in the old logs; fairly sure it will hold. H3 validity: `usep`'s hard
+update 0.082 per round, the size of `h`'s, as constructed. Success: too early (h 5.3%, u 3.1%, usep 7.6% over the
+last 8 rounds; seed noise is larger). H2, H4–H7: no data yet.
+New observation: `usep` hard answers are already longer (3,766 tokens vs h 3,156, u 2,290), so its rounds take
+~150 s against ~96 s.
+
+**d. Direction.** The queue is right: everything planned is submitted, and nothing in progress is wasted. Starting
+now I would chain `hyoked` from the beginning as I now do. Not yet decided: seed 4 of the core and its extension
+(~$28); decide at the next review from the metered rate.
+
+**e. Risk.** Time limits. `usep`'s longer answers make its rounds slower; forecast for `usep` 48 rounds ~2.3 h
+against `time=02:45:00`, extension ~1.0 h against 1:30. If a run hits its limit it stops cleanly at a checkpoint;
+then I resubmit with `--rerun` (finished phases skipped, resumes from the last checkpoint). Watch `usep-s3` too.
+Second risk: `mx status` shows `s01-usep-s3` PENDING while its log shows round 21 — a stale state display;
+check at the next event that it reaches a terminal state.
+
+**f. Waste.** None of note. The first chained submissions were blocked by the old cap of 8 (no cost).
+
+**g. Next 2 hours.** Read the first rounds of the nine new arms; release seed 3 of `uh`/`uhsep`; at the first
+completions harvest, run `analysis.py`, and check each `rounds.jsonl` holds each round once. Stop: no code
+changes on the training path while runs are in flight.
