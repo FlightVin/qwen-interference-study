@@ -246,3 +246,128 @@ one each for the main-study runs, `ub2`, `unoclip` and `ualt`. No pooled statist
 step cut in `u` seeds 2 and 4 (H1). Exploratory: the size of the offset, the cross-share agreement (old runs, hard
 puzzles, `ub2`, `unoclip`, `ualt`), the layer-resolved check, and every statement on learning other than H2 seed 3.
 Related work on the same idea: section 10 (AdaTask states the qualitative mechanism; no paper we read gives the law).
+
+## 10. Related work (owner instruction 2026-11-23, §13)
+
+**How the papers were read.** Each paper was fetched on 2026-11-23 by a web-fetch agent, which reported quotes and
+section numbers. For every paper, the arXiv HTML full text could be read verbatim only in part, and no PDF body could
+be decoded. Statements below rest only on the verbatim parts; the coverage is given per paper. Claims about parts
+that were not read verbatim are not used.
+
+1. **AdaTask** — Yang et al., "AdaTask: A Task-Aware Adaptive Learning Rate Approach to Multi-Task Learning", AAAI
+   2023 (arXiv 2211.15055 v2; HTML read through Appendix C, about 80 of 96k characters). It argues that with a shared
+   adaptive optimizer, a task with larger accumulated squared gradients "would dominate both the overall accumulative
+   gradients and the learning rate", so that a task trained jointly gets "a much smaller learning rate … than in
+   training [it] alone" and "may be optimized much slower" (Introduction; Section 3, RQ3). Its fix keeps, for every
+   shared parameter, a separate squared-gradient accumulator per task for AdaGrad and RMSProp, and for Adam also a
+   separate first moment per task; the update is the sum of the per-task updates (Section 4, Eq. 5–7, Algorithm 2).
+   Evidence is supervised multi-task learning: a synthetic two-task regression, CityScapes depth and segmentation (MTAN,
+   Adam), and two recommendation datasets, three seeds each (Tables 1–4); for example, on CityScapes the dominated depth
+   task's error falls (Abs Err 0.0152 → 0.0128) and the average relative gain is +9.34% (Table 1). It gives no
+   quantitative law for how much a task's step shrinks, and it has no RL or language-model experiments. Our `usep`
+   is AdaTask's Adam variant (one m and one v per task, updates summed), plus a per-task gradient clip.
+2. **Imbalanced gradients** — Wu et al. (Meta), "Imbalanced Gradients in RL Post-Training of Multi-Task LLMs" (arXiv
+   2510.19178 v2; HTML read through Section 5 and Limitations; appendices not verbatim). With GRPO on Qwen2.5-3B/7B and
+   Llama-3.2-3B over math, code, Countdown, FinQA and arithmetic tasks sampled uniformly, the average squared gradient
+   norm differs strongly between tasks, "up to 33×" (Arithmetic, Figure 1), and "differences in gradient magnitude
+   across tasks cannot be attributed to differences in learning gains" (Section 3.1). Sampling tasks in proportion to
+   gradient size does not help on average (Table 1). Within a task the gradient norm tracks the advantage, but the paper
+   finds "no meaningful" relation with prompt or response length (Section 4), and it concludes the imbalance "likely
+   stems from inherent differences between tasks" (Section 5). The readable text names no optimizer and does not
+   discuss Adam's state; its learning-rate reading ("effectively trained as if its learning rate were 5.7× higher",
+   Section 2) is the plain-SGD view. Under a shared Adam state our law gives the opposite reading: a task with a
+   33× larger squared gradient, arriving as often, would leave the other task √(1/34) ≈ 0.17 of its step (section 9).
+   Their finding on length cautions against our length explanation of gradient size (section 9).
+3. **SFT conflicts, RL coexists** — Zhu et al., "SFT Conflicts, RL Coexists: A Theoretical and Empirical Analysis of
+   Multi-Task Learning Paradigms for LLMs" (arXiv 2608.03573 v2; HTML read verbatim for the abstract, Sections 1–3,
+   part of 4, and Appendices C.2.2–E.1; Section 5–7, Table 3 and the training details not verbatim). With GRPO on
+   DeepSeek-R1-Distill-Qwen-1.5B (math, science, logic, code), cross-task gradient cosine similarity under RL is
+   "negligible, averaging around 10⁻⁵" against 10⁻¹–1 under SFT (Section 3, Observation 2), and they bound RL
+   interference by the product of within-group variances: "interference in RL is variance-limited" (abstract; Appendix
+   C.2.2). Their remedy is to train tasks separately and merge the weight changes (Parallel-RL, Table 6). The text read
+   never mentions Adam or adaptive denominators. Their measure of interference is first-order and built on raw
+   gradients; our runs show that nearly perpendicular gradients (median |cos| ≈ 0.02) still couple through the shared
+   second moment, which a cosine-based measure cannot see. Parallel-RL, by training tasks separately, also separates
+   their optimizer states — a confound the paper does not discuss in the parts read.
+4. **MT-GRPO** — Ramesh et al., "Multi-Task GRPO: Reliable LLM Reasoning Across Tasks" (arXiv 2602.05547; v1 HTML
+   read through Section 8; appendices not verbatim; v3, ICML 2026, not read). Joint GRPO "often leads to imbalanced
+   outcomes, with some tasks dominating optimization while others stagnate" (abstract). The method reweights tasks
+   toward the worst task and its improvement (Section 3, Eq. 5–8), with a sampler that keeps the intended task ratio
+   after zero-gradient groups are filtered (Section 5). The explanation offered is task-dependent rates of
+   zero-gradient prompts: "the task producing informative gradients more frequently will contribute disproportionately
+   to parameter updates" (Section 5). Evidence: Qwen-2.5-3B on Countdown, Zebra and ARC (ReasoningGym); worst-task
+   accuracy +16% over GRPO and +6% over DAPO in the nine-task setting (Section 6.2). Adam's state is not analysed, and
+   the readable text does not test per-task optimizer states. Their arrival-rate argument is one of the two inputs of
+   our hard share (section 9); reweighting a task's loss by z also multiplies its squared gradients by z², so under a
+   shared Adam state reweighting acts on the step only through the square root of the share (predicted, untested).
+5. **Loss aggregation: λ-GRPO, Dr. GRPO, DAPO** — Wang et al., "λ-GRPO: Unifying the GRPO Frameworks with Learnable
+   Token Preferences" (arXiv 2510.06870 v2; read through Section 4); Liu et al., "Understanding R1-Zero-Like Training:
+   A Critical Perspective" (Dr. GRPO, arXiv 2503.20783 v2; read through the start of Section 3.2); Yu et al., "DAPO"
+   (arXiv 2503.14476 v2; read through Section 4.2). GRPO averages token losses within each answer (weight 1/|oᵢ|), so
+   every answer carries the same total weight whatever its length; Dr. GRPO argues this favours short correct answers
+   and penalises long wrong ones less ("This arises from dividing by |oᵢ|", Section 3.1) and removes the
+   normalisation; DAPO averages over all tokens of the group, so longer answers carry more weight (token-level loss,
+   Section 3.3; +1 point AIME24 in its ablation, Table 1). λ-GRPO writes all three as one weighting f(oᵢ) of the
+   token-mean objective (f = μ/|oᵢ| for GRPO, 1 for DAPO, μ for Dr. GRPO; Eq. 7–10) and learns a length preference.
+   None of the three discusses gradient size per task or the optimizer's state. This study uses the GRPO per-answer
+   mean; under DAPO's token-level aggregation the long hard answers would carry more weight, which should raise the
+   hard share and so the hard step (predicted only; section 7, item 6).
+6. **Ray interference** — Schaul, Borsa, Modayil, Pascanu, "Ray Interference: a Source of Plateaus in Deep
+   Reinforcement Learning" (arXiv 1904.11455; HTML read except Appendices B.5–C). Plateaus arise when (a) components of
+   the objective interfere negatively and (b) performance and learning progress are coupled, as in on-policy RL, where
+   "improvement in one component forces learning to stall or regress for the other components" (Section 1). Evidence
+   is analytical and simulated, in small contextual bandits; deep-RL plateaus (Atari) are a hypothesis (Section 4).
+   Interference is defined on raw gradients (cosine < 0, Definition 1); the optimizer is not analysed (one appendix
+   figure compares optimizers without discussion). Our mechanism needs no negative cosine: it couples perpendicular
+   gradients through the shared normaliser. The two can coexist; the coupling ingredient (b) is present in our runs too
+   (a stalled task produces fewer mixed groups and so fewer gradients).
+7. **POPE** — Qu, Setlur, Smith, Salakhutdinov, Kumar, "POPE: Learning to Reason on Hard Problems via Privileged
+   On-Policy Exploration" (arXiv 2601.18779; HTML read through Appendix F). On Qwen3-4B-Instruct with GRPO, adding easy
+   problems to hard ones lowers hard-set performance: pass@1 13.55 → 8.22 and pass@16 32.89 → 23.81 (Table 2), which
+   the paper attributes to ray interference: "optimization focuses on already-solvable problems in a way that actively
+   inhibits progress on harder ones" (abstract). The fix guides exploration on hard problems with prefixes of oracle
+   solutions. The optimizer and per-task gradient sizes are not discussed (learning rate 1e-6, Appendix E). This is the
+   same phenomenon we study, with easy and hard problems of one domain; whether part of it is the shared-state step cut
+   is not known — their easy problems are math, more like our Related case, where the cut was milder (S ≈ 0.45).
+8. **Further multi-task methods read.** *PopArt* (Hessel et al., arXiv 1809.04474; read through Section 4): in
+   multi-task deep RL the update size scales with each task's return scale ("both updates depend linearly on the scale
+   of returns"), so high-return games dominate; PopArt normalises value targets per task. The readable text does not
+   discuss the optimizer's statistics. *PCGrad* (Yu et al., arXiv 2001.06782; read through Section 4): it projects
+   gradients only when they conflict ("when gradients do not conflict, we do not change the gradients", Section 2.3),
+   so it leaves perpendicular gradients, our case, unchanged, and the result is then passed to Adam unchanged.
+   *GradNorm* (Chen et al., arXiv 1711.02257; read through Section 5.4): it tunes loss weights so that task gradient
+   norms move toward a common target; it uses Adam and states it is "insensitive to the optimizer chosen" (Section
+   5.1). Balancing raw gradient norms would also equalise Adam's share, so GradNorm would act on our mechanism
+   indirectly (predicted, untested).
+
+| Paper | What it shows | What we add, or where we differ |
+|---|---|---|
+| AdaTask (2023) | Shared adaptive state lets the large-gradient task shrink the others' learning rate; separate per-task m and v fix it (supervised MTL) | The same mechanism measured in GRPO on an LLM; a quantitative law (√share) tested per block; a causal test (`hyoked`); the fix is theirs |
+| Wu et al. (Imbalanced gradients) | Up to 33× squared-gradient imbalance across tasks in GRPO, not explained by learning gains | How a shared Adam state turns an imbalance into a step cut for the small task; measured cut and learning cost |
+| Zhu et al. (SFT conflicts, RL coexists) | RL task gradients nearly orthogonal; interference variance-limited | Orthogonal gradients still interfere through the optimizer's second moment |
+| MT-GRPO | Tasks with more zero-gradient groups get under-trained; reweighting protects the worst task | Arrival rate enters our share; the step cut also needs gradient size, and acts even at equal weights |
+| λ-GRPO, Dr. GRPO, DAPO | Loss aggregation sets how answers of different length are weighted | Aggregation may set the gradient-size ratio between tasks and so the share (not tested) |
+| Ray interference | Plateaus from negative interference plus on-policy coupling | A coupling that needs no negative cosine |
+| POPE | Easy problems mixed in stall hard problems in GRPO | One candidate mechanism, step size via the shared state (tested here only for puzzles and other-math companions) |
+| PopArt, PCGrad, GradNorm | Scale-driven dominance (PopArt, GradNorm); conflict-driven interference (PCGrad) | PCGrad is a no-op for perpendicular gradients; per-task normalisation of the optimizer state is the direct fix |
+
+**What is and is not new here.**
+- *Already in prior work.* That a shared adaptive optimizer state lets the task with larger gradients shrink the
+  others' effective learning rate, and that per-task accumulators (and, for Adam, per-task first moments) fix it, is
+  AdaTask's argument and method (Section 3, RQ3; Section 4). Separate optimizer states are AdaTask's idea, not ours.
+  Large gradient-size differences between tasks in multi-task GRPO are documented by Wu et al.; the role of
+  zero-gradient groups by MT-GRPO; the slowing of hard problems by easy ones in GRPO by POPE; near-orthogonal RL task
+  gradients by Zhu et al.
+- *Not found in the papers we read.* (i) None of papers 1–3 attributes a slowdown in RL post-training to Adam's shared
+  second moment: AdaTask is supervised, Wu et al. and Zhu et al. do not mention Adam's state in the parts read. (ii) No
+  paper states a quantitative law for the step: AdaTask's argument is qualitative, and Wu et al.'s √33 ≈ 5.7 is a
+  plain-gradient analogy, not a law for adaptive optimizers. (iii) No paper tests separate optimizer states in RL
+  post-training of a language model. (iv) We found no causal test that a step cut alone reproduces the slowdown
+  (`hyoked`). (v) We found no prior statement that perpendicular task gradients still interfere through the optimizer
+  in GRPO. Each of these is limited by the search: eight papers and the three multi-task methods above, read in part
+  through a fetch agent, with no systematic literature search. A paper on adaptive optimizers in multi-task RL that we
+  did not read could contain any of them.
+- *Where prior work cautions us.* Wu et al. find no relation between response length and gradient size, which weakens
+  our length explanation of why hard math has small gradients (section 9). The main-study Related run and POPE's
+  same-domain easy problems both suggest that the size of the step cut does not alone predict how much learning is
+  lost (section 9).
