@@ -490,3 +490,39 @@
 - 2026-11-23 harvested `s01-u-s5` job `fc-01M842350EKW1NDCTAZT5Y56Y9` sha `fc149e7` recipe `7ae2424` state COMPLETED used 1:50:57 (est. $6.270) -> `artifacts/results/s01-u-s5/` (11 files, 1189.1 KB)
 - 2026-11-23 harvested `s01-usep-s6` job `fc-01M8423HV1SE55YBW97T6C74RN` sha `fc149e7` recipe `20e6590` state COMPLETED used 2:00:47 (est. $6.826) -> `artifacts/results/s01-usep-s6/` (11 files, 1193.4 KB)
 - 2026-11-23 harvested `s01-h-s5` job `fc-01M84232BXNT5T4FDG3Q274JSR` sha `fc149e7` recipe `c52a212` state COMPLETED used 2:30:41 (est. $8.515) -> `artifacts/results/s01-h-s5/` (11 files, 959.9 KB)
+- 2026-11-23 harvested `s01-usep-s5` job `fc-01M84237MTC7FZAJ2KD2YTKX1T` sha `fc149e7` recipe `408bfd7` state COMPLETED used 2:32:21 (est. $8.609) -> `artifacts/results/s01-usep-s5/` (11 files, 1194.7 KB)
+- **F30 (2026-11-23, 5 seeds; F-core-more, follow-up D26; analysis rule pre-set in FAMILIES) — over five seeds,
+  separate states restore hard learning on average; the shared-state slowdown is in every seed.** Runs
+  `s01-{h,u,usep}-s{2..6}` (rounds 1–48 once each; seeds 5–6 at fc149e7). Hard training success, rounds 33–48 (%):
+  | seed | h | u | usep | usep − h | h − u | recovery |
+  |---|---|---|---|---|---|---|
+  | 2 | 9.7 | 3.6 | 16.9 | +7.2 | +6.1 | 2.19 |
+  | 3 | 14.5 | 5.9 | 14.6 | +0.2 | +8.6 | 1.02 |
+  | 4 | 12.6 | 5.2 | 7.6 | −5.0 | +7.4 | 0.33 |
+  | 5 | 12.1 | 4.4 | 14.6 | +2.5 | +7.7 | 1.33 |
+  | 6 | 10.6 | 3.8 | 11.5 | +0.9 | +6.8 | 1.13 |
+  Mean over seeds 2–6: usep − h = +1.2 (range −5.0 to +7.2); h − u = +7.3 (range +6.1 to +8.6). Means: h 11.9
+  (spread 4.8), u 4.6 (2.2), usep 13.1 (9.3). The account's prediction of F-core-more (usep ≈ h: difference < half
+  the seed spread, 2.4; u below both) is met; usep's spread is ~2× h's, as the take-off-noise reading predicted.
+  Recovery ≥ 1 in 4 of 5 seeds. The pre-set H3 verdict (seeds 2–4) is unchanged; this is follow-up evidence beside
+  it. Rounds 49–64 exist only for seeds 2–4 (F20, F24). Every u is below every h and every usep. Training fit only
+  (F29); held-out in F-heldout.
+- **F31 (2026-11-23, logs only; owner-requested extension F-seed4) — seed 4's failure to recover is take-off
+  variance with one identifiable chance event, not a mechanism of separate states.** `reports/tables/seed4.md`
+  (`reports/build/seed4.py`). (1) The step is restored: hard update per arrival in usep-s4 0.037–0.059, as h-s4
+  (0.030–0.047). (2) Informative hard groups were as frequent as in h-s4 before the gap opened (rounds 17–32: 2.00 vs
+  1.69 mixed groups per round). (3) Learning in every run is carried by a few problems that "take off" (h's top 3
+  problems give 40–47% of its correct answers in rounds 33–48), and which problems take off differs between arms of
+  the same seed (e.g. s6: usep took off on omni-1362, omni-2584; h on omni-1391). (4) In usep-s4 the problem that was
+  taking off, omni-2215 (5/16 at rounds 15 and 29; h-s4 reached 12/16 by round 47), produced a hard-gradient spike at
+  round 29 (pre-clip norm 26.4, importance ratio up to 457 on a wrong answer's token) and regressed to 0–1/16 at every
+  later visit; a second spike hit it at round 47 (28.3). Each optimizer step trains one hard group (step k ↔ hard
+  group k: 0 mismatches in 6,000 step-group pairs), so the global clip scaled that group's gradient by 1/26 and its
+  signal was lost. (5) Such spikes are not specific to separate states: 8 of the 11 spikes > 5 in the whole study
+  come from omni-2215, in h, hlr2, hyoked, uh and usep; h-s2's omni-2215 also regressed after a spike (10/16 at round
+  41 → 1 → 0). They come from the policy-gradient loss, whose clip does not bound negative-advantage tokens whose
+  ratio grows (no dual clip), and affect any arm. (6) omni-2215 accounts for 16 of the 51-answer gap between h-s4
+  and usep-s4 in rounds 33–48; the rest is spread over problems without spikes (omni-2584 0 vs 12, omni-1391 6 vs
+  21). (7) With five seeds usep-s4 is the one low seed; usep's mean equals h's (F30). No run added: the logs separate
+  the candidates, and a counterfactual replay would need a round-28 checkpoint that was not kept. Exploratory (one
+  event; rule chosen after seeing the data).

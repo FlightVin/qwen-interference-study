@@ -31,9 +31,15 @@ succ: hard training success (%); mixed: hard groups with mixed results per round
 | usep-s4 | 1–16 | 3.8 | 1.44 | 0.88 | 17 | 1.35 | 0.0585 | 2.077 | -6.024 | 0.00 | 0.47 (0.77) | 2302 | 0.4 | 56.0 |
 | usep-s4 | 17–32 | 5.9 | 2.00 | 1.00 | 19 | 1.27 | 0.0398 | -30.909 | 3.256 | 0.16 | 1.56 (26.36) | 2503 | 0.9 | 72.7 |
 | usep-s4 | 33–48 | 7.6 | 1.94 | 0.62 | 19 | 1.13 | 0.0365 | -24.578 | -3.874 | 0.13 | 1.42 (28.27) | 3333 | 2.6 | 86.5 |
+| h-s5 | 1–16 | 3.0 | 1.44 | 1.06 | 15 | 1.30 | 0.0564 | 1.039 | 0.000 | 0.00 | 0.48 (0.91) | 2409 | 0.7 | - |
+| h-s5 | 17–32 | 6.7 | 2.19 | 1.25 | 25 | 1.12 | 0.0321 | -13.035 | 0.000 | 0.00 | 0.43 (0.86) | 3648 | 6.5 | - |
+| h-s5 | 33–48 | 12.1 | 2.31 | 0.75 | 24 | 1.06 | 0.0286 | -17.166 | 0.000 | 0.00 | 0.39 (0.70) | 4749 | 21.2 | - |
 | u-s5 | 1–16 | 3.4 | 1.50 | 0.88 | 17 | 0.23 | 0.0097 | -0.893 | -1.405 | 0.00 | 0.48 (0.97) | 2279 | 0.4 | 55.2 |
 | u-s5 | 17–32 | 3.9 | 1.81 | 1.25 | 19 | 0.25 | 0.0085 | -4.301 | -2.146 | 0.00 | 0.49 (0.89) | 2440 | 0.6 | 78.4 |
 | u-s5 | 33–48 | 4.4 | 1.62 | 0.94 | 18 | 0.31 | 0.0120 | -12.705 | -9.699 | 0.04 | 0.50 (1.07) | 2557 | 0.5 | 86.8 |
+| usep-s5 | 1–16 | 4.0 | 1.56 | 0.94 | 16 | 1.31 | 0.0525 | -2.670 | -3.928 | 0.00 | 0.45 (0.71) | 2657 | 0.9 | 52.1 |
+| usep-s5 | 17–32 | 7.7 | 2.00 | 0.75 | 20 | 1.12 | 0.0350 | -60.403 | 2.089 | 0.00 | 0.44 (0.76) | 3477 | 5.1 | 72.2 |
+| usep-s5 | 33–48 | 14.6 | 2.25 | 0.44 | 22 | 1.20 | 0.0332 | -67.015 | 19.272 | 0.03 | 0.47 (1.19) | 4318 | 16.6 | 86.6 |
 | h-s6 | 1–16 | 3.5 | 1.38 | 0.81 | 15 | 1.26 | 0.0571 | 0.624 | 0.000 | 0.00 | 0.49 (0.91) | 2296 | 0.6 | - |
 | h-s6 | 17–32 | 4.9 | 1.69 | 0.94 | 19 | 1.16 | 0.0430 | -30.058 | 0.000 | 0.04 | 0.51 (1.17) | 2497 | 1.5 | - |
 | h-s6 | 33–48 | 10.6 | 2.31 | 0.88 | 21 | 1.36 | 0.0368 | -87.843 | 0.000 | 0.05 | 0.59 (1.03) | 3072 | 4.6 | - |
@@ -52,5 +58,7 @@ succ: hard training success (%); mixed: hard groups with mixed results per round
 - **usep-s3**: total 150 vs h 148; problems solved by h only 5, by usep only 5; h's top 3 problems carry 47% of h's correct answers; top 5 (x/h): omni-1315 19/28, omni-2584 18/25, omni-2215 19/16, omni-2140 2/10, omni-1488 4/9
 - **u-s4**: total 53 vs h 129; problems solved by h only 2, by u only 7; h's top 3 problems carry 40% of h's correct answers; top 5 (x/h): omni-1391 4/21, omni-2215 4/17, omni-3926 3/13, omni-2584 2/12, omni-1488 2/11
 - **usep-s4**: total 78 vs h 129; problems solved by h only 7, by usep only 4; h's top 3 problems carry 40% of h's correct answers; top 5 (x/h): omni-1391 6/21, omni-2215 1/17, omni-3926 7/13, omni-2584 0/12, omni-1488 10/11
+- **u-s5**: total 45 vs h 124; problems solved by h only 10, by u only 4; h's top 3 problems carry 40% of h's correct answers; top 5 (x/h): omni-1391 4/25, omni-2215 5/16, omni-1689 0/8, omni-2584 1/8, omni-1814 1/7
+- **usep-s5**: total 150 vs h 124; problems solved by h only 4, by usep only 2; h's top 3 problems carry 40% of h's correct answers; top 5 (x/h): omni-1391 13/25, omni-2215 19/16, omni-1689 20/8, omni-2584 3/8, omni-1814 5/7
 - **u-s6**: total 39 vs h 109; problems solved by h only 9, by u only 4; h's top 3 problems carry 41% of h's correct answers; top 5 (x/h): omni-1391 2/21, omni-1362 1/14, omni-1315 2/10, omni-1814 0/9, omni-2207 1/7
 - **usep-s6**: total 118 vs h 109; problems solved by h only 4, by usep only 4; h's top 3 problems carry 41% of h's correct answers; top 5 (x/h): omni-1391 14/21, omni-1362 24/14, omni-1315 5/10, omni-1814 10/9, omni-2207 5/7

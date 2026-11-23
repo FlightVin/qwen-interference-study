@@ -49,7 +49,7 @@ def plot_lines(runs, f, title, ylabel, fname, arms=None, sm=1, logy=False):
             ys = smooth(ys, sm)
         if all(y is None for y in ys):
             continue
-        ax.plot(ks, ys, LS.get(s, "-"), color=COL.get(a, "gray"), label=f"{a} s{s}", lw=1.4)
+        ax.plot(ks, ys, linestyle=LS.get(s, "-"), color=COL.get(a, "gray"), label=f"{a} s{s}", lw=1.4)
     ax.set_title(title)
     ax.set_xlabel("round")
     ax.set_ylabel(ylabel)
@@ -97,9 +97,9 @@ def main():
         ks, h = per_round(r, lambda x: x["pred_vs_real"]["hard_pred_hardpart"])
         _, c = per_round(r, lambda x: x["pred_vs_real"]["hard_pred_comppart"])
         cum = lambda v: [sum(v[:i + 1]) for i in range(len(v))]
-        ax.plot(ks, cum(h), LS.get(s, "-"), color=COL.get(a, "gray"), label=f"{a} s{s} hard part")
+        ax.plot(ks, cum(h), linestyle=LS.get(s, "-"), color=COL.get(a, "gray"), label=f"{a} s{s} hard part")
         if any(abs(x) > 0 for x in c):
-            ax.plot(ks, cum(c), LS.get(s, "-"), color=COL.get(a, "gray"), alpha=0.4, label=f"{a} s{s} puzzle part")
+            ax.plot(ks, cum(c), linestyle=LS.get(s, "-"), color=COL.get(a, "gray"), alpha=0.4, label=f"{a} s{s} puzzle part")
     ax.set_title("Cumulative first-order change of hard-solution likelihood (d_H · update)")
     ax.set_xlabel("round")
     ax.grid(alpha=0.3)
@@ -141,7 +141,7 @@ def main():
             bl = blocks_of(r)
             if not bl:
                 continue
-            ax.plot([8 * x["block"] - 4 for x in bl], [100 * x["hard_success"] for x in bl], LS.get(s, "-"),
+            ax.plot([8 * x["block"] - 4 for x in bl], [100 * x["hard_success"] for x in bl], linestyle=LS.get(s, "-"),
                     color=COL.get(a, "gray"), marker="o", ms=3, label=f"{a} s{s}")
         ax.set_title(title, fontsize=10)
         ax.set_xlabel("round (block centre)")
@@ -158,7 +158,7 @@ def main():
         for (a, s), r in sorted(runs.items()):
             pts = sorted((k, e["sets"][name]["pass@k"]["1"]) for k, e in r["evals"].items() if name in e["sets"])
             if pts:
-                ax.plot(*zip(*pts), LS.get(s, "-"), marker="o", ms=3, color=COL.get(a, "gray"), label=f"{a} s{s}")
+                ax.plot(*zip(*pts), linestyle=LS.get(s, "-"), marker="o", ms=3, color=COL.get(a, "gray"), label=f"{a} s{s}")
         ax.set_title(f"{name} pass@1")
         ax.set_xlabel("round")
         ax.grid(alpha=0.3)
