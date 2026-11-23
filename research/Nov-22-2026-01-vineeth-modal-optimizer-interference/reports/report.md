@@ -9,15 +9,17 @@ verdict stands.
 
 ## 1. Answer in brief
 
-**Two measures of learning.** *Training success* is the reward on the 32 hard problems the model trains on, each
-revisited every 8 rounds: it measures fit to those problems. *Held-out pass@1* is measured on 32 unseen hard problems
-of the same source, re-evaluated at the end with 64 attempts per problem (F33). The study's effects are large on the
-first and small or absent on the second.
+**Two measures of learning, and what was tested.** *Training success* is the reward on the 32 hard problems the
+model trains on, each revisited every 8 rounds: it measures fit to those problems. *Held-out pass@1* is measured on 32
+unseen hard problems of the same source; at the end every final model was re-evaluated with 64 attempts per problem
+(F33). Every pre-set hypothesis test (H1–H7, PROJECT.md section 2) was defined on update size and on training success.
+Held-out performance was supporting evidence with no pass or fail rule, so the held-out result neither confirms nor
+refutes the mechanism. The held-out comparison and its power are given below the list.
 
 1. **The slowdown is real on the training problems.** With easy word puzzles, hard-math training success in rounds
    33–48 was 3.6–5.9% against 9.7–14.5% for hard math alone, in all five seeds (gap 6.1–8.6 points; 9.2–14.8 in
-   rounds 49–64, seeds 2–4). On held-out problems the gap is +1.3 points on average but appears in only 2 of 5 seeds
-   (unresolved). (F14, F18, F24, F30, F33)
+   rounds 49–64, seeds 2–4). On held-out problems the slowdown is not measurable at 48–64 rounds (below).
+   (F14, F18, F24, F30, F33)
 2. **The mechanism is the one proposed: Adam's shared divisor cuts the hard task's step.** The hard part of each
    update in the joint run was 0.13–0.38 of its size alone; per real-gradient step 0.21–0.26 (D2). This follows the
    law *hard step ≈ solo step × √(hard share)* within a factor of 2 in 87 of 90 shared-state blocks across old and new
@@ -31,14 +33,13 @@ first and small or absent on the second.
    of hard-alone stalled learning (u, yoked, lr × ½); keeping it at 0.95 while skipping zero-gradient steps did not;
    doubling it gained nothing and cost 9 points of MATH-500. One seed for the dose runs. (F19, F25, F28, D2;
    exploratory)
-5. **Separate Adam states restore the hard step in every seed, and training-set learning on average — but not
-   measurably on held-out problems, and the pre-set test is undecided.**
+5. **Separate Adam states restore the hard step in every seed and training-set learning on average; the pre-set
+   test is undecided.**
    - Step restored: 0.86–1.07 of hard-alone per real-gradient step, all five seeds (D2).
    - Training success, rounds 33–48, means over seeds 2–6: separate states 13.1%, alone 11.9%, shared 4.6%; recovery
      of the gap 2.19, 1.02, 0.33, 1.33, 1.13 (F30). Same picture at the final weights: +9.6 points over the shared
      state (F33).
-   - Held-out, final weights: +0.72 points over the shared state, 95% interval [−0.02, +1.50] — no measurable
-     difference (F33).
+   - Held-out: there was no measurable held-out deficit to repair (below).
    - Pre-set H3 (seeds 2–4): **undecided**. Its success component is met (2 of 3 seeds), but its validity check fails
      in seeds 2 and 3, and so does its puzzle condition: easy-puzzle training success 7–8 points below puzzles-only
      training (held-out puzzles within 5 points or above). (F32)
@@ -51,13 +52,39 @@ first and small or absent on the second.
    (0.95–1.00). The "never solved" premise was false: the hard puzzles were learned from 9% to about 55%. Pre-set H5
    undecided. *Held-out re-evaluation pending.* (H5; F13, F22)
 
+**Held-out problems: what the study shows and what it does not.** Final weights, 32 held-out problems × 64
+attempts, five seeds (`reports/tables/heldout.md`, F33). Pass@1 differences in points:
+
+| comparison | per seed (s2, s3, s4, s5, s6) | mean | 95% interval, problems resampled | 95% interval, seeds then problems |
+|---|---|---|---|---|
+| hard alone − shared state (the slowdown) | −0.2, −0.0, +3.4, +3.5, −0.1 | +1.30 | [+0.58, +2.08] | [−0.30, +3.13] |
+| separate states − shared state (the repair) | +0.7, +0.1, −2.0, +3.7, +1.1 | +0.72 | [−0.02, +1.50] | [−1.02, +2.57] |
+| same models, training problems: hard alone − shared | +6.2, +15.5, +9.5, +9.2, +8.1 | +9.69 | [+5.31, +14.61] | [+5.59, +14.51] |
+| same models, training problems: separate − shared | +12.9, +8.8, −2.3, +15.8, +13.0 | +9.63 | [+5.47, +14.12] | [+2.83, +15.72] |
+
+- *Reading.* On held-out problems the slowdown itself is not measurable at 48–64 rounds: hard alone exceeds the
+  shared state by +1.3 points on average, in 2 of 5 seeds. There was therefore no held-out deficit for separate
+  states to repair, and their +0.7 points is neither a repair nor a failure to repair.
+- *Power.* With 32 problems, 64 attempts per problem and 5 seeds, the smallest difference this comparison detects
+  with 80% power (two-sided α = 0.05) is about 1.1 points when problems are the unit, and 2.5–3.4 points when seeds
+  are treated as a random factor. Effects the size of the training-set gaps (~10 points) would have been seen
+  clearly; effects of 1–2 points, the size observed, cannot be told apart from none. Attempt sampling contributes an
+  SE of 0.28–0.30 of the 0.39–0.40 total, so more attempts alone would help little; more problems and more seeds would
+  help more.
+- *Limit.* The interference and its repair are established on the problems the model trains on. Whether they matter
+  for generalization to unseen problems is open.
+- *What would settle it (future work).* A longer horizon: the midway report of the main study saw held-out differences
+  at 128 rounds (owner, §15), against 48–64 here. More held-out problems (hundreds, so that a 1-point difference
+  is detectable). More seeds (the seed-to-seed spread dominates the uncertainty).
+
 **North star, plainly.**
-- *Easy puzzles.* Adam's shared state is what slows hard math on the problems it trains on: it cuts the hard step
-  about four- to five-fold, and that cut alone reproduces the stall. Separate optimizer states give the full step
-  back, keep the puzzles learning (somewhat below puzzles-only training), and over five seeds bring training-set
-  learning to the level of hard math alone. On unseen hard problems, after 48–64 rounds, neither the slowdown nor
-  the repair is clearly measurable: separate states gain +0.7 points (interval includes zero). The pre-set test of
-  the fix is undecided.
+- *Easy puzzles — met for training-set performance.* Adam's shared state slows hard math on the problems it trains
+  on: it cuts the hard step about four- to five-fold, and that cut alone reproduces the stall. Separate optimizer
+  states give the full step back, keep the puzzles learning (somewhat below puzzles-only training), and over five
+  seeds bring training-set learning to the level of hard math alone. Beside this: in seed 4 separate states did not
+  recover (item 6), and the pre-set H3 rule is undecided because its validity check and puzzle condition fail in seeds
+  2 and 3 (F32). *Not shown for held-out performance:* at 48–64 rounds neither the slowdown nor its repair is
+  measurable on unseen problems (above).
 - *Hard puzzles.* The same mechanism, weaker: cut to about 0.3, slowdown 4–6 points, step restored by separate
   states, learning restored mostly in two seeds; pre-set test undecided. *Held-out pending.*
 - *Credit.* Separate per-task optimizer states are AdaTask's method (section 10); what is new here is the measured
@@ -140,7 +167,7 @@ seed is explained by a chance event (F30, F31). (5) Learning in sparse-reward GR
 
 1. **Separate second moments per task (or per reward source)** — tested. Restores the hard step in every seed
    (per real-gradient step 0.86–1.07 of hard-alone, D2); restores training-set learning on average over five seeds
-   (recovery ≥ 1 in 4 of 5); held-out effect not established (section 1). Costs one extra Adam state (+13.8 GB here).
+   (recovery ≥ 1 in 4 of 5); held-out: no measurable slowdown to repair at 48–64 rounds (section 1). Costs one extra Adam state (+13.8 GB here).
 2. **Watch the effective step on real-gradient steps, not total movement** — tested (F19, F25, F28, one seed). A 2×
    smaller learning rate stalls hard learning; a 2× larger one gains nothing and costs general math; skipping
    zero-gradient steps (half the movement) does not stall it. The protocol's lr sits near the best value, so any
