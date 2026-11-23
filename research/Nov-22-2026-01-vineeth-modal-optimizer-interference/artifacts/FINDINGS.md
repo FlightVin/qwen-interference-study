@@ -336,3 +336,22 @@
   (same). **Competing explanation "behaviour"** (puzzles teach short answers): ruled out for this seed — hyoked, with
   no puzzles, keeps the same short answers; answer growth in h follows learning, not the companion.
 - 2026-11-23 harvested `s01-h-s4` job `fc-01M83MBGHRANYA301B3NBK1KZR` sha `8d2a500` recipe `bfaae6c` state COMPLETED used 1:51:43 (est. $6.313) -> `artifacts/results/s01-h-s4/` (11 files, 960.1 KB)
+- 2026-11-23 harvested `s01-uhsep-s3` job `fc-01M83G9WQMSMNBCZ7H7PGCSYXC` sha `08eff86` recipe `b51aa9f` state COMPLETED used 2:06:43 (est. $7.161) -> `artifacts/results/s01-uhsep-s3/` (11 files, 1184.3 KB)
+- **F22 (2026-11-23, 2 seeds) — H5 (hard-puzzle companion): the shared state cuts the hard step to ~0.3 for the
+  whole run and separate states remove the cut; the slowdown is smaller than with easy puzzles; pre-set verdict
+  undecided.** Runs `s01-{h,uh,uhsep}-s{2,3}`, `s01-phard-s2` (48 rounds each once).
+  | | seed 2 | seed 3 |
+  |---|---|---|
+  | R(uh), blocks 1–6 | 0.57, 0.38, 0.36, 0.32, 0.30, 0.33 | 0.29, 0.33, 0.35, 0.30, 0.21, 0.23 |
+  | S(uh) | 0.29–0.32 | 0.26–0.31 |
+  | R(uhsep), blocks 1–6 | 1.02, 1.05, 1.12, 0.89, 0.93, 0.93 | 0.85, 1.04, 1.13, 0.85, 0.93, 0.98 |
+  | hard success 33–48 (%): h / uh / uhsep | 9.7 / 5.8 / 9.5 | 14.5 / 8.7 / 12.5 |
+  | hard-puzzle success 33–48 (%): uh / uhsep (phard s2: 55.1) | 56.0 / 53.3 | 48.7 / 45.7 |
+  Pre-set conditions: update-size test for uh passes in s3, fails in s2 only at block 1 (0.57; 0.46 without the
+  step-1 split artifact, D23); uhsep in band 6/6 in both seeds; success test "uh below h by ≥ N" fails in s2 (3.9)
+  and passes in s3 (5.8); "uh's hard puzzles within 5 points of phard" passes in s2, fails in s3 (−6.4, a cross-seed
+  comparison). Refutation condition (R of uh above 0.8 by block 6) not met. → **undecided**; exploratory reading:
+  supported on update size in both seeds. uhsep recovers 0.95 (s2) and 0.66 (s3) of the gap. Against easy puzzles
+  (F14, F16: R ≈ 0.2, gap 6–9 points) the hard puzzles cut less (R ≈ 0.3, larger hard share, smaller puzzle
+  gradients 1.1–2.5 vs 2.1–3.2) and slow less (gap 4–6): a graded relation between the cut and the slowdown. The
+  "never solved" premise is false for this pool (F13).
