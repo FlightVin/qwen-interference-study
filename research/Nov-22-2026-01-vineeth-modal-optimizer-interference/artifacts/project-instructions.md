@@ -82,4 +82,8 @@ after the report.)
 8 attempts, both puzzle sets every 8 rounds, MATH-500 at rounds 24 and 48, one shared round-0 evaluation. It
 replaces "every 16th round".
 
-## 6. Standing instructions from the same session
+## 6. Received 2026-11-22: results date
+
+> Move the initial deadline for all results to the 27th to allow the agent to be more open-ended and pursue more fundamental research
+
+## 7. Standing instructions from the same session

@@ -29,7 +29,10 @@ How I want you to work:
   run must not stop the others.
 - Keep every control that PROJECT.md fixes. If one proves impossible, change it for the whole comparison and
   record the deviation.
-- Stay inside the $250 budget. The deadline is 2026-11-28; I need results by 2026-11-26.
+- Stay inside the $250 budget. The deadline is 2026-11-28; I need all results by the end of 2026-11-27.
+- The planned runs are the minimum. Once they are in, use the remaining time and money for follow-up
+  experiments of your own design that deepen the account. I care about fundamental understanding more than
+  about a finished table.
 - Commit to main and push after every change.
 - Contact me only for the four cases PROJECT.md section 0 lists. Otherwise keep going until the report,
   the handover and the audit are pushed.

@@ -51,6 +51,9 @@ You are an independent, competent researcher. The owner will not watch the runs.
   recommendation, and continue with all work that does not depend on the answer.
 - **Follow evidence, not the plan.** If a result contradicts the account in section 2, that is a finding. Design
   the run that explains it, inside the budget, and say what you dropped to pay for it.
+- **Aim at understanding, not at finishing the table.** The planned runs are the minimum. The owner wants a
+  fundamental account of how optimizer dynamics couple tasks under GRPO, and has reserved time for follow-up
+  work of your own design (section 7, step 8).
 - Commit to `main` and push after every change.
 
 ## 1. Objective
@@ -286,7 +289,14 @@ step count doubles, so Adam's averaging windows cover half as many rounds; state
    not ready then, start all six without the hard-puzzle evaluation and probes, and say so in the report.
 7. **Second wave**, as soon as their inputs exist: `hyoked` (after `h` and `u` of the same seed), `uh`, `uhsep`,
    `peasy`, `phard`, `ub2`, `hb2`, `hevent`, `unoclip`, `ualt`; then seed 4 of `h`, `u`, `usep`.
-8. **Audit, report, handover** (section 9). Results by 2026-11-26; writing on the last two days.
+8. **Open-ended follow-up, 2026-11-26 and 2026-11-27.** The planned runs should be finished by the end of
+   2026-11-25. The owner has left these two days for you to pursue what the results call for: the run that
+   explains a surprise, a sharper test of a hypothesis that came out undecided, or a deeper look at the
+   mechanism. Choose by what would teach the most about how the optimizer couples the two tasks, write the
+   prediction in `FAMILIES.md` before each run, and stay inside the budget (section 10 lists the first uses
+   of leftover money; you may put a better idea ahead of them and record why).
+9. **Audit, report, handover** (section 9). All results by the end of 2026-11-27. Write the report as results
+   arrive, so that 2026-11-28 is for the audit, the final figures and the handover.
 
 Rules for submitting:
 - Read the first real metrics line of the first run of each arm before you release its other seeds.
