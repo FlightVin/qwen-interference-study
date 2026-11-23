@@ -9,7 +9,7 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 - [ ] Commit to main and push after every change. Contact the owner only for the 4 cases of PROJECT.md §0.
 - [ ] NON-NEGOTIABLE (owner 2026-11-23): all Adam state fp32 (m, v, both states; CPU fallback too). Verified for
       every run so far: checkpoint sizes 27.53 / 34.41 GB = all-fp32 prediction (F10).
-- [~] NON-NEGOTIABLE (owner 2026-11-23): two-hour review (a–g) → `artifacts/log/reviews.md`, until `mx freeze`.
+- [x] NON-NEGOTIABLE (owner 2026-11-23): two-hour review (a–g), reviews 1–9; cycle ended at the owner's request (§16) → `artifacts/log/reviews.md`, until `mx freeze`.
       Scheduled as session cron job (every 2 h at :17); a new session must re-create it (CronCreate).
 
 ## 1. Setup
@@ -58,7 +58,7 @@ Study cap: 24 active GPU runs (owner 2026-11-23, D22); the $250 guard counts eve
 ## Reporting
 - [x] Audit (`artifacts/audits/2026-11-23-independent-review.md`, `2026-11-23-final-audit.md`)
 - [x] `reports/report.md` (final draft), `reports/handover.md`
-- [ ] Delete non-core full checkpoints (record); `mx harvest`; `mx cost --metered`; `research/README.md`; `mx freeze`
+- [x] Delete non-core full checkpoints (record); `mx harvest`; `mx cost --metered` ($270.58); `research/README.md`; `mx freeze` (14:19 EST)
 - [x] Local backup (owner 2026-11-23 §14), done 2026-11-23 14:00 EST: six full checkpoints (h, u, usep seeds 2–3, round 64) + traceability bundle
       + job working dirs → `~/qis-checkpoints/s01/` with Volume layout; manifest (path, size, SHA-256) verified against
       SHA-256 computed on the Volume; manifest committed to `artifacts/`. Result (`artifacts/backup/`): checkpoints
@@ -71,7 +71,7 @@ Study cap: 24 active GPU runs (owner 2026-11-23, D22); the $250 guard counts eve
       `wandb_summary_updates.json`; figures are the PNGs in `reports/figures/`). Re-export W&B after the upload.
 - [x] Final audit (owner §14; `audits/2026-11-23-final-audit.md`, F32, diagnostics D1–D10, W&B upload s01-wbup-01): all results, diagnostics, evaluations, metrics, plots, configurations and artifacts present,
       reproducible where practical, and logged to W&B; missing diagnostics generated and uploaded within budget.
-- [ ] **Complete Modal Cleanup (MANDATORY FINAL STEP, owner 2026-11-23 §14).** Preconditions, all required: every
+- [x] **Complete Modal Cleanup (MANDATORY FINAL STEP, owner 2026-11-23 §14)** — done 2026-11-23 14:20 EST on the owner's approval (§16); D32. Preconditions, all required: every
       evaluation and diagnostic done; final report, audit and handover pushed; local download verified (manifest
       hashes match); **the owner has explicitly approved the final wipe in writing**. Then wipe all study-related and
       shared Modal resources so that no storage charges remain: Volumes `qis-data` (incl. phase2-main-study),

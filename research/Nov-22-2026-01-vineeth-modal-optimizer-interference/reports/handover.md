@@ -94,4 +94,6 @@ everything is and what is still open.
   4. Get the owner's explicit written approval for the **Complete Modal Cleanup** (CHECKLIST.md), which wipes every
      Modal Volume, including shared ones.
   5. After the wipe: `bin/mx freeze`.
-- **Nothing on Modal has been deleted.**
+- **Done 2026-11-23 14:20 EST (D32):** study frozen; Modal app stopped; Volumes `qis-data`, `qis-mx`, `qis-hf` deleted
+  on the owner's approval. The data now exists only in this repository and in `~/qis-checkpoints/s01/` (six checkpoints
+  and the trace bundle) — the bf16 weights are gone; re-create them from a checkpoint with `Trainer.save_bf16`.

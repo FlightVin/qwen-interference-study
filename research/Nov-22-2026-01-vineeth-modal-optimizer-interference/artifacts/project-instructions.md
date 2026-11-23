@@ -337,3 +337,9 @@ qis-mx/run, 5.9 GB. The bf16 weights were excluded by the owner at 11:35 EST.)
 >
 > Keep the tone factual. Do not call the result good or bad. Record this instruction verbatim in
 > project-instructions.md.
+
+## 16. Received 2026-11-23 14:18 EST: approval of the final wipe; end of reviews
+
+> approve wipe, stop the app, keep the wandb secret.
+>
+> Please stop your hourly reviews after this.

@@ -1,5 +1,5 @@
 # STATE — study `Nov-22-2026-01-vineeth-modal-optimizer-interference` — keep under ~60 lines; rewrite in place
-Updated: 2026-11-23 14:17 EST (review 9)
+Updated: 2026-11-23 14:22 EST — FROZEN
 
 ## Objective
 Test whether Adam's shared state causes the slowdown of hard math by easy (and hard) word puzzles under GRPO,
@@ -27,9 +27,9 @@ and whether separate optimizer states per task remove it (PROJECT.md H1–H7). B
   the owner's explicit written approval**.
 
 ## Blockers
-- None. Money: $264.2 metered, ≤ $276.2 committed; no further GPU work.
+- None. Final spend $270.58 (Modal metered) of $280.
 
-## Next actions
-1. Wait for the owner's explicit approval of the Complete Modal Cleanup (asked 2026-11-23 14:05 EST; list given).
-2. On approval: wipe the three Volumes (and the app if told), record each deletion and the final cost, list the
-   workspace, `bin/mx freeze`, CronDelete the review job.
+## End state
+- Study frozen 2026-11-23 14:19 EST. Modal wiped 14:20 EST on the owner's approval (D32): all Volumes deleted, app
+  stopped, secret `wandb` kept. Local backup: `~/qis-checkpoints/s01/` (verified, `artifacts/backup/`).
+- Reviews ended at the owner's request (§16); the session cron job is deleted.

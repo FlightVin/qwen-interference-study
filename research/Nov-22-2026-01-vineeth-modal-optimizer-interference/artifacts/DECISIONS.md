@@ -186,3 +186,19 @@
   across variants, e.g. h-s2 (PCIe) = hyoked-s2 (SXM4) = hevent-s2 (SXM4), and u-s5 (PCIe) = usep-s5 (SXM4); 10 of 10
   such pairs are identical (`reports/tables/diagnostics.md`, D7). Later divergence between arms comes from their
   different updates, as intended. Recorded as a deviation; no rerun.
+- **D32 (2026-11-23 14:21 EST) Complete Modal Cleanup, on the owner's explicit approval (§16: "approve wipe, stop
+  the app, keep the wandb secret").** Preconditions met: every evaluation and diagnostic done; report, audit and
+  handover pushed; local backup hash-verified (D30; `artifacts/backup/`); main-study data verified as held locally
+  (`babel-export`, manifest identical to the Volume's, 5,358/5,358 files OK). Order:
+  1. Final pre-wipe cost: $270.58 metered (Modal) / $270.01 estimated.
+  2. `bin/mx freeze` at 14:19 EST. This came before the wipe because freeze reads run states from the Volume.
+  3. 14:20:46 EST `modal app stop -y qis-nov22-01` → state "stopped".
+  4. 14:20:47 EST `modal volume delete -y` of:
+     - `qis-data`: 544.7 GB — this study, the main study's `phase2-main-study`, `selftest`;
+     - `qis-mx`: 5.9 GB — code snapshots, logs, results and working directories of all studies;
+     - `qis-hf`: 4.1 GB, the model cache.
+  5. Check: `modal volume list` is empty; the app is stopped; no Dicts, Queues, endpoints, named images or running
+     containers exist.
+
+  Kept on Modal: secret `wandb` (owner), environment `main`, the stopped app's record, Modal's internal image cache
+  (not listable or deletable from the CLI) and account history. These are the last records written for this study.
