@@ -292,3 +292,15 @@
   Round-48 evaluations, seed 2 (h / u / usep): hard held-out 0.047 / 0.016 / 0.051; MATH-500 0.788 / 0.770 / 0.818;
   easy held-out 0.322 / 0.705 / 0.672; hard-puzzle held-out 0.063 / 0.213 / 0.283.
 - 2026-11-23 harvested `s01-wbx-01` job `fc-01M83MDF9A27CTAZVC1JVQXPSY` sha `c804493` recipe `6c75ace` state COMPLETED used 0:00:13 (est. $0.000) -> `artifacts/results/s01-wbx-01/` (26 files, 456.3 KB)
+- 2026-11-23 harvested `s01-hevent-s2` job `fc-01M83AZRDZ925XHT5V0N8C73RJ` sha `9b0cfae` recipe `1d5e9b7` state COMPLETED used 1:48:04 (est. $6.107) -> `artifacts/results/s01-hevent-s2/` (11 files, 914.8 KB)
+- **F19 (2026-11-23, exploratory: one seed) — H6's update-size test holds: skipping zero-gradient steps roughly
+  halves the hard update, but barely changes hard learning.** Runs `s01-hevent-s2`, `s01-h-s2` (rounds 1–48 once).
+  Update per hard arrival A = U_hard / (steps with a hard gradient), hevent / h, blocks 1–6: 0.036/0.058,
+  0.019/0.050, 0.018/0.054, 0.016/0.039, 0.018/0.034, 0.017/0.036 (lower in 6 of 6). Steps skipped per block: 14–21
+  of 32. Distance from the base weights after round 48: 0.753 vs 1.072 (ratio 0.70 < 0.9). → H6 supported on its
+  decisive test. Supporting test (exploratory): success in rounds 33–48 8.5% vs 9.7% (−1.2 points, within N = 4.8);
+  per block hevent was at or above h in blocks 2–5 (4.1/2.7, 5.5/3.1, 8.2/5.3, 8.0/7.6%) and below in block 6
+  (9.0/11.7%). Likelihood change −0.022 vs −0.085 (less movement). Reading: Adam's steps on zero-gradient rounds
+  (momentum plus a v that decays between arrivals) double how far the weights move, yet in 48 rounds this extra
+  movement buys little measurable learning. Together with F6 (Related: step cut to ~0.45 without a slowdown) this
+  suggests hard learning is insensitive to a ~2× change of step size here, which matters for H2: u's cut is ~5×.
