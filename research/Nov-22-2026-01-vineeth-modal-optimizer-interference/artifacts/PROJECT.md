@@ -5,7 +5,8 @@ Budget: **$250** of Modal credits, for this study alone.
 
 This file is always the current mandate. The owner's changes are written into it in place; it has no amendment
 list. The owner's words are kept verbatim, with dates, in `project-instructions.md`; where the two differ, that
-file wins. `reports/00-initial-hypothesis.md` explains the reasoning behind the hypotheses.
+file wins. `reports/00-initial-hypothesis.md` explains the reasoning behind the hypotheses; it was written
+before the tests were made numeric, and the table in section 2 of this file overrides the tests it lists.
 
 **This file overrides `harness/agent.md` wherever the two differ.** In particular: do not stop and wait for the
 owner after a failed step; do not ask the owner to approve drafts or plans; use the GPU type of section 4, not
@@ -91,10 +92,10 @@ among `h`, `u`, `usep`.
 |---|---|---|---|---|
 | H1 | **Shared divisor.** The hard step in a joint run is its solo step times √(hard share) | In `u`, every seed: R ≤ 0.5 in all 6 blocks, and 0.5·S ≤ R ≤ 2·S in at least 5 of 6 blocks | `u` below `h` | R > 0.8 in most blocks, or R outside [0.5·S, 2·S] in 3 or more blocks |
 | H2 | **Sufficiency.** The slowdown is this step cut and nothing else | Validity check: U_hard(`hyoked`) within 15% of U_hard(`u`) in every block | `hyoked` within N of `u`, same seed; likelihood gain within the seed spread | `hyoked` above `u` by more than N in every seed (the companion harms beyond the step cut), or below by more than N (the companion helps) |
-| H3 | **Fix.** Separate optimizer states remove the slowdown | In `usep`, every seed: 0.8 ≤ R ≤ 1.25 in at least 5 of 6 blocks | Where `h` − `u` ≥ 4 points in a seed: (`usep` − `u`) / (`h` − `u`) ≥ 0.8. Easy-puzzle metrics of `usep` within 5 points of `peasy` | R of `usep` under 0.5 in most blocks; or R as predicted but `usep` stays within N of `u` while `h` − `u` ≥ 4 points |
-| H4 | **Memory.** With β2 = 0.999 and 192 steps the divisor is close to a whole-run average | R(`ub2`) ≥ 1.3 × R(`u`) in each block that starts after easy-puzzle training success first passes 85% in `u`; within 20% of R(`u`) before | (`ub2` − `u`) − (`hb2` − `h`) > 0 (exploratory, one seed) | R(`ub2`) within 20% of R(`u`) in those late blocks |
+| H3 | **Fix.** Separate optimizer states remove the slowdown | Validity check only (it holds almost by construction, given the unit test): in `usep`, every seed, 0.8 ≤ R ≤ 1.25 in at least 5 of 6 blocks | **Decisive for H3.** In at least 2 of 3 seeds with `h` − `u` ≥ 4 points: (`usep` − `u`) / (`h` − `u`) ≥ 0.8, and the same ratio on likelihood gain ≥ 0.8. Easy-puzzle metrics of `usep` within 5 points of `peasy` | the validity check holds but `usep` stays within N of `u` in every seed where `h` − `u` ≥ 4 points: the step cut is not what slows learning |
+| H4 | **Memory.** With β2 = 0.999 and 192 steps the divisor is close to a whole-run average | Here R(`ub2`) = U_hard(`ub2`) / U_hard(`hb2`), because β2 changes the solo step too. A **late block** is any block after the first block whose mean easy-puzzle training success in `u` seed 2 is at least 85%. R(`ub2`) ≥ 1.3 × R(`u`) in every late block; within 20% of R(`u`) in blocks 1 and 2 | (`ub2` − `hb2`) − (`u` − `h`) > 0 (exploratory, one seed) | R(`ub2`) within 20% of R(`u`) in the late blocks. If there is no late block, H4 is undecided |
 | H5 | **A companion that is never solved suppresses for the whole run; the task with the smaller gradients pays** | In `uh`, every seed: R ≤ 0.5 in all 6 blocks, and R in block 6 at most 1.5 × R in block 1. In `uhsep`: 0.8 ≤ R ≤ 1.25 in at least 5 of 6 blocks | `uh` below `h` by at least N; hard-puzzle training success of `uh` within 5 points of `phard` | R of `uh` rises above 0.8 by block 6 |
-| H6 | **Alone, Adam boosts a task that rarely gets a gradient** | In `hevent`: the update norm per arrival is below that of `h` in every block; the total weight movement over 48 rounds is below that of `h` | `hevent` below `h` on success and on likelihood gain (exploratory, one seed) | `hevent` moves the weights as far as `h` |
+| H6 | **Alone, Adam boosts a task that rarely gets a gradient** | Per block, A = U_hard / (number of steps with a hard gradient in the block). A(`hevent`) < A(`h`) in at least 5 of 6 blocks, and the distance of the weights from the base model after round 48 is under 0.9 × that of `h` | `hevent` below `h` on success and on likelihood gain (exploratory, one seed) | the weight distance of `hevent` is at least 0.9 × that of `h` |
 | H7 | **Clipping and step sharing are not the cause** | Rounds 1–12: R(`unoclip`) ≤ 0.5 and R(`ualt`) ≤ 0.5 | none (12 rounds) | either R ≥ 0.8 |
 
 If a test lands between its "supported" and "refuted" conditions, report the numbers and call it undecided.
@@ -154,7 +155,8 @@ the most memory, so the default is A100-80GB for every run, with `cpu=8 mem=64G`
 the 39 GiB the phase-2 notes state. Separate states add two 32-bit moment tensors (about 12.8 GiB) and a second
 gradient. If the full-size canary does not fit in 80 GB, in this order: keep the companion state's moments in
 pinned CPU memory and stream them through the GPU in chunks, as phase 2 does for the companion first moment
-(`ri/grpo.py`, `comp_m`), with `mem=128G`; drop diagnostics in the order of section 8; move every run to H200.
+(`ri/grpo.py`, `comp_m`), with `mem=128G`; drop diagnostics in the order of section 8; move every run to H200. An H200 costs about 1.6 times as much per
+hour, so the plan no longer fits: apply the cut order of section 10 at once.
 
 ## 5. Data
 
@@ -194,7 +196,7 @@ screening counts per problem, SHA-256) recorded in FINDINGS before any run uses 
    - hard math, training and held-out: the first 2 stored `correct_solutions` of each of the 32 problems;
    - hard puzzles: 32 training-pool problems (11, 11 and 10 of the three types, lowest IDs first), the first 2
      correct answers of each from the screening samples;
-   - easy puzzles: the stored pool has no answer texts. The base evaluation (section 7) samples all 64 easy
+   - easy puzzles: the stored pool has no answer texts. The canary (section 7) samples all 64 easy
      training puzzles 16 times; take 11, 11 and 10 problems by sorted ID that have at least 2 correct answers,
      and their first 2 correct answers.
 
@@ -207,7 +209,7 @@ Record source and counts.
 ## 6. The runs
 
 Run name and experiment ID: `s01-<arm>-s<seed>`. Every run trains from the base weights; no saved model is
-loaded. "Joint" means hard math plus a puzzle pool under section 4.
+loaded. The one exception is the optional extension to round 64 in section 10. "Joint" means hard math plus a puzzle pool under section 4.
 
 | Arm | Seeds | What differs from section 4 | Tests |
 |---|---|---|---|
@@ -244,7 +246,8 @@ the sum over the 4 steps of the hard update norm in `u`, and b_r the sum over th
 [0.05, 1.5]. All 4 steps of round r use learning rate 2e-6·μ_r. Write the 48 values to the Volume and to
 `artifacts/results/` before the run starts. Everything else as `h`, including the seed. After the run, apply the
 validity check of H2. If it fails, the multiplier was wrong because `hyoked` received fewer gradients than `h`:
-multiply each block's μ by U_hard(`u`)/U_hard(`hyoked`) of that block and rerun once.
+multiply each block's μ by U_hard(`u`)/U_hard(`hyoked`) of that block and rerun once, as `s01-hyoked2-s<seed>`.
+A rerun is paid for by dropping `hevent` first, then by the cut order of section 10.
 
 **Skip on zero gradient (`hevent`).** If no hard group of a step is mixed, do not call the optimizer: weights,
 moments and step counter stay unchanged. Log the number of skipped steps per round.
@@ -265,8 +268,11 @@ step count doubles, so Adam's averaging windows cover half as many rounds; state
    and the deletion of the checkpoint at the end of a run. Add pass@2 to the metrics.
 2. **Image.** Add a new image name in `envs/images.py` with the `grpo` pins plus `wandb==0.31.0`; do not edit
    `grpo`. Save its `pip freeze` under `envs/`. Every run, the base evaluation and the pool screening use it.
-3. **Canary** (`s01-canary`), at **full size**, on the chosen GPU: 3 joint rounds with 16 attempts and the
-   8,192-token limit, all probes and both directions at full size, the weight-sync check between trainer and
+3. **Canary** (`s01-canary`), at **full size**, on the chosen GPU. It first samples the 64 easy training
+   puzzles 16 times and builds the easy-puzzle probes of section 5 (these are final, and the base evaluation
+   reuses them). The hard-puzzle probes do not exist yet: the canary uses the easy probes twice in their place,
+   which costs the same. Then: 3 joint rounds with 16 attempts and the 8,192-token limit, all probes and both
+   directions at full size, the weight-sync check between trainer and
    sampler, a checkpoint, a resume in a second process, W&B logging, and one evaluation of each cost class
    (hard held-out at 8 attempts; MATH-500 at 4; the 64 easy training puzzles at 8). Then the same with separate
    states. Record seconds and dollars per round and per evaluation, and peak GPU memory, in
@@ -274,8 +280,8 @@ step count doubles, so Adam's averaging windows cover half as many rounds; state
    submit anything else.
 4. **Analysis of the old logs** (section 8, "old runs"). No GPU; runs beside steps 1–3.
 5. **Pools** of section 5 and the **base evaluation** `s01-base-eval` (round 0): every evaluation set of
-   section 8 and the 32 hard training problems on the base model, hard math at 16 attempts; plus the 64 easy
-   training puzzles at 16 attempts for the probes. One run serves all arms.
+   section 8 and the 32 hard training problems on the base model, hard math at 16 attempts. One run serves
+   all arms.
 6. **Core:** `h`, `u`, `usep`, seeds 2 and 3. Start them by the end of 2026-11-24. If the hard-puzzle sets are
    not ready then, start all six without the hard-puzzle evaluation and probes, and say so in the report.
 7. **Second wave**, as soon as their inputs exist: `hyoked` (after `h` and `u` of the same seed), `uh`, `uhsep`,
@@ -377,7 +383,8 @@ weights of every 48-round run as `weights_r048.safetensors`; keep the full check
 and record it.
 
 **W&B (Weights & Biases).** Entity `RL-experiments`, project `qis-optimizer-interference`; run ID and name =
-`<experiment ID>-<run key>` (the key that `mx` assigns, so a `--fresh` rerun is a new W&B run); group = arm;
+`<experiment ID>-<run key>`, where the run key is the last path component of `$MX_RUNDIR` (so a `--fresh`
+rerun is a new W&B run); group = arm;
 tags = study ID, seed, GPU type; config = `run.json`. Start with `resume="allow"`. Log per-step metrics against
 the optimizer step and per-round metrics against the round, with `define_metric`, never against W&B's own
 counter. After a restart, rounds since the last checkpoint are logged again; the export below keeps the last
@@ -422,6 +429,9 @@ Step 3 of section 7 replaces these numbers. `mx submit` enforces the $250 total.
 | `unoclip`, `ualt` (12 rounds) | 2 | $5 |
 | `h`, `u`, `usep`, seed 4 | 3 | $34 |
 | **Total** | 22 | **$228** |
+
+The margin is $22. It does not cover the two possible `hyoked` reruns (about $10 each) together with failed
+runs: a rerun displaces `hevent` first.
 
 Storage on the Volumes is billed too (about $0.09 per GB per month); include it in the recomputed table.
 

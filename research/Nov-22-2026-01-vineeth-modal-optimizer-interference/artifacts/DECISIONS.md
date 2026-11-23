@@ -52,3 +52,9 @@
 - **D13 (2026-11-22)** Earlier entries superseded by the current PROJECT.md: D2 ("no evaluation during a run")
   and the "$152 planned" of D4. The plan now has evaluations every 8 rounds and an estimate of $228 for 22 runs,
   from measured round times (F5).
+- **D14 (2026-11-22)** Second review round. H3 is judged on learning (success and likelihood ratios in at least
+  2 of 3 seeds); its update-size test is only a validity check, because the required unit test already makes the
+  hard part of a separate-state update equal a hard-only step. H4 compares `ub2` with `hb2`, not with `h`, and
+  its "late blocks" are defined by the block mean of puzzle success. H6 defines the update per arrival and a 0.9
+  margin on weight distance. The canary builds the easy-puzzle probes itself. Full checkpoints are kept for the
+  nine core runs (`h`, `u`, `usep`, seeds 2–4), which corrects "six" in D5.

@@ -82,6 +82,12 @@ solved. It should therefore hold for easy and for hard companions.
 
 ## 5. Which experiment tests which step
 
+**Superseded in detail.** This table was written on 2026-11-22 before the tests were made numeric. The run
+names, seeds and pass/fail rules now in force are in `../artifacts/PROJECT.md`, section 2 and section 6. Where
+the two differ, PROJECT.md wins. Two corrections matter: removing the clip is predicted to make the cut
+stronger, not to leave it unchanged; and separate states are judged on learning, because their update size
+matches the solo one almost by construction.
+
 Names and definitions are in `../artifacts/PROJECT.md`, sections 2, 3 and 8.
 
 | Step of the argument | Experiment | Supports the hypothesis if | Hypothesis in PROJECT.md |
