@@ -97,3 +97,29 @@
 - 2026-11-23 harvested `mx-smoke-dep` job `fc-01M833P6V0HPHV2B86845R17PJ` sha `115c206` recipe `4a3cba8` state COMPLETED used 0:00:01 (est. $0.000) -> `artifacts/results/mx-smoke-dep/` (3 files, 4.6 KB)
 - 2026-11-23 harvested `mx-smoke-resume` job `fc-01M833P4ZTE87GC4E448JDZ0EY` sha `115c206` recipe `be3e333` state COMPLETED used 0:00:32 (est. $0.000) -> `artifacts/results/mx-smoke-resume/` (3 files, 4.7 KB)
 - 2026-11-23 harvested `mx-smoke-gpu` job `fc-01M833P75B9SNV4DT99QMCP98E` sha `115c206` recipe `6bc4f81` state COMPLETED used 0:00:00 (est. $0.000) -> `artifacts/results/mx-smoke-gpu/` (3 files, 4.4 KB)
+- **F6 (2026-11-22, old logs, exploratory: one seed for R, two for shares) — in the main study the hard update
+  followed √(hard share) at about 1.0–1.7 times S; a Related companion cut the hard step almost as much as its
+  share predicts, yet did not slow hard learning.** Script `reports/build/old_runs.py` (rerun gives identical
+  output), tables `reports/old_runs/old_runs.md`, numbers `reports/old_runs/old_runs.json`; replaces the
+  throwaway calculation of F4. Rounds 1–48 → 49–128:
+  - Unrelated seed 1: R = 0.22 → 0.37, S = 0.21 → 0.34. Per block R/S = 0.99–1.70 (above 1 in 15 of 16
+    blocks); all 16 blocks inside [0.5·S, 2·S]; R ≤ 0.5 in blocks 1–6. Across blocks R correlates with S at
+    0.91 and with the hard arrival ratio at 0.04.
+  - Cumulative hard share at round 48 / 128: Unrelated 0.035 / 0.111 (seed 0), 0.044 / 0.118 (seed 1);
+    Related 0.22 / 0.33 and 0.23 / 0.31. Median pre-clip gradient norm: hard 0.41–0.63; easy puzzles 2.1–2.7;
+    Related math 0.6–0.8. Clip rate in rounds 1–48: Unrelated 0.87, Related 0.18, Hard only 0.01.
+  - Related seed 1: R = 0.42 (rounds 2–48; round 1's first Adam step splits into large cancelling parts) and
+    0.48 (49–128), close to S = 0.48–0.55. Yet hard training success of Related equals or beats Hard only
+    (rounds 49–128: 0.263 vs 0.240, seed 1). **So a step cut to about 0.45 does not by itself predict a
+    slowdown.** Either the hard task is insensitive to its step size in this range, or Related's own updates
+    move hard math forward (they share the task). H2 (`hyoked`) decides between "cut alone suffices" and this.
+  - The hard update keeps moving on steps without a hard gradient, at about 74% of its size on steps with one
+    (momentum).
+  - The projection of Hard only's own updates on the hard direction is negative (−329 and −396 ×1e-4 per
+    range), and the direction's norm grows about 70-fold over training. The likelihood of the stored correct
+    solutions is therefore not a progress signal in these runs; treat projections on it as a measure of
+    likelihood change only.
+  - Hard answers: missing `\boxed{` is almost entirely truncation. Unrelated seed 0 answers stay short
+    (2148 → 2611 tokens against 2743 → 4118 in Hard only seed 1).
+  - Data faults: gradient-norm spikes (Hard only seed 0 round 120: 2.2e10; Related rounds 71, 108, 112, 122:
+    4e2–2.8e4); medians are used for norms.
