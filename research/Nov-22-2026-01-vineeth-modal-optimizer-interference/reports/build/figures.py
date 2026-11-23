@@ -22,7 +22,7 @@ FIG = ROOT / "reports" / "figures"
 COL = {"h": "#1f77b4", "u": "#d62728", "usep": "#2ca02c", "hyoked": "#9467bd", "hyoked2": "#8c564b", "uh": "#ff7f0e",
        "uhsep": "#17becf", "peasy": "#7f7f7f", "phard": "#bcbd22", "ub2": "#e377c2", "hb2": "#aec7e8", "hevent": "#000000",
        "unoclip": "#ff9896", "ualt": "#c5b0d5"}
-LS = {2: "-", 3: "--", 4: ":"}
+LS = {2: "-", 3: "--", 4: ":", 5: "-.", 6: (0, (1, 1))}
 
 
 def smooth(xs, k=4):
@@ -112,7 +112,7 @@ def main():
     fig, ax = plt.subplots(figsize=(5.5, 5))
     for k, bl in B.items():
         a = k.split("-s")[0]
-        pts = [(x["S"], x["R"]) for x in bl if x.get("R") is not None and x.get("S") is not None]
+        pts = [(x["S"], x["R"]) for x in bl if x.get("R") is not None and x.get("S") is not None and x["S"] < 0.999]
         if pts:
             ax.scatter(*zip(*pts), color=COL.get(a, "gray"), label=k, s=18)
     ax.plot([0, 1], [0, 1], "k-", lw=0.8)
@@ -127,6 +127,29 @@ def main():
     ax.set_title("Hard update vs √(hard share), per block")
     fig.tight_layout()
     fig.savefig(FIG / "R_vs_S.png", dpi=120)
+    plt.close(fig)
+    # hard success per block, one panel per comparison (block means of 8 rounds)
+    panels = [("Core: shared vs separate states", ("h", "u", "usep")),
+              ("H2: step cut alone (seed 2-3)", ("h", "u", "hyoked", "hyoked2")),
+              ("Dose: learning rate (seed 2)", ("h", "hlr05", "hlr2", "hyoked", "hevent")),
+              ("Hard-puzzle companion (H5)", ("h", "uh", "uhsep"))]
+    fig, axs = plt.subplots(1, 4, figsize=(18, 4.2), sharey=True)
+    for ax, (title, arms_) in zip(axs, panels):
+        for (a, s), r in sorted(runs.items()):
+            if a not in arms_ or (title.startswith("Dose") and s != 2) or (title.startswith("H2") and s not in (2, 3)):
+                continue
+            bl = blocks_of(r)
+            if not bl:
+                continue
+            ax.plot([8 * x["block"] - 4 for x in bl], [100 * x["hard_success"] for x in bl], LS.get(s, "-"),
+                    color=COL.get(a, "gray"), marker="o", ms=3, label=f"{a} s{s}")
+        ax.set_title(title, fontsize=10)
+        ax.set_xlabel("round (block centre)")
+        ax.grid(alpha=0.3)
+        ax.legend(fontsize=6, ncol=2)
+    axs[0].set_ylabel("hard training success (%)")
+    fig.tight_layout()
+    fig.savefig(FIG / "J_hard_panels.png", dpi=120)
     plt.close(fig)
     # held-out pass@1 per evaluation
     sets = ("hard_heldout", "easy_heldout", "hardpz_heldout", "math500")
