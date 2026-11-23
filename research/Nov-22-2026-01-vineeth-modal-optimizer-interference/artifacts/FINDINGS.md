@@ -203,3 +203,4 @@
   are large early and shrink later, so the account predicts a strong early cut of the hard step and partial
   recovery, not suppression for the whole run; H5's update-size test (R in block 6 ≤ 1.5 × R in block 1) may fail
   for that reason. The pre-set test stays; the report will state this premise failure beside its verdict.
+- 2026-11-23 harvested `s01-h-s3` job `fc-01M83A5XYZZ3T15TQBE1QD31R6` sha `70d5dd1` recipe `a4320c4` state COMPLETED used 1:27:31 (est. $4.946) -> `artifacts/results/s01-h-s3/` (11 files, 958.0 KB)
