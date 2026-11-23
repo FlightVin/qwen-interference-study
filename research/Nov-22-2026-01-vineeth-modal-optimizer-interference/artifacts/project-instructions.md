@@ -343,3 +343,123 @@ qis-mx/run, 5.9 GB. The bf16 weights were excluded by the owner at 11:35 EST.)
 > approve wipe, stop the app, keep the wandb secret.
 >
 > Please stop your hourly reviews after this.
+
+## 17. Received 2026-11-23 14:26 EST: rewrite of reports/report.md (the study was frozen; this instruction reopens only the report)
+
+> Owner instruction: rewrite reports/report.md substantially. This is a new document, not an edit.
+>
+> The current report is accurate but reads like compressed experimental notes: dense numbered items full of
+> ranges and shorthand, 55 table rows, internal finding numbers on every claim, and not one embedded figure
+> although reports/figures/ holds 21. Keep every finding and every verdict exactly as it stands, including
+> the negative and undecided ones. Change how it is told, and make the figures carry the argument.
+>
+> Before you start: copy the current file to reports/archive/report-v1.md. Do not change any number, verdict
+> or label (confirmed, exploratory, undecided) while rewriting.
+>
+> === Writing ===
+> Write it as a research paper for a reader who knows deep RL but has never seen this project.
+> 1. Clear, precise, professional academic prose. Full sentences and paragraphs. One idea per paragraph.
+> 2. A logical narrative: the question and why it matters; the hypothesis and where it comes from; the setup;
+>    then each experiment as its own short subsection that says what was asked, what was done, what was found
+>    and what it establishes; then the synthesis, the limits and the open questions.
+> 3. Define every term and every run in words at first use ("hard math alone", "joint training with one
+>    shared Adam state", "separate Adam states"). No arm codes (h, u, usep), block letters, R, S or seed
+>    shorthand in the prose unless defined in that section; never in the abstract or the conclusions.
+> 4. Give numbers selectively: the one or two that carry each claim, with what they measure, the number of
+>    seeds, and what any interval covers. Move full per-seed and per-block tables to an appendix.
+> 5. Remove from the main text: finding numbers (F14, D23), section references to PROJECT.md, dates of
+>    drafts and instructions, "owner instruction", audit bookkeeping, file paths. Keep traceability in one
+>    appendix table that maps each claim to its finding number and result file.
+>
+> === Experiments: include every one ===
+> Each with its purpose and outcome, in the main text:
+> - the analysis of the old main-study logs, and the simulation;
+> - hard math alone, joint with easy puzzles (shared state), joint with separate states: five seeds;
+> - the extensions of these to round 64;
+> - the learning-rate-cut runs, including the corrected rerun and why it was needed;
+> - the learning-rate sweep on hard math alone (half and double);
+> - hard puzzles: how the pool was built, shared and separate states, the puzzle-only references, and that
+>   the "never solved" premise turned out false;
+> - the beta2 = 0.95 pair; skipping zero-gradient steps; no clipping; one group per step;
+> - the base-model evaluation and the held-out re-evaluations of the final models (easy and hard puzzles);
+> - the seed-4 investigation;
+> - anything else in the ledger that produced a result. If a run produced nothing usable, say so in one line.
+> State plainly which experiments were planned in advance and which were added later.
+>
+> === Figures: the most important part of this rewrite ===
+> A reader should be able to follow the whole argument from the figures and their captions alone. Every
+> experiment above gets at least one figure. Embed each figure in the text with a markdown image link, at the
+> place where it is discussed. Expect 15 to 25 figures in the main text.
+>
+> Readability rules. Past figures were too small and too crowded; these rules are not optional.
+> 1. One message per figure. If a figure needs more than one sentence to say what to look at, split it.
+> 2. At most 2 panels per figure, side by side, sharing a y-axis where they show the same quantity. Never a
+>    grid of small panels. Prefer one panel.
+> 3. Size and resolution: at least 8 x 5 inches for one panel, 12 x 5 for two, saved at 200 dpi or more.
+> 4. Text: axis labels and tick labels at least 13 pt, titles and legends at least 12 pt, in the saved image.
+>    Axis labels in words with units ("hard-math training success (%)", "training round"), never variable
+>    names or codes.
+> 5. At most 5 lines per panel. For more, show the mean across seeds as a bold line and the individual seeds
+>    as thin, light lines of the same colour.
+> 6. One fixed colour and name per setup across ALL figures (for example hard math alone, shared state,
+>    separate states, learning-rate cut), defined once in a small module in reports/build/ and imported by
+>    every plotting script. Use a colour-blind-safe palette, and vary line style or marker as well as colour.
+> 7. Legends in words, placed where they do not cover data. No abbreviations.
+> 8. Lines at least 2 pt; markers visible; a light grid; no chart junk. Smooth noisy per-round curves (state
+>    the window in the caption) and show the raw data faintly behind.
+> 9. Show uncertainty wherever a claim depends on it: per-seed points or bands, and say in the caption what
+>    the band covers (seeds or evaluation problems).
+> 10. Mark what matters on the plot itself: a reference line for the base model, a dashed line for a
+>     prediction, a shaded region for the window a test uses, an annotation for a key event.
+> 11. Sensible axes: start success axes at 0; use a log axis only where the data span orders of magnitude and
+>     say so; same axis range for figures that are meant to be compared.
+> 12. Captions are self-contained: what is plotted, which runs and how many seeds, and the one thing to see.
+>
+> After building each figure, open the saved image and look at it at the size it will appear in the report.
+> If you cannot read every label and tell every line apart at a glance, fix it. Rebuild every existing
+> figure to these rules; do not reuse an old figure because it exists.
+>
+> Figures to include at minimum:
+> - hard-math training success over rounds: alone, shared state, separate states (mean and seeds);
+> - the same through round 64;
+> - size of the hard part of the update over rounds for the three setups;
+> - hard share over rounds;
+> - measured against predicted hard step (the law), all runs with an update split, with the line y = x;
+> - gradient size of each task before clipping;
+> - the learning-rate-cut run against the joint run and hard math alone;
+> - the learning-rate sweep as a dose-response plot: step size against learning;
+> - puzzle success, easy and hard, joint against puzzle-only;
+> - hard puzzles: hard-math success, shared against separate states;
+> - held-out results at the final weights as a bar or dot plot with per-seed points and intervals, next to
+>   the same comparison on the training problems;
+> - held-out pass@1 over training;
+> - answer length and truncation per setup;
+> - per-problem learning curves (a small-multiples exception is allowed here, with large labels);
+> - the seed-4 event;
+> - beta2, skip-on-zero, no-clipping and one-group-per-step, each as a simple comparison;
+> - the simulation result as a bar chart;
+> - one schematic that explains the mechanism (two tasks sharing one Adam divisor) without any data.
+> Every figure in reports/figures/ is either used or listed in the appendix with a reason for leaving it out.
+>
+> Tools. You may run Python from any existing conda environment on this laptop to make figures: for example
+> `conda run -n rl_env python ...` or `conda run -n f26-703-HW1 python ...`; both have matplotlib and numpy.
+> Do not install into or modify the base environment. If you need another plotting package, install it into
+> rl_env and record it in IMPLEMENTATION-LOG.md. Plotting scripts live in reports/build/, read harvested files
+> only, and each figure can be rebuilt with one command.
+>
+> === Structure ===
+> Abstract (at most 200 words, no shorthand); introduction; background and hypothesis; setup; results (one
+> subsection per experiment, each with its figure); the quantitative law; what the held-out results do and
+> do not show; discussion, including optimizer choices for GRPO; related work; limitations; conclusion;
+> appendices (full tables, traceability, run inventory with seeds, rounds and cost, unused figures).
+>
+> === Checks before you call it done ===
+> a. Accuracy: every number, verdict and label in the new report matches the archived version and the
+>    findings. Write the check to artifacts/audits/.
+> b. Readability of the text: give the report alone to a fresh subagent with no other context and ask it to
+>    list every sentence or term it could not follow, and every claim whose evidence it could not find.
+> c. Readability of the figures: give that subagent each image file alone, without the caption, and ask what
+>    it shows and what the main point is. A figure it misreads, or whose labels it cannot read, is rebuilt.
+> Fix everything b and c turn up, then rerun them once.
+>
+> Record this instruction verbatim in project-instructions.md. No GPU or Modal budget is needed.
