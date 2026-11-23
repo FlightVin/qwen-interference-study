@@ -182,3 +182,14 @@
   is a coincidence of the narrow screening band (2–4 of 128), not a fault. The values match the screening: hard
   math ~2–3%, easy puzzles ~45%, hard puzzles ~6%. About 10% of easy and 7% of hard puzzle answers lack
   `\boxed{}` at round 0, a format failure that puzzle training can remove; it is logged per group in every run.
+- 2026-11-23 harvested `s01-peasy-s2` job `fc-01M83AZ1EYCYKJ5Y14TJCX58FS` sha `9b0cfae` recipe `3b86e41` state COMPLETED used 0:44:54 (est. $2.538) -> `artifacts/results/s01-peasy-s2/` (11 files, 1032.7 KB)
+- **F12 (2026-11-23, one seed) — `peasy` seed 2: easy-puzzle training alone works, does not touch hard math, and
+  lowers the likelihood of the base model's own correct puzzle answers.** `artifacts/results/s01-peasy-s2/`, 45 min,
+  rounds 1–48 each once. Puzzle training success per block: 0.49, 0.62, 0.75, 0.85, 0.90, 0.88. Held-out pass@1,
+  round 0 → 48: easy 0.41 → 0.68; hard puzzles 0.06 → 0.19; hard math 0.023 → 0.035 (one evaluation of 256
+  attempts; noise ±0.04); MATH-500 0.76 → 0.755. Answers without `\boxed{}`: 16 in block 1, 0–3 later.
+  Hard part of the update: ~1e-7 per block (rounding), as required. **Probe caveat:** the easy-probe log-likelihood
+  falls from −0.20 to −0.61 while success rises from 49% to 88%; the hard-puzzle probe falls likewise (−0.27 →
+  −0.62); the hard-math probe moves little (−0.317 → −0.324). The probes are base-model answers, so they measure how
+  far the answer style moves from the base model, not skill. Use likelihood gains as a measure of change, and
+  success as the measure of learning. (Same caution as F6 for the stored hard solutions.)
