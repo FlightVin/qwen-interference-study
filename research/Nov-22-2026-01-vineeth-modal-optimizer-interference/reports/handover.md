@@ -62,7 +62,8 @@ everything is and what is still open.
 - **Not backed up:** the bf16 weights (excluded by the owner).
 
 ## How to resume or extend
-- **Load a checkpoint** with `ri.grpo.Trainer.load(path)`, the same code that wrote it; it is an exact resume
+- **Load a checkpoint** by building a `ri.grpo.Trainer` for the same arm (as `train.py` does) and calling
+  `trainer.load(path)`, the same code that wrote it; it is an exact resume
   (weights, both Adam states, companion momentum, accumulators, RNG).
 - **Continue a run:** `python src/scripts/train.py --arm <arm> --seed <s> --rounds <N>`, with `RUN` pointing at a
   run directory that holds `ckpt.pt` and `rounds.jsonl` (see `artifacts/exp/s01-u-s2-x64.sh`).
