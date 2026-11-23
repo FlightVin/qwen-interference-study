@@ -200,7 +200,7 @@ def main():
     axs[0].set_ylabel("R = hard update (run) / hard update (hard alone), per 8-round block")
     axs[1].legend(fontsize=7, loc="upper left")
     fig.text(0.5, 0.005, "One point per run, seed and block. Triangles: main-study runs (seed 1, 128 rounds); circles: this "
-             "study (seeds 2–6); squares: separate states. Old Related block 1 with step 1 lies off scale (R = 1.80).",
+             "study (seeds 2–6); squares: separate states.",
              ha="center", fontsize=7)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(ROOT / "reports" / "figures" / "law_R_vs_S.png", dpi=130)
