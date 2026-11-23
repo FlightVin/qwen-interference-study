@@ -234,12 +234,12 @@ With separate states the same quantity was 0.86–1.07 of hard math alone, in ev
 
 *Figure 8. Hard math's share of all squared gradient that entered the shared Adam state, cumulative from the first
 step (log scale), with easy puzzles (5 seeds) and hard puzzles (2 seeds); bold: mean, thin: seeds. With easy puzzles
-hard math contributes 1–4%; with hard puzzles about 8–10%.*
+hard math contributes 1–4%; with hard puzzles about 7–10%.*
 
 ![Figure 9](figures/paper/fig09_gradient_size.png)
 
 *Figure 9. Gradient norm of each task before clipping (median over the steps on which the task has a gradient; bold:
-mean over seeds, thin: seeds; 8-round moving average). Puzzle gradients are four to six times larger than hard-math
+mean over seeds, thin: seeds; 8-round moving average). Puzzle gradients are about four to seven times larger than hard-math
 gradients, and above the clipping threshold, while hard-math gradients stay below it.*
 
 The share explains the size of the cut. With easy puzzles, hard math contributed only 1–4% of the squared gradient,
@@ -284,7 +284,7 @@ fewer steps with a hard-math gradient. The rerun corrected the multiplier for ea
 therefore **invalid**, although both of its trajectories agree. Seed 3 passed the check in the pre-set window, with
 the cut run 0.6 points below the shared-state run.
 
-**Verdict for H2.** The pre-set test is **met in seed 3**. Seed 2 agrees in two trajectories but is formally invalid.
+**Verdict for H2.** **Supported**: the pre-set test is met in seed 3. Seed 2 agrees in two trajectories but is formally invalid.
 Hard-math success sits near the base model's level in all these runs, so this test shows that the cut is sufficient
 to produce a stall. It does not show that nothing else contributes.
 
@@ -407,7 +407,7 @@ and their gradients shrank as they were learned (Figure 13, right; Figure 9).
 moving average) for hard math alone, one shared state and separate states. The shared state slows hard math less
 than with easy puzzles, and separate states recover most of the gap.*
 
-With hard puzzles, hard math held a larger share of the squared gradient (about 8–10%; Figure 8). The shared state cut
+With hard puzzles, hard math held a larger share of the squared gradient (about 7–10%; Figure 8). The shared state cut
 the hard-math step less, to about 0.3, or 0.29–0.36 per real-gradient step. Hard math slowed by 3.9 and 5.8 points in
 rounds 33–48. Separate states restored the step (0.95–1.00) and most of the learning (Figure 17).
 
@@ -470,7 +470,7 @@ supported** (one seed).
 | Hypothesis | Pre-set verdict | Seeds | What carries it |
 |---|---|---|---|
 | H1, the step follows √(share) | **confirmed** in seeds 2 and 4; undecided in seed 3 (first-step artifact); follow-up: seed 5 supported, seed 6 undecided | 3 (+2) | step 0.13–0.38 of solo; within 2× of the prediction in 87 of 90 blocks |
-| H2, the cut is sufficient | **met** in seed 3; seed 2 consistent but invalid | 2 (3 runs) | learning-rate cut within 1.2 points of the shared state |
+| H2, the cut is sufficient | **supported** in seed 3 (pre-set test met); seed 2 consistent but invalid | 2 (3 runs) | learning-rate cut within 1.2 points of the shared state |
 | H3, separate states remove the slowdown | **undecided** in both windows (validity and puzzle condition fail in seeds 2–3) | 3 (+2) | step restored in all seeds; training-set success 13.1 vs 11.9 vs 4.6% over five seeds |
 | H4, memory keeps the cut | **undecided** (no late block) | 1 | β2 = 0.95 gives the same cut |
 | H5, hard companion | **undecided** | 2 | cut to ≈ 0.3; slowdown 3.9 and 5.8 points |
