@@ -1,18 +1,18 @@
 {
  "study": "Nov-22-2026-01-vineeth-modal-optimizer-interference",
  "expid": "mx-smoke-dep",
- "sha": "115c206d9c6cd4ee2840965d963daaa500bdb217",
+ "sha": "e295dd19b431112363b593382d292a67be249dcb",
  "expsha": "4a3cba889d5f20fe32c7a313a1c58ee852b936259263e24f862439f5f74d0203",
  "attempts": [
   {
    "n": 1,
-   "start": 1795400871.5820794,
+   "start": 1795402059.0130515,
    "seconds": 1.6,
    "state": "COMPLETED",
    "gpu": null,
-   "call_id": "fc-01M833P6V0HPHV2B86845R17PJ",
+   "call_id": "fc-01M834TBATP63H9NWAFQD2JWXR",
    "status": 0,
-   "end": 1795400873.1382964
+   "end": 1795402060.6616294
   }
  ],
  "state": "COMPLETED",

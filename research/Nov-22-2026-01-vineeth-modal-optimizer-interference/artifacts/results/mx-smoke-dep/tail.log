@@ -1,14 +1,14 @@
 [runner] attempt 1 of at most 4; used 0 s of 300 s
-[2026-11-23 02:27:52] [+0s] ===== MX JOB START =====
-[2026-11-23 02:27:52] [+0s] study=Nov-22-2026-01-vineeth-modal-optimizer-interference exp=mx-smoke-dep sha=115c206d9c6cd4ee2840965d963daaa500bdb217 attempt=1 host=modal
-[2026-11-23 02:27:52] [+0s] PHASE chain -- running
-{"ran_after_parent": true, "parent_done": 1795400865, "child_start": 1795400872, "parent_sha": "115c206d9c6cd4ee2840965d963daaa500bdb217", "same_sha": true}
-[2026-11-23 02:27:53] [+1s] PHASE chain -- ok
-[2026-11-23 02:27:53] [+1s] ===== MX JOB END  status=0  elapsed=1s =====
-[2026-11-23 02:27:53] [+1s] all phases complete; distillates in /mx/results/Nov-22-2026-01-vineeth-modal-optimizer-interference/mx-smoke-dep/115c206-4a3cba8:
-[2026-11-23 02:27:53] [+1s]   drwxr-xr-x 1 root root    0 Nov 23 02:27 .
-[2026-11-23 02:27:53] [+1s]   drwxr-xr-x 1 root root    0 Nov 23 02:27 ..
-[2026-11-23 02:27:53] [+1s]   -rw-r--r-- 1 root root  157 Nov 23 02:27 chain.json
-[2026-11-23 02:27:53] [+1s]   -rw-r--r-- 1 root root 4007 Nov 23 02:27 job.sh
-[2026-11-23 02:27:53] [+1s]   -rw-r--r-- 1 root root  398 Nov 23 02:27 mx-run.json
+[2026-11-23 02:47:40] [+0s] ===== MX JOB START =====
+[2026-11-23 02:47:40] [+0s] study=Nov-22-2026-01-vineeth-modal-optimizer-interference exp=mx-smoke-dep sha=e295dd19b431112363b593382d292a67be249dcb attempt=1 host=modal
+[2026-11-23 02:47:40] [+0s] PHASE chain -- running
+{"ran_after_parent": true, "parent_done": 1795402049, "child_start": 1795402060, "parent_sha": "e295dd19b431112363b593382d292a67be249dcb", "same_sha": true}
+[2026-11-23 02:47:40] [+0s] PHASE chain -- ok
+[2026-11-23 02:47:40] [+0s] ===== MX JOB END  status=0  elapsed=0s =====
+[2026-11-23 02:47:40] [+0s] all phases complete; distillates in /mx/results/Nov-22-2026-01-vineeth-modal-optimizer-interference/mx-smoke-dep/e295dd1-4a3cba8:
+[2026-11-23 02:47:40] [+0s]   drwxr-xr-x 1 root root    0 Nov 23 02:47 .
+[2026-11-23 02:47:40] [+0s]   drwxr-xr-x 1 root root    0 Nov 23 02:47 ..
+[2026-11-23 02:47:40] [+0s]   -rw-r--r-- 1 root root  157 Nov 23 02:47 chain.json
+[2026-11-23 02:47:40] [+0s]   -rw-r--r-- 1 root root 4007 Nov 23 02:47 job.sh
+[2026-11-23 02:47:40] [+0s]   -rw-r--r-- 1 root root  398 Nov 23 02:47 mx-run.json
 [runner] job script ended with status 0

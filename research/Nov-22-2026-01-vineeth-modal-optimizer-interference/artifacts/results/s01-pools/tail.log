@@ -1,0 +1,24 @@
+[runner] attempt 1 of at most 4; used 0 s of 9000 s
+[2026-11-23 02:44:48] [+0s] ===== MX JOB START =====
+[2026-11-23 02:44:48] [+0s] study=Nov-22-2026-01-vineeth-modal-optimizer-interference exp=s01-pools sha=e0f89269bc135974eff8920dc2732f1bdd370159 attempt=1 host=modal
+[2026-11-23 02:44:48] [+0s] PHASE stage1 -- running
+Traceback (most recent call last):
+  File "/code/e0f89269bc135974eff8920dc2732f1bdd370159/src/scripts/build_pools.py", line 344, in <module>
+    main()
+  File "/code/e0f89269bc135974eff8920dc2732f1bdd370159/src/scripts/build_pools.py", line 339, in main
+    {"easy-probes": cmd_easy_probes, "hardpz-stage1": cmd_stage1, "hardpz-stage2": cmd_stage2,
+  File "/code/e0f89269bc135974eff8920dc2732f1bdd370159/src/scripts/build_pools.py", line 166, in cmd_stage1
+    for c in generate(task, lv, params, HARD_PER_LEVEL, base + lv, f"hp{split[0]}"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/code/e0f89269bc135974eff8920dc2732f1bdd370159/src/scripts/build_pools.py", line 77, in generate
+    e = json.loads(json.dumps(ds[i], default=str))
+                              ~~^^^
+  File "/usr/local/lib/python3.12/site-packages/reasoning_gym/algorithmic/spell_backward.py", line 50, in __getitem__
+    word = rng.choice(self.words)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/random.py", line 347, in choice
+    raise IndexError('Cannot choose from an empty sequence')
+IndexError: Cannot choose from an empty sequence
+[2026-11-23 02:44:51] [+3s] PHASE stage1 -- FAILED (status 1)
+[2026-11-23 02:44:51] [+3s] ===== MX JOB END  status=1  elapsed=3s =====
+[runner] job script ended with status 1

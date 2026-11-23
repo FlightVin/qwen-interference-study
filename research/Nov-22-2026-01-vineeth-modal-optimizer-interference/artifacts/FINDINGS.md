@@ -123,3 +123,9 @@
     (2148 → 2611 tokens against 2743 → 4118 in Hard only seed 1).
   - Data faults: gradient-norm spikes (Hard only seed 0 round 120: 2.2e10; Related rounds 71, 108, 112, 122:
     4e2–2.8e4); medians are used for norms.
+- 2026-11-23 harvested `s01-tests` job `fc-01M834FEEVXBMA4AWNRHK7F5YC` sha `56271e5` recipe `23d9f0a` state COMPLETED used 0:05:49 (est. $0.049) -> `artifacts/results/s01-tests/` (8 files, 61.9 KB)
+- 2026-11-23 harvested `s01-pools` job `fc-01M834N8JFBDTXG4ZB69BPCCJ6` sha `e0f8926` recipe `ad1c2d6` state FAILED used 0:00:03 (est. $0.003) -> `artifacts/results/s01-pools/` (2 files, 4.7 KB)
+- 2026-11-23 harvested `mx-smoke` job `fc-01M834T3WXF0MDYV0MRW8K0HN0` sha `e295dd1` recipe `f83dea1` state COMPLETED used 0:00:01 (est. $0.000) -> `artifacts/results/mx-smoke/` (3 files, 5.0 KB)
+- 2026-11-23 harvested `mx-smoke-dep` job `fc-01M834TBATP63H9NWAFQD2JWXR` sha `e295dd1` recipe `4a3cba8` state COMPLETED used 0:00:01 (est. $0.000) -> `artifacts/results/mx-smoke-dep/` (3 files, 4.6 KB)
+- 2026-11-23 harvested `mx-smoke-resume` job `fc-01M834T9R7XCKCK8YN4V858M7F` sha `e295dd1` recipe `be3e333` state COMPLETED used 0:00:32 (est. $0.000) -> `artifacts/results/mx-smoke-resume/` (3 files, 4.7 KB)
+- 2026-11-23 harvested `mx-smoke-gpu` job `fc-01M834TD6QE837R8G4KT2DVX19` sha `e295dd1` recipe `6bc4f81` state COMPLETED used 0:00:00 (est. $0.000) -> `artifacts/results/mx-smoke-gpu/` (3 files, 4.4 KB)

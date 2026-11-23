@@ -1,0 +1,21 @@
+{
+ "study": "Nov-22-2026-01-vineeth-modal-optimizer-interference",
+ "expid": "s01-tests",
+ "sha": "56271e577072a58ea21aa9e2fbe4c8029dfb3ccd",
+ "expsha": "23d9f0a6967951eab3a2b8016a83d656fb2e6035a518267fd79445d73a590dcb",
+ "attempts": [
+  {
+   "n": 1,
+   "start": 1795401698.1197245,
+   "seconds": 349.4,
+   "state": "COMPLETED",
+   "gpu": null,
+   "call_id": "fc-01M834FEEVXBMA4AWNRHK7F5YC",
+   "status": 0,
+   "end": 1795402047.5622895
+  }
+ ],
+ "state": "COMPLETED",
+ "status": 0,
+ "used_s": 349.4
+}

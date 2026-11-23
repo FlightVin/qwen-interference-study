@@ -29,3 +29,12 @@
 {"attempts": 1, "detail": null, "ended": "2026-11-23T02:47:31Z", "event": "final", "seq": 11, "state": "COMPLETED", "status": 0, "used_s": 1.6}
 {"event": "resolved", "gate": false, "gate_id": "fc-01M834T6SCK7PA10X48NNCTWY9", "jobid": "fc-01M834TBATP63H9NWAFQD2JWXR", "seq": 12}
 {"app": "qis-nov22-01", "cpu": 1.0, "deps": [], "env": "base", "expid": "mx-smoke-gpu", "expsha": "6bc4f814852d556304d9bd07e424cfb54c66d5e468cd118a0e6a95cd3c0c66a2", "gate": false, "gpu": "T4", "gpu_count": 1, "jobid": "fc-01M834TD6QE837R8G4KT2DVX19", "key": "e295dd1-6bc4f81", "max_attempts": 4, "memory_mib": 2048, "rate_usd_h": 0.6533, "seq": 14, "sha": "e295dd19b431112363b593382d292a67be249dcb", "submitted": "2026-11-23T02:47:32Z", "time_s": 300}
+{"attempts": 1, "detail": null, "ended": "2026-11-23T02:48:04Z", "event": "final", "seq": 12, "state": "COMPLETED", "status": 0, "used_s": 1.6}
+{"attempts": 1, "detail": null, "ended": "2026-11-23T02:48:05Z", "event": "final", "seq": 14, "state": "COMPLETED", "status": 0, "used_s": 0.6}
+{"attempts": 2, "detail": null, "ended": "2026-11-23T02:48:14Z", "event": "final", "seq": 13, "state": "COMPLETED", "status": 0, "used_s": 32.3}
+{"event": "harvested", "harvest_kb": 61.9, "harvested": "2026-11-23T02:48:18Z", "seq": 7}
+{"event": "harvested", "harvest_kb": 4.7, "harvested": "2026-11-23T02:48:30Z", "seq": 9}
+{"event": "harvested", "harvest_kb": 5.0, "harvested": "2026-11-23T02:48:32Z", "seq": 11}
+{"event": "harvested", "harvest_kb": 4.6, "harvested": "2026-11-23T02:48:34Z", "seq": 12}
+{"event": "harvested", "harvest_kb": 4.7, "harvested": "2026-11-23T02:48:36Z", "seq": 13}
+{"event": "harvested", "harvest_kb": 4.4, "harvested": "2026-11-23T02:48:38Z", "seq": 14}

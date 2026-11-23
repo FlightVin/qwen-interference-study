@@ -1,9 +1,9 @@
 {
  "pinned": true,
- "sha": "115c206d9c6cd4ee2840965d963daaa500bdb217",
+ "sha": "e295dd19b431112363b593382d292a67be249dcb",
  "attempt": 1,
  "python": "3.12.16",
- "cwd": "/code/115c206d9c6cd4ee2840965d963daaa500bdb217",
+ "cwd": "/code/e295dd19b431112363b593382d292a67be249dcb",
  "volumes": {
   "/mx": true,
   "/data": true,
@@ -19,6 +19,8 @@
   "bin",
   "envs",
   "harness",
-  "mx.toml"
+  "mx.toml",
+  "src",
+  "tests"
  ]
 }
