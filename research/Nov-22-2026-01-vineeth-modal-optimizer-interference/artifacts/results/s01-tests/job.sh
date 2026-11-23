@@ -82,18 +82,20 @@ phase unit 'test -f $MX_RUNDIR/unit.ok' '
 '
 
 phase e2e 'test -f $MX_RUNDIR/e2e.ok' '
+    rm -rf "$RI_STUDY_DATA/runs"   # a restarted attempt starts the fake runs afresh (scratch of this run only)
     python -c "import json; json.dump({\"mu\": [0.5] * 48}, open(\"$MX_RUNDIR/mu.json\", \"w\"))"
     for arm in h u usep hyoked uh uhsep peasy phard ub2 hb2 hevent unoclip ualt; do
         echo "=== arm $arm"
         python src/scripts/train.py --fake --arm $arm --seed 2 --rounds 2 --no-wandb --lr-mult-file $MX_RUNDIR/mu.json \
             --eval-plan "2:hard_heldout,easy_heldout,hardpz_heldout,math500" > $MX_RUNDIR/e2e-$arm.log 2>&1 \
             || { tail -40 $MX_RUNDIR/e2e-$arm.log; exit 1; }
-        grep -E "^r00|== eval|DONE" $MX_RUNDIR/e2e-$arm.log
+        grep -E "^r00|== eval|DONE" $MX_RUNDIR/e2e-$arm.log || true
     done
     touch $MX_RUNDIR/e2e.ok
 '
 
 phase early-preempt 'test -f $MX_RUNDIR/early.ok' '
+    rm -rf "$RI_STUDY_DATA/runs/early-test"
     # interrupted before the first checkpoint: the rerun must restart from round 1 and keep the partial record aside
     python src/scripts/train.py --fake --arm h --seed 5 --rounds 3 --ckpt-every 8 --stop-after 1 --no-wandb --run early-test > $MX_RUNDIR/early1.log 2>&1 || { tail -30 $MX_RUNDIR/early1.log; exit 1; }
     rm -f $RI_STUDY_DATA/runs/early-test/ckpt.pt $RI_STUDY_DATA/runs/early-test/ckpt_log.jsonl
@@ -104,6 +106,7 @@ phase early-preempt 'test -f $MX_RUNDIR/early.ok' '
 '
 
 phase resume 'test -f $MX_RESULTS/e2e.json' '
+    rm -rf "$RI_STUDY_DATA/runs/resume-test"
     python src/scripts/train.py --fake --arm usep --seed 3 --rounds 3 --ckpt-every 2 --stop-after 2 --no-wandb --run resume-test > $MX_RUNDIR/resume1.log 2>&1 || { tail -30 $MX_RUNDIR/resume1.log; exit 1; }
     python src/scripts/train.py --fake --arm usep --seed 3 --rounds 3 --ckpt-every 2 --no-wandb --run resume-test > $MX_RUNDIR/resume2.log 2>&1 || { tail -30 $MX_RUNDIR/resume2.log; exit 1; }
     grep -E "resumed|^r00|DONE" $MX_RUNDIR/resume1.log $MX_RUNDIR/resume2.log

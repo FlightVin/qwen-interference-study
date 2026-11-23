@@ -161,3 +161,6 @@
 {"event": "resolved", "gate": false, "gate_id": "fc-01M83MC6KTB7RNP6SF3YWBA85X", "jobid": "fc-01M83W1HJTM45WEAQXJPFDWDGW", "seq": 47}
 {"attempts": 2, "detail": null, "ended": "2026-11-23T09:37:29Z", "event": "final", "seq": 54, "state": "FAILED", "status": 1, "used_s": 187.0}
 {"event": "harvested", "harvest_kb": 43.0, "harvested": "2026-11-23T09:37:35Z", "seq": 54}
+{"app": "qis-nov22-01", "cpu": 8.0, "deps": [], "env": "grpo_wb", "expid": "s01-tests", "expsha": "2906ffd298ed3fc33df5b91c0d7537b11607aec9a7bac11027b2d75cddc2e9c3", "gate": false, "gpu": null, "gpu_count": 0, "jobid": "fc-01M83W9XZA82ES061YBQE8DPNC", "key": "b088055-2906ffd", "max_attempts": 4, "memory_mib": 16384, "rate_usd_h": 0.5064, "seq": 55, "sha": "b088055b3c00b6254d82ac0dc63cbadf57db12c7", "submitted": "2026-11-23T09:37:58Z", "time_s": 2700}
+{"attempts": 1, "detail": null, "ended": "2026-11-23T09:43:49Z", "event": "final", "seq": 55, "state": "COMPLETED", "status": 0, "used_s": 324.1}
+{"event": "harvested", "harvest_kb": 63.9, "harvested": "2026-11-23T09:43:56Z", "seq": 55}
