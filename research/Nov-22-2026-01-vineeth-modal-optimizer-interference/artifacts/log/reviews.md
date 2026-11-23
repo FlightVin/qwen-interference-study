@@ -65,3 +65,37 @@ check at the next event that it reaches a terminal state.
 **g. Next 2 hours.** Read the first rounds of the nine new arms; release seed 3 of `uh`/`uhsep`; at the first
 completions harvest, run `analysis.py`, and check each `rounds.jsonl` holds each round once. Stop: no code
 changes on the training path while runs are in flight.
+
+## Review 3 — 2026-11-23 02:18 EST
+
+**a. Progress.** Done since 00:17: core seeds 2 and 3 (48 rounds); extensions of h, u seeds 2–3 to 64; uh s2,
+uhsep s2, peasy, phard, ub2, hb2, unoclip, ualt. Running: usep s2/s3 extensions, hyoked s2 (64 rounds), hevent s2,
+uh s3, uhsep s3. Not yet submitted: seed 4 of the core, hyoked s3. PROJECT §7 wants planned runs done by end of
+11-25: on track to finish ~11-23 noon, **about 2.5 days ahead**.
+
+**b. Money.** Metered $102.15; committed with active runs at full limit $142.83. Measured cost per 48-round run:
+h ~$5–6, u ~$6, usep/uhsep ~$9 (longer answers), x64 $2–3. Remaining plan: seed 4 core + x64 (~$35), hyoked s3
+(~$9), exports and storage (~$9) → ~$195 total. Fits with ~$55 for follow-ups. D21 trigger not reached.
+
+**c. Evidence.** H1: supported in s2 (6/6 blocks); s3 undecided by the pre-set rule only through the step-1 split
+artifact (D23); without step 1, in band in all blocks of both seeds — confident. H2: no data yet (hyoked s2 running);
+the key open test. H3: decisive test met on 33–48 in both seeds (F18); validity check and puzzle-training condition
+miss; window 49–64 pending. H4: undecided by rule (no late block); cut persists via continued puzzle arrivals (F17,
+one seed). H5: s2: block-1 R 0.57 (> 0.5), h − uh = 3.9 < 4 → success test not judgeable in s2; uhsep restores
+(0.95); premise "never solved" false (F13). H6: hevent running. H7: supported, one seed (F15). Slowdown reproduced in
+both seeds and both windows (gaps 6.1, 8.6; 10.8, 14.8).
+
+**d. Direction.** Seed 4 is still worth running: H3 rests on 2 seeds, and seed 2's usep overshoot (> N) needs a
+third trajectory. Change: submit seed 4 now, not after the second wave (it is planned, money fits, and wall time is
+free). Follow-up candidates, to choose after H2: (i) why usep overshoots h in s2 — the √2-larger total step vs
+help from puzzle updates; (ii) why answers grow longest in usep (behaviour). Nothing in progress is wasted.
+
+**e. Risk.** Over-claiming the fix: usep's hard answers are much longer and its total step larger, so "separate
+states remove the slowdown" could partly be "a bigger step and longer answers help". Response: report total update
+norms and answer lengths beside every usep claim; design the follow-up to isolate the step size.
+
+**f. Waste.** None in money. Near miss: usep/uhsep runs finished 2–4 min inside 2:45. Rule: give separate-state
+runs 3:15 (done for seed 4).
+
+**g. Next 2 hours.** Submit h, u, usep seed 4 + x64; read hyoked s2's first round, release hyoked s3; harvest as runs
+end; start the W&B export. Stop: no new analysis features until H2 is in.

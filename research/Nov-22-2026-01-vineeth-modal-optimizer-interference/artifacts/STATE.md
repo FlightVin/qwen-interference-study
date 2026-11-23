@@ -1,23 +1,25 @@
 # STATE — study `Nov-22-2026-01-vineeth-modal-optimizer-interference` — keep under ~60 lines; rewrite in place
-Updated: 2026-11-22 23:20 EST
+Updated: 2026-11-23 02:20 EST
 
 ## Objective
 Test whether Adam's shared state causes the slowdown of hard math by easy (and hard) word puzzles under GRPO,
 and whether separate optimizer states per task remove it (PROJECT.md H1–H7; 22 runs; $250; results by 11-27).
 
 ## Established
-- Phase-2 data on Modal and verified (F2); update split logged only for seed 1 of the old runs (F3).
-- Old logs (F6, exploratory, one seed): hard update R = 0.22 of Hard only in rounds 1–48, R/S = 1.0–1.7 per
-  block, R correlates with S (0.91) not with arrivals (0.04). Related cut the hard step to ~0.45 but did not
-  slow hard learning → a step cut alone may not be sufficient; H2 (`hyoked`) is the key test.
-- The likelihood of stored correct solutions falls even in Hard only (F6): use d_H projections as likelihood
-  change only, not as progress.
-- Simulation (F1): shared state → hard 0.25 of solo; separate states → 1.00.
-- Code in `src/`: 24 unit tests pass on Modal incl. the separate-state equivalence test (`s01-tests`, `ee837e9`).
+- Slowdown reproduced (seeds 2, 3; both windows): h − u = 6.1, 8.6 (rounds 33–48); 10.8, 14.8 (49–64) points (F14, F18).
+- H1: hard update in u = 0.13–0.32 of h, within 2× of √(share), all blocks both seeds once the step-1 split
+  artifact is excluded (D23); pre-set: supported s2, undecided s3 (block 1 = 0.79 from that artifact).
+- H3 (decisive test, rounds 33–48): supported in both seeds — usep 16.9 / 14.6 vs h 9.7 / 14.5, u 3.6 / 5.9 (F18).
+  Validity check and the puzzle-training condition miss (F16, F18). Seed 2 usep > h by 7.2 (> N = 4.8).
+- H7 supported (unoclip R 0.11/0.22; ualt 0.20/0.37; F15). H4 undecided by rule; β2 = 0.95 does not lift the cut
+  (F17). Hard puzzles get learned (F13): H5 premise fails; uh s2 slows by 3.9 only; uhsep restores (0.95).
+- Probes fall as skill rises (F12): likelihood gain measures change, not progress.
+- All Adam state fp32 (F10). Base evaluation F11. Pools F9.
 
 ## Uncertain
-- Whether the hard puzzles stay unsolved for 48 rounds (base 4/64; P(mixed group) ≈ 0.64 at the start, F9).
-- Whether the slowdown reproduces at 48 rounds with new seeds (gap was 4.0–9.8 points in old rounds 33–48).
+- H2: is the step cut sufficient? (`hyoked` s2 running, 64 rounds; s3 next.)
+- Why usep exceeds h in seed 2: larger total step, help from puzzle updates, or noise (seed 4 + a follow-up).
+- usep answers grow longest (4.1–4.3k tokens): behaviour as a competing explanation.
 
 ## Decisions (and why)
 - A100-80GB for all runs; expected total ~$145 (D18). Pools built (F9); easy probes (F7); canary passed (F8).
@@ -29,7 +31,6 @@ and whether separate optimizer states per task remove it (PROJECT.md H1–H7; 22
 - None.
 
 ## Next actions
-1. Read the first round line of `s01-h-s2`, `s01-u-s2`, `s01-usep-s2`; then submit seed 3 of the three arms.
-2. Harvest `s01-base-eval`; record round-0 numbers in FINDINGS.
-3. When `h`/`u` seed 2 finish: harvest, `analysis.py`, submit `s01-hyoked-s2`, second wave (uh, uhsep, peasy,
-   phard, ub2, hb2, hevent, unoclip, ualt), W&B export.
+1. Seed 4 of h, u, usep + x64 (submitted at review 3). hyoked s3 after hyoked s2's first round.
+2. Harvest as runs end; `analysis.py`; F-entries for H2, H5, H6, H3 window 49–64.
+3. W&B export (`s01-wbx-01`); figures; report draft. Follow-up design after H2 (FAMILIES first).

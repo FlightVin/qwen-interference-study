@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Training run s01-usep-s4 (PROJECT.md section 6, arm `usep`).
-#EXP gpu=A100-80GB cpu=8 mem=64G time=02:45:00 env=grpo_wb secrets=wandb attempts=8
+#EXP gpu=A100-80GB cpu=8 mem=64G time=03:15:00 env=grpo_wb secrets=wandb attempts=8
 
 # HYPOTHESIS: see FAMILIES.md (F-core). The run follows section 4 except what section 6 lists for `usep`.
 
