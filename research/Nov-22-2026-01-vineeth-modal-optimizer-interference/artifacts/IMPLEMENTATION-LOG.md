@@ -31,3 +31,8 @@
   first moment for the update split is fp32 on the GPU (phase 2: bf16 in pinned CPU memory); checkpoints are
   written synchronously from the GPU (no CPU snapshot) after the round record, so a resume never loses a record.
   Tests: `tests/test_trainer.py`, 24 tests, pass on Modal (`s01-tests`).
+- **2026-11-23 — laptop analysis environment.** `~/.venvs/qis-analysis` (outside the repository): matplotlib 3.10.7,
+  numpy 2.4.1, for figures only (`reports/build/figures.py`). Nothing that runs on Modal uses it.
+- **2026-11-23 — hard-puzzle screening volume.** Stage 1 kept 2,124 of 2,611 candidates (0–3 correct of 16; 1,385
+  of them at 0/16), so stage 2 samples about 102k attempts (~75 min on one A100). The protocol's 0–3 rule is kept;
+  a narrower rule would have saved about $3 but changed the screening of PROJECT.md §5.
