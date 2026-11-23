@@ -120,3 +120,9 @@
   R = 0.79; without step 1, R ≈ 0.20 (in band). The pre-set test (all steps) stays the verdict of record; the
   step-1-excluded R is shown beside it, labelled exploratory (rule chosen after seeing the data), for every joint
   run. `usep`/`uhsep` are unaffected (each state's own step).
+- **D24 (2026-11-23) Run `s01-hyoked2-s2` as PROJECT.md §6 prescribes.** `hyoked` s2 failed the validity check in
+  one block of eight (block 5: 0.72 of u's hard update; 7 vs 9 hard arrivals). The rerun multiplies each block's μ
+  by U_hard(u)/U_hard(hyoked) of that block (`yoke.py --correct`), 64 rounds, same seed and schedule. Expected
+  value: a second yoked trajectory; the check may again fail in some block, because the deviation comes from
+  stochastic arrival counts, not from a wrong multiplier. Cost ~$6.5; money fits (committed $198 of $250, D21
+  trigger not reached), so nothing is cut. `hyoked` s3 was released after reading `hyoked` s2's first round.

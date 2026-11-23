@@ -320,3 +320,18 @@
   / 0.71 / 0.75. Seed 4 (running) is the third trajectory for both windows.
 - 2026-11-23 harvested `s01-uh-s3` job `fc-01M83G9P1VFBWCRMDC7JTQB2FD` sha `08eff86` recipe `706c25a` state COMPLETED used 2:06:02 (est. $7.122) -> `artifacts/results/s01-uh-s3/` (11 files, 1183.6 KB)
 - 2026-11-23 harvested `s01-hyoked-s2` job `fc-01M83M4BM5JD1WGK4K66NH315J` sha `9b0cfae` recipe `aeb43ff` state COMPLETED used 1:52:29 (est. $6.357) -> `artifacts/results/s01-hyoked-s2/` (14 files, 1283.0 KB)
+- **F21 (2026-11-23, one seed; validity check failed in 1 of 8 blocks) — H2: hard math trained alone with its step
+  cut to u's size stalls exactly as in u; the short answers of u come from the small step, not from the puzzles.**
+  Run `s01-hyoked-s2` (64 rounds, each once; μ per block 0.17, 0.23, 0.26, 0.22, 0.19, 0.32, 0.22, 0.33; range
+  0.12–0.37; `artifacts/results/s01-hyoked-s2/yoke.json`).
+  | Seed 2 | h | u | hyoked | hyoked − u |
+  |---|---|---|---|---|
+  | hard success, rounds 33–48 (%) | 9.7 | 3.6 | 2.7 | −0.9 |
+  | hard success, rounds 49–64 (%) | 15.0 | 4.2 | 4.1 | −0.1 |
+  | hard answer length, block 6 / 8 (tokens) | 3,860 / 3,571 | 2,599 / 2,564 | 2,219 / 2,405 | |
+  U_hard(hyoked)/U_hard(u) per block: 1.10, 0.88, 0.98, 0.94, **0.72**, 0.99, 1.01, 0.96 — the validity check (within
+  15% in every block) fails in block 5 only, where hyoked had 7 hard arrivals and u 9. Per-block success of hyoked:
+  2.3–4.3% throughout, like u. Within N = 4.8 in both windows → the success test of H2 reads "consistent", but the
+  pre-set verdict is "invalid" until the corrective rerun `s01-hyoked2-s2` (D24). Likelihood change −0.0006 vs u
+  (same). **Competing explanation "behaviour"** (puzzles teach short answers): ruled out for this seed — hyoked, with
+  no puzzles, keeps the same short answers; answer growth in h follows learning, not the companion.
