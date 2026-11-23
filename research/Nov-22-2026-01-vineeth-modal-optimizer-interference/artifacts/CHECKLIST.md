@@ -32,6 +32,13 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 - [~] `h`, `u`, `usep` seed 3 (`70d5dd1`, submitted ~23:37 EST; training code identical to `d56499d`)
 - [ ] Per run after finish: rounds.jsonl has each round once; harvest; W&B export
 
+## 2b. Extension to round 64 (owner 2026-11-22, D19) and submission queue
+Study cap: 8 active GPU runs (waiting `after=` runs count). Submit each item when a slot frees, in this order:
+- [~] `s01-h-s2-x64`, `s01-u-s2-x64` (submitted, waiting on parents)
+- [ ] `s01-usep-s2-x64`, `s01-h-s3-x64`, `s01-u-s3-x64`, `s01-usep-s3-x64` (submit when the parent finishes)
+- [ ] `s01-hyoked-s2` (64 rounds, after h/u-s2-x64; D20) → read its first round → `s01-hyoked-s3`
+- [ ] second wave (§3), then seed 4 of the core + its x64 if money allows (D21 rule at each review)
+
 ## 3. Second wave
 - [ ] `hyoked` s2 as soon as `h`,`u` s2 finish (review 1), s3 after seed 3: μ_r file → Volume + results; validity check; `hyoked2` if needed
 - [ ] `uh`, `uhsep` s2, s3; `phard` s2 (need hard pools)
