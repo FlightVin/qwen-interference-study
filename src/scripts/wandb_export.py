@@ -27,7 +27,17 @@ def main():
 
     want = sys.argv[1:]
     api = wandb.Api(timeout=120)
-    runs = [r for r in api.runs(f"{ENTITY}/{PROJECT}") if any(r.name.startswith(e + "-") for e in want)]
+    import re
+
+    def mine(name, e):
+        """W&B name = <expid>-<sha>-<recipe> (or <expid>-<run>-<sha>-<recipe> for multi-run experiments); an exact
+        expid match, so that s01-h-s2 does not also select s01-h-s2-x64."""
+        if not name.startswith(e + "-"):
+            return False
+        rest = name[len(e) + 1:]
+        return bool(re.fullmatch(r"[0-9a-f]{7,}-[0-9a-f]{7,}", rest)) or rest.startswith("s01-")
+
+    runs = [r for r in api.runs(f"{ENTITY}/{PROJECT}") if any(mine(r.name, e) for e in want)]
     if len(runs) > 6:
         sys.exit(f"{len(runs)} runs match; export at most 6 per experiment")
     out = Path(os.environ["MX_RESULTS"]) / "wandb"
