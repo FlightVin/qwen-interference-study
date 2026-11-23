@@ -222,3 +222,4 @@
   it falls with learning (F6, F12), so its sign is opposite to progress here.
 - 2026-11-23 harvested `s01-u-s3` job `fc-01M83A618GGJ3MKPCNN65KQAQ6` sha `70d5dd1` recipe `0924306` state COMPLETED used 1:49:44 (est. $6.202) -> `artifacts/results/s01-u-s3/` (11 files, 1187.2 KB)
 - 2026-11-23 harvested `s01-unoclip-s2` job `fc-01M83AZYX23ZY1XT8TBMTT73W2` sha `9b0cfae` recipe `260bdad` state COMPLETED used 0:24:30 (est. $1.385) -> `artifacts/results/s01-unoclip-s2/` (5 files, 291.4 KB)
+- 2026-11-23 harvested `s01-h-s3-x64` job `fc-01M83F86XRKK0ZFSGRJ93DACGQ` sha `9b0cfae` recipe `27beb04` state COMPLETED used 0:35:55 (est. $2.030) -> `artifacts/results/s01-h-s3-x64/` (13 files, 1271.5 KB)

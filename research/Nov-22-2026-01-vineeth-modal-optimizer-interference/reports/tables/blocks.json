@@ -386,6 +386,70 @@
     "dH_hard": -0.03706850189568394,
     "dH_comp": 0.0,
     "dist_base": 1.1859215447976763
+   },
+   {
+    "block": 7,
+    "rounds": [
+     49,
+     56
+    ],
+    "U_hard": 0.7185615117762623,
+    "U_hard_ex_t1": 0.7185615117762623,
+    "U_comp": 0.0,
+    "U_total": 0.7185615117762623,
+    "hard_arrivals": 22,
+    "A": 0.032661886898921015,
+    "S": 1.0,
+    "share_cum": 1.0,
+    "share_b2": 1.0,
+    "hard_success": 0.193359375,
+    "comp_success": null,
+    "hard_tok_mean": 2174.4765625,
+    "hard_trunc_rate": 0.0078125,
+    "hard_unboxed_rate": 0.0078125,
+    "clip_rate": 0.125,
+    "hard_norm_pre": 0.7335546954354162,
+    "comp_norm_pre": null,
+    "skipped": 0,
+    "lik_hard_train": -0.5498433774337173,
+    "lik_hard_heldout": -0.4951110843103379,
+    "lik_easy": -0.6217888942919672,
+    "lik_hardpz": -0.632582716178149,
+    "dH_hard": -0.15820066090637117,
+    "dH_comp": 0.0,
+    "dist_base": 1.3043914582945122
+   },
+   {
+    "block": 8,
+    "rounds": [
+     57,
+     64
+    ],
+    "U_hard": 0.680793317699414,
+    "U_hard_ex_t1": 0.680793317699414,
+    "U_comp": 0.0,
+    "U_total": 0.680793317699414,
+    "hard_arrivals": 22,
+    "A": 0.030945150804518817,
+    "S": 1.0,
+    "share_cum": 1.0,
+    "share_b2": 1.0,
+    "hard_success": 0.259765625,
+    "comp_success": null,
+    "hard_tok_mean": 2399.4921875,
+    "hard_trunc_rate": 0.029296875,
+    "hard_unboxed_rate": 0.029296875,
+    "clip_rate": 0.09375,
+    "hard_norm_pre": 0.7450031679254873,
+    "comp_norm_pre": null,
+    "skipped": 0,
+    "lik_hard_train": -0.6336664834525436,
+    "lik_hard_heldout": -0.5612335265614092,
+    "lik_easy": -0.7093531056307256,
+    "lik_hardpz": -0.719886229140684,
+    "dH_hard": -0.07939045631600072,
+    "dH_comp": 0.0,
+    "dist_base": 1.4094143659514333
    }
   ],
   "peasy-s2": [
@@ -1336,10 +1400,10 @@
    }
   },
   "h-s3": {
-   "rounds_done": 48,
+   "rounds_done": 64,
    "success_33_48": 14.453125,
-   "success_49_64": null,
-   "lik_gain_hard_train_64": null,
+   "success_49_64": 22.65625,
+   "lik_gain_hard_train_64": -0.3175485134124756,
    "success_1_48": 8.49609375,
    "comp_success_33_48": null,
    "lik_gain_hard_train": -0.1465634397463873,
@@ -1376,6 +1440,16 @@
      "easy_heldout": 0.427734375,
      "hardpz_heldout": 0.0625,
      "math500": 0.7625
+    },
+    "56": {
+     "hard_heldout": 0.03515625,
+     "easy_heldout": 0.302734375,
+     "hardpz_heldout": 0.01171875
+    },
+    "64": {
+     "hard_heldout": 0.046875,
+     "easy_heldout": 0.369140625,
+     "hardpz_heldout": 0.044921875
     }
    }
   },
