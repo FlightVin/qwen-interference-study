@@ -248,3 +248,31 @@ clause by clause; any rule change is diffed against PROJECT.md §2 text.
 
 **g. Next 2 hours.** Harvest tail and hpz; final F-heldout verdict; rewrite section 1 and north star; F33; hashes
 job → bundle download → verify; W&B upload; handover. Stop: no new GPU work of any kind.
+
+## Review 9 — 2026-11-23 14:17 EST
+
+**a. Progress.** Since 12:17: all re-evaluations done (F33 held-out, F34 hard puzzles); report presents the held-out
+result per owner §15 (scope, side-by-side table, power: detectable 1.1–3.4 points); report final draft; handover
+written; W&B analysis layer uploaded (run s01-analysis-60b8ac2, artifact s01-report, 28 summaries; host is
+forge.coreweave.com/wandb); local backup verified against Volume SHA-256 (ckpt 6/6; bundle 6,083/6,086 + 3 annotated;
+late files 10); main-study data verified as already held locally. No job running. Every CHECKLIST item is done except
+the owner-approved Complete Modal Cleanup and the freeze. Four days ahead of PROJECT §7.
+
+**b. Money.** Metered $270.58 of $280; nothing committed. Only storage accrues (~$1.6/day) until the wipe. Fits.
+
+**c. Evidence (final).** H1 supported s2, s4 (+s5); law within 2× in 87/90 blocks — confident. H2 supported s3 —
+fairly confident. H3 undecided by the full pre-set rule; training-set recovery clear over 5 seeds (+9.6 at final
+weights), held-out: no measurable slowdown to repair (power-limited). H4, H5 undecided; H6, H7 supported (one seed).
+
+**d. Direction.** Nothing left to run; the money left (~$9) buys no informative experiment. Waiting is only on the
+owner's wipe approval (asked 14:05 EST with the full list of what would be deleted and what would remain).
+
+**e. Risk.** Deleting data before it is safe, or deleting without the explicit approval. Response: nothing is
+deleted until the owner writes an explicit approval; backups are hash-verified; the wipe list was shown in full.
+
+**f. Waste.** The bundle download failed once on a Volume symlink and once dropped 77 test checkpoints through a
+too-broad filter; both caught by comparing against the Volume hash list. Rule: drive downloads from the
+authoritative file list (the Volume hash manifest), never from a separate walk.
+
+**g. Next 2 hours.** Wait for the owner's approval; on approval run the wipe, record each deletion and the final
+cost, list the workspace, `mx freeze`, CronDelete the review job. Stop: everything else (no new analyses).

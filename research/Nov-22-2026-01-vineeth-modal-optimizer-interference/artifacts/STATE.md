@@ -1,5 +1,5 @@
 # STATE — study `Nov-22-2026-01-vineeth-modal-optimizer-interference` — keep under ~60 lines; rewrite in place
-Updated: 2026-11-23 12:20 EST (review 8)
+Updated: 2026-11-23 14:17 EST (review 9)
 
 ## Objective
 Test whether Adam's shared state causes the slowdown of hard math by easy (and hard) word puzzles under GRPO,
@@ -19,7 +19,7 @@ and whether separate optimizer states per task remove it (PROJECT.md H1–H7). B
 - One deviation: two A100 variants (D31), shown not to change the computation.
 
 ## Uncertain
-- Hard-puzzle re-evaluation (s01-hx-hpz, running). Generalization of the effect: open (no held-out deficit at 48–64 rounds).
+- Generalization of the effect: open (no held-out deficit at 48–64 rounds).
 
 ## Decisions (and why)
 - Owner: fp32 Adam state; two-hour reviews (session cron, every 2 h at :17; a new session must re-create it);
@@ -30,6 +30,6 @@ and whether separate optimizer states per task remove it (PROJECT.md H1–H7). B
 - None. Money: $264.2 metered, ≤ $276.2 committed; no further GPU work.
 
 ## Next actions
-1. Harvest hx-tail, hx-hpz; final F-heldout verdict (F33); rewrite report section 1 and north star.
-2. s01-hashes → bundle download (`reports/build/backup.py bundle`) → verify against Volume hashes.
-3. W&B upload (s01-wbup-01), W&B re-export, redraw offline charts; handover; README; ask the owner for wipe approval.
+1. Wait for the owner's explicit approval of the Complete Modal Cleanup (asked 2026-11-23 14:05 EST; list given).
+2. On approval: wipe the three Volumes (and the app if told), record each deletion and the final cost, list the
+   workspace, `bin/mx freeze`, CronDelete the review job.
