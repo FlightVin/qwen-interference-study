@@ -21,7 +21,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "artifacts" / "results"
 OUT = ROOT / "reports" / "tables"
-NAME = re.compile(r"^s01-([a-z0-9]+)-s(\d+)$")
+NAME = re.compile(r"^s01-([a-z0-9]+)-s(\d+)(-x64)?$")
+WINDOWS = {"33-48": (33, 48), "49-64": (49, 64)}   # 49-64: added by owner instruction of 2026-11-22
 
 
 def load_runs():
@@ -30,17 +31,22 @@ def load_runs():
         m = NAME.match(d.name)
         if not m or not (d / "rounds.jsonl").exists():
             continue
+        key = (m.group(1), int(m.group(2)))
+        run = runs.setdefault(key, {"rounds": {}, "evals": {}, "info": {}, "expid": []})
         rs = {}
         for line in (d / "rounds.jsonl").read_text().splitlines():
             if line.strip():
                 r = json.loads(line)
                 rs[r["round"]] = r
-        evals = {}
+        # an -x64 extension holds the whole record (rounds 1-64); keep the longer record
+        if len(rs) >= len(run["rounds"]):
+            run["rounds"] = rs
+            if (d / "run.json").exists():
+                run["info"] = json.loads((d / "run.json").read_text())
         for f in d.glob("eval_r*.json"):
             e = json.loads(f.read_text())
-            evals[e["round"]] = e
-        info = json.loads((d / "run.json").read_text()) if (d / "run.json").exists() else {}
-        runs[(m.group(1), int(m.group(2)))] = {"rounds": rs, "evals": evals, "info": info, "expid": d.name}
+            run["evals"][e["round"]] = e
+        run["expid"].append(d.name)
     return runs
 
 
@@ -128,40 +134,51 @@ def hypothesis_tests(B, summ, N, runs):
         h1[s] = {"R": Rs, "S": Ss, "in_band": inband, "verdict": "supported" if sup else "refuted" if ref else "undecided",
                  "success_u_minus_h": (succ("u", s) - succ("h", s)) if succ("u", s) is not None and succ("h", s) is not None else None}
     T["H1"] = h1
-    # H2: hyoked validity (U within 15% of u every block) and success within N of u
-    h2 = {}
-    for s in seeds:
-        for arm in ("hyoked2", "hyoked"):
-            y, u = _blk(B, f"{arm}-s{s}"), _blk(B, f"u-s{s}")
-            if len(y) >= 6 and len(u) >= 6:
-                ratio = [y[k]["U_hard"] / u[k]["U_hard"] for k in range(1, 7)]
-                valid = all(abs(r - 1) <= 0.15 for r in ratio)
-                d = succ(arm, s) - succ("u", s)
-                h2[s] = {"arm": arm, "U_ratio_to_u": ratio, "valid": valid, "success_minus_u": d,
-                         "lik_gain_minus_u": (gain(arm, s) - gain("u", s)) if gain(arm, s) is not None and gain("u", s) is not None else None,
-                         "verdict": ("supported" if abs(d) <= N else "refuted") if valid else "invalid (validity check failed)"}
-                break
-    T["H2"] = h2
-    # H3: usep validity (0.8 <= R <= 1.25 in >= 5 of 6); decisive: in >= 2 of 3 seeds with h - u >= 4: ratio >= 0.8
-    h3 = {}
-    for s in seeds:
-        b = _blk(B, f"usep-s{s}")
-        if len(b) < 6 or None in (succ("h", s), succ("u", s), succ("usep", s)):
-            continue
-        Rs = [b[k].get("R") for k in range(1, 7)]
-        valid = sum(r is not None and 0.8 <= r <= 1.25 for r in Rs) >= 5
-        gap = succ("h", s) - succ("u", s)
-        ratio = (succ("usep", s) - succ("u", s)) / gap if gap else None
-        lg = (gain("h", s) - gain("u", s))
-        lratio = (gain("usep", s) - gain("u", s)) / lg if lg else None
-        h3[s] = {"R": Rs, "valid": valid, "h_minus_u": gap, "recovery_ratio": ratio, "lik_recovery_ratio": lratio,
-                 "usep_minus_u": succ("usep", s) - succ("u", s)}
-    eligible = {s: v for s, v in h3.items() if v["h_minus_u"] >= 4}
-    ok = [s for s, v in eligible.items() if (v["recovery_ratio"] or 0) >= 0.8 and (v["lik_recovery_ratio"] or 0) >= 0.8]
-    refuted = eligible and all(v["valid"] and abs(v["usep_minus_u"]) <= N for v in eligible.values())
-    T["H3"] = {"per_seed": h3, "eligible_seeds": sorted(eligible), "seeds_recovered": ok,
-               "verdict": ("not decidable: slowdown did not reproduce (h - u < 4 in every seed)" if not eligible else
-                           "supported" if len(ok) >= 2 else "refuted" if refuted else "undecided")}
+    # H2 and H3 per success window (33-48 pre-set; 49-64 added by owner instruction of 2026-11-22)
+    for wname, (lo, hi) in WINDOWS.items():
+        sk = f"success_{lo}_{hi}"
+        gk = "lik_gain_hard_train" if hi == 48 else "lik_gain_hard_train_64"
+        succ = lambda a, s: summ.get(f"{a}-s{s}", {}).get(sk)
+        gain = lambda a, s: summ.get(f"{a}-s{s}", {}).get(gk)
+        nb = hi // 8
+        # H2: hyoked validity (U within 15% of u in every block up to the window's end) and success within N of u
+        h2 = {}
+        for s in seeds:
+            for arm in ("hyoked2", "hyoked"):
+                y, u = _blk(B, f"{arm}-s{s}"), _blk(B, f"u-s{s}")
+                if len(y) >= nb and len(u) >= nb and succ(arm, s) is not None and succ("u", s) is not None:
+                    ratio = [y[k]["U_hard"] / u[k]["U_hard"] for k in range(1, nb + 1)]
+                    valid = all(abs(r - 1) <= 0.15 for r in ratio)
+                    d = succ(arm, s) - succ("u", s)
+                    gap = (succ("h", s) - succ("u", s)) if succ("h", s) is not None else None
+                    h2[s] = {"arm": arm, "U_ratio_to_u": ratio, "valid": valid, "success_minus_u": d, "h_minus_u": gap,
+                             "lik_gain_minus_u": (gain(arm, s) - gain("u", s)) if gain(arm, s) is not None and gain("u", s) is not None else None,
+                             "verdict": ("invalid (validity check failed)" if not valid else
+                                         "not judged (h - u < 4 in this window)" if gap is None or gap < 4 else
+                                         "consistent (within N of u)" if abs(d) <= N else
+                                         "refuted: hyoked above u" if d > 0 else "refuted: hyoked below u")}
+                    break
+        T[f"H2_{wname}"] = h2
+        # H3: usep validity (0.8 <= R <= 1.25 in >= 5 of 6 blocks); decisive: >= 2 seeds with h - u >= 4 and ratios >= 0.8
+        h3 = {}
+        for s in seeds:
+            b = _blk(B, f"usep-s{s}")
+            if len(b) < 6 or None in (succ("h", s), succ("u", s), succ("usep", s)):
+                continue
+            Rs = [b[k].get("R") for k in range(1, 7)]
+            valid = sum(r is not None and 0.8 <= r <= 1.25 for r in Rs) >= 5
+            gap = succ("h", s) - succ("u", s)
+            ratio = (succ("usep", s) - succ("u", s)) / gap if gap else None
+            lg = (gain("h", s) - gain("u", s)) if None not in (gain("h", s), gain("u", s)) else None
+            lratio = (gain("usep", s) - gain("u", s)) / lg if lg and gain("usep", s) is not None else None
+            h3[s] = {"R_blocks_1_6": Rs, "valid": valid, "h_minus_u": gap, "recovery_ratio": ratio,
+                     "lik_recovery_ratio": lratio, "usep_minus_u": succ("usep", s) - succ("u", s)}
+        eligible = {s: v for s, v in h3.items() if v["h_minus_u"] >= 4}
+        ok = [s for s, v in eligible.items() if (v["recovery_ratio"] or 0) >= 0.8 and (v["lik_recovery_ratio"] or 0) >= 0.8]
+        refuted = bool(eligible) and all(v["valid"] and abs(v["usep_minus_u"]) <= N for v in eligible.values())
+        T[f"H3_{wname}"] = {"per_seed": h3, "eligible_seeds": sorted(eligible), "seeds_recovered": ok,
+                            "verdict": ("not decidable: h - u < 4 in every seed" if not eligible else
+                                        "supported" if len(ok) >= 2 else "refuted" if refuted else "undecided")}
     return T
 
 
@@ -188,6 +205,8 @@ def main():
     summ = {}
     for (a, s), r in sorted(runs.items()):
         summ[f"{a}-s{s}"] = {"rounds_done": len(r["rounds"]), "success_33_48": window_success(r),
+                             "success_49_64": window_success(r, 49, 64),
+                             "lik_gain_hard_train_64": lik_gain(r, r=64),
                              "success_1_48": window_success(r, 1, 48), "comp_success_33_48": window_success(r, kind="comp"),
                              "lik_gain_hard_train": lik_gain(r), "lik_gain_hard_heldout": lik_gain(r, "hard_heldout"),
                              "evals": {k: {n: v["pass@k"]["1"] for n, v in e["sets"].items()} for k, e in sorted(r["evals"].items())}}

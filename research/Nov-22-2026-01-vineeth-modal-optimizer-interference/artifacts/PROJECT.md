@@ -101,6 +101,10 @@ Notation. Arms (`h`, `u`, `usep`, …) are defined in section 6. A **block** is 
 For a run X and a block, U_hard(X) is the sum over the block's optimizer steps of the norm of the hard part of
 the applied update. R(X) = U_hard(X) / U_hard(`h`, same seed, same block). S(X) = √(cumulative hard share of X)
 at the end of the block (section 3). "Success" is hard training success in rounds 33–48, in percentage points.
+**Second window (owner, 2026-11-22).** Every success test is also reported on rounds 49–64, labelled "added by
+owner instruction of 2026-11-22"; rounds 33–48 remain the pre-set test. The 4-point rule of H2 and H3 is applied
+to each window separately. Whether the slowdown reproduced is judged from seeds 2 and 3 together, never from one
+seed.
 The **noise floor** N is the larger of 3 points and the largest difference between two seeds of the same arm
 among `h`, `u`, `usep`.
 
@@ -160,7 +164,7 @@ Port it to `src/` and keep these settings exactly.
 | Optimizer | AdamW, learning rate 2e-6, β1 0.9, β2 0.999, ε 1e-8, weight decay 0; weights and state in 32-bit; forward and backward under 16-bit autocast |
 | Clipping | global gradient norm clipped to 1.0 |
 | Zero gradient | a step whose gradient is exactly zero is still taken (Adam moves on its momentum) |
-| Length | 48 rounds = 192 optimizer steps |
+| Length | 48 rounds = 192 optimizer steps; `h`, `u`, `usep` (seeds 2 and 3; seed 4 if money allows) continue to round 64 (section 6) |
 | Seeds | **2 and 3** (and 4 for the third core seed). Seeds 0 and 1 produced the old logs that suggested the hypotheses; new seeds keep the test independent of them |
 
 **GPU rule.** All runs that are compared with each other use the same GPU type. The separate-state runs need
@@ -225,7 +229,12 @@ Record source and counts.
 ## 6. The runs
 
 Run name and experiment ID: `s01-<arm>-s<seed>`. Every run trains from the base weights; no saved model is
-loaded. The one exception is the optional extension to round 64 in section 10. "Joint" means hard math plus a puzzle pool under section 4.
+loaded. The one exception is the extension to round 64 below.
+
+**Extension to round 64 (owner, 2026-11-22).** `h`, `u` and `usep`, seeds 2 and 3, continue from their kept
+round-48 checkpoint to round 64 as soon as each finishes round 48, without waiting to see the gap; seed 4 too if
+money allows. Every setting, the evaluation schedule (plus rounds 56 and 64) and all logging stay unchanged. The
+extension continues the same run on the Volume (experiment ID `s01-<arm>-s<seed>-x64`). "Joint" means hard math plus a puzzle pool under section 4.
 
 | Arm | Seeds | What differs from section 4 | Tests |
 |---|---|---|---|
@@ -358,9 +367,9 @@ at the same rounds in joint runs.
 
 | Set | Size | Attempts | When | In which runs |
 |---|---|---|---|---|
-| hard math, held-out | 32 | 8 | after rounds 8, 16, 24, 32, 40, 48 | every 48-round run that trains hard math; in `peasy` and `phard` after round 48 only |
-| easy puzzles, held-out | 64 | 8 | after rounds 8, 16, …, 48 | every 48-round run |
-| hard puzzles, held-out | 64 | 8 | after rounds 8, 16, …, 48 | every 48-round run |
+| hard math, held-out | 32 | 8 | after rounds 8, 16, 24, 32, 40, 48 (and 56, 64 in runs extended to 64) | every 48-round run that trains hard math; in `peasy` and `phard` after round 48 only |
+| easy puzzles, held-out | 64 | 8 | after rounds 8, 16, …, 48 (and 56, 64) | every 48-round run |
+| hard puzzles, held-out | 64 | 8 | after rounds 8, 16, …, 48 (and 56, 64) | every 48-round run |
 | MATH-500 check | 100 | 4 | after rounds 24 and 48 | every 48-round run |
 | base model (`s01-base-eval`) | the four sets and hard training | 16 for hard math, 8 for puzzles, 4 for MATH-500 | round 0 | once |
 
@@ -381,7 +390,8 @@ split, the gradient norms, the hard share or the likelihood probes.
 **Reporting the metrics**
 - Report every number per seed. With two or three seeds, never report a pooled test or a p-value.
 - **Decisive:** the block quantities R and S of section 2.
-- **Supporting:** hard training success in rounds 33–48 (1,024 attempts per run), and for the whole run; gain in
+- **Supporting:** hard training success in rounds 33–48 (1,024 attempts per run) and, where a run reaches round 64,
+  in rounds 49–64 (owner, 2026-11-22), and for the whole run; gain in
   hard-training likelihood from round 0 to 48; hard held-out pass@1 per evaluation and hard held-out likelihood
   per round.
 - **Puzzle metrics:** puzzle training success in rounds 33–48, and held-out pass@1 after round 48.
@@ -461,7 +471,9 @@ Storage on the Volumes is billed too (about $0.09 per GB per month); include it 
 **If the recomputed plan does not fit in $250, cut in this order** until it does, and record each cut:
 MATH-500 evaluations; `ualt`; `unoclip`; `hevent`; `ub2` and `hb2` together; seed 3 of `hyoked`; seed 4 of the
 core; seed 3 of `uh` and `uhsep`. Never cut seeds 2 and 3 of `h`, `u` and `usep`, their evaluations, or the
-logging of section 8. **If money is left**, spend it in this order: extend `h`, `u` and `usep` from round 48 to
+logging of section 8. **The extension of `h`, `u`, `usep` seeds 2 and 3 to round 64 (owner, 2026-11-22) is
+funded first**, by cutting in this order: MATH-500 evaluations, `hevent`, then the cut order above; seed 4 is
+extended if money allows. **If money is left**, spend it in this order: extend `h`, `u` and `usep` from round 48 to
 64 from their kept checkpoints (the old runs show a wider gap there); then `usep` with the related companions
 of the main study.
 

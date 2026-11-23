@@ -1,0 +1,22 @@
+{
+ "blocks": {},
+ "summary": {},
+ "noise_floor_N": 3.0,
+ "tests": {
+  "H1": {},
+  "H2_33-48": {},
+  "H3_33-48": {
+   "per_seed": {},
+   "eligible_seeds": [],
+   "seeds_recovered": [],
+   "verdict": "not decidable: h - u < 4 in every seed"
+  },
+  "H2_49-64": {},
+  "H3_49-64": {
+   "per_seed": {},
+   "eligible_seeds": [],
+   "seeds_recovered": [],
+   "verdict": "not decidable: h - u < 4 in every seed"
+  }
+ }
+}

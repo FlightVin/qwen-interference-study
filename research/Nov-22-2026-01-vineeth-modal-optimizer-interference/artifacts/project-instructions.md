@@ -157,3 +157,21 @@ The owner started the orchestrator with the prompt of `initial_prompt.md`, verba
 > to PROJECT.md section 0 and to CHECKLIST.md section 0 in place.
 >
 > Continue your execution with precision, accuracy and sound judgement from where you left off.
+
+## 10. Received 2026-11-22 (23:24 EST): extend the core runs to round 64
+
+> Owner instruction on run length.
+>
+> Extend h, u and usep, seeds 2 and 3, from round 48 to round 64 from their kept checkpoints, as soon as each
+> finishes round 48. Do not wait to see the gap first. Keep every setting, the evaluation schedule (add
+> rounds 56 and 64) and all logging unchanged. Pay for it by cutting, in this order: MATH-500 evaluations,
+> hevent, then the cut order of PROJECT.md section 10. Do the same for seed 4 if money allows.
+>
+> Report every success test twice: on rounds 33-48 (the pre-set window) and on rounds 49-64. Rounds 33-48
+> remain the pre-set test; label the 49-64 result as added by owner instruction on this date. Apply the
+> 4-point rule for H2 and H3 to each window separately.
+>
+> Do not judge whether the slowdown reproduced from one seed. Use seeds 2 and 3 together.
+>
+> Record this verbatim in project-instructions.md, write it into PROJECT.md in place, and note it in
+> DECISIONS.md.

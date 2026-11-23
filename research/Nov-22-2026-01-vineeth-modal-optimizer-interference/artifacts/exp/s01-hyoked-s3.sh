@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Training run s01-hyoked-s3 (PROJECT.md section 6, arm `hyoked`).
-#EXP gpu=A100-80GB cpu=8 mem=64G time=02:45:00 env=grpo_wb secrets=wandb attempts=8 after=s01-h-s3,s01-u-s3
+#EXP gpu=A100-80GB cpu=8 mem=64G time=03:30:00 env=grpo_wb secrets=wandb attempts=8 after=s01-h-s3-x64,s01-u-s3-x64
 
 # HYPOTHESIS: see FAMILIES.md (F-yoked). The run follows section 4 except what section 6 lists for `hyoked`.
 
@@ -9,12 +9,12 @@ export RUN="$PROJ_DATA/$MX_STUDY/runs/s01-hyoked-s3"
 
 phase yoke 'test -f $PROJ_DATA/$MX_STUDY/yoke/s01-hyoked-s3.json' '
     mkdir -p $PROJ_DATA/$MX_STUDY/yoke
-    python src/scripts/yoke.py --seed 3 --out $PROJ_DATA/$MX_STUDY/yoke/s01-hyoked-s3.json 
+    python src/scripts/yoke.py --seed 3 --out $PROJ_DATA/$MX_STUDY/yoke/s01-hyoked-s3.json  --rounds 64
     cp $PROJ_DATA/$MX_STUDY/yoke/s01-hyoked-s3.json $MX_RESULTS/yoke.json
 '
 
 phase train 'test -f $MX_RUNDIR/train.ok' '
-    python src/scripts/train.py --arm hyoked --seed 3 --lr-mult-file $PROJ_DATA/$MX_STUDY/yoke/s01-hyoked-s3.json
+    python src/scripts/train.py --arm hyoked --seed 3 --rounds 64 --lr-mult-file $PROJ_DATA/$MX_STUDY/yoke/s01-hyoked-s3.json
     python - <<PY
 import json, os
 rs = [json.loads(l)["round"] for l in open(os.environ["RUN"] + "/rounds.jsonl") if l.strip()]

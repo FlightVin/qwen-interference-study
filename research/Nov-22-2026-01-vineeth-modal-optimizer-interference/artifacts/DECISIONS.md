@@ -85,3 +85,25 @@
   Nothing from the cut list of PROJECT.md §10 is needed. The remainder ($55–105) goes to follow-up work.
   `time=02:45:00` per 48-round run: 1.5 × the expected need, because answer length grows (PROJECT.md asks for 1.3 ×
   the measured need; the measured rounds are the shortest of a run). 12-round runs: `time=00:45:00`.
+- **D19 (owner, 2026-11-22 23:24 EST) Extend `h`, `u`, `usep` seeds 2 and 3 to round 64** (project-instructions §10;
+  PROJECT.md §2, §4, §6, §8, §10 updated in place). Implementation: experiment `s01-<arm>-s<seed>-x64`, started with
+  `after=s01-<arm>-s<seed>`, runs `train.py --rounds 64` on the same run directory on the Volume. It resumes from the
+  round-48 checkpoint; the schedule of a 64-round run equals the 48-round one in rounds 1–48 (same seeded streams,
+  checked in `tests/test_trainer.py`); evaluations at 56 and 64 follow the unchanged plan (MATH-500 stays at 24 and
+  48). W&B: a new run in the same group (its ID carries the new experiment ID). Seed 4 is extended if money allows.
+  Success tests are reported on rounds 33–48 (pre-set) and 49–64 (added by owner instruction of 2026-11-22), with
+  the 4-point rule of H2/H3 applied per window; reproduction of the slowdown is judged from seeds 2 and 3 together.
+  This supersedes my plan in the reply of 23:20 to decide the extension from seed 2's gap alone.
+- **D20 (2026-11-22) `hyoked` runs 64 rounds**, so that H2's success test can be applied to rounds 49–64 as D19
+  requires. Its multiplier μ_r (PROJECT.md §6) is computed from `u` and `h` of the same seed over rounds 1–64, so
+  `hyoked` starts after `s01-u-s<seed>-x64` and `s01-h-s<seed>-x64` (about 1 h later than planned). The ±2 window is
+  now cut at rounds 1 and 64; μ_47 and μ_48 therefore use rounds 49–50 as well (before: cut at 48). Cost about +$2
+  per seed. `hyoked2`, if needed, also runs 64 rounds.
+- **D21 (2026-11-22) Funding of the extension.** Forecast for the extension: about $2.5–3.1 per run (16 rounds at
+  120–150 s, 2 evaluations, 2 checkpoints, start-up); seeds 2 and 3: $15–19; seed 4: $8–9; `hyoked` to 64: $4–6.
+  New plan total: expected about $176, worst about $235, against $250. I read the owner's cut order (MATH-500
+  evaluations, `hevent`, then PROJECT.md §10) as the source of money when the plan does not fit, not as cuts to make
+  while it fits: MATH-500 is the check of general capability that PROJECT.md §2 requires beside every `usep` claim,
+  and cutting it now would save about $3.4. **Trigger:** at every review, if the worst-case forecast of the remaining
+  plan (all active runs at their full `time=`, plus the rest at worst-case cost) passes $250, cut in that order until
+  it fits, and record each cut here. The owner can override this reading.

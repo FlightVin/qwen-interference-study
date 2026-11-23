@@ -294,6 +294,16 @@ class TestScheduleArms(unittest.TestCase):
             seen = [h for r in s[8 * b:8 * b + 8] for h in r["hard"]]
             self.assertEqual(sorted(seen), sorted(self.ids))
 
+    def test_extension_keeps_schedule(self):
+        """Owner 2026-11-22: a run extended to 64 rounds sees the same problems in rounds 1-48 as the 48-round run."""
+        for pool in ("easy", "hardpz", None):
+            s48 = schedule.build(True, pool, 2, 48, self.ids, self.pool if pool else None)
+            s64 = schedule.build(True, pool, 2, 64, self.ids, self.pool if pool else None)
+            self.assertEqual(s48, s64[:48])
+            for b in range(6, 8):
+                seen = [h for r in s64[8 * b:8 * b + 8] for h in r["hard"]]
+                self.assertEqual(sorted(seen), sorted(self.ids))
+
     def test_peasy_matches_u(self):
         u = schedule.build(True, "easy", 2, 48, self.ids, self.pool)
         pe = schedule.build(False, "easy", 2, 48, self.ids, self.pool)
