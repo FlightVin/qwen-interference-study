@@ -572,3 +572,27 @@
       round 1, a direct measure of sampling noise.
     - D9: gradient cosines are near-perpendicular (median |cos| 0.014–0.020), but ~600–800× the chance scale for 1.7e9
       weights; signed mean ≈ 0.
+- 2026-11-23 harvested `s01-hx-tail` job `fc-01M84K1AHBK1P012AY9D6X7HWH` sha `8a8beba` recipe `20b3c49` state COMPLETED used 1:39:45 (est. $5.637) -> `artifacts/results/s01-hx-tail/` (4 files, 8.5 KB)
+- **F33 (2026-11-23, owner-requested extension F-heldout; rule pre-set in FAMILIES, amended by D28 before results)
+  — on held-out hard problems, separate states give no measurable gain over the shared state; the gains are on the
+  training problems.** `reports/tables/heldout.md` (`reports/build/heldout.py`), jobs `s01-hx-s2..s6`, `s01-hx-tail`:
+  final weights of h, u, usep in every seed (round 64 for seeds 2–4, 48 for 5–6). Each model was evaluated on 32
+  held-out hard problems × 64 attempts and on the 32 training problems × 32 attempts, with the same sampler and
+  per-problem seeds as every evaluation.
+  | pass@1 (%) | s2 | s3 | s4 | s5 | s6 |
+  |---|---|---|---|---|---|
+  | held-out h / u / usep | 3.5 / 3.7 / 4.4 | 4.7 / 4.7 / 4.9 | 9.1 / 5.7 / 3.7 | 6.9 / 3.5 / 7.1 | 3.0 / 3.1 / 4.2 |
+  | training h / u / usep | 14.8 / 8.7 / 21.6 | 25.9 / 10.4 / 19.1 | 21.9 / 12.4 / 10.1 | 15.3 / 6.2 / 22.0 | 12.6 / 4.5 / 17.5 |
+  Held-out, mean over 5 seeds:
+  - **usep − u:** +0.72 points; 95% bootstrap over problems [−0.02, +1.50]; over seeds then problems [−1.02, +2.57];
+    positive in 4 of 5 seeds → **no measurable difference** by the pre-set rule.
+  - **h − u:** +1.30, [+0.58, +2.08]; over seeds then problems [−0.30, +3.13]; positive in only 2 of 5 seeds (s4, s5:
+    +3.4, +3.5; the rest −0.2 to 0.0) → **unresolved** (mean < 1.5).
+
+  Training problems, same models: usep − u +9.63 [+5.47, +14.12], h − u +9.69 [+5.31, +14.61] → both "help".
+  So the shared state's slowdown, and separate states' recovery, are large on the problems trained on and small or
+  absent on unseen problems of the same kind, after 48–64 rounds. Base held-out pass@1 is 2.3% (16 attempts); every
+  trained model is at 3.0–9.1%.
+
+  Caveat: truncation at 8,192 tokens is high in some arms (held-out h-s4 20.6%, usep-s2 19.2%, usep-s5 14.2%) and
+  earns zero, which depresses the long-answer arms on both sets.
