@@ -360,3 +360,4 @@
 - 2026-11-23 harvested `s01-tests` job `fc-01M83V7TTQSMGCVE1CY2M6Z1FD` sha `78f6f83` recipe `23d9f0a` state COMPLETED used 0:06:05 (est. $0.051) -> `artifacts/results/s01-tests/` (8 files, 62.4 KB)
 - 2026-11-23 harvested `s01-tests` job `fc-01M83W1JZMJFPBSWSFW79Y3DFS` sha `74d4941` recipe `e1046d2` state FAILED used 0:03:07 (est. $0.026) -> `artifacts/results/s01-tests/` (7 files, 43.0 KB)
 - 2026-11-23 harvested `s01-tests` job `fc-01M83W9XZA82ES061YBQE8DPNC` sha `b088055` recipe `2906ffd` state COMPLETED used 0:05:24 (est. $0.046) -> `artifacts/results/s01-tests/` (8 files, 63.9 KB)
+- 2026-11-23 harvested `s01-usep-s4` job `fc-01M83MBSDX5Y170NQHNB1YNZHM` sha `8d2a500` recipe `c16c368` state COMPLETED used 2:13:31 (est. $7.545) -> `artifacts/results/s01-usep-s4/` (11 files, 1191.5 KB)
