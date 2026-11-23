@@ -27,18 +27,18 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 - [ ] `reports/build/wandb_pull.py` + CPU export recipe
 
 ## 2. Core (start by end of 2026-11-24)
-- [~] `h`, `u`, `usep` seed 2 (`d56499d`, submitted ~23:14 EST 11-22); first round lines read 23:35: u = usep in round 1
-      (as required), h differs only through vLLM batch composition
-- [~] `h`, `u`, `usep` seed 3 (`70d5dd1`, submitted ~23:37 EST; training code identical to `d56499d`)
-- [ ] Per run after finish: rounds.jsonl has each round once; harvest; W&B export
+- [x] `h`, `u`, `usep` seed 2 (48 rounds; harvested; F14, F18)
+- [x] `h`, `u`, `usep` seed 3 (48 rounds; harvested; F16, F18)
+- [~] `h`, `u`, `usep` seed 4 + x64 (submitted 02:20 EST 11-23; usep time 3:15)
+- [~] Per run after finish: rounds.jsonl has each round once (checked in every recipe); harvest; W&B export
 
 ## 2b. Extension to round 64 (owner 2026-11-22, D19) and submission queue
 Study cap: 24 active GPU runs (owner 2026-11-23, D22); the $250 guard counts every active run at full `time=`.
-- [~] all six `-x64` extensions submitted with `after=` (23:35 EST)
+- [~] six `-x64` extensions: h, u s2/s3 done (rounds 1–64 once each); usep s2/s3 running
 - [~] `s01-hyoked-s2` submitted (64 rounds, after h/u-s2-x64; D20) → read its first round → `s01-hyoked-s3`
 - [ ] second wave (§3), then seed 4 of the core + its x64 if money allows (D21 rule at each review)
 
-## 3. Second wave — seed 2 of all nine arms submitted 23:36 EST 11-22; seed 3 of uh/uhsep after their first rounds
+## 3. Second wave — done: peasy, phard, ub2, hb2, unoclip, ualt, uh s2, uhsep s2 (F12, F13, F15, F17). Running: hevent s2, uh s3, uhsep s3, hyoked s2
 - [ ] `hyoked` s2 as soon as `h`,`u` s2 finish (review 1), s3 after seed 3: μ_r file → Volume + results; validity check; `hyoked2` if needed
 - [ ] `uh`, `uhsep` s2, s3; `phard` s2 (need hard pools)
 - [ ] `peasy` s2; `ub2`, `hb2`, `hevent` s2; `unoclip`, `ualt` s2 (12 rounds)
