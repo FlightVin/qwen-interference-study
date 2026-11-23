@@ -130,3 +130,15 @@
 - 2026-11-23 harvested `mx-smoke-resume` job `fc-01M834T9R7XCKCK8YN4V858M7F` sha `e295dd1` recipe `be3e333` state COMPLETED used 0:00:32 (est. $0.000) -> `artifacts/results/mx-smoke-resume/` (3 files, 4.7 KB)
 - 2026-11-23 harvested `mx-smoke-gpu` job `fc-01M834TD6QE837R8G4KT2DVX19` sha `e295dd1` recipe `6bc4f81` state COMPLETED used 0:00:00 (est. $0.000) -> `artifacts/results/mx-smoke-gpu/` (3 files, 4.4 KB)
 - 2026-11-23 harvested `s01-canary` job `fc-01M834N6JV4DWT2CB9N99YF5Q6` sha `e0f8926` recipe `c68881f` state COMPLETED used 0:25:30 (est. $1.441) -> `artifacts/results/s01-canary/` (15 files, 309.6 KB)
+- **F7 (2026-11-23, verified) — easy-puzzle likelihood probes built (PROJECT.md §5.4).** `/data/<study>/pools/
+  probes_easy.json`, SHA-256 `c035275d217b…`, 32 problems (word_sorting 11, letter_jumble 11, spell_backward 10, by
+  sorted ID with ≥ 2 correct of 16), the first 2 correct answers of each; mean length of correct answers 240
+  tokens. Base success on the 64 easy training puzzles in this sampling: 47.9% (seed `seed_for(id, 'probe-easy')`,
+  16 attempts each); every puzzle had ≥ 3 correct of 16. Copy and manifest in `artifacts/results/s01-canary/pools/`.
+- **F8 (2026-11-23, canary, 3 rounds, seed 2) — the full protocol runs on one A100-80GB in both state modes.**
+  Weight sync exact (layer-0 q_proj bf16 equal after every round); vLLM vs trainer log-probabilities differ by
+  0.007–0.008 nats per token on a stored solution; resume from a round-2 checkpoint in a second process continued
+  at round 3. Round 3, the first hard gradient: hard update 0.011 (shared state) vs 0.064 (separate states);
+  companion updates 0.094 vs 0.094. Evaluation at round 3 (u): hard held-out pass@1 0.020 (256 attempts), MATH-500
+  0.748 (400), easy training puzzles 0.463 (512). Costs and memory: CARD.md, DECISIONS D18.
+  `artifacts/results/s01-canary/`.
