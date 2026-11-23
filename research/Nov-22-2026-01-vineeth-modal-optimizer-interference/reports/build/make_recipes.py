@@ -49,7 +49,7 @@ phase cleanup 'test -f $MX_RUNDIR/clean.ok' '
 
 FAM = {"h": "F-core", "u": "F-core", "usep": "F-core", "hyoked": "F-yoked", "hyoked2": "F-yoked", "uh": "F-hardpz",
        "uhsep": "F-hardpz", "phard": "F-hardpz", "peasy": "F-ref", "ub2": "F-memory", "hb2": "F-memory",
-       "hevent": "F-event", "unoclip": "F-mech", "ualt": "F-mech"}
+       "hevent": "F-event", "unoclip": "F-mech", "ualt": "F-mech", "hlr05": "F-dose", "hlr2": "F-dose"}
 
 
 X64 = """#!/usr/bin/env bash

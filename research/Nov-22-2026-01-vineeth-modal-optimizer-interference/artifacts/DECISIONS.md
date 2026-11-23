@@ -126,3 +126,10 @@
   value: a second yoked trajectory; the check may again fail in some block, because the deviation comes from
   stochastic arrival counts, not from a wrong multiplier. Cost ~$6.5; money fits (committed $198 of $250, D21
   trigger not reached), so nothing is cut. `hyoked` s3 was released after reading `hyoked` s2's first round.
+- **D25 (2026-11-23 04:25 EST) First follow-up: the step-size dose response of hard learning (F-dose).** Why: H2
+  (hyoked = u, F21) shows that the step cut reproduces the slowdown, while hevent (F19) and old Related (F6) show
+  that a ~2× smaller step does not slow learning. The fundamental question is how learning depends on the size of
+  the cut; it decides whether "the shared divisor" is a general hazard (graded) or only for loud companions (knee).
+  Two hard-only runs at lr ×0.5 and ×2 (seed 2), ~$13. Chosen over (i) more seeds of second-wave arms (they mostly
+  restate F-entries) and (ii) the round-64 extension of other arms (money). Arms `hlr05`, `hlr2` added to
+  `src/ri/arms.py` with a test.

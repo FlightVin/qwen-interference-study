@@ -26,6 +26,9 @@ ARMS = {
     "hevent": dict(skip_zero=True),
     "unoclip": dict(pool="easy", max_norm=None, rounds=12),
     "ualt": dict(pool="easy", alternate=True, lr=1e-6, rounds=12),
+    # follow-up F-dose (DECISIONS D25): hard math alone at a constant learning rate x0.5 and x2
+    "hlr05": dict(lr=1e-6),
+    "hlr2": dict(lr=4e-6),
     # canary: the joint arm at 3 rounds
     "canary-u": dict(pool="easy", rounds=3),
     "canary-usep": dict(pool="easy", separate=True, rounds=3),

@@ -51,3 +51,19 @@ trained (9% → 58% training success in 48 rounds; gradient norm 2.5 → 1.1). R
 `uh`: R small in blocks 1–2 (puzzle gradients ~5× hard), then rising as the puzzle gradients shrink and their share
 falls; the size of the rise is set by β2's memory (v is a near whole-run average, so slowly). The pre-set H5 test is
 unchanged and is reported with this note. `uhsep` is unaffected.
+
+## F-dose — `hlr05`, `hlr2` (seed 2, 48 rounds; follow-up, written 2026-11-23 04:25 EST before the runs)
+- **Question.** How does hard-math learning depend on the size of its step? The study so far has three points:
+  a cut to ~0.2 (u, hyoked) stalls learning (3–4% vs 10–15%); a ~2× smaller movement (hevent, F19) and the old
+  Related cut to ~0.45 (F6) leave learning nearly unchanged. Is the response graded or does it have a knee between
+  0.2 and 0.5? And is learning limited by step size at all at lr 2e-6 (would a larger step help, as usep's seed-2
+  overshoot might suggest)?
+- **Arms.** Hard math alone, everything as `h` (seed 2, same schedule and sampling seeds) except a constant learning
+  rate: `hlr05` 1e-6 (×0.5), `hlr2` 4e-6 (×2).
+- **Predictions.** (a) Graded (step size is what matters, roughly linearly): hlr05 ≈ midway between hyoked (2.7%)
+  and h (9.7%) in rounds 33–48, i.e. ~5–7%; hlr2 above h. (b) Knee (learning insensitive above ~0.5×): hlr05 within
+  N of h; then u's slowdown needs a cut well below 0.5, which the shared state gives (R ≈ 0.2). (c) Step size is not
+  limiting at 2e-6: hlr2 within N of h (or below, if 4e-6 destabilises — watch clip rate and update norms). usep's
+  seed-2 overshoot is then not a step-size effect.
+- **Cannot establish.** One seed; N = 4.8 points; differences under N are unresolved.
+- **Budget.** 2 × ~$6.5 = ~$13 (committed $190 + $13 + storage ~$8 < $250).

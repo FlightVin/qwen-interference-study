@@ -99,3 +99,34 @@ runs 3:15 (done for seed 4).
 
 **g. Next 2 hours.** Submit h, u, usep seed 4 + x64; read hyoked s2's first round, release hyoked s3; harvest as runs
 end; start the W&B export. Stop: no new analysis features until H2 is in.
+
+## Review 4 — 2026-11-23 04:18 EST
+
+**a. Progress.** Done since 02:18: usep s2/s3 extensions (F20); hb2, ub2 (F17); hevent (F19); uh s3, uhsep s2/s3
+(F22); hyoked s2 (F21); h s4, u s4; W&B batch 1. Running: usep s4, hyoked s3, hyoked2 s2; queued: s4 extensions.
+Of the 22 planned runs, 21 have ended; usep s4 remains. PROJECT §7: **about 2.5 days ahead**.
+
+**b. Money.** Metered $148.43; committed with active runs at full limit $190.10. Remaining planned: s4 extensions
+(~$9). Follow-up F-dose ~$13; storage ~$8 → ~$220. Fits; D21 trigger not reached. Margin after that ~$30.
+
+**c. Evidence.** H1: supported in s2 and s4, undecided in s3 only via the step-1 split artifact (D23) — confident.
+H2: seed 2 hyoked = u within 1 point in both windows; validity fails in 1 of 8 blocks (arrivals) → corrective rerun
+running (D24); hyoked s3 running — fairly confident the cut is sufficient. H3: supported on 33–48 (2 seeds);
+undecided on 49–64 (1 of 2 recovers); s4 pending. H4: undecided by rule; the cut persists through continued puzzle
+arrivals (one seed). H5: undecided by pre-set rules; update sizes behave as predicted in both seeds; smaller cut,
+smaller slowdown. H6: supported on update size (one seed); learning barely changed. H7: supported (one seed).
+Competing explanation "behaviour" (short answers): ruled out in seed 2 by hyoked (short answers without puzzles).
+
+**d. Direction — change course.** The planned runs are nearly complete. The open scientific question is no longer
+"is it the step cut" (H2 says yes) but "how does learning depend on the cut": a 5× cut stalls learning, a 2× cut
+barely matters (F19, F6). Starting now I would map this dose response; so I start it now (D25, F-dose: hlr05, hlr2,
+seed 2). Nothing in progress is wasted; hyoked2 follows the protocol and doubles as a yoked replicate.
+
+**e. Risk.** Over-reading one-seed exploratory results (H2 s2, H4, H6, H7, F-dose) as confirmed. Response: every
+claim in the report carries its seed count; H2 is confirmed only if hyoked s3 (and hyoked2) agree.
+
+**f. Waste.** Two watchers started with a shell `&` (untracked; no cost). Rule: start watchers only as tracked
+background tasks.
+
+**g. Next 2 hours.** Run the tests for the new arms, then submit hlr05/hlr2; harvest usep s4 and the s4
+extensions; W&B batch 2; start the figures and the report's results section. Stop: no more second-wave seeds.

@@ -146,3 +146,6 @@
 {"event": "harvested", "harvest_kb": 960.1, "harvested": "2026-11-23T09:11:49Z", "seq": 42}
 {"attempts": 1, "detail": null, "ended": "2026-11-23T09:11:54Z", "event": "final", "seq": 41, "state": "COMPLETED", "status": 0, "used_s": 7603.3}
 {"event": "harvested", "harvest_kb": 1184.3, "harvested": "2026-11-23T09:12:15Z", "seq": 41}
+{"attempts": 1, "detail": null, "ended": "2026-11-23T09:17:49Z", "event": "final", "seq": 43, "state": "COMPLETED", "status": 0, "used_s": 7023.3}
+{"event": "resolved", "gate": false, "gate_id": "fc-01M83MC285JF7NYNV8SNX3N1RR", "jobid": "fc-01M83V3ZBRY49DKH80YCDP7BNE", "seq": 46}
+{"event": "harvested", "harvest_kb": 1189.1, "harvested": "2026-11-23T09:18:31Z", "seq": 43}

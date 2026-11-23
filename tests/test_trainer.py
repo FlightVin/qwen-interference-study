@@ -319,7 +319,10 @@ class TestScheduleArms(unittest.TestCase):
         self.assertEqual(s[0]["companions"] + s[1]["companions"], ids[:8])
 
     def test_arms(self):
-        self.assertEqual(len([a for a in arms.ARMS if not a.startswith("canary") and a != "hyoked2"]), 13)
+        self.assertEqual(len([a for a in arms.ARMS if not a.startswith("canary") and a not in ("hyoked2", "hlr05", "hlr2")]), 13)
+        self.assertEqual(arms.arm("hlr05")["lr"], 1e-6)
+        self.assertEqual(arms.arm("hlr2")["lr"], 4e-6)
+        self.assertFalse(arms.arm("hlr2")["pool"])
         self.assertTrue(arms.arm("usep")["separate"])
         self.assertIsNone(arms.arm("unoclip")["max_norm"])
         self.assertEqual(arms.arm("ualt")["lr"], 1e-6)

@@ -355,3 +355,4 @@
   (F14, F16: R ≈ 0.2, gap 6–9 points) the hard puzzles cut less (R ≈ 0.3, larger hard share, smaller puzzle
   gradients 1.1–2.5 vs 2.1–3.2) and slow less (gap 4–6): a graded relation between the cut and the slowdown. The
   "never solved" premise is false for this pool (F13).
+- 2026-11-23 harvested `s01-u-s4` job `fc-01M83MBMGHP6YHYQRYY7GA6MS1` sha `8d2a500` recipe `a106179` state COMPLETED used 1:57:03 (est. $6.614) -> `artifacts/results/s01-u-s4/` (11 files, 1189.1 KB)
