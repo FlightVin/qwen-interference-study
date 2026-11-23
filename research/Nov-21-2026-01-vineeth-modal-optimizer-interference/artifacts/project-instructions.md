@@ -41,7 +41,11 @@ The owner's request, with it:
 "This" is the plan given in the session: the shared-divisor account, the predictions for the five assigned
 tasks, and the run table. `PROJECT.md` is that plan in operational form.
 
-## 3. Standing instructions from the same session
+## 3. Received 2026-11-22: budget
+
+> No, arnav does not draw from the same 250 USD.
+
+## 4. Standing instructions from the same session
 
 - Commit to `main` and push after every change.
 - The agent may act without prompts as far as `.claude/settings.json` allows.

@@ -5,11 +5,6 @@
 
 ## Open
 
-- **O1 (2026-11-21) — do Arnav's runs draw on the same $250?** `study.toml` sets `budget_usd = 250.00`, the whole
-  amount the owner named. This study plans $152. If Arnav's dataset sweep uses the same Modal credits, the two
-  together can pass $250 and the guard here will not see his spend. Options: (a) keep 250 and let the owner track
-  the total on Modal's billing page; (b) lower `budget_usd` to this study's share. Recommendation: (b), with the
-  share the two agree on, and a workspace budget of $250 on Modal as the hard stop.
 - **O2 (2026-11-21) — inputs from Arnav.** The phase-2 dataset files (`data/final/*.json`) and the `rounds.jsonl`
   and `run.json` of the six main-study runs are on Babel under his storage. Nothing in this study can start
   without the datasets; the free check of H1 needs the logs.
@@ -24,3 +19,6 @@
   round 35 in the main study, and one evaluation costs about as much sampling as 8 training rounds.
 - **D3 (2026-11-21)** The assigned task "8 hard + 4 companions" is not planned (PROJECT.md §8). Why: it changes
   signal and data together at 1.5 times the cost. The owner can reinstate it.
+- **D4 (owner, 2026-11-22)** The $250 belongs to this study alone; Arnav's runs do not draw on it. `budget_usd`
+  stays at 250.00. This closes the earlier open question O1. Planned runs are $152; the remaining $98 covers
+  porting, canaries, failed runs and one extension.

@@ -79,8 +79,8 @@ A complete negative result is acceptable. A mechanism claim without the run that
 ## 5. Constraints
 
 - **Budget: $250 of Modal credits in total** (`study.toml`; `mx submit` enforces it). Planned runs: $152. The
-  rest covers porting, canaries, failed runs and one extension. Arnav's runs may draw on the same credits:
-  see DECISIONS, "Open".
+  remaining $98 covers porting, canaries, failed runs and one extension. Arnav's runs do not draw on these
+  credits (amendment A1).
 - **Deadline: 2026-11-28** (one week). Results by day 5; writing on days 6–7.
 - **Seeds:** 0 and 1, with the main study's schedule so that every arm sees the same hard problems in the same
   rounds. A claim that rests on one seed is exploratory and says so.
@@ -161,4 +161,5 @@ thing. Keep technical rigor and nuance. Remove jargon, repetition and vague clai
 
 ## Amendments
 
-None.
+## Amendment A1 (owner, 2026-11-22) — the budget is this study's alone
+"No, arnav does not draw from the same 250 USD." The $250 budget covers only this study's runs.
