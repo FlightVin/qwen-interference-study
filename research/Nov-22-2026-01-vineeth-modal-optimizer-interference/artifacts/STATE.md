@@ -1,5 +1,5 @@
 # STATE — study `Nov-22-2026-01-vineeth-modal-optimizer-interference` — keep under ~60 lines; rewrite in place
-Updated: 2026-11-23 (early, EST)
+Updated: 2026-11-22 23:20 EST
 
 ## Objective
 Test whether Adam's shared state causes the slowdown of hard math by easy (and hard) word puzzles under GRPO,
@@ -21,12 +21,16 @@ and whether separate optimizer states per task remove it (PROJECT.md H1–H7; 22
 - Whether the slowdown reproduces at 48 rounds with new seeds (gap was 4.0–9.8 points in old rounds 33–48).
 
 ## Decisions (and why)
-- See DECISIONS D1–D14; D15+ from this session.
+- A100-80GB for all runs; expected total ~$145 (D18). Pools built (F9); easy probes (F7); canary passed (F8).
+- Owner 2026-11-23: all Adam state fp32 (verified for every run, F10); two-hour reviews a–g in
+  `log/reviews.md` until freeze — scheduled as a session cron job; **a new session must re-create it**.
+- `hyoked` seed 2 is released as soon as `h` and `u` seed 2 finish (review 1).
 
 ## Blockers
 - None.
 
 ## Next actions
-1. Read `s01-tests` e2e result; copy pip freeze to `envs/grpo_wb/`.
-2. Submit `s01-canary` and `s01-pools` together (independent).
-3. From the canary: CARD.md numbers, budget table (DECISIONS), then `s01-base-eval` and core seed 2.
+1. Read the first round line of `s01-h-s2`, `s01-u-s2`, `s01-usep-s2`; then submit seed 3 of the three arms.
+2. Harvest `s01-base-eval`; record round-0 numbers in FINDINGS.
+3. When `h`/`u` seed 2 finish: harvest, `analysis.py`, submit `s01-hyoked-s2`, second wave (uh, uhsep, peasy,
+   phard, ub2, hb2, hevent, unoclip, ualt), W&B export.
