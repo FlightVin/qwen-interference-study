@@ -300,6 +300,12 @@ def main():
             print(f"== stopping after round {a.stop_after} (--stop-after)", flush=True)
             break
         T = {}
+        MF = {}   # physical free GPU memory (GiB, cudaMemGetInfo) at the end of each stage; the allocator's peak
+        # counts vLLM's sleeping pool as allocated, so it overstates what the trainer uses
+
+        def memfree(stage):
+            if torch.cuda.is_available():
+                MF[stage] = round(torch.cuda.mem_get_info()[0] / 2 ** 30, 2)
         t0 = time.time()
         sch = sched[r - 1]
         items = []
@@ -336,6 +342,7 @@ def main():
             if puzzle_dir_sols:
                 lik_dir_P = trainer.direction(puzzle_dir_sols, r - 1, "P")
             T["direction"] = time.time() - td
+            memfree("after_direction")
         tl = time.time()
         # step order and which groups are on-policy
         if A["alternate"]:
@@ -349,11 +356,13 @@ def main():
         later = {g["key"] for g in hard_g + comp_g} - first_keys
         old, ent = trainer.old_logps_and_entropy(hard_g + comp_g, later)
         T["old_logp"] = time.time() - tl
+        memfree("after_old_logp")
         steps, layers = [], []
         for j, (cg, hg) in enumerate(order):
             diag, per_layer = trainer.step(cg, hg, old=None if j == 0 else old, lr_mult=lr_mult[r - 1],
                                            skip_if_no_hard=A["skip_zero"])
             diag["k"] = j + 1
+            memfree(f"after_step{j + 1}")
             steps.append(diag)
             layers.append(per_layer)
         del old
@@ -405,7 +414,8 @@ def main():
                "weights": wstats, "d_H_round": trainer.d_H_round, "d_P_round": trainer.d_P_round,
                "lik_dir": lik_dir, "lik_dir_P": lik_dir_P,
                "time": {k: round(v, 1) for k, v in T.items()},
-               "gpu": {"free_gb_after_generate": free_gen, "trainer_peak_gb": peak},
+               "gpu": {"free_gb_after_generate": free_gen, "trainer_peak_gb": peak, "free_gb": MF,
+                       "min_free_gb_training": min(MF.values()) if MF else None},
                "checkpoint": (r % a.ckpt_every == 0 or r == rounds)}
         rec["time"]["round"] = round(time.time() - t0, 1)
         with gzip.open(run_dir / "steps" / f"r{r:03d}.json.gz.tmp", "wt") as f:
