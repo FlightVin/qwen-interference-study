@@ -230,7 +230,11 @@ def main():
     shutil.copy2(meta_path, out_dir / "run.json")
 
     expid = os.environ.get("MX_EXPID", run)
-    wb = WB(enabled=not a.no_wandb and not a.fake, run_id=f"{expid}-{info['rundir_key']}", group=a.arm,
+    # W&B run ID = <experiment ID>-<run key> (PROJECT.md section 9); an experiment that trains several runs
+    # (the canary) adds the run name so that the runs stay apart.
+    wb_id = f"{expid}-{info['rundir_key']}" if expid == run else f"{expid}-{run}-{info['rundir_key']}"
+    info["wandb_id"] = wb_id
+    wb = WB(enabled=not a.no_wandb and not a.fake, run_id=wb_id, group=a.arm,
             tags=[config.STUDY, f"seed{a.seed}", gpu_name.replace(" ", "_")],
             config={k: v for k, v in info.items() if k not in ("schedule",)},
             offline_dir=str(config.STUDY_DATA / "wandb"))

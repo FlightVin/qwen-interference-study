@@ -1,0 +1,157 @@
+"""Block quantities and hypothesis tests of PROJECT.md section 2, from harvested files only.
+
+Reads artifacts/results/s01-<arm>-s<seed>/rounds.jsonl (+ eval_r*.json, run.json) and writes
+reports/tables/blocks.json, reports/tables/summary.md. Standard library only.
+
+Definitions (PROJECT.md sections 2, 3):
+  block b = rounds 8b-7 .. 8b; U_hard = sum over the block's steps of the hard update norm;
+  R(X) = U_hard(X) / U_hard(h, same seed, block) (for ub2: / hb2); S = sqrt(cumulative hard share at block end);
+  A = U_hard / (steps with a hard gradient); success = hard training success in rounds 33-48 (percentage points);
+  N = max(3, largest difference between two seeds of the same arm among h, u, usep).
+Usage: python3 reports/build/analysis.py
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+RES = ROOT / "artifacts" / "results"
+OUT = ROOT / "reports" / "tables"
+NAME = re.compile(r"^s01-([a-z0-9]+)-s(\d+)$")
+
+
+def load_runs():
+    runs = {}
+    for d in sorted(RES.glob("s01-*-s*")):
+        m = NAME.match(d.name)
+        if not m or not (d / "rounds.jsonl").exists():
+            continue
+        rs = {}
+        for line in (d / "rounds.jsonl").read_text().splitlines():
+            if line.strip():
+                r = json.loads(line)
+                rs[r["round"]] = r
+        evals = {}
+        for f in d.glob("eval_r*.json"):
+            e = json.loads(f.read_text())
+            evals[e["round"]] = e
+        info = json.loads((d / "run.json").read_text()) if (d / "run.json").exists() else {}
+        runs[(m.group(1), int(m.group(2)))] = {"rounds": rs, "evals": evals, "info": info, "expid": d.name}
+    return runs
+
+
+def mean(xs):
+    xs = [x for x in xs if x is not None]
+    return sum(xs) / len(xs) if xs else None
+
+
+def blocks_of(run):
+    rs = run["rounds"]
+    n = max(rs) if rs else 0
+    out = []
+    for b in range(n // 8):
+        ks = [k for k in range(8 * b + 1, 8 * b + 9) if k in rs]
+        if len(ks) < 8:
+            break
+        last = rs[ks[-1]]
+        steps = [s for k in ks for s in rs[k]["steps"]]
+        hg = [g for k in ks for g in rs[k]["groups"] if g["kind"] == "hard"]
+        cg = [g for k in ks for g in rs[k]["groups"] if g["kind"] == "comp"]
+        U = sum(rs[k]["U_hard"] for k in ks)
+        arr = sum(rs[k]["arrivals"]["hard"] for k in ks)
+        sh = last["share"]["cum"]
+        out.append({
+            "block": b + 1, "rounds": [ks[0], ks[-1]], "U_hard": U, "U_comp": sum(rs[k]["U_comp"] for k in ks),
+            "U_total": sum(rs[k]["U_total"] for k in ks), "hard_arrivals": arr, "A": U / arr if arr else None,
+            "S": math.sqrt(sh) if sh is not None else None, "share_cum": sh, "share_b2": last["share"]["b2"],
+            "hard_success": (sum(g["correct"] for g in hg) / sum(g["n"] for g in hg)) if hg else None,
+            "comp_success": (sum(g["correct"] for g in cg) / sum(g["n"] for g in cg)) if cg else None,
+            "hard_tok_mean": mean([g["tok_mean"] for g in hg]),
+            "hard_trunc_rate": (sum(g["truncated"] for g in hg) / sum(g["n"] for g in hg)) if hg else None,
+            "hard_unboxed_rate": (sum(g["unboxed"] for g in hg) / sum(g["n"] for g in hg)) if hg else None,
+            "clip_rate": mean([1.0 if (s["hard"]["coef"] < 1 or s["comp"]["coef"] < 1) else 0.0 for s in steps]),
+            "hard_norm_pre": mean([s["hard"]["norm_pre"] for s in steps if s["hard"].get("arrived")]),
+            "comp_norm_pre": mean([s["comp"]["norm_pre"] for s in steps if s["comp"].get("arrived")]),
+            "skipped": sum(rs[k]["skipped_steps"] for k in ks),
+            "lik_hard_train": last["likelihood_mean"].get("hard_train"),
+            "lik_hard_heldout": last["likelihood_mean"].get("hard_heldout"),
+            "lik_easy": last["likelihood_mean"].get("easy"), "lik_hardpz": last["likelihood_mean"].get("hardpz"),
+            "dH_hard": sum(rs[k]["pred_vs_real"]["hard_pred_hardpart"] for k in ks),
+            "dH_comp": sum(rs[k]["pred_vs_real"]["hard_pred_comppart"] for k in ks),
+            "dist_base": last["weights"]["dist_base"],
+        })
+    return out
+
+
+def window_success(run, lo=33, hi=48, kind="hard"):
+    rs = run["rounds"]
+    gs = [g for k in range(lo, hi + 1) if k in rs for g in rs[k]["groups"] if g["kind"] == kind]
+    if not gs or any(k not in rs for k in range(lo, hi + 1)):
+        return None
+    return 100.0 * sum(g["correct"] for g in gs) / sum(g["n"] for g in gs)
+
+
+def lik_gain(run, key="hard_train", r=48):
+    rs = run["rounds"]
+    r0 = run["info"].get("likelihood_r0", {}).get(key)
+    if r not in rs or not r0:
+        return None
+    return rs[r]["likelihood_mean"].get(key) - sum(r0.values()) / len(r0)
+
+
+def main():
+    runs = load_runs()
+    OUT.mkdir(parents=True, exist_ok=True)
+    B = {f"{a}-s{s}": blocks_of(r) for (a, s), r in runs.items()}
+    for (a, s), r in runs.items():
+        ref = ("hb2", s) if a == "ub2" else ("h", s)
+        if ref in runs and (a, s) != ref:
+            rb = {x["block"]: x for x in B[f"{ref[0]}-s{s}"]}
+            for x in B[f"{a}-s{s}"]:
+                y = rb.get(x["block"])
+                x["R"] = x["U_hard"] / y["U_hard"] if y and y["U_hard"] else None
+                x["A_ref"] = y["A"] if y else None
+        # 12-round runs: R over rounds 1-8 and 9-12 against h of the same seed
+        if r["info"].get("rounds") == 12 and ("h", s) in runs:
+            h = runs[("h", s)]["rounds"]
+            for lo, hi in ((1, 8), (9, 12)):
+                ks = range(lo, hi + 1)
+                if all(k in r["rounds"] and k in h for k in ks):
+                    B.setdefault(f"{a}-s{s}-short", []).append(
+                        {"rounds": [lo, hi], "R": sum(r["rounds"][k]["U_hard"] for k in ks) / sum(h[k]["U_hard"] for k in ks)})
+    summ = {}
+    for (a, s), r in sorted(runs.items()):
+        summ[f"{a}-s{s}"] = {"rounds_done": len(r["rounds"]), "success_33_48": window_success(r),
+                             "success_1_48": window_success(r, 1, 48), "comp_success_33_48": window_success(r, kind="comp"),
+                             "lik_gain_hard_train": lik_gain(r), "lik_gain_hard_heldout": lik_gain(r, "hard_heldout"),
+                             "evals": {k: {n: v["pass@k"]["1"] for n, v in e["sets"].items()} for k, e in sorted(r["evals"].items())}}
+    seeds = {}
+    for (a, s) in runs:
+        if a in ("h", "u", "usep") and summ[f"{a}-s{s}"]["success_33_48"] is not None:
+            seeds.setdefault(a, []).append(summ[f"{a}-s{s}"]["success_33_48"])
+    spread = [max(v) - min(v) for v in seeds.values() if len(v) > 1]
+    N = max([3.0] + spread)
+    json.dump({"blocks": B, "summary": summ, "noise_floor_N": N}, open(OUT / "blocks.json", "w"), indent=1)
+    lines = [f"# Block table (built by reports/build/analysis.py)\n", f"Noise floor N = {N:.1f} points.\n"]
+    for k, bl in sorted(B.items()):
+        lines.append(f"\n## {k}\n\n| block | U_hard | R | S | A | hard succ | comp succ | clip rate | hard tok | dist |\n|---|---|---|---|---|---|---|---|---|---|")
+        f = lambda x, p=3: "-" if x is None else (f"{x:.{p}f}" if abs(x) >= 1e-3 or x == 0 else f"{x:.2e}")
+        for x in bl:
+            lines.append(f"| {x.get('block', x['rounds'])} | {f(x.get('U_hard'), 4)} | {f(x.get('R'), 2)} | {f(x.get('S'), 2)} | "
+                         f"{f(x.get('A'), 5)} | {f(x.get('hard_success'))} | {f(x.get('comp_success'))} | {f(x.get('clip_rate'), 2)} | "
+                         f"{f(x.get('hard_tok_mean'), 0)} | {f(x.get('dist_base'), 4)} |")
+    lines.append("\n## Summary per run\n\n| run | rounds | success 33-48 | success 1-48 | puzzle 33-48 | lik gain train | lik gain held-out |\n|---|---|---|---|---|---|---|")
+    for k, v in summ.items():
+        g = lambda x, p=2: "-" if x is None else f"{x:.{p}f}"
+        lines.append(f"| {k} | {v['rounds_done']} | {g(v['success_33_48'], 1)} | {g(v['success_1_48'], 1)} | {g(v['comp_success_33_48'], 1)} | "
+                     f"{g(v['lik_gain_hard_train'], 4)} | {g(v['lik_gain_hard_heldout'], 4)} |")
+    (OUT / "summary.md").write_text("\n".join(lines) + "\n")
+    print(f"{len(runs)} runs; tables in {OUT}")
+
+
+if __name__ == "__main__":
+    main()
