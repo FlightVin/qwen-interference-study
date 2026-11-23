@@ -1,0 +1,20 @@
+{
+ "pools": {
+  "hardpz_train": {
+   "sha256": "a9c74968f4485f959fab5b71c2be7c907a244a8e6f11b24c55cd2a1da90109ce",
+   "n_items": 64
+  },
+  "hardpz_heldout": {
+   "sha256": "aae42b0fe50a052011bee041e2f489c55f74f4265b012abfc21fea38cef38244",
+   "n_items": 64
+  },
+  "probes_hardpz": {
+   "sha256": "837d665db16466b4b6b62d5af2d9b95fe53a426cf4dce9d5d9bef95bf4fa04ac",
+   "n_items": 32
+  }
+ },
+ "correct_answer_tokens": {
+  "mean": 249.5603112840467,
+  "max": 1224
+ }
+}

@@ -1,21 +1,21 @@
 {
  "study": "Nov-22-2026-01-vineeth-modal-optimizer-interference",
  "expid": "s01-pools",
- "sha": "e0f89269bc135974eff8920dc2732f1bdd370159",
+ "sha": "e295dd19b431112363b593382d292a67be249dcb",
  "expsha": "ad1c2d6861e5c4e41f935fde8aa95d82197cbaea2a8b7274e2d965c4854ae2e9",
  "attempts": [
   {
    "n": 1,
-   "start": 1795401888.2030299,
-   "seconds": 3.6,
-   "state": "FAILED",
-   "gpu": "NVIDIA A100 80GB PCIe, 81920 MiB",
-   "call_id": "fc-01M834N8JFBDTXG4ZB69BPCCJ6",
-   "status": 1,
-   "end": 1795401891.7588859
+   "start": 1795402043.8269184,
+   "seconds": 5227.7,
+   "state": "COMPLETED",
+   "gpu": "NVIDIA A100-SXM4-80GB, 81920 MiB",
+   "call_id": "fc-01M834SWX2H7HDHSW6AZ39MH5T",
+   "status": 0,
+   "end": 1795407271.5386953
   }
  ],
- "state": "FAILED",
- "status": 1,
- "used_s": 3.6
+ "state": "COMPLETED",
+ "status": 0,
+ "used_s": 5227.7
 }

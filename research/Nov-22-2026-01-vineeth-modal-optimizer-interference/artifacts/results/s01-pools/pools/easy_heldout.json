@@ -1,0 +1,3608 @@
+{
+ "name": "easy_heldout",
+ "rule": "main-study levels (phase-2 v2), generator seeds 7001/7002, 5-11 correct of 16 base attempts (seed_for(id,'easy-heldout-screen')), closest to 8/16 first, quota 22/21/21, no question shared with companion_unrelated or the hard pools",
+ "levels": {
+  "word_sorting": [
+   {
+    "min_words": 3,
+    "max_words": 4
+   },
+   {
+    "min_words": 4,
+    "max_words": 5
+   }
+  ],
+  "letter_jumble": [
+   {
+    "min_words": 1,
+    "max_words": 2
+   },
+   {
+    "min_words": 2,
+    "max_words": 3
+   }
+  ],
+  "spell_backward": [
+   {
+    "min_word_len": 4,
+    "max_word_len": 6
+   },
+   {
+    "min_word_len": 5,
+    "max_word_len": 7
+   }
+  ]
+ },
+ "per_task": {
+  "letter_jumble": 21,
+  "spell_backward": 21,
+  "word_sorting": 22
+ },
+ "items": [
+  {
+   "id": "eh-letter_jumble-L1-s7001-001",
+   "task": "letter_jumble",
+   "level": 1,
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: muymm\n",
+   "answer": "mummy",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: muymm\n",
+    "answer": "mummy",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 1,
+     "num_words": 1,
+     "corruption_level": 0.816540587380669,
+     "scrambled_words": [
+      "muymm"
+     ],
+     "original_words": [
+      "mummy"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 11,
+    "mean_tokens": 206.3,
+    "median_tokens": 196.0,
+    "mean_tokens_correct": 193.1,
+    "mean_tokens_wrong": 235.4,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 300.1,
+    "success_within_tokens": {
+     "1024": 0.6875,
+     "2048": 0.6875,
+     "4096": 0.6875,
+     "8192": 0.6875
+    }
+   }
+  },
+  {
+   "id": "eh-letter_jumble-L1-s7001-006",
+   "task": "letter_jumble",
+   "level": 1,
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: si eh\n",
+   "answer": "is he",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: si eh\n",
+    "answer": "is he",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 6,
+     "num_words": 2,
+     "corruption_level": 0.3116204174394771,
+     "scrambled_words": [
+      "si",
+      "eh"
+     ],
+     "original_words": [
+      "is",
+      "he"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 7,
+    "mean_tokens": 300.1,
+    "median_tokens": 242.0,
+    "mean_tokens_correct": 208.4,
+    "mean_tokens_wrong": 371.4,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 686.0,
+    "success_within_tokens": {
+     "1024": 0.4375,
+     "2048": 0.4375,
+     "4096": 0.4375,
+     "8192": 0.4375
+    }
+   }
+  },
+  {
+   "id": "eh-letter_jumble-L1-s7001-017",
+   "task": "letter_jumble",
+   "level": 1,
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: od tno\n",
+   "answer": "do not",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: od tno\n",
+    "answer": "do not",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 17,
+     "num_words": 2,
+     "corruption_level": 0.773746702881032,
+     "scrambled_words": [
+      "od",
+      "tno"
+     ],
+     "original_words": [
+      "do",
+      "not"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 10,
+    "mean_tokens": 223.2,
+    "median_tokens": 216.0,
+    "mean_tokens_correct": 225.1,
+    "mean_tokens_wrong": 220.2,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 357.2,
+    "success_within_tokens": {
+     "1024": 0.625,
+     "2048": 0.625,
+     "4096": 0.625,
+     "8192": 0.625
+    }
+   }
+  },
+  {
+   "id": "eh-letter_jumble-L1-s7001-019",
+   "task": "letter_jumble",
+   "level": 1,
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: ouy\n",
+   "answer": "you",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: ouy\n",
+    "answer": "you",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 19,
+     "num_words": 1,
+     "corruption_level": 0.8056109191646006,
+     "scrambled_words": [
+      "ouy"
+     ],
+     "original_words": [
+      "you"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 11,
+    "mean_tokens": 185.3,
+    "median_tokens": 184.5,
+    "mean_tokens_correct": 182.1,
+    "mean_tokens_wrong": 192.4,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 269.5,
+    "success_within_tokens": {
+     "1024": 0.6875,
+     "2048": 0.6875,
+     "4096": 0.6875,
+     "8192": 0.6875
+    }
+   }
+  },
+  {
+   "id": "eh-letter_jumble-L1-s7001-023",
+   "task": "letter_jumble",
+   "level": 1,
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: pesarated hmi\n",
+   "answer": "separated him",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: pesarated hmi\n",
+    "answer": "separated him",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 23,
+     "num_words": 2,
+     "corruption_level": 0.21477221097336685,
+     "scrambled_words": [
+      "pesarated",
+      "hmi"
+     ],
+     "original_words": [
+      "separated",
+      "him"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 5,
+    "mean_tokens": 296.7,
+    "median_tokens": 281.5,
+    "mean_tokens_correct": 240,
+    "mean_tokens_wrong": 322.5,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 949.4,
+    "success_within_tokens": {
+     "1024": 0.3125,
+     "2048": 0.3125,
+     "4096": 0.3125,
+     "8192": 0.3125
+    }
+   }
+  },
+  {
+   "id": "eh-letter_jumble-L1-s7001-032",
+   "task": "letter_jumble",
+   "level": 1,
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: applicaoitns\n",
+   "answer": "applications",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: applicaoitns\n",
+    "answer": "applications",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 32,
+     "num_words": 1,
+     "corruption_level": 0.10289284604040311,
+     "scrambled_words": [
+      "applicaoitns"
+     ],
+     "original_words": [
+      "applications"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 6,
+    "mean_tokens": 338.1,
+    "median_tokens": 264.0,
+    "mean_tokens_correct": 264.2,
+    "mean_tokens_wrong": 382.4,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 901.5,
+    "success_within_tokens": {
+     "1024": 0.375,
+     "2048": 0.375,
+     "4096": 0.375,
+     "8192": 0.375
+    }
+   }
+  },
+  {
+   "id": "eh-letter_jumble-L1-s7001-039",
+   "task": "letter_jumble",
+   "level": 1,
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: ttah\n",
+   "answer": "that",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: ttah\n",
+    "answer": "that",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 39,
+     "num_words": 1,
+     "corruption_level": 0.4578350927732351,
+     "scrambled_words": [
+      "ttah"
+     ],
+     "original_words": [
+      "that"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 6,
+    "mean_tokens": 208.1,
+    "median_tokens": 204.0,
+    "mean_tokens_correct": 182.2,
+    "mean_tokens_wrong": 223.7,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 555.0,
+    "success_within_tokens": {
+     "1024": 0.375,
+     "2048": 0.375,
+     "4096": 0.375,
+     "8192": 0.375
+    }
+   }
+  },
+  {
+   "id": "eh-letter_jumble-L1-s7001-041",
+   "task": "letter_jumble",
+   "level": 1,
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: athw\n",
+   "answer": "what",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: athw\n",
+    "answer": "what",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 41,
+     "num_words": 1,
+     "corruption_level": 0.8459300478695019,
+     "scrambled_words": [
+      "athw"
+     ],
+     "original_words": [
+      "what"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 6,
+    "mean_tokens": 197,
+    "median_tokens": 205.0,
+    "mean_tokens_correct": 190.3,
+    "mean_tokens_wrong": 201,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 525.3,
+    "success_within_tokens": {
+     "1024": 0.375,
+     "2048": 0.375,
+     "4096": 0.375,
+     "8192": 0.375
+    }
+   }
+  },
+  {
+   "id": "eh-letter_jumble-L1-s7001-046",
+   "task": "letter_jumble",
+   "level": 1,
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: from\n",
+   "answer": "from",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: from\n",
+    "answer": "from",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 46,
+     "num_words": 1,
+     "corruption_level": 0.6090222413014035,
+     "scrambled_words": [
+      "from"
+     ],
+     "original_words": [
+      "from"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 5,
+    "mean_tokens": 169.6,
+    "median_tokens": 156.0,
+    "mean_tokens_correct": 192.2,
+    "mean_tokens_wrong": 159.3,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 542.6,
+    "success_within_tokens": {
+     "1024": 0.3125,
+     "2048": 0.3125,
+     "4096": 0.3125,
+     "8192": 0.3125
+    }
+   }
+  },
+  {
+   "id": "eh-letter_jumble-L1-s7001-049",
+   "task": "letter_jumble",
+   "level": 1,
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: fo tihs\n",
+   "answer": "of this",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: fo tihs\n",
+    "answer": "of this",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 49,
+     "num_words": 2,
+     "corruption_level": 0.8410466113881816,
+     "scrambled_words": [
+      "fo",
+      "tihs"
+     ],
+     "original_words": [
+      "of",
+      "this"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 11,
+    "mean_tokens": 256.2,
+    "median_tokens": 254.5,
+    "mean_tokens_correct": 236.2,
+    "mean_tokens_wrong": 300.2,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 372.6,
+    "success_within_tokens": {
+     "1024": 0.6875,
+     "2048": 0.6875,
+     "4096": 0.6875,
+     "8192": 0.6875
+    }
+   }
+  },
+  {
+   "id": "eh-letter_jumble-L1-s7001-063",
+   "task": "letter_jumble",
+   "level": 1,
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: confidtne wsa\n",
+   "answer": "confident was",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: confidtne wsa\n",
+    "answer": "confident was",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 63,
+     "num_words": 2,
+     "corruption_level": 0.10737797813424912,
+     "scrambled_words": [
+      "confidtne",
+      "wsa"
+     ],
+     "original_words": [
+      "confident",
+      "was"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 6,
+    "mean_tokens": 345.4,
+    "median_tokens": 354.5,
+    "mean_tokens_correct": 332.5,
+    "mean_tokens_wrong": 353.2,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 921.2,
+    "success_within_tokens": {
+     "1024": 0.375,
+     "2048": 0.375,
+     "4096": 0.375,
+     "8192": 0.375
+    }
+   }
+  },
+  {
+   "id": "eh-letter_jumble-L1-s7001-068",
+   "task": "letter_jumble",
+   "level": 1,
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: Onec\n",
+   "answer": "Once",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: Onec\n",
+    "answer": "Once",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 68,
+     "num_words": 1,
+     "corruption_level": 0.8407228999797706,
+     "scrambled_words": [
+      "Onec"
+     ],
+     "original_words": [
+      "Once"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 5,
+    "mean_tokens": 193.4,
+    "median_tokens": 190.0,
+    "mean_tokens_correct": 218.4,
+    "mean_tokens_wrong": 182.1,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 619.0,
+    "success_within_tokens": {
+     "1024": 0.3125,
+     "2048": 0.3125,
+     "4096": 0.3125,
+     "8192": 0.3125
+    }
+   }
+  },
+  {
+   "id": "eh-letter_jumble-L1-s7001-073",
+   "task": "letter_jumble",
+   "level": 1,
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: askde rM\n",
+   "answer": "asked Mr",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: askde rM\n",
+    "answer": "asked Mr",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 73,
+     "num_words": 2,
+     "corruption_level": 0.789552283928026,
+     "scrambled_words": [
+      "askde",
+      "rM"
+     ],
+     "original_words": [
+      "asked",
+      "Mr"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 11,
+    "mean_tokens": 283.6,
+    "median_tokens": 271.5,
+    "mean_tokens_correct": 274.4,
+    "mean_tokens_wrong": 303.8,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 412.5,
+    "success_within_tokens": {
+     "1024": 0.6875,
+     "2048": 0.6875,
+     "4096": 0.6875,
+     "8192": 0.6875
+    }
+   }
+  },
+  {
+   "id": "eh-letter_jumble-L1-s7001-078",
+   "task": "letter_jumble",
+   "level": 1,
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: nto\n",
+   "answer": "not",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: nto\n",
+    "answer": "not",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 78,
+     "num_words": 1,
+     "corruption_level": 0.2699492622340566,
+     "scrambled_words": [
+      "nto"
+     ],
+     "original_words": [
+      "not"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 9,
+    "mean_tokens": 146.8,
+    "median_tokens": 145.5,
+    "mean_tokens_correct": 154.3,
+    "mean_tokens_wrong": 137.1,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 261.0,
+    "success_within_tokens": {
+     "1024": 0.5625,
+     "2048": 0.5625,
+     "4096": 0.5625,
+     "8192": 0.5625
+    }
+   }
+  },
+  {
+   "id": "eh-letter_jumble-L2-s7002-000",
+   "task": "letter_jumble",
+   "level": 2,
+   "config": {
+    "min_words": 2,
+    "max_words": 3
+   },
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: muymm rD\n",
+   "answer": "mummy Dr",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: muymm rD\n",
+    "answer": "mummy Dr",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 0,
+     "num_words": 2,
+     "corruption_level": 0.816540587380669,
+     "scrambled_words": [
+      "muymm",
+      "rD"
+     ],
+     "original_words": [
+      "mummy",
+      "Dr"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       2,
+       3
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "gen_seed": 7002,
+   "screening": {
+    "c16": 6,
+    "mean_tokens": 314.9,
+    "median_tokens": 292.0,
+    "mean_tokens_correct": 281.8,
+    "mean_tokens_wrong": 334.7,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 839.7,
+    "success_within_tokens": {
+     "1024": 0.375,
+     "2048": 0.375,
+     "4096": 0.375,
+     "8192": 0.375
+    }
+   }
+  },
+  {
+   "id": "eh-letter_jumble-L2-s7002-017",
+   "task": "letter_jumble",
+   "level": 2,
+   "config": {
+    "min_words": 2,
+    "max_words": 3
+   },
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: rM Smiht\n",
+   "answer": "Mr Smith",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: rM Smiht\n",
+    "answer": "Mr Smith",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 17,
+     "num_words": 2,
+     "corruption_level": 0.30100903886844554,
+     "scrambled_words": [
+      "rM",
+      "Smiht"
+     ],
+     "original_words": [
+      "Mr",
+      "Smith"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       2,
+       3
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "gen_seed": 7002,
+   "screening": {
+    "c16": 7,
+    "mean_tokens": 235.4,
+    "median_tokens": 227.5,
+    "mean_tokens_correct": 215.4,
+    "mean_tokens_wrong": 251,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 538.1,
+    "success_within_tokens": {
+     "1024": 0.4375,
+     "2048": 0.4375,
+     "4096": 0.4375,
+     "8192": 0.4375
+    }
+   }
+  },
+  {
+   "id": "eh-letter_jumble-L2-s7002-028",
+   "task": "letter_jumble",
+   "level": 2,
+   "config": {
+    "min_words": 2,
+    "max_words": 3
+   },
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: hte enw\n",
+   "answer": "the new",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: hte enw\n",
+    "answer": "the new",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 28,
+     "num_words": 2,
+     "corruption_level": 0.35332704206352117,
+     "scrambled_words": [
+      "hte",
+      "enw"
+     ],
+     "original_words": [
+      "the",
+      "new"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       2,
+       3
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "gen_seed": 7002,
+   "screening": {
+    "c16": 10,
+    "mean_tokens": 227.4,
+    "median_tokens": 209.0,
+    "mean_tokens_correct": 212.8,
+    "mean_tokens_wrong": 251.8,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 363.9,
+    "success_within_tokens": {
+     "1024": 0.625,
+     "2048": 0.625,
+     "4096": 0.625,
+     "8192": 0.625
+    }
+   }
+  },
+  {
+   "id": "eh-letter_jumble-L2-s7002-031",
+   "task": "letter_jumble",
+   "level": 2,
+   "config": {
+    "min_words": 2,
+    "max_words": 3
+   },
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: applicaoitns htey\n",
+   "answer": "applications they",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: applicaoitns htey\n",
+    "answer": "applications they",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 31,
+     "num_words": 2,
+     "corruption_level": 0.10289284604040311,
+     "scrambled_words": [
+      "applicaoitns",
+      "htey"
+     ],
+     "original_words": [
+      "applications",
+      "they"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       2,
+       3
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "gen_seed": 7002,
+   "screening": {
+    "c16": 5,
+    "mean_tokens": 343.6,
+    "median_tokens": 268.0,
+    "mean_tokens_correct": 261.4,
+    "mean_tokens_wrong": 381,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 1099.6,
+    "success_within_tokens": {
+     "1024": 0.3125,
+     "2048": 0.3125,
+     "4096": 0.3125,
+     "8192": 0.3125
+    }
+   }
+  },
+  {
+   "id": "eh-letter_jumble-L2-s7002-041",
+   "task": "letter_jumble",
+   "level": 2,
+   "config": {
+    "min_words": 2,
+    "max_words": 3
+   },
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: hte Projcet\n",
+   "answer": "the Project",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: hte Projcet\n",
+    "answer": "the Project",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 41,
+     "num_words": 2,
+     "corruption_level": 0.10080769790681128,
+     "scrambled_words": [
+      "hte",
+      "Projcet"
+     ],
+     "original_words": [
+      "the",
+      "Project"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       2,
+       3
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "gen_seed": 7002,
+   "screening": {
+    "c16": 9,
+    "mean_tokens": 338.2,
+    "median_tokens": 294.5,
+    "mean_tokens_correct": 299.6,
+    "mean_tokens_wrong": 388,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 601.3,
+    "success_within_tokens": {
+     "1024": 0.5625,
+     "2048": 0.5625,
+     "4096": 0.5625,
+     "8192": 0.5625
+    }
+   }
+  },
+  {
+   "id": "eh-letter_jumble-L2-s7002-065",
+   "task": "letter_jumble",
+   "level": 2,
+   "config": {
+    "min_words": 2,
+    "max_words": 3
+   },
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: okrsw A yB\n",
+   "answer": "works A By",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: okrsw A yB\n",
+    "answer": "works A By",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 65,
+     "num_words": 3,
+     "corruption_level": 0.6031937378113484,
+     "scrambled_words": [
+      "okrsw",
+      "A",
+      "yB"
+     ],
+     "original_words": [
+      "works",
+      "A",
+      "By"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       2,
+       3
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "gen_seed": 7002,
+   "screening": {
+    "c16": 6,
+    "mean_tokens": 331.2,
+    "median_tokens": 307.0,
+    "mean_tokens_correct": 331.7,
+    "mean_tokens_wrong": 331,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 883.3,
+    "success_within_tokens": {
+     "1024": 0.375,
+     "2048": 0.375,
+     "4096": 0.375,
+     "8192": 0.375
+    }
+   }
+  },
+  {
+   "id": "eh-letter_jumble-L2-s7002-067",
+   "task": "letter_jumble",
+   "level": 2,
+   "config": {
+    "min_words": 2,
+    "max_words": 3
+   },
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: Onec het\n",
+   "answer": "Once the",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: Onec het\n",
+    "answer": "Once the",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 67,
+     "num_words": 2,
+     "corruption_level": 0.8407228999797706,
+     "scrambled_words": [
+      "Onec",
+      "het"
+     ],
+     "original_words": [
+      "Once",
+      "the"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       2,
+       3
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "gen_seed": 7002,
+   "screening": {
+    "c16": 8,
+    "mean_tokens": 275.4,
+    "median_tokens": 220.5,
+    "mean_tokens_correct": 211.9,
+    "mean_tokens_wrong": 339,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 550.9,
+    "success_within_tokens": {
+     "1024": 0.5,
+     "2048": 0.5,
+     "4096": 0.5,
+     "8192": 0.5
+    }
+   }
+  },
+  {
+   "id": "eh-spell_backward-L1-s7001-000",
+   "task": "spell_backward",
+   "level": 1,
+   "config": {
+    "min_word_len": 4,
+    "max_word_len": 6
+   },
+   "question": "Spell this word backward (example: sun -> nus): dight",
+   "answer": "thgid",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): dight",
+    "answer": "thgid",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 0,
+     "word": "dight",
+     "word_len": 5,
+     "difficulty": {
+      "word_len": [
+       4,
+       6
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 9,
+    "mean_tokens": 108.7,
+    "median_tokens": 105.5,
+    "mean_tokens_correct": 117.2,
+    "mean_tokens_wrong": 97.7,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 193.2,
+    "success_within_tokens": {
+     "1024": 0.5625,
+     "2048": 0.5625,
+     "4096": 0.5625,
+     "8192": 0.5625
+    }
+   }
+  },
+  {
+   "id": "eh-spell_backward-L1-s7001-004",
+   "task": "spell_backward",
+   "level": 1,
+   "config": {
+    "min_word_len": 4,
+    "max_word_len": 6
+   },
+   "question": "Spell this word backward (example: sun -> nus): Pisaca",
+   "answer": "acasiP",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): Pisaca",
+    "answer": "acasiP",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 4,
+     "word": "Pisaca",
+     "word_len": 6,
+     "difficulty": {
+      "word_len": [
+       4,
+       6
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 8,
+    "mean_tokens": 111,
+    "median_tokens": 104.5,
+    "mean_tokens_correct": 102.2,
+    "mean_tokens_wrong": 119.8,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 222.0,
+    "success_within_tokens": {
+     "1024": 0.5,
+     "2048": 0.5,
+     "4096": 0.5,
+     "8192": 0.5
+    }
+   }
+  },
+  {
+   "id": "eh-spell_backward-L1-s7001-014",
+   "task": "spell_backward",
+   "level": 1,
+   "config": {
+    "min_word_len": 4,
+    "max_word_len": 6
+   },
+   "question": "Spell this word backward (example: sun -> nus): append",
+   "answer": "dneppa",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): append",
+    "answer": "dneppa",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 14,
+     "word": "append",
+     "word_len": 6,
+     "difficulty": {
+      "word_len": [
+       4,
+       6
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 8,
+    "mean_tokens": 133.3,
+    "median_tokens": 123.5,
+    "mean_tokens_correct": 139.6,
+    "mean_tokens_wrong": 127,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 266.6,
+    "success_within_tokens": {
+     "1024": 0.5,
+     "2048": 0.5,
+     "4096": 0.5,
+     "8192": 0.5
+    }
+   }
+  },
+  {
+   "id": "eh-spell_backward-L1-s7001-015",
+   "task": "spell_backward",
+   "level": 1,
+   "config": {
+    "min_word_len": 4,
+    "max_word_len": 6
+   },
+   "question": "Spell this word backward (example: sun -> nus): Cursa",
+   "answer": "asruC",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): Cursa",
+    "answer": "asruC",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 15,
+     "word": "Cursa",
+     "word_len": 5,
+     "difficulty": {
+      "word_len": [
+       4,
+       6
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 8,
+    "mean_tokens": 104.4,
+    "median_tokens": 98.5,
+    "mean_tokens_correct": 113.8,
+    "mean_tokens_wrong": 95,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 208.8,
+    "success_within_tokens": {
+     "1024": 0.5,
+     "2048": 0.5,
+     "4096": 0.5,
+     "8192": 0.5
+    }
+   }
+  },
+  {
+   "id": "eh-spell_backward-L1-s7001-020",
+   "task": "spell_backward",
+   "level": 1,
+   "config": {
+    "min_word_len": 4,
+    "max_word_len": 6
+   },
+   "question": "Spell this word backward (example: sun -> nus): sinner",
+   "answer": "rennis",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): sinner",
+    "answer": "rennis",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 20,
+     "word": "sinner",
+     "word_len": 6,
+     "difficulty": {
+      "word_len": [
+       4,
+       6
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 7,
+    "mean_tokens": 96.4,
+    "median_tokens": 91.5,
+    "mean_tokens_correct": 102.9,
+    "mean_tokens_wrong": 91.3,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 220.3,
+    "success_within_tokens": {
+     "1024": 0.4375,
+     "2048": 0.4375,
+     "4096": 0.4375,
+     "8192": 0.4375
+    }
+   }
+  },
+  {
+   "id": "eh-spell_backward-L1-s7001-029",
+   "task": "spell_backward",
+   "level": 1,
+   "config": {
+    "min_word_len": 4,
+    "max_word_len": 6
+   },
+   "question": "Spell this word backward (example: sun -> nus): agrito",
+   "answer": "otirga",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): agrito",
+    "answer": "otirga",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 29,
+     "word": "agrito",
+     "word_len": 6,
+     "difficulty": {
+      "word_len": [
+       4,
+       6
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 9,
+    "mean_tokens": 126.9,
+    "median_tokens": 126.0,
+    "mean_tokens_correct": 133.1,
+    "mean_tokens_wrong": 118.9,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 225.6,
+    "success_within_tokens": {
+     "1024": 0.5625,
+     "2048": 0.5625,
+     "4096": 0.5625,
+     "8192": 0.5625
+    }
+   }
+  },
+  {
+   "id": "eh-spell_backward-L1-s7001-033",
+   "task": "spell_backward",
+   "level": 1,
+   "config": {
+    "min_word_len": 4,
+    "max_word_len": 6
+   },
+   "question": "Spell this word backward (example: sun -> nus): rancer",
+   "answer": "recnar",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): rancer",
+    "answer": "recnar",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 33,
+     "word": "rancer",
+     "word_len": 6,
+     "difficulty": {
+      "word_len": [
+       4,
+       6
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 9,
+    "mean_tokens": 110.2,
+    "median_tokens": 108.0,
+    "mean_tokens_correct": 96,
+    "mean_tokens_wrong": 128.4,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 195.9,
+    "success_within_tokens": {
+     "1024": 0.5625,
+     "2048": 0.5625,
+     "4096": 0.5625,
+     "8192": 0.5625
+    }
+   }
+  },
+  {
+   "id": "eh-spell_backward-L1-s7001-035",
+   "task": "spell_backward",
+   "level": 1,
+   "config": {
+    "min_word_len": 4,
+    "max_word_len": 6
+   },
+   "question": "Spell this word backward (example: sun -> nus): thrive",
+   "answer": "evirht",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): thrive",
+    "answer": "evirht",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 35,
+     "word": "thrive",
+     "word_len": 6,
+     "difficulty": {
+      "word_len": [
+       4,
+       6
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 7,
+    "mean_tokens": 101.2,
+    "median_tokens": 97.0,
+    "mean_tokens_correct": 106.6,
+    "mean_tokens_wrong": 97.1,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 231.4,
+    "success_within_tokens": {
+     "1024": 0.4375,
+     "2048": 0.4375,
+     "4096": 0.4375,
+     "8192": 0.4375
+    }
+   }
+  },
+  {
+   "id": "eh-spell_backward-L1-s7001-037",
+   "task": "spell_backward",
+   "level": 1,
+   "config": {
+    "min_word_len": 4,
+    "max_word_len": 6
+   },
+   "question": "Spell this word backward (example: sun -> nus): burier",
+   "answer": "reirub",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): burier",
+    "answer": "reirub",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 37,
+     "word": "burier",
+     "word_len": 6,
+     "difficulty": {
+      "word_len": [
+       4,
+       6
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 9,
+    "mean_tokens": 119.2,
+    "median_tokens": 110.0,
+    "mean_tokens_correct": 117,
+    "mean_tokens_wrong": 122.1,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 212.0,
+    "success_within_tokens": {
+     "1024": 0.5625,
+     "2048": 0.5625,
+     "4096": 0.5625,
+     "8192": 0.5625
+    }
+   }
+  },
+  {
+   "id": "eh-spell_backward-L1-s7001-049",
+   "task": "spell_backward",
+   "level": 1,
+   "config": {
+    "min_word_len": 4,
+    "max_word_len": 6
+   },
+   "question": "Spell this word backward (example: sun -> nus): kibitz",
+   "answer": "ztibik",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): kibitz",
+    "answer": "ztibik",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 49,
+     "word": "kibitz",
+     "word_len": 6,
+     "difficulty": {
+      "word_len": [
+       4,
+       6
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 7,
+    "mean_tokens": 96.1,
+    "median_tokens": 95.0,
+    "mean_tokens_correct": 91,
+    "mean_tokens_wrong": 100,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 219.6,
+    "success_within_tokens": {
+     "1024": 0.4375,
+     "2048": 0.4375,
+     "4096": 0.4375,
+     "8192": 0.4375
+    }
+   }
+  },
+  {
+   "id": "eh-spell_backward-L1-s7001-054",
+   "task": "spell_backward",
+   "level": 1,
+   "config": {
+    "min_word_len": 4,
+    "max_word_len": 6
+   },
+   "question": "Spell this word backward (example: sun -> nus): hiver",
+   "answer": "revih",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): hiver",
+    "answer": "revih",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 54,
+     "word": "hiver",
+     "word_len": 5,
+     "difficulty": {
+      "word_len": [
+       4,
+       6
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 7,
+    "mean_tokens": 106.8,
+    "median_tokens": 105.5,
+    "mean_tokens_correct": 118.7,
+    "mean_tokens_wrong": 97.4,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 244.0,
+    "success_within_tokens": {
+     "1024": 0.4375,
+     "2048": 0.4375,
+     "4096": 0.4375,
+     "8192": 0.4375
+    }
+   }
+  },
+  {
+   "id": "eh-spell_backward-L1-s7001-061",
+   "task": "spell_backward",
+   "level": 1,
+   "config": {
+    "min_word_len": 4,
+    "max_word_len": 6
+   },
+   "question": "Spell this word backward (example: sun -> nus): self",
+   "answer": "fles",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): self",
+    "answer": "fles",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 61,
+     "word": "self",
+     "word_len": 4,
+     "difficulty": {
+      "word_len": [
+       4,
+       6
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 9,
+    "mean_tokens": 100.7,
+    "median_tokens": 104.0,
+    "mean_tokens_correct": 101.9,
+    "mean_tokens_wrong": 99.1,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 179.0,
+    "success_within_tokens": {
+     "1024": 0.5625,
+     "2048": 0.5625,
+     "4096": 0.5625,
+     "8192": 0.5625
+    }
+   }
+  },
+  {
+   "id": "eh-spell_backward-L1-s7001-064",
+   "task": "spell_backward",
+   "level": 1,
+   "config": {
+    "min_word_len": 4,
+    "max_word_len": 6
+   },
+   "question": "Spell this word backward (example: sun -> nus): mantel",
+   "answer": "letnam",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): mantel",
+    "answer": "letnam",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 64,
+     "word": "mantel",
+     "word_len": 6,
+     "difficulty": {
+      "word_len": [
+       4,
+       6
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 8,
+    "mean_tokens": 110.6,
+    "median_tokens": 106.5,
+    "mean_tokens_correct": 103.4,
+    "mean_tokens_wrong": 117.8,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 221.1,
+    "success_within_tokens": {
+     "1024": 0.5,
+     "2048": 0.5,
+     "4096": 0.5,
+     "8192": 0.5
+    }
+   }
+  },
+  {
+   "id": "eh-spell_backward-L1-s7001-070",
+   "task": "spell_backward",
+   "level": 1,
+   "config": {
+    "min_word_len": 4,
+    "max_word_len": 6
+   },
+   "question": "Spell this word backward (example: sun -> nus): oncia",
+   "answer": "aicno",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): oncia",
+    "answer": "aicno",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 70,
+     "word": "oncia",
+     "word_len": 5,
+     "difficulty": {
+      "word_len": [
+       4,
+       6
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 9,
+    "mean_tokens": 104.9,
+    "median_tokens": 106.5,
+    "mean_tokens_correct": 113.8,
+    "mean_tokens_wrong": 93.4,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 186.4,
+    "success_within_tokens": {
+     "1024": 0.5625,
+     "2048": 0.5625,
+     "4096": 0.5625,
+     "8192": 0.5625
+    }
+   }
+  },
+  {
+   "id": "eh-spell_backward-L1-s7001-073",
+   "task": "spell_backward",
+   "level": 1,
+   "config": {
+    "min_word_len": 4,
+    "max_word_len": 6
+   },
+   "question": "Spell this word backward (example: sun -> nus): demand",
+   "answer": "dnamed",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): demand",
+    "answer": "dnamed",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 73,
+     "word": "demand",
+     "word_len": 6,
+     "difficulty": {
+      "word_len": [
+       4,
+       6
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 8,
+    "mean_tokens": 113.6,
+    "median_tokens": 119.0,
+    "mean_tokens_correct": 111.9,
+    "mean_tokens_wrong": 115.4,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 227.2,
+    "success_within_tokens": {
+     "1024": 0.5,
+     "2048": 0.5,
+     "4096": 0.5,
+     "8192": 0.5
+    }
+   }
+  },
+  {
+   "id": "eh-spell_backward-L1-s7001-074",
+   "task": "spell_backward",
+   "level": 1,
+   "config": {
+    "min_word_len": 4,
+    "max_word_len": 6
+   },
+   "question": "Spell this word backward (example: sun -> nus): Essene",
+   "answer": "enessE",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): Essene",
+    "answer": "enessE",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 74,
+     "word": "Essene",
+     "word_len": 6,
+     "difficulty": {
+      "word_len": [
+       4,
+       6
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 7,
+    "mean_tokens": 132.6,
+    "median_tokens": 118.0,
+    "mean_tokens_correct": 133.3,
+    "mean_tokens_wrong": 132,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 303.0,
+    "success_within_tokens": {
+     "1024": 0.4375,
+     "2048": 0.4375,
+     "4096": 0.4375,
+     "8192": 0.4375
+    }
+   }
+  },
+  {
+   "id": "eh-spell_backward-L2-s7002-002",
+   "task": "spell_backward",
+   "level": 2,
+   "config": {
+    "min_word_len": 5,
+    "max_word_len": 7
+   },
+   "question": "Spell this word backward (example: sun -> nus): whaup",
+   "answer": "puahw",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): whaup",
+    "answer": "puahw",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 2,
+     "word": "whaup",
+     "word_len": 5,
+     "difficulty": {
+      "word_len": [
+       5,
+       7
+      ]
+     }
+    }
+   },
+   "gen_seed": 7002,
+   "screening": {
+    "c16": 8,
+    "mean_tokens": 121.7,
+    "median_tokens": 122.5,
+    "mean_tokens_correct": 124.8,
+    "mean_tokens_wrong": 118.6,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 243.4,
+    "success_within_tokens": {
+     "1024": 0.5,
+     "2048": 0.5,
+     "4096": 0.5,
+     "8192": 0.5
+    }
+   }
+  },
+  {
+   "id": "eh-spell_backward-L2-s7002-006",
+   "task": "spell_backward",
+   "level": 2,
+   "config": {
+    "min_word_len": 5,
+    "max_word_len": 7
+   },
+   "question": "Spell this word backward (example: sun -> nus): unburst",
+   "answer": "tsrubnu",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): unburst",
+    "answer": "tsrubnu",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 6,
+     "word": "unburst",
+     "word_len": 7,
+     "difficulty": {
+      "word_len": [
+       5,
+       7
+      ]
+     }
+    }
+   },
+   "gen_seed": 7002,
+   "screening": {
+    "c16": 7,
+    "mean_tokens": 133.4,
+    "median_tokens": 111.5,
+    "mean_tokens_correct": 104.6,
+    "mean_tokens_wrong": 155.8,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 304.9,
+    "success_within_tokens": {
+     "1024": 0.4375,
+     "2048": 0.4375,
+     "4096": 0.4375,
+     "8192": 0.4375
+    }
+   }
+  },
+  {
+   "id": "eh-spell_backward-L2-s7002-014",
+   "task": "spell_backward",
+   "level": 2,
+   "config": {
+    "min_word_len": 5,
+    "max_word_len": 7
+   },
+   "question": "Spell this word backward (example: sun -> nus): scase",
+   "answer": "esacs",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): scase",
+    "answer": "esacs",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 14,
+     "word": "scase",
+     "word_len": 5,
+     "difficulty": {
+      "word_len": [
+       5,
+       7
+      ]
+     }
+    }
+   },
+   "gen_seed": 7002,
+   "screening": {
+    "c16": 8,
+    "mean_tokens": 112.9,
+    "median_tokens": 107.0,
+    "mean_tokens_correct": 122.9,
+    "mean_tokens_wrong": 103,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 225.9,
+    "success_within_tokens": {
+     "1024": 0.5,
+     "2048": 0.5,
+     "4096": 0.5,
+     "8192": 0.5
+    }
+   }
+  },
+  {
+   "id": "eh-spell_backward-L2-s7002-032",
+   "task": "spell_backward",
+   "level": 2,
+   "config": {
+    "min_word_len": 5,
+    "max_word_len": 7
+   },
+   "question": "Spell this word backward (example: sun -> nus): remerge",
+   "answer": "egremer",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): remerge",
+    "answer": "egremer",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 32,
+     "word": "remerge",
+     "word_len": 7,
+     "difficulty": {
+      "word_len": [
+       5,
+       7
+      ]
+     }
+    }
+   },
+   "gen_seed": 7002,
+   "screening": {
+    "c16": 8,
+    "mean_tokens": 123.3,
+    "median_tokens": 126.0,
+    "mean_tokens_correct": 135.5,
+    "mean_tokens_wrong": 111.1,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 246.6,
+    "success_within_tokens": {
+     "1024": 0.5,
+     "2048": 0.5,
+     "4096": 0.5,
+     "8192": 0.5
+    }
+   }
+  },
+  {
+   "id": "eh-spell_backward-L2-s7002-041",
+   "task": "spell_backward",
+   "level": 2,
+   "config": {
+    "min_word_len": 5,
+    "max_word_len": 7
+   },
+   "question": "Spell this word backward (example: sun -> nus): phasm",
+   "answer": "msahp",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): phasm",
+    "answer": "msahp",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 41,
+     "word": "phasm",
+     "word_len": 5,
+     "difficulty": {
+      "word_len": [
+       5,
+       7
+      ]
+     }
+    }
+   },
+   "gen_seed": 7002,
+   "screening": {
+    "c16": 8,
+    "mean_tokens": 103.6,
+    "median_tokens": 83.0,
+    "mean_tokens_correct": 92.1,
+    "mean_tokens_wrong": 115,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 207.1,
+    "success_within_tokens": {
+     "1024": 0.5,
+     "2048": 0.5,
+     "4096": 0.5,
+     "8192": 0.5
+    }
+   }
+  },
+  {
+   "id": "eh-word_sorting-L1-s7001-009",
+   "task": "word_sorting",
+   "level": 1,
+   "config": {
+    "min_words": 3,
+    "max_words": 4
+   },
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: like, rival, keep\n",
+   "answer": "keep, like, rival",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: like, rival, keep\n",
+    "answer": "keep, like, rival",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 9,
+     "original_words": [
+      "like",
+      "rival",
+      "keep"
+     ],
+     "sorted_words": [
+      "keep",
+      "like",
+      "rival"
+     ],
+     "transformed_words": [
+      "like",
+      "rival",
+      "keep"
+     ],
+     "direction": "ascending",
+     "num_words": 3,
+     "word_length": 5,
+     "difficulty": {
+      "num_words": [
+       3,
+       4
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 9,
+    "mean_tokens": 377.6,
+    "median_tokens": 385.5,
+    "mean_tokens_correct": 352.7,
+    "mean_tokens_wrong": 409.6,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 671.2,
+    "success_within_tokens": {
+     "1024": 0.5625,
+     "2048": 0.5625,
+     "4096": 0.5625,
+     "8192": 0.5625
+    }
+   }
+  },
+  {
+   "id": "eh-word_sorting-L1-s7001-012",
+   "task": "word_sorting",
+   "level": 1,
+   "config": {
+    "min_words": 3,
+    "max_words": 4
+   },
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: particular, _façades_, curiosity\n",
+   "answer": "_façades_, curiosity, particular",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: particular, _façades_, curiosity\n",
+    "answer": "_façades_, curiosity, particular",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 12,
+     "original_words": [
+      "particular",
+      "_façades_",
+      "curiosity"
+     ],
+     "sorted_words": [
+      "_façades_",
+      "curiosity",
+      "particular"
+     ],
+     "transformed_words": [
+      "particular",
+      "_façades_",
+      "curiosity"
+     ],
+     "direction": "ascending",
+     "num_words": 3,
+     "word_length": 10,
+     "difficulty": {
+      "num_words": [
+       3,
+       4
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 7,
+    "mean_tokens": 534.8,
+    "median_tokens": 425.0,
+    "mean_tokens_correct": 546.9,
+    "mean_tokens_wrong": 525.4,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 1222.4,
+    "success_within_tokens": {
+     "1024": 0.375,
+     "2048": 0.4375,
+     "4096": 0.4375,
+     "8192": 0.4375
+    }
+   }
+  },
+  {
+   "id": "eh-word_sorting-L1-s7001-018",
+   "task": "word_sorting",
+   "level": 1,
+   "config": {
+    "min_words": 3,
+    "max_words": 4
+   },
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: fact, meanderings, updated\n",
+   "answer": "fact, meanderings, updated",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: fact, meanderings, updated\n",
+    "answer": "fact, meanderings, updated",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 18,
+     "original_words": [
+      "fact",
+      "meanderings",
+      "updated"
+     ],
+     "sorted_words": [
+      "fact",
+      "meanderings",
+      "updated"
+     ],
+     "transformed_words": [
+      "fact",
+      "meanderings",
+      "updated"
+     ],
+     "direction": "ascending",
+     "num_words": 3,
+     "word_length": 11,
+     "difficulty": {
+      "num_words": [
+       3,
+       4
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 9,
+    "mean_tokens": 455.2,
+    "median_tokens": 485.5,
+    "mean_tokens_correct": 434,
+    "mean_tokens_wrong": 482.6,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 809.3,
+    "success_within_tokens": {
+     "1024": 0.5625,
+     "2048": 0.5625,
+     "4096": 0.5625,
+     "8192": 0.5625
+    }
+   }
+  },
+  {
+   "id": "eh-word_sorting-L1-s7001-026",
+   "task": "word_sorting",
+   "level": 1,
+   "config": {
+    "min_words": 3,
+    "max_words": 4
+   },
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: volunteers, End, proofread, echo\n",
+   "answer": "End, echo, proofread, volunteers",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: volunteers, End, proofread, echo\n",
+    "answer": "End, echo, proofread, volunteers",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 26,
+     "original_words": [
+      "volunteers",
+      "End",
+      "proofread",
+      "echo"
+     ],
+     "sorted_words": [
+      "End",
+      "echo",
+      "proofread",
+      "volunteers"
+     ],
+     "transformed_words": [
+      "volunteers",
+      "End",
+      "proofread",
+      "echo"
+     ],
+     "direction": "ascending",
+     "num_words": 4,
+     "word_length": 10,
+     "difficulty": {
+      "num_words": [
+       3,
+       4
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 8,
+    "mean_tokens": 394.1,
+    "median_tokens": 412.5,
+    "mean_tokens_correct": 446.5,
+    "mean_tokens_wrong": 341.8,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 788.2,
+    "success_within_tokens": {
+     "1024": 0.5,
+     "2048": 0.5,
+     "4096": 0.5,
+     "8192": 0.5
+    }
+   }
+  },
+  {
+   "id": "eh-word_sorting-L1-s7001-032",
+   "task": "word_sorting",
+   "level": 1,
+   "config": {
+    "min_words": 3,
+    "max_words": 4
+   },
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: 250, EVEN, Information\n",
+   "answer": "Information, EVEN, 250",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: 250, EVEN, Information\n",
+    "answer": "Information, EVEN, 250",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 32,
+     "original_words": [
+      "250",
+      "EVEN",
+      "Information"
+     ],
+     "sorted_words": [
+      "Information",
+      "EVEN",
+      "250"
+     ],
+     "transformed_words": [
+      "250",
+      "EVEN",
+      "Information"
+     ],
+     "direction": "descending",
+     "num_words": 3,
+     "word_length": 11,
+     "difficulty": {
+      "num_words": [
+       3,
+       4
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 8,
+    "mean_tokens": 381.6,
+    "median_tokens": 318.0,
+    "mean_tokens_correct": 402.5,
+    "mean_tokens_wrong": 360.6,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 763.1,
+    "success_within_tokens": {
+     "1024": 0.4375,
+     "2048": 0.5,
+     "4096": 0.5,
+     "8192": 0.5
+    }
+   }
+  },
+  {
+   "id": "eh-word_sorting-L1-s7001-046",
+   "task": "word_sorting",
+   "level": 1,
+   "config": {
+    "min_words": 3,
+    "max_words": 4
+   },
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: believer, confirmed, appear\n",
+   "answer": "appear, believer, confirmed",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: believer, confirmed, appear\n",
+    "answer": "appear, believer, confirmed",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 46,
+     "original_words": [
+      "believer",
+      "confirmed",
+      "appear"
+     ],
+     "sorted_words": [
+      "appear",
+      "believer",
+      "confirmed"
+     ],
+     "transformed_words": [
+      "believer",
+      "confirmed",
+      "appear"
+     ],
+     "direction": "ascending",
+     "num_words": 3,
+     "word_length": 9,
+     "difficulty": {
+      "num_words": [
+       3,
+       4
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 6,
+    "mean_tokens": 359.7,
+    "median_tokens": 315.5,
+    "mean_tokens_correct": 453.8,
+    "mean_tokens_wrong": 303.2,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 959.2,
+    "success_within_tokens": {
+     "1024": 0.375,
+     "2048": 0.375,
+     "4096": 0.375,
+     "8192": 0.375
+    }
+   }
+  },
+  {
+   "id": "eh-word_sorting-L1-s7001-055",
+   "task": "word_sorting",
+   "level": 1,
+   "config": {
+    "min_words": 3,
+    "max_words": 4
+   },
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: synonymous, aged, wealth\n",
+   "answer": "aged, synonymous, wealth",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: synonymous, aged, wealth\n",
+    "answer": "aged, synonymous, wealth",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 55,
+     "original_words": [
+      "synonymous",
+      "aged",
+      "wealth"
+     ],
+     "sorted_words": [
+      "aged",
+      "synonymous",
+      "wealth"
+     ],
+     "transformed_words": [
+      "synonymous",
+      "aged",
+      "wealth"
+     ],
+     "direction": "ascending",
+     "num_words": 3,
+     "word_length": 10,
+     "difficulty": {
+      "num_words": [
+       3,
+       4
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 6,
+    "mean_tokens": 343.1,
+    "median_tokens": 283.0,
+    "mean_tokens_correct": 309.2,
+    "mean_tokens_wrong": 363.5,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 915.0,
+    "success_within_tokens": {
+     "1024": 0.375,
+     "2048": 0.375,
+     "4096": 0.375,
+     "8192": 0.375
+    }
+   }
+  },
+  {
+   "id": "eh-word_sorting-L1-s7001-062",
+   "task": "word_sorting",
+   "level": 1,
+   "config": {
+    "min_words": 3,
+    "max_words": 4
+   },
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: chemist, Here, regard\n",
+   "answer": "Here, chemist, regard",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: chemist, Here, regard\n",
+    "answer": "Here, chemist, regard",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 62,
+     "original_words": [
+      "chemist",
+      "Here",
+      "regard"
+     ],
+     "sorted_words": [
+      "Here",
+      "chemist",
+      "regard"
+     ],
+     "transformed_words": [
+      "chemist",
+      "Here",
+      "regard"
+     ],
+     "direction": "ascending",
+     "num_words": 3,
+     "word_length": 7,
+     "difficulty": {
+      "num_words": [
+       3,
+       4
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 7,
+    "mean_tokens": 460.2,
+    "median_tokens": 439.0,
+    "mean_tokens_correct": 421.3,
+    "mean_tokens_wrong": 490.6,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 1052.0,
+    "success_within_tokens": {
+     "1024": 0.4375,
+     "2048": 0.4375,
+     "4096": 0.4375,
+     "8192": 0.4375
+    }
+   }
+  },
+  {
+   "id": "eh-word_sorting-L1-s7001-066",
+   "task": "word_sorting",
+   "level": 1,
+   "config": {
+    "min_words": 3,
+    "max_words": 4
+   },
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: hope, orbit, catarrh, enable\n",
+   "answer": "catarrh, enable, hope, orbit",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: hope, orbit, catarrh, enable\n",
+    "answer": "catarrh, enable, hope, orbit",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 66,
+     "original_words": [
+      "hope",
+      "orbit",
+      "catarrh",
+      "enable"
+     ],
+     "sorted_words": [
+      "catarrh",
+      "enable",
+      "hope",
+      "orbit"
+     ],
+     "transformed_words": [
+      "hope",
+      "orbit",
+      "catarrh",
+      "enable"
+     ],
+     "direction": "ascending",
+     "num_words": 4,
+     "word_length": 7,
+     "difficulty": {
+      "num_words": [
+       3,
+       4
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 8,
+    "mean_tokens": 406.2,
+    "median_tokens": 380.5,
+    "mean_tokens_correct": 428.6,
+    "mean_tokens_wrong": 383.9,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 812.5,
+    "success_within_tokens": {
+     "1024": 0.5,
+     "2048": 0.5,
+     "4096": 0.5,
+     "8192": 0.5
+    }
+   }
+  },
+  {
+   "id": "eh-word_sorting-L1-s7001-071",
+   "task": "word_sorting",
+   "level": 1,
+   "config": {
+    "min_words": 3,
+    "max_words": 4
+   },
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: door, thousand, mutually\n",
+   "answer": "door, mutually, thousand",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: door, thousand, mutually\n",
+    "answer": "door, mutually, thousand",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 71,
+     "original_words": [
+      "door",
+      "thousand",
+      "mutually"
+     ],
+     "sorted_words": [
+      "door",
+      "mutually",
+      "thousand"
+     ],
+     "transformed_words": [
+      "door",
+      "thousand",
+      "mutually"
+     ],
+     "direction": "ascending",
+     "num_words": 3,
+     "word_length": 8,
+     "difficulty": {
+      "num_words": [
+       3,
+       4
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 9,
+    "mean_tokens": 392.6,
+    "median_tokens": 434.5,
+    "mean_tokens_correct": 363.1,
+    "mean_tokens_wrong": 430.6,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 698.0,
+    "success_within_tokens": {
+     "1024": 0.5625,
+     "2048": 0.5625,
+     "4096": 0.5625,
+     "8192": 0.5625
+    }
+   }
+  },
+  {
+   "id": "eh-word_sorting-L1-s7001-076",
+   "task": "word_sorting",
+   "level": 1,
+   "config": {
+    "min_words": 3,
+    "max_words": 4
+   },
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: undiscovered, _maestros_, everywhere\n",
+   "answer": "_maestros_, everywhere, undiscovered",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: undiscovered, _maestros_, everywhere\n",
+    "answer": "_maestros_, everywhere, undiscovered",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 76,
+     "original_words": [
+      "undiscovered",
+      "_maestros_",
+      "everywhere"
+     ],
+     "sorted_words": [
+      "_maestros_",
+      "everywhere",
+      "undiscovered"
+     ],
+     "transformed_words": [
+      "undiscovered",
+      "_maestros_",
+      "everywhere"
+     ],
+     "direction": "ascending",
+     "num_words": 3,
+     "word_length": 12,
+     "difficulty": {
+      "num_words": [
+       3,
+       4
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 7,
+    "mean_tokens": 487.7,
+    "median_tokens": 483.5,
+    "mean_tokens_correct": 498.7,
+    "mean_tokens_wrong": 479.1,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 1114.7,
+    "success_within_tokens": {
+     "1024": 0.4375,
+     "2048": 0.4375,
+     "4096": 0.4375,
+     "8192": 0.4375
+    }
+   }
+  },
+  {
+   "id": "eh-word_sorting-L1-s7001-078",
+   "task": "word_sorting",
+   "level": 1,
+   "config": {
+    "min_words": 3,
+    "max_words": 4
+   },
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: disconsolate, proudly, railroads\n",
+   "answer": "railroads, proudly, disconsolate",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: disconsolate, proudly, railroads\n",
+    "answer": "railroads, proudly, disconsolate",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 78,
+     "original_words": [
+      "disconsolate",
+      "proudly",
+      "railroads"
+     ],
+     "sorted_words": [
+      "railroads",
+      "proudly",
+      "disconsolate"
+     ],
+     "transformed_words": [
+      "disconsolate",
+      "proudly",
+      "railroads"
+     ],
+     "direction": "descending",
+     "num_words": 3,
+     "word_length": 12,
+     "difficulty": {
+      "num_words": [
+       3,
+       4
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "gen_seed": 7001,
+   "screening": {
+    "c16": 6,
+    "mean_tokens": 432.3,
+    "median_tokens": 363.0,
+    "mean_tokens_correct": 346.8,
+    "mean_tokens_wrong": 483.6,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 1152.8,
+    "success_within_tokens": {
+     "1024": 0.375,
+     "2048": 0.375,
+     "4096": 0.375,
+     "8192": 0.375
+    }
+   }
+  },
+  {
+   "id": "eh-word_sorting-L2-s7002-009",
+   "task": "word_sorting",
+   "level": 2,
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: directed, contact, credit, want, reader\n",
+   "answer": "contact, credit, directed, reader, want",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: directed, contact, credit, want, reader\n",
+    "answer": "contact, credit, directed, reader, want",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 9,
+     "original_words": [
+      "directed",
+      "contact",
+      "credit",
+      "want",
+      "reader"
+     ],
+     "sorted_words": [
+      "contact",
+      "credit",
+      "directed",
+      "reader",
+      "want"
+     ],
+     "transformed_words": [
+      "directed",
+      "contact",
+      "credit",
+      "want",
+      "reader"
+     ],
+     "direction": "ascending",
+     "num_words": 5,
+     "word_length": 8,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "gen_seed": 7002,
+   "screening": {
+    "c16": 7,
+    "mean_tokens": 723.4,
+    "median_tokens": 174.0,
+    "mean_tokens_correct": 302.7,
+    "mean_tokens_wrong": 1050.6,
+    "truncation_rate": 0.0625,
+    "tokens_per_correct": 1653.4,
+    "success_within_tokens": {
+     "1024": 0.4375,
+     "2048": 0.4375,
+     "4096": 0.4375,
+     "8192": 0.4375
+    }
+   }
+  },
+  {
+   "id": "eh-word_sorting-L2-s7002-031",
+   "task": "word_sorting",
+   "level": 2,
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: 250, EVEN, Information, science\n",
+   "answer": "250, EVEN, Information, science",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: 250, EVEN, Information, science\n",
+    "answer": "250, EVEN, Information, science",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 31,
+     "original_words": [
+      "250",
+      "EVEN",
+      "Information",
+      "science"
+     ],
+     "sorted_words": [
+      "250",
+      "EVEN",
+      "Information",
+      "science"
+     ],
+     "transformed_words": [
+      "250",
+      "EVEN",
+      "Information",
+      "science"
+     ],
+     "direction": "ascending",
+     "num_words": 4,
+     "word_length": 11,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "gen_seed": 7002,
+   "screening": {
+    "c16": 10,
+    "mean_tokens": 316.1,
+    "median_tokens": 258.5,
+    "mean_tokens_correct": 242.1,
+    "mean_tokens_wrong": 439.3,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 505.7,
+    "success_within_tokens": {
+     "1024": 0.625,
+     "2048": 0.625,
+     "4096": 0.625,
+     "8192": 0.625
+    }
+   }
+  },
+  {
+   "id": "eh-word_sorting-L2-s7002-034",
+   "task": "word_sorting",
+   "level": 2,
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: received, uniform, something, silence, concept\n",
+   "answer": "concept, received, silence, something, uniform",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: received, uniform, something, silence, concept\n",
+    "answer": "concept, received, silence, something, uniform",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 34,
+     "original_words": [
+      "received",
+      "uniform",
+      "something",
+      "silence",
+      "concept"
+     ],
+     "sorted_words": [
+      "concept",
+      "received",
+      "silence",
+      "something",
+      "uniform"
+     ],
+     "transformed_words": [
+      "received",
+      "uniform",
+      "something",
+      "silence",
+      "concept"
+     ],
+     "direction": "ascending",
+     "num_words": 5,
+     "word_length": 9,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "gen_seed": 7002,
+   "screening": {
+    "c16": 6,
+    "mean_tokens": 320.9,
+    "median_tokens": 287.5,
+    "mean_tokens_correct": 363,
+    "mean_tokens_wrong": 295.7,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 855.8,
+    "success_within_tokens": {
+     "1024": 0.375,
+     "2048": 0.375,
+     "4096": 0.375,
+     "8192": 0.375
+    }
+   }
+  },
+  {
+   "id": "eh-word_sorting-L2-s7002-037",
+   "task": "word_sorting",
+   "level": 2,
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: eager, included, FULL, souls\n",
+   "answer": "FULL, eager, included, souls",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: eager, included, FULL, souls\n",
+    "answer": "FULL, eager, included, souls",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 37,
+     "original_words": [
+      "eager",
+      "included",
+      "FULL",
+      "souls"
+     ],
+     "sorted_words": [
+      "FULL",
+      "eager",
+      "included",
+      "souls"
+     ],
+     "transformed_words": [
+      "eager",
+      "included",
+      "FULL",
+      "souls"
+     ],
+     "direction": "ascending",
+     "num_words": 4,
+     "word_length": 8,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "gen_seed": 7002,
+   "screening": {
+    "c16": 7,
+    "mean_tokens": 352.9,
+    "median_tokens": 357.0,
+    "mean_tokens_correct": 321.4,
+    "mean_tokens_wrong": 377.3,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 806.6,
+    "success_within_tokens": {
+     "1024": 0.4375,
+     "2048": 0.4375,
+     "4096": 0.4375,
+     "8192": 0.4375
+    }
+   }
+  },
+  {
+   "id": "eh-word_sorting-L2-s7002-050",
+   "task": "word_sorting",
+   "level": 2,
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: commercial, vision, calling, requires, _maestros_\n",
+   "answer": "_maestros_, calling, commercial, requires, vision",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: commercial, vision, calling, requires, _maestros_\n",
+    "answer": "_maestros_, calling, commercial, requires, vision",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 50,
+     "original_words": [
+      "commercial",
+      "vision",
+      "calling",
+      "requires",
+      "_maestros_"
+     ],
+     "sorted_words": [
+      "_maestros_",
+      "calling",
+      "commercial",
+      "requires",
+      "vision"
+     ],
+     "transformed_words": [
+      "commercial",
+      "vision",
+      "calling",
+      "requires",
+      "_maestros_"
+     ],
+     "direction": "ascending",
+     "num_words": 5,
+     "word_length": 10,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "gen_seed": 7002,
+   "screening": {
+    "c16": 6,
+    "mean_tokens": 257.4,
+    "median_tokens": 235.5,
+    "mean_tokens_correct": 252.3,
+    "mean_tokens_wrong": 260.4,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 686.3,
+    "success_within_tokens": {
+     "1024": 0.375,
+     "2048": 0.375,
+     "4096": 0.375,
+     "8192": 0.375
+    }
+   }
+  },
+  {
+   "id": "eh-word_sorting-L2-s7002-051",
+   "task": "word_sorting",
+   "level": 2,
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: uninhabited, whose, article, serves, reasonable\n",
+   "answer": "article, reasonable, serves, uninhabited, whose",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: uninhabited, whose, article, serves, reasonable\n",
+    "answer": "article, reasonable, serves, uninhabited, whose",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 51,
+     "original_words": [
+      "uninhabited",
+      "whose",
+      "article",
+      "serves",
+      "reasonable"
+     ],
+     "sorted_words": [
+      "article",
+      "reasonable",
+      "serves",
+      "uninhabited",
+      "whose"
+     ],
+     "transformed_words": [
+      "uninhabited",
+      "whose",
+      "article",
+      "serves",
+      "reasonable"
+     ],
+     "direction": "ascending",
+     "num_words": 5,
+     "word_length": 11,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "gen_seed": 7002,
+   "screening": {
+    "c16": 6,
+    "mean_tokens": 284.4,
+    "median_tokens": 248.0,
+    "mean_tokens_correct": 334.2,
+    "mean_tokens_wrong": 254.5,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 758.3,
+    "success_within_tokens": {
+     "1024": 0.375,
+     "2048": 0.375,
+     "4096": 0.375,
+     "8192": 0.375
+    }
+   }
+  },
+  {
+   "id": "eh-word_sorting-L2-s7002-053",
+   "task": "word_sorting",
+   "level": 2,
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: fairer, millions, firm, talking\n",
+   "answer": "fairer, firm, millions, talking",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: fairer, millions, firm, talking\n",
+    "answer": "fairer, firm, millions, talking",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 53,
+     "original_words": [
+      "fairer",
+      "millions",
+      "firm",
+      "talking"
+     ],
+     "sorted_words": [
+      "fairer",
+      "firm",
+      "millions",
+      "talking"
+     ],
+     "transformed_words": [
+      "fairer",
+      "millions",
+      "firm",
+      "talking"
+     ],
+     "direction": "ascending",
+     "num_words": 4,
+     "word_length": 8,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "gen_seed": 7002,
+   "screening": {
+    "c16": 10,
+    "mean_tokens": 309.1,
+    "median_tokens": 250.0,
+    "mean_tokens_correct": 310.8,
+    "mean_tokens_wrong": 306.3,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 494.6,
+    "success_within_tokens": {
+     "1024": 0.625,
+     "2048": 0.625,
+     "4096": 0.625,
+     "8192": 0.625
+    }
+   }
+  },
+  {
+   "id": "eh-word_sorting-L2-s7002-065",
+   "task": "word_sorting",
+   "level": 2,
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: hope, orbit, catarrh, enable, Americans\n",
+   "answer": "Americans, catarrh, enable, hope, orbit",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: hope, orbit, catarrh, enable, Americans\n",
+    "answer": "Americans, catarrh, enable, hope, orbit",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 65,
+     "original_words": [
+      "hope",
+      "orbit",
+      "catarrh",
+      "enable",
+      "Americans"
+     ],
+     "sorted_words": [
+      "Americans",
+      "catarrh",
+      "enable",
+      "hope",
+      "orbit"
+     ],
+     "transformed_words": [
+      "hope",
+      "orbit",
+      "catarrh",
+      "enable",
+      "Americans"
+     ],
+     "direction": "ascending",
+     "num_words": 5,
+     "word_length": 9,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "gen_seed": 7002,
+   "screening": {
+    "c16": 6,
+    "mean_tokens": 245.5,
+    "median_tokens": 235.5,
+    "mean_tokens_correct": 233.5,
+    "mean_tokens_wrong": 252.7,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 654.7,
+    "success_within_tokens": {
+     "1024": 0.375,
+     "2048": 0.375,
+     "4096": 0.375,
+     "8192": 0.375
+    }
+   }
+  },
+  {
+   "id": "eh-word_sorting-L2-s7002-069",
+   "task": "word_sorting",
+   "level": 2,
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: nearly, laws, many, Frozen\n",
+   "answer": "Frozen, laws, many, nearly",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: nearly, laws, many, Frozen\n",
+    "answer": "Frozen, laws, many, nearly",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 69,
+     "original_words": [
+      "nearly",
+      "laws",
+      "many",
+      "Frozen"
+     ],
+     "sorted_words": [
+      "Frozen",
+      "laws",
+      "many",
+      "nearly"
+     ],
+     "transformed_words": [
+      "nearly",
+      "laws",
+      "many",
+      "Frozen"
+     ],
+     "direction": "ascending",
+     "num_words": 4,
+     "word_length": 6,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "gen_seed": 7002,
+   "screening": {
+    "c16": 6,
+    "mean_tokens": 344.2,
+    "median_tokens": 313.5,
+    "mean_tokens_correct": 264.7,
+    "mean_tokens_wrong": 391.9,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 917.8,
+    "success_within_tokens": {
+     "1024": 0.375,
+     "2048": 0.375,
+     "4096": 0.375,
+     "8192": 0.375
+    }
+   }
+  },
+  {
+   "id": "eh-word_sorting-L2-s7002-070",
+   "task": "word_sorting",
+   "level": 2,
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: door, thousand, mutually, bed\n",
+   "answer": "thousand, mutually, door, bed",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: door, thousand, mutually, bed\n",
+    "answer": "thousand, mutually, door, bed",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 70,
+     "original_words": [
+      "door",
+      "thousand",
+      "mutually",
+      "bed"
+     ],
+     "sorted_words": [
+      "thousand",
+      "mutually",
+      "door",
+      "bed"
+     ],
+     "transformed_words": [
+      "door",
+      "thousand",
+      "mutually",
+      "bed"
+     ],
+     "direction": "descending",
+     "num_words": 4,
+     "word_length": 8,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "gen_seed": 7002,
+   "screening": {
+    "c16": 10,
+    "mean_tokens": 396.4,
+    "median_tokens": 407.0,
+    "mean_tokens_correct": 442.8,
+    "mean_tokens_wrong": 319,
+    "truncation_rate": 0.0,
+    "tokens_per_correct": 634.2,
+    "success_within_tokens": {
+     "1024": 0.625,
+     "2048": 0.625,
+     "4096": 0.625,
+     "8192": 0.625
+    }
+   }
+  }
+ ]
+}

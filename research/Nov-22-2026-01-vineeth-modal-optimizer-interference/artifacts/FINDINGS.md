@@ -143,3 +143,21 @@
   0.748 (400), easy training puzzles 0.463 (512). Costs and memory: CARD.md, DECISIONS D18.
   `artifacts/results/s01-canary/`.
 - 2026-11-23 harvested `s01-tests` job `fc-01M8365YM5QFSWBZE4ZBB0AQ7P` sha `ee837e9` recipe `23d9f0a` state COMPLETED used 0:06:06 (est. $0.052) -> `artifacts/results/s01-tests/` (8 files, 62.0 KB)
+- 2026-11-23 harvested `s01-pools` job `fc-01M834SWX2H7HDHSW6AZ39MH5T` sha `e295dd1` recipe `ad1c2d6` state COMPLETED used 1:27:07 (est. $4.552) -> `artifacts/results/s01-pools/` (10 files, 383.3 KB)
+- **F9 (2026-11-23, verified) — hard-puzzle pools, probes and easy held-out puzzles built (PROJECT.md §5).**
+  Run `s01-pools` (A100-80GB, 1 h 27 min, ~$4.6). reasoning-gym 0.1.25; levels in `src/scripts/build_pools.py`
+  (`HARD_LEVELS`; spell-backward capped at 10 letters by the word list). Stage 1: 2,611 candidates × 16 attempts;
+  2,124 had 0–3 correct (1,385 at 0). Stage 2: 48 more attempts each.
+  | Pool | File SHA-256 (12) | Items | Per type (sort / jumble / spell) | Correct of 64 | In band available |
+  |---|---|---|---|---|---|
+  | hard training | `a9c74968f448` | 64 | 16 / 16 / 32 | 3: 2, 4: 59, 5: 3 | 243 (73 / 51 / 119) |
+  | hard held-out | `aae42b0fe50a` | 64 | 18 / 19 / 27 | 3: 4, 4: 56, 5: 4 | 285 (98 / 59 / 128) |
+  | hard-puzzle probes | `837d665db164` | 32 | 11 / 11 / 10 | first 2 correct answers | — |
+  | easy held-out | `f3338b3df9ae` | 64 | 22 / 21 / 21 | 5–11 of 16, closest to 8 | 33 / 22 / 68 |
+  Training and held-out pools share no question; the easy held-out pool shares none with `companion_unrelated` or
+  the hard pools. Hard-puzzle answers: mean 258 tokens per attempt, correct answers mean 250 (max 1,224).
+  Grader check (hand-read, 12 correct + 12 wrong per type from `hardpz_reading_sample.json`): every answer graded
+  correct is right (the checker accepts case, spacing and `\text{}` variants); every answer graded wrong is wrong.
+  Expected arrival rate of the hard puzzles at 4/64 base success: P(mixed group of 16) ≈ 0.64, so they give a
+  gradient in most steps at the start; "hard" here means low success, not rare gradients. Files and screening
+  histograms in `artifacts/results/s01-pools/pools/`.

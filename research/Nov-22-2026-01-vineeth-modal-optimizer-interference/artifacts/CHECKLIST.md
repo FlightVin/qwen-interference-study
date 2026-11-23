@@ -12,12 +12,12 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 - [x] Self-tests pass under this study (results/mx-smoke*)
 - [x] Old-log analysis (§8 "old runs") → F6
 - [x] Port code to `src/` (trainer, arms, schedule, data, evaluation, W&B, pool builder)
-- [~] `s01-tests`: unit tests (24 pass incl. separate-state equivalence), fake e2e of all 13 arms, resume test,
+- [x] `s01-tests`: unit tests (24 pass incl. separate-state equivalence), fake e2e of all 13 arms, resume test,
       `pip freeze` → copy to `envs/grpo_wb/pip-freeze.txt`
-- [ ] `s01-canary` (A100-80GB): easy probes; 3 rounds u and usep; ckpt + resume; sync check; W&B; eval classes
+- [x] `s01-canary` (A100-80GB): easy probes; 3 rounds u and usep; ckpt + resume; sync check; W&B; eval classes
       → seconds/$ per round and per eval, peak memory → CARD.md; budget table → DECISIONS
-- [ ] Decide GPU: optionally a 2-round H100 timing run if A100 cost/round looks high
-- [ ] `s01-pools`: hard puzzles (train, held-out), probes; easy held-out → manifests in FINDINGS; read the
+- [x] GPU: A100-80GB for all runs (D18)
+- [x] `s01-pools`: hard puzzles (train, held-out), probes; easy held-out → manifests in FINDINGS; read the
       hand-reading sample of hard-puzzle answers
 - [ ] `s01-base-eval` (round 0): all four held-out sets + hard training at 16, MATH-500 at 4
 - [ ] `reports/build/wandb_pull.py` + CPU export recipe
