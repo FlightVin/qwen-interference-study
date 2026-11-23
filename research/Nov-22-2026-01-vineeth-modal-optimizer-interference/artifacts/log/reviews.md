@@ -1,6 +1,6 @@
 # Two-hour reviews — study s01 (owner instruction 2026-11-23)
 
-## Review 1 — 2026-11-22 23:40 EST (start of the cycle)
+## Review 1 — 2026-11-22 23:17 EST (start of the cycle)
 
 **a. Progress.** Done since the start (~19:40): self-tests; port to `src/` with 24 unit tests (+1 fp32 test, not
 yet run); fake end-to-end of all 13 arms; old-log analysis (F6); canary (F8); pools (F9). Running: base evaluation;

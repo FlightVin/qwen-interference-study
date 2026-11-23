@@ -27,7 +27,7 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 - [ ] `reports/build/wandb_pull.py` + CPU export recipe
 
 ## 2. Core (start by end of 2026-11-24)
-- [~] `h`, `u`, `usep` seed 2 (submitted 11-22 23:20 EST) → read first metrics line of each arm → seed 3
+- [~] `h`, `u`, `usep` seed 2 (submitted 11-22 ~23:14 EST) → read first metrics line of each arm → seed 3
 - [ ] Per run after finish: rounds.jsonl has each round once; harvest; W&B export
 
 ## 3. Second wave
