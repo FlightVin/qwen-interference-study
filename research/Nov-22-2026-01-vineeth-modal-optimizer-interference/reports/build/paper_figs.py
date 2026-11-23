@@ -200,7 +200,7 @@ def fig03():
     save(fig, "fig03_main_study_logs")
 
 
-def fig04():
+def fig05():
     fig, ax = plt.subplots(figsize=S.ONE)
     window(ax, 33, 48, "pre-set test window")
     for k in ("h", "usep", "u"):
@@ -211,10 +211,10 @@ def fig04():
     ax.set_xlabel("training round")
     ax.set_ylabel("hard-math training success (%)")
     legend_below(ax)
-    save(fig, "fig04_core_success")
+    save(fig, "fig05_core_success")
 
 
-def fig05():
+def fig06():
     fig, ax = plt.subplots(figsize=S.ONE)
     window(ax, 33, 48, "pre-set\nwindow")
     window(ax, 49, 64, "second\nwindow")
@@ -227,10 +227,10 @@ def fig05():
     ax.set_xlabel("training round")
     ax.set_ylabel("hard-math training success (%)")
     legend_below(ax)
-    save(fig, "fig05_core_success_64")
+    save(fig, "fig06_core_success_64")
 
 
-def fig06():
+def fig07():
     fig, ax = plt.subplots(figsize=S.ONE)
     for k in ("h", "usep", "u"):
         seed_lines(ax, k, SEEDS, lambda r: r["U_hard"] if r["round"] > 1 else np.nan, last=48, w=4)
@@ -240,10 +240,10 @@ def fig06():
     ax.set_ylabel("size of the hard-math part\nof the update per round")
     ax.set_ylim(0, 0.14)
     legend_below(ax)
-    save(fig, "fig06_hard_step")
+    save(fig, "fig07_hard_step")
 
 
-def fig07():
+def fig08():
     fig, ax = plt.subplots(figsize=S.ONE)
     seed_lines(ax, "u", SEEDS, lambda r: 100 * r["share"]["cum"], last=48, w=1)
     seed_lines(ax, "uh", (2, 3), lambda r: 100 * r["share"]["cum"], last=48, w=1)
@@ -254,10 +254,10 @@ def fig07():
     ax.set_ylabel("hard-math share of the squared\ngradient entering Adam (%, log scale)")
     plain_log(ax)
     legend_below(ax)
-    save(fig, "fig07_hard_share")
+    save(fig, "fig08_hard_share")
 
 
-def fig08():
+def fig21():
     law = json.loads((TAB / "law.json").read_text())["rows"]
     groups = [("old-u", ("old-u",)), ("old-r", ("old-r",)), ("u", ("u", "ub2", "unoclip", "ualt")), ("uh", ("uh",)),
               ("usep", ("usep",)), ("uhsep", ("uhsep",))]
@@ -277,7 +277,7 @@ def fig08():
     ax.set_xlabel("predicted hard step: √(hard-math share of squared gradient)")
     ax.set_ylabel("measured hard step relative to hard math alone")
     ax.legend(loc="upper left", fontsize=11.5)
-    save(fig, "fig08_law")
+    save(fig, "fig21_law")
 
 
 def fig09():
@@ -395,7 +395,7 @@ def fig13():
     save(fig, "fig13_puzzle_success")
 
 
-def fig14():
+def fig17():
     fig, ax = plt.subplots(figsize=S.ONE)
     window(ax, 33, 48, "pre-set test window")
     for k in ("h", "uhsep", "uh"):
@@ -406,7 +406,7 @@ def fig14():
     ax.set_xlabel("training round")
     ax.set_ylabel("hard-math training success (%)")
     legend_below(ax)
-    save(fig, "fig14_hard_puzzles")
+    save(fig, "fig17_hard_puzzles")
 
 
 def _dotplot(ax, rows, ylab=None):
@@ -425,7 +425,7 @@ def _dotplot(ax, rows, ylab=None):
         ax.set_ylabel(ylab)
 
 
-def fig15():
+def fig22():
     H = json.loads((TAB / "heldout.json").read_text())
     fig, axs = plt.subplots(1, 2, figsize=S.TWO, sharey=True)
     for ax, key, title in ((axs[0], "hard_train_final", "problems trained on (32 × 32 attempts)"),
@@ -435,10 +435,10 @@ def fig15():
         _dotplot(ax, rows, "difference in pass@1 (percentage points)" if ax is axs[0] else None)
         ax.set_title(title)
     axs[0].set_ylim(-14, 19)
-    save(fig, "fig15_final_weights")
+    save(fig, "fig22_final_weights")
 
 
-def fig16():
+def fig23():
     fig, ax = plt.subplots(figsize=S.ONE)
     R = runs()
     for k in ("h", "usep", "u"):
@@ -461,10 +461,10 @@ def fig16():
     ax.set_xlabel("training round")
     ax.set_ylabel("held-out hard-math pass@1 (%)\n(32 problems × 8 attempts)")
     legend_below(ax)
-    save(fig, "fig16_heldout_over_training")
+    save(fig, "fig23_heldout_over_training")
 
 
-def fig17():
+def fig14():
     R = runs()
     fig, axs = plt.subplots(1, 2, figsize=S.TWO)
     for i, k in enumerate(("h", "u", "usep")):
@@ -488,10 +488,10 @@ def fig17():
     axs[1].set_ylim(0, 25)
     axs[0].set_title("answer length, rounds 33–48")
     axs[1].set_title("truncated answers, rounds 33–48")
-    save(fig, "fig17_length_truncation")
+    save(fig, "fig14_length_truncation")
 
 
-def fig18():
+def fig15():
     R = runs()
     s = 3
     cnt = {}
@@ -516,10 +516,10 @@ def fig18():
     h, l = axs[0, 0].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", ncol=3, fontsize=13, bbox_to_anchor=(0.5, -0.04))
     fig.tight_layout(rect=(0, 0.04, 1, 1))
-    save(fig, "fig18_per_problem")
+    save(fig, "fig15_per_problem")
 
 
-def fig19():
+def fig16():
     R = runs()
     fig, axs = plt.subplots(1, 2, figsize=(15, 5.8), gridspec_kw=dict(wspace=0.32))
     pid = "omni-2215"
@@ -554,10 +554,10 @@ def fig19():
         axs[1].annotate(f"round {r}: {v}", xy=(r + 0.25, v), xytext=(r - 15, v * 1.6), fontsize=12,
                         arrowprops=dict(arrowstyle="->"))
     axs[1].set_ylim(0.05, 120)
-    save(fig, "fig19_seed4")
+    save(fig, "fig16_seed4")
 
 
-def fig20():
+def fig18():
     law = json.loads((TAB / "law.json").read_text())["rows"]
     fig, ax = plt.subplots(figsize=S.ONE)
     for arm, lab in (("u", "β2 = 0.999 (standard)"), ("ub2", "β2 = 0.95 (shorter memory)")):
@@ -571,10 +571,10 @@ def fig20():
     ax.set_xlabel("8-round block (seed 2)")
     ax.set_ylabel("hard-math step relative to\nhard math alone with the same β2")
     legend_below(ax)
-    save(fig, "fig20_beta2")
+    save(fig, "fig18_beta2")
 
 
-def fig21():
+def fig19():
     fig, axs = plt.subplots(1, 2, figsize=S.TWO)
     for k in ("h", "hevent"):
         seed_lines(axs[0], k, (2,), lambda r: r["weights"]["dist_base"], last=48, w=1)
@@ -591,10 +591,10 @@ def fig21():
     fig.tight_layout(rect=(0, 0.07, 1, 1))
     legend_below(axs[0], ncol=2, fig=fig)
     axs[1].set_ylim(0, 16)
-    save(fig, "fig21_skip_zero_gradient")
+    save(fig, "fig19_skip_zero_gradient")
 
 
-def fig22():
+def fig20():
     B = json.loads((TAB / "blocks.json").read_text())["blocks"]
     R = runs()
     u, h = R[("u", 2)]["rounds"], R[("h", 2)]["rounds"]
@@ -616,10 +616,10 @@ def fig22():
     ax.grid(axis="x", alpha=0)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=1, frameon=False,
               title="hard math + easy puzzles:", title_fontsize=12.5)
-    save(fig, "fig22_clip_and_alternation")
+    save(fig, "fig20_clip_and_alternation")
 
 
-def fig23():
+def fig04():
     e = json.loads((RES / "s01-base-eval" / "eval_r000.json").read_text())["sets"]
     items = [("hard_train", "hard math,\ntraining\nproblems"), ("hard_heldout", "hard math,\nheld-out\nproblems"),
              ("hardpz_heldout", "hard word\npuzzles,\nheld-out"), ("easy_heldout", "easy word\npuzzles,\nheld-out"),
@@ -633,7 +633,7 @@ def fig23():
     ax.set_ylim(0, 100)
     ax.set_ylabel("base-model pass@1 (%)")
     ax.grid(axis="x", alpha=0)
-    save(fig, "fig23_base_model")
+    save(fig, "fig04_base_model")
 
 
 def fig24():
@@ -655,8 +655,7 @@ def fig24():
     save(fig, "fig24_hard_puzzles_final_weights")
 
 
-FIGS = {f.__name__: f for f in (fig01, fig02, fig03, fig04, fig05, fig06, fig07, fig08, fig09, fig10, fig11, fig12,
-                                 fig13, fig14, fig15, fig16, fig17, fig18, fig19, fig20, fig21, fig22, fig23, fig24)}
+FIGS = {f.__name__: f for f in (fig01, fig02, fig03, fig04, fig05, fig06, fig07, fig08, fig09, fig10, fig11, fig12, fig13, fig14, fig15, fig16, fig17, fig18, fig19, fig20, fig21, fig22, fig23, fig24)}
 
 if __name__ == "__main__":
     S.apply()
