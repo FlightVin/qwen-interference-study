@@ -1,24 +1,45 @@
 # CHECKLIST — study `Nov-22-2026-01-vineeth-modal-optimizer-interference` — the live execution plan
 
-<!-- The best current plan to the success criteria of PROJECT.md; not a history.
-     Marks: [x] done  [~] active  [!] blocked  [ ] pending.
-     Decompose active stages into concrete, testable subtasks with the command or check that proves each.
-     Later stages may stay abstract until you reach them. Include controls, ablations, audits and reporting. -->
+Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 
-## 0. Owner instructions (NON-NEGOTIABLE items first)
-- [ ] <instruction> (source: PROJECT.md amendment <id>)
+## 0. Owner instructions (NON-NEGOTIABLE)
+- [ ] Stay inside $250 (`mx cost`); never `--over-budget`.
+- [ ] Keep every control of PROJECT.md sections 3–8; a forced change applies to the whole comparison (DECISIONS).
+- [ ] All results by end of 2026-11-27; report, handover, audit pushed by 2026-11-28.
+- [ ] Commit to main and push after every change. Contact the owner only for the 4 cases of PROJECT.md §0.
 
 ## 1. Setup
-- [ ] `mx setup` passes; `mx doctor` shows no BAD line
-- [ ] Self-tests pass (`harness/selftest/`): pinning, chaining, GPU
-- [ ] Code for this study is in `src/` with unit tests that pass on the laptop (CPU)
-- [ ] Data is on the `/data` Volume; its identity (SHA-256) is recorded in FINDINGS.md
-- [ ] Canary of the first run family: one short real run; first metrics line read; cost per round measured
+- [x] Self-tests pass under this study (results/mx-smoke*)
+- [x] Old-log analysis (§8 "old runs") → F6
+- [x] Port code to `src/` (trainer, arms, schedule, data, evaluation, W&B, pool builder)
+- [~] `s01-tests`: unit tests (24 pass incl. separate-state equivalence), fake e2e of all 13 arms, resume test,
+      `pip freeze` → copy to `envs/grpo_wb/pip-freeze.txt`
+- [ ] `s01-canary` (A100-80GB): easy probes; 3 rounds u and usep; ckpt + resume; sync check; W&B; eval classes
+      → seconds/$ per round and per eval, peak memory → CARD.md; budget table → DECISIONS
+- [ ] Decide GPU: optionally a 2-round H100 timing run if A100 cost/round looks high
+- [ ] `s01-pools`: hard puzzles (train, held-out), probes; easy held-out → manifests in FINDINGS; read the
+      hand-reading sample of hard-puzzle answers
+- [ ] `s01-base-eval` (round 0): all four held-out sets + hard training at 16, MATH-500 at 4
+- [ ] `reports/build/wandb_pull.py` + CPU export recipe
 
-## 2. <stage>
-- [ ] <task>
+## 2. Core (start by end of 2026-11-24)
+- [ ] `h`, `u`, `usep` seed 2 → read first metrics line of each arm → seed 3
+- [ ] Per run after finish: rounds.jsonl has each round once; harvest; W&B export
+
+## 3. Second wave
+- [ ] `hyoked` s2, s3 (after `h`,`u` same seed): μ_r file → Volume + results; validity check; `hyoked2` if needed
+- [ ] `uh`, `uhsep` s2, s3; `phard` s2 (need hard pools)
+- [ ] `peasy` s2; `ub2`, `hb2`, `hevent` s2; `unoclip`, `ualt` s2 (12 rounds)
+- [ ] `h`, `u`, `usep` seed 4
+
+## 4. Analysis (write as results arrive)
+- [ ] `reports/build/analysis.py`: R, S per block; H1–H7 tests; competing explanations (length, truncation,
+      format; projections; total step; noise floor N)
+- [ ] Figures of PROJECT.md §9
+
+## 5. Follow-up (2026-11-26/27) — designed from results, predictions in FAMILIES first
 
 ## Reporting
-- [ ] Audit before the final report (`artifacts/audits/`)
+- [ ] Audit (`artifacts/audits/<date>.md`)
 - [ ] `reports/report.md`, `reports/handover.md`
-- [ ] `mx harvest` complete; `mx cost --metered` recorded; `mx freeze`
+- [ ] Delete non-core full checkpoints (record); `mx harvest`; `mx cost --metered`; `research/README.md`; `mx freeze`

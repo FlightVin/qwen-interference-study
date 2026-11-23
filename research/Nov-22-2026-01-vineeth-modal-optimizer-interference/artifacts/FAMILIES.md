@@ -1,14 +1,47 @@
 # Experiment families — study `Nov-22-2026-01-vineeth-modal-optimizer-interference`
 
-<!-- Write one entry BEFORE a family of runs starts; amend it (dated) when evidence changes it.
-     A family is a set of runs that share one question and one new code path or configuration.
+Purpose: one entry per family of runs, written before the family runs. Predictions are those of PROJECT.md
+section 2 (numeric tests there). Notation: R = U_hard(X)/U_hard(`h`, same seed, block); S = √(cumulative hard
+share); N = noise floor (≥ 3 points). All runs: Qwen3-1.7B, 48 rounds (12 for H7), A100-80GB, seeds 2–4.
 
-## <family id> — <title>
-- **Question.**
-- **Competing explanations.**
-- **Comparison and what is held fixed.**
-- **Predictions.** What each explanation predicts, stated before the run.
-- **Budget.** Smallest useful horizon, seeds, evaluation size, estimated cost in USD.
-- **Expansion / stopping / abandonment criteria.**
-- **Cannot establish.**
--->
+## F-core — `h`, `u`, `usep` (seeds 2, 3, 4)
+- **Question.** Does a shared Adam state cut the hard step to about √(hard share), and do separate states
+  restore hard learning (H1, H3)?
+- **Competing explanations.** (a) shared divisor (the account); (b) behaviour: puzzles change hard answer length
+  or format; (c) direct effect of puzzle updates on hard math; (d) total step size (`usep` steps up to √2 larger);
+  (e) seed noise.
+- **Held fixed.** Everything of section 4; same hard schedule and sampling seeds per seed in all three arms.
+- **Predictions.** Account: R(`u`) ≤ 0.5 in all blocks and within [0.5·S, 2·S] (old logs: R/S ≈ 1.0–1.7,
+  F6); R(`usep`) in [0.8, 1.25]; success `usep` ≈ `h` > `u`; puzzles in `usep` ≈ `peasy`. (b) predicts shorter
+  or unboxed hard answers in `u` and `usep` alike, so `usep` stays low. (c) predicts `usep` lags too. (d) predicts
+  `usep` differs from `h` in both directions on total update norm only.
+- **Budget.** 9 runs; cost from the canary.
+- **Cannot establish.** With 2–3 seeds no pooled test; a success gap under N is unresolved.
+
+## F-yoked — `hyoked` (seeds 2, 3; `hyoked2` once if the validity check fails)
+- **Question.** Is the step cut sufficient to produce `u`'s slowdown (H2)?
+- **Predictions.** Account: `hyoked` within N of `u`. Old logs (F6) give a counter-hint: Related cut the hard
+  step to ~0.45 without slowing; if `hyoked` stays near `h`, the cut is not sufficient and puzzles act otherwise.
+- **Validity.** U_hard(`hyoked`) within 15% of U_hard(`u`) in every block.
+
+## F-hardpz — `uh`, `uhsep` (seeds 2, 3), `phard` (seed 2)
+- **Question.** Does the account hold for a companion that is never solved (H5)?
+- **Predictions.** R(`uh`) ≤ 0.5 all blocks, no recovery (block 6 ≤ 1.5 × block 1); `uhsep` R in [0.8, 1.25];
+  `uh` below `h` by ≥ N; hard puzzles in `uh` ≈ `phard`. If hard-puzzle gradients are small (rare mixed groups),
+  the share stays high and the cut is weak: then the account predicts little slowdown, which is still a test.
+
+## F-ref — `peasy`, `phard` (seed 2)
+- Puzzle-only references for H3 and H5; also measure what puzzle-only updates do to hard math (d_H projections,
+  hard likelihood probes).
+
+## F-memory — `ub2`, `hb2` (seed 2)
+- **Question.** Does β2's long memory keep the hard step cut after the puzzles are solved (H4)?
+- **Predictions.** R(`ub2`)/R(`u`) ≥ 1.3 in late blocks; within 20% in blocks 1–2. Exploratory (one seed).
+
+## F-event — `hevent` (seed 2)
+- **Question.** Does Adam alone boost a rarely-rewarded task by stepping on zero gradients (H6)?
+- **Predictions.** Update per arrival A(`hevent`) < A(`h`) in ≥ 5 of 6 blocks; weight distance < 0.9 × `h`.
+
+## F-mech — `unoclip`, `ualt` (seed 2, 12 rounds)
+- **Question.** Are clipping or step sharing the cause (H7)?
+- **Predictions.** R ≤ 0.5 in rounds 1–12 for both (simulation: no-clip cut is stronger, 0.17).
