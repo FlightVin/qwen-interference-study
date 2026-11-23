@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "artifacts" / "results"
 B = 10_000
+FINAL = {2: 64, 3: 64, 4: 64, 5: 48, 6: 48}  # final weights per seed (D28)
 
 
 def load():
@@ -44,8 +45,9 @@ def main():
                   "|---|---|---|---|---|---|---|---|---|"]
         if ("base", 0, 0) in E and st in E[("base", 0, 0)]:
             lines.append(f"| base | 0 | {100 * p1(E[('base', 0, 0)][st]):.1f} | | | | | | |")
-        for r in (48, 64):
-            for s in range(2, 7):
+        for s in range(2, 7):
+            r = FINAL[s]
+            if True:
                 ks = [("h", s, r), ("u", s, r), ("usep", s, r)]
                 if not all(k in E and st in E[k] for k in ks):
                     continue
@@ -53,22 +55,22 @@ def main():
                 tr = "/".join(f"{100 * E[k][st]['_trunc']:.1f}" for k in ks)
                 lines.append(f"| {s} | {r} | {v[0]:.1f} | {v[1]:.1f} | {v[2]:.1f} | {v[2] - v[1]:+.1f} | {v[0] - v[1]:+.1f} | "
                              f"{v[2] - v[0]:+.1f} | {tr} |")
-        # pre-set rule: round 48, seeds with all three arms; bootstrap over problems (same resample for all seeds)
-        for r in (48, 64):
-            seeds = [s for s in range(2, 7) if all((a, s, r) in E and st in E[(a, s, r)] for a in ("h", "u", "usep"))]
+        # pre-set rule (amended D28): final weights per seed; bootstrap over problems (same resample for all seeds)
+        for r in ("final",):
+            seeds = [s for s in range(2, 7) if all((a, s, FINAL[s]) in E and st in E[(a, s, FINAL[s])] for a in ("h", "u", "usep"))]
             if not seeds:
                 continue
-            pids = sorted(k for k in E[("h", seeds[0], r)][st] if not k.startswith("_"))
+            pids = sorted(k for k in E[("h", seeds[0], FINAL[seeds[0]])][st] if not k.startswith("_"))
             rng = random.Random(0)
 
             def diff(a, b, idx):
-                return 100 * sum(sum(E[(a, s, r)][st][pids[i]] - E[(b, s, r)][st][pids[i]] for i in idx) / len(idx)
+                return 100 * sum(sum(E[(a, s, FINAL[s])][st][pids[i]] - E[(b, s, FINAL[s])][st][pids[i]] for i in idx) / len(idx)
                                  for s in seeds) / len(seeds)
 
             res = {}
             for (a, b) in (("usep", "u"), ("h", "u"), ("usep", "h")):
                 full = diff(a, b, range(len(pids)))
-                per = [100 * (p1(E[(a, s, r)][st]) - p1(E[(b, s, r)][st])) for s in seeds]
+                per = [100 * (p1(E[(a, s, FINAL[s])][st]) - p1(E[(b, s, FINAL[s])][st])) for s in seeds]
                 bs = sorted(diff(a, b, [rng.randrange(len(pids)) for _ in pids]) for _ in range(B))
                 lo, hi = bs[int(0.025 * B)], bs[int(0.975 * B) - 1]
                 pos = sum(x > 0 for x in per)
