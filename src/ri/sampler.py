@@ -23,7 +23,7 @@ def _grade(job):
 
 
 class VLLMSampler:
-    def __init__(self, gpu_memory_utilization: float = 0.35, grade_workers: int = 6):
+    def __init__(self, gpu_memory_utilization: float = 0.35, grade_workers: int = 6, max_num_seqs: int = 256):
         os.environ["VLLM_ENABLE_V1_MULTIPROCESSING"] = "0"
         os.environ.setdefault("VLLM_USE_FLASHINFER_SAMPLER", "0")
         import multiprocessing as mp
@@ -37,7 +37,7 @@ class VLLMSampler:
         self.tok = AutoTokenizer.from_pretrained(config.MODEL_ID, revision=config.MODEL_REVISION)
         self.llm = LLM(model=config.MODEL_ID, revision=config.MODEL_REVISION, dtype="bfloat16",
                        max_model_len=config.MAX_MODEL_LEN, gpu_memory_utilization=gpu_memory_utilization,
-                       max_num_seqs=256, seed=0, enable_sleep_mode=True)
+                       max_num_seqs=max_num_seqs, seed=0, enable_sleep_mode=True)
         self.asleep = False
 
     def chat_ids(self, user_text: str, assistant_prefix: str = "") -> list[int]:
