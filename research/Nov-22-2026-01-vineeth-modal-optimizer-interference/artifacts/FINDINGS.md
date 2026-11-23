@@ -440,3 +440,17 @@
   reading is strong: the step cut alone is sufficient to produce u's slowdown in seed 2. The check's ±15% band per
   block is narrower than the block-to-block variation of hard arrivals (7–9 vs 9 in block 5 of hyoked; the
   correction overshot to 1.21 in hyoked2). `hyoked` s3 (running) is the second seed.
+- 2026-11-23 harvested `s01-hyoked-s3` job `fc-01M83TMN79CNEQ3TQ9XD2Y6VZS` sha `dce9475` recipe `470bdbb` state COMPLETED used 2:07:32 (est. $7.207) -> `artifacts/results/s01-hyoked-s3/` (14 files, 1288.4 KB)
+- **F27 (2026-11-23, 2 seeds) — H2: in seed 3 the yoked run passes the validity check on rounds 33–48 and matches u
+  (−0.6 points): H2's pre-set test is met in seed 3; seed 2 is invalid by the check but agrees in two trajectories.**
+  Run `s01-hyoked-s3` (64 rounds once). U_hard(hyoked)/U_hard(u) blocks 1–8: 0.86, 1.02, 0.96, 0.94, 0.92, 0.94,
+  0.79, 0.82. Hard success (%): rounds 33–48 h 14.5, u 5.9, hyoked 5.3; rounds 49–64 h 22.7, u 7.8, hyoked 4.0.
+  | H2 per window | seed 2 (hyoked / hyoked2) | seed 3 |
+  |---|---|---|
+  | 33–48: validity; hyoked − u | fails 1/6 blocks each; −0.9 / −1.2 | passes 6/6; −0.6 → **consistent** |
+  | 49–64: validity; hyoked − u | fails; −0.1 / +0.4 | fails (blocks 7–8); −3.8 |
+  No trajectory is refuting (hyoked never above or below u by more than N = 9.3). **H2 verdict, rounds 33–48: supported
+  in the one seed with a valid run (s3), consistent but formally invalid in s2.** Rounds 49–64: no valid run.
+  **Narrowing of F21:** h s3 learns strongly with short answers (1.8–2.4k tokens), so answer growth does not
+  generally follow learning; what stands is that the short answers of u are not taught by the puzzles (hyoked, with no
+  puzzles, has the same lengths: s3 2.2–2.4k).
