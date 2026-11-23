@@ -193,3 +193,13 @@
   −0.62); the hard-math probe moves little (−0.317 → −0.324). The probes are base-model answers, so they measure how
   far the answer style moves from the base model, not skill. Use likelihood gains as a measure of change, and
   success as the measure of learning. (Same caution as F6 for the stored hard solutions.)
+- 2026-11-23 harvested `s01-phard-s2` job `fc-01M83AZ6AE1F3CMKB7X8GFCE0J` sha `9b0cfae` recipe `8517129` state COMPLETED used 1:00:06 (est. $3.397) -> `artifacts/results/s01-phard-s2/` (11 files, 1034.1 KB)
+- **F13 (2026-11-23, one seed) — `phard` seed 2: the hard puzzles are learned quickly, so the "never solved"
+  premise of H5 does not hold for this pool.** `artifacts/results/s01-phard-s2/`, 60 min, rounds once each.
+  Per block: training success 0.09, 0.16, 0.38, 0.42, 0.52, 0.58; mixed groups 21–29 of 32; pre-clip gradient norm
+  2.55 → 1.14 (hard math ~0.5, F6); answer length 276 → 836 tokens. Held-out pass@1, round 0 → 48: hard puzzles
+  0.06 → 0.50; easy puzzles 0.41 → 0.80 (above `peasy`'s 0.68: hard-puzzle training transfers to the easy ones);
+  hard math 0.023 → 0.051 (one evaluation, ±0.04); MATH-500 0.76 → 0.77. Consequence: in `uh` the puzzle gradients
+  are large early and shrink later, so the account predicts a strong early cut of the hard step and partial
+  recovery, not suppression for the whole run; H5's update-size test (R in block 6 ≤ 1.5 × R in block 1) may fail
+  for that reason. The pre-set test stays; the report will state this premise failure beside its verdict.

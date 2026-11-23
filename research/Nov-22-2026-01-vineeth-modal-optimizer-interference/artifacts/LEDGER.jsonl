@@ -74,3 +74,5 @@
 {"app": "qis-nov22-01", "cpu": 8.0, "deps": [], "env": "grpo_wb", "expid": "s01-ualt-s2", "expsha": "878b9462cfba66e11ee886ce622a44d65d873351b484bf81bfd76aee415dfa32", "gate": false, "gpu": "A100-80GB", "gpu_count": 1, "jobid": "fc-01M83B070EZMMM57DNAD4XB7JB", "key": "9b0cfae-878b946", "max_attempts": 8, "memory_mib": 65536, "rate_usd_h": 3.3904, "seq": 39, "sha": "9b0cfae7d3651f579565cd9b0c38c05ba48a2cf7", "submitted": "2026-11-23T04:35:34Z", "time_s": 2700}
 {"attempts": 1, "detail": null, "ended": "2026-11-23T05:20:09Z", "event": "final", "seq": 33, "state": "COMPLETED", "status": 0, "used_s": 2694.7}
 {"event": "harvested", "harvest_kb": 1032.7, "harvested": "2026-11-23T05:20:32Z", "seq": 33}
+{"attempts": 1, "detail": null, "ended": "2026-11-23T05:36:12Z", "event": "final", "seq": 34, "state": "COMPLETED", "status": 0, "used_s": 3606.7}
+{"event": "harvested", "harvest_kb": 1034.1, "harvested": "2026-11-23T05:36:34Z", "seq": 34}

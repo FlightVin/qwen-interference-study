@@ -45,3 +45,9 @@ share); N = noise floor (≥ 3 points). All runs: Qwen3-1.7B, 48 rounds (12 for 
 ## F-mech — `unoclip`, `ualt` (seed 2, 12 rounds)
 - **Question.** Are clipping or step sharing the cause (H7)?
 - **Predictions.** R ≤ 0.5 in rounds 1–12 for both (simulation: no-clip cut is stronger, 0.17).
+
+**Amendment to F-hardpz (2026-11-23, after `phard` s2, F13).** The hard-puzzle pool is learned quickly when
+trained (9% → 58% training success in 48 rounds; gradient norm 2.5 → 1.1). Revised prediction of the account for
+`uh`: R small in blocks 1–2 (puzzle gradients ~5× hard), then rising as the puzzle gradients shrink and their share
+falls; the size of the rise is set by β2's memory (v is a near whole-run average, so slowly). The pre-set H5 test is
+unchanged and is reported with this note. `uhsep` is unaffected.
