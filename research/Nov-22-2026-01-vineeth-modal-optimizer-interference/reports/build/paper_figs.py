@@ -93,18 +93,21 @@ def window(ax, lo, hi, text, y=0.97):
 
 def base_line(ax, v=BASE_HARD, text="base model"):
     ax.axhline(v, color=S.BASE_COLOUR, ls=(0, (2, 2)), lw=1.6, zorder=1)
-    ax.text(0.995, v, f" {text} ({v:.1f}%)", transform=ax.get_yaxis_transform(), ha="right", va="bottom",
-            fontsize=12, color="#555555")
+    ax.text(0.005, v, f" {text} ({v:.1f}%) ", transform=ax.get_yaxis_transform(), ha="left", va="center",
+            fontsize=12, color="#444444", zorder=6, bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.9))
 
 
-def legend_below(ax, ncol=1, fig=None, handles=None):
-    tgt = fig if fig is not None else ax
+def legend_below(ax, ncol=1, fig=None, handles=None, seeds_note=True):
+    from matplotlib.lines import Line2D
     kw = dict(loc="upper center", ncol=ncol, frameon=False, fontsize=12.5)
+    h, l = handles if handles else ax.get_legend_handles_labels()
+    if seeds_note and any("seeds)" in x for x in l):
+        h = list(h) + [Line2D([], [], color="#888888", lw=1.1, alpha=0.6)]
+        l = list(l) + ["thin lines: individual seeds"]
     if fig is not None:
-        h, l = handles if handles else ax.get_legend_handles_labels()
         fig.legend(h, l, bbox_to_anchor=(0.5, 0.0), **kw)
     else:
-        ax.legend(bbox_to_anchor=(0.5, -0.16), **kw)
+        ax.legend(h, l, bbox_to_anchor=(0.5, -0.16), **kw)
 
 
 def plain_log(ax, axis="y"):
@@ -177,6 +180,7 @@ def fig02():
     ax.text(1.0, len(items) - 0.35, " hard task alone", fontsize=12, va="bottom")
     ax.set_xlim(0, 1.25)
     ax.set_xlabel("progress of the hard task, relative to the hard task alone")
+    ax.set_title("Simulation with synthetic gradients (error bars: standard deviation over 12 seeds)", fontsize=13)
     ax.grid(axis="y", alpha=0)
     save(fig, "fig02_simulation")
 
@@ -237,7 +241,7 @@ def fig07():
     ax.set_xlim(1, 48)
     ax.set_ylim(0, None)
     ax.set_xlabel("training round")
-    ax.set_ylabel("size of the hard-math part\nof the update per round")
+    ax.set_ylabel("hard-math part of the update per round\n(L2 norm, summed over 4 steps)")
     ax.set_ylim(0, 0.14)
     legend_below(ax)
     save(fig, "fig07_hard_step")
@@ -245,8 +249,9 @@ def fig07():
 
 def fig08():
     fig, ax = plt.subplots(figsize=S.ONE)
-    seed_lines(ax, "u", SEEDS, lambda r: 100 * r["share"]["cum"], last=48, w=1)
-    seed_lines(ax, "uh", (2, 3), lambda r: 100 * r["share"]["cum"], last=48, w=1)
+    sh = lambda r: 100 * r["share"]["cum"] if r["share"]["cum"] and r["share"]["cum"] > 0 else np.nan
+    seed_lines(ax, "u", SEEDS, sh, last=48, w=1)
+    seed_lines(ax, "uh", (2, 3), sh, last=48, w=1)
     ax.set_yscale("log")
     ax.set_ylim(0.1, 40)
     ax.set_xlim(1, 48)
@@ -261,8 +266,9 @@ def fig21():
     law = json.loads((TAB / "law.json").read_text())["rows"]
     groups = [("old-u", ("old-u",)), ("old-r", ("old-r",)), ("u", ("u", "ub2", "unoclip", "ualt")), ("uh", ("uh",)),
               ("usep", ("usep",)), ("uhsep", ("uhsep",))]
-    lab = {"u": "Easy puzzles, shared state (this study)", "uh": "Hard puzzles, shared state (this study)",
-           "usep": "Easy puzzles, separate states (predicted 1)", "uhsep": "Hard puzzles, separate states (predicted 1)"}
+    lab = {"u": "This study: easy puzzles, shared state", "uh": "This study: hard puzzles, shared state",
+           "usep": "This study: easy puzzles, separate states (predicted 1)",
+           "uhsep": "This study: hard puzzles, separate states (predicted 1)"}
     fig, ax = plt.subplots(figsize=(9, 7))
     xs = np.linspace(0, 1.1, 50)
     ax.fill_between(xs, xs / 2, 2 * xs, color="#EEEEEE", zorder=0, label="within a factor of 2 of the prediction")
@@ -344,7 +350,7 @@ def fig11():
         lab = {("hyoked", 2): "first run, seed 2", ("hyoked2", 2): "corrected rerun, seed 2", ("hyoked", 3): "seed 3"}[(k, s)]
         ax.plot(np.arange(1, 9), ratio, color=S.colour(k), ls=S.ls(k) if s == 2 else "-", marker=S.marker(k),
                 ms=9, label=lab, alpha=1 if s == 2 else 0.7)
-    ax.annotate("first run: 0.72\n(7 hard gradients vs 9)", xy=(5, 0.72), xytext=(5.6, 0.6), fontsize=12,
+    ax.annotate("first run: 0.72\n(fewer steps with a hard\ngradient: 7 instead of 9)", xy=(5, 0.72), xytext=(5.6, 0.6), fontsize=12,
                 arrowprops=dict(arrowstyle="->"))
     ax.annotate("rerun overshoots: 1.21", xy=(5, 1.21), xytext=(5.6, 1.33), fontsize=12, arrowprops=dict(arrowstyle="->"))
     ax.set_ylim(0.5, 1.45)
@@ -369,7 +375,8 @@ def fig12():
     ax.set_xscale("log")
     ax.set_xticks([0.2, 0.3, 0.5, 1, 2], ["0.2", "0.3", "0.5", "1", "2"])
     ax.set_xlim(0.15, 3)
-    ax.set_ylim(0, 14)
+    ax.set_ylim(0, 12)
+    ax.set_title("Seed 2, one run per setup", fontsize=13)
     ax.set_xlabel("hard-math step on steps with a hard gradient,\nrelative to hard math alone (log scale)")
     ax.set_ylabel("hard-math training success,\nrounds 33–48 (%)")
     legend_below(ax, ncol=2)
@@ -435,6 +442,8 @@ def fig22():
         _dotplot(ax, rows, "difference in pass@1 (percentage points)" if ax is axs[0] else None)
         ax.set_title(title)
     axs[0].set_ylim(-14, 19)
+    fig.suptitle("Final weights, hard math + easy puzzles, seeds 2–6 (faint: seeds; error bars: 95% interval over problems)",
+                 fontsize=13.5, y=1.02)
     save(fig, "fig22_final_weights")
 
 
@@ -514,6 +523,8 @@ def fig15():
     for ax in axs[:, 0]:
         ax.set_ylabel("correct answers of 16")
     h, l = axs[0, 0].get_legend_handles_labels()
+    fig.suptitle("Seed 3: the six hard-math problems learned most (visited every 8 rounds, 16 answers per visit)",
+                 fontsize=15)
     fig.legend(h, l, loc="lower center", ncol=3, fontsize=13, bbox_to_anchor=(0.5, -0.04))
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     save(fig, "fig15_per_problem")
@@ -529,12 +540,12 @@ def fig16():
     for r in (29, 47):
         axs[0].axvline(r, color="#B2182B", lw=1.6, ls=":")
     for r in (29, 47):
-        axs[0].text(r + 0.6, 0.4, "spike", color="#B2182B", fontsize=12, rotation=90, va="bottom")
+        axs[0].text(r + 0.6, 16.2, "spike", color="#B2182B", fontsize=12, va="top")
     axs[0].set_ylim(0, 16.5)
     axs[0].set_xlim(0, 66)
     axs[0].set_xlabel("training round")
     axs[0].set_ylabel("correct answers of 16 on the problem")
-    axs[0].set_title("the problem the separate-state run was learning")
+    axs[0].set_title("seed 4, problem 2215: the problem separate states\nwere starting to learn", fontsize=14)
     legend_below(axs[0])
     x, y = [], []
     for r in range(1, 65):
@@ -567,7 +578,7 @@ def fig18():
                 marker=S.marker(key), ms=9, label=f"Shared state, {lab}")
     ax.set_ylim(0, 1)
     ax.axhline(1, color="#333333", lw=1.2, ls=":")
-    ax.text(6, 1.02, "no cut", ha="right", va="bottom", fontsize=12)
+    ax.text(6, 0.98, "same step as hard math alone (no cut)", ha="right", va="top", fontsize=12)
     ax.set_xlabel("8-round block (seed 2)")
     ax.set_ylabel("hard-math step relative to\nhard math alone with the same β2")
     legend_below(ax)
@@ -579,10 +590,10 @@ def fig19():
     for k in ("h", "hevent"):
         seed_lines(axs[0], k, (2,), lambda r: r["weights"]["dist_base"], last=48, w=1)
         seed_lines(axs[1], k, (2,), hard_succ, last=48, raw=True)
-    axs[0].set_ylabel("distance of the weights\nfrom the base model")
+    axs[0].set_ylabel("distance of the weights from\nthe base model (L2 norm)")
     axs[1].set_ylabel("hard-math training success (%)")
-    axs[0].set_title("movement roughly halves")
-    axs[1].set_title("learning barely changes")
+    axs[0].set_title("distance from the base model: about 30% smaller")
+    axs[1].set_title("hard-math learning: similar by round 48")
     for ax in axs:
         ax.set_xlabel("training round")
         ax.set_xlim(1, 48)
@@ -632,6 +643,7 @@ def fig04():
     ax.set_xticks(range(len(items)), [t for _, t in items])
     ax.set_ylim(0, 100)
     ax.set_ylabel("base-model pass@1 (%)")
+    ax.set_title("Base model before training (in brackets: problems × attempts per problem)", fontsize=13)
     ax.grid(axis="x", alpha=0)
     save(fig, "fig04_base_model")
 
@@ -652,6 +664,8 @@ def fig24():
                  "difference in pass@1 (percentage points)" if ax is axs[0] else None)
         ax.set_title(title)
     axs[0].set_ylim(-5, 16)
+    fig.suptitle("Round-48 weights, hard math + hard puzzles, seeds 2–3 (faint: seeds; error bars: 95% interval over problems)",
+                 fontsize=13.5, y=1.02)
     save(fig, "fig24_hard_puzzles_final_weights")
 
 
