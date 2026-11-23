@@ -167,3 +167,18 @@
   momentum) and 34.41 GB (weights, two m, two v); the canary wrote 27.53 and 34.41 GB (bf16 moments would give
   20.65 GB). The core runs (commit `d56499d`) use the same optimizer code. Only diagnostics are bf16 (the hard and
   puzzle directions) and the vLLM sampling copy of the weights.
+- 2026-11-23 harvested `s01-base-eval` job `fc-01M839W4DRDV8R6X3MAY7ZFA0Q` sha `d56499d` recipe `ba38113` state COMPLETED used 0:08:49 (est. $0.461) -> `artifacts/results/s01-base-eval/` (3 files, 16.2 KB)
+- **F11 (2026-11-23, verified) — round-0 evaluation of the base model** (`s01-base-eval`, 7 min of sampling,
+  `artifacts/results/s01-base-eval/eval_r000.json`). Sampling seed `seed_for(id, "eval")`.
+  | Set | Items × attempts | pass@1 | pass@8 | Mean tokens | Truncated | No `\boxed{}` |
+  |---|---|---|---|---|---|---|
+  | hard training | 32 × 16 | 0.023 | 0.180 | 2,158 | 0.002 | 0.002 |
+  | hard held-out | 32 × 16 | 0.023 | 0.180 | 2,062 | 0 | 0 |
+  | easy held-out puzzles | 64 × 8 | 0.412 | 0.953 | 251 | 0 | 0.098 |
+  | hard held-out puzzles | 64 × 8 | 0.059 | 0.406 | 255 | 0.002 | 0.066 |
+  | MATH-500 check | 100 × 4 | 0.760 | 0.900 (pass@4) | 748 | 0 | 0 |
+  The two hard sets have identical pass@k because their per-problem histograms coincide (21 problems at 0/16, 10
+  at 1/16, 1 at 2/16); the problem sets are disjoint and the answers differ (mean tokens 2,158 vs 2,062). This
+  is a coincidence of the narrow screening band (2–4 of 128), not a fault. The values match the screening: hard
+  math ~2–3%, easy puzzles ~45%, hard puzzles ~6%. About 10% of easy and 7% of hard puzzle answers lack
+  `\boxed{}` at round 0, a format failure that puzzle training can remove; it is logged per group in every run.

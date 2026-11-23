@@ -23,7 +23,7 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 - [x] GPU: A100-80GB for all runs (D18)
 - [x] `s01-pools`: hard puzzles (train, held-out), probes; easy held-out → manifests in FINDINGS; read the
       hand-reading sample of hard-puzzle answers
-- [ ] `s01-base-eval` (round 0): all four held-out sets + hard training at 16, MATH-500 at 4
+- [x] `s01-base-eval` (round 0, F11): all four held-out sets + hard training at 16, MATH-500 at 4
 - [ ] `reports/build/wandb_pull.py` + CPU export recipe
 
 ## 2. Core (start by end of 2026-11-24)
