@@ -596,3 +596,9 @@
 
   Caveat: truncation at 8,192 tokens is high in some arms (held-out h-s4 20.6%, usep-s2 19.2%, usep-s5 14.2%) and
   earns zero, which depresses the long-answer arms on both sets.
+- **CLARIFICATION to F33 (2026-11-23, owner §15).** Held-out performance had no pass or fail rule in any pre-set
+  test; the held-out result neither confirms nor refutes the mechanism. The accurate reading is that the slowdown
+  itself is not measurable on held-out problems at 48–64 rounds (hard alone − shared +1.30, positive in 2 of 5
+  seeds), so there was no held-out deficit for separate states to repair. Power: the comparison detects about 1.1
+  points with 80% power (problems as the unit; 32 problems × 64 attempts × 5 seeds), 2.5–3.4 points with seeds as a
+  random factor (`reports/tables/heldout.md`). Differences of the observed size (1–2 points) cannot be told from none.

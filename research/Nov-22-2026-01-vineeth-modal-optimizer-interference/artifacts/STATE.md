@@ -12,8 +12,8 @@ and whether separate optimizer states per task remove it (PROJECT.md H1–H7). B
 - H2 supported in the valid seed s3; s2 agrees, invalid by rule. Floor effect noted.
 - H3 **undecided** by the full pre-set rule (validity and puzzle condition fail in s2, s3; F32). Success component met
   2 of 3; five-seed means usep 13.1, h 11.9, u 4.6 (F30). Seed 4 low by chance (F31, exploratory).
-- Held-out (64 attempts, final weights): usep − u +0.65 [−0.39, +1.82] (3 seeds so far); h − u +1.30, positive only
-  in s4, s5. Training problems, same models: +11.6 and +9.7.
+- Held-out (64 attempts, final weights, 5 seeds; no pre-set rule): slowdown not measurable (h − u +1.30, positive only
+  in s4, s5), so no deficit to repair (usep − u +0.72); detectable ≈ 1.1–3.4 points. Training problems: +9.6, +9.7.
 - H4, H5 undecided; H6, H7 supported (one seed). Dose: per-real-gradient step 0.21–0.50 stalls, 0.95 does not (D2).
 - Related work: separate states per task are AdaTask's idea; the law and the RL-LLM test were not found elsewhere.
 - One deviation: two A100 variants (D31), shown not to change the computation.
