@@ -121,3 +121,39 @@ The owner started the orchestrator with the prompt of `initial_prompt.md`, verba
 >   the handover and the audit are pushed.
 >
 > Begin now: bin/mx paths, then PROJECT.md.
+
+## 9. Received 2026-11-23 (just before midnight 11-22 EST): precision and two-hour reviews
+
+> Two owner instructions.
+>
+> 1. Reminder on precision. All Adam state stays fp32: the first and second moments, and both states in the
+>    separate-state runs. This includes moments kept on the CPU under the memory fallback. Phase 2's comp_m
+>    was bf16 only because it was a logging-only tensor; do not copy that dtype for real optimizer state. If
+>    memory is tight, follow the fallback order of PROJECT.md section 4, never lower precision. Tell me now
+>    whether any run already submitted used less than fp32 for m or v.
+>
+> 2. Two-hour reviews. Starting now, review your progress and direction every 2 hours until the study is
+>    frozen. Schedule it yourself as a recurring check-in; do not wait for me to prompt you. A review is a
+>    pause to think, not a status poll: keep waiting on runs with bin/mx-watch as before.
+>
+>    In each review, answer these in writing, briefly:
+>    a. Progress: what finished since the last review, against CHECKLIST.md and the dates in PROJECT.md
+>       section 7. Am I ahead or behind, and by how much?
+>    b. Money: spend so far (bin/mx cost --metered) against the plan. Does the rest of the plan still fit?
+>    c. Evidence: for each of H1-H7, what the results so far say, and how sure I am.
+>    d. Direction: is the next planned run still the most informative thing to do? What would I do
+>       differently if I were starting now? Is anything in progress no longer worth finishing?
+>    e. Risk: the one thing most likely to make the study fail or mislead, and what I am doing about it.
+>    f. Waste: time or money spent since the last review that taught nothing, and the rule that avoids it.
+>    g. Decision: what I will do in the next 2 hours, and what I will stop doing.
+>
+>    Be honest and specific. If the answer to (d) is "change course", change course and record why in
+>    DECISIONS.md; you do not need my approval, within PROJECT.md section 0.
+>
+>    Append each review, dated and timed, to artifacts/log/reviews.md, update STATE.md and CHECKLIST.md if
+>    the review changed anything, then commit and push. Keep a review under about 40 lines.
+>
+> Record both instructions verbatim in project-instructions.md with today's date, and add the review cycle
+> to PROJECT.md section 0 and to CHECKLIST.md section 0 in place.
+>
+> Continue your execution with precision, accuracy and sound judgement from where you left off.

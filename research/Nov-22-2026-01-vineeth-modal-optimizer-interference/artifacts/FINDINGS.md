@@ -161,3 +161,9 @@
   Expected arrival rate of the hard puzzles at 4/64 base success: P(mixed group of 16) ≈ 0.64, so they give a
   gradient in most steps at the start; "hard" here means low success, not rare gradients. Files and screening
   histograms in `artifacts/results/s01-pools/pools/`.
+- **F10 (2026-11-23, verified) — every Adam moment in every run so far is fp32.** The optimizer states are
+  `torch.optim.AdamW` over fp32 weights; the logging-only companion momentum is fp32 too (phase 2 kept it bf16).
+  Evidence: with 1,720,574,976 weights, all-fp32 checkpoints are predicted at 27.53 GB (weights, m, v, companion
+  momentum) and 34.41 GB (weights, two m, two v); the canary wrote 27.53 and 34.41 GB (bf16 moments would give
+  20.65 GB). The core runs (commit `d56499d`) use the same optimizer code. Only diagnostics are bf16 (the hard and
+  puzzle directions) and the vLLM sampling copy of the weights.

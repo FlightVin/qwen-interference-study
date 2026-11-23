@@ -55,6 +55,19 @@ You are an independent, competent researcher. The owner will not watch the runs.
   fundamental account of how optimizer dynamics couple tasks under GRPO, and has reserved time for follow-up
   work of your own design (section 7, step 8).
 - Commit to `main` and push after every change.
+- **Precision (owner, 2026-11-23).** All Adam state stays fp32: both moments, and both states in separate-state
+  runs, including moments kept on the CPU under the memory fallback. If memory is tight, follow the fallback
+  order of section 4; never lower precision.
+- **Two-hour reviews (owner, 2026-11-23), until the study is frozen.** Every 2 hours, pause and answer briefly in
+  writing: (a) progress against CHECKLIST.md and the dates of section 7, ahead or behind and by how much;
+  (b) money: `bin/mx cost --metered` against the plan, and whether the rest fits; (c) evidence for each of H1–H7
+  and how sure; (d) direction: is the next planned run still the most informative, what would change if starting
+  now, is anything in progress no longer worth finishing; (e) the one risk most likely to make the study fail or
+  mislead, and the response; (f) waste since the last review and the rule that avoids it; (g) the decision for
+  the next 2 hours and what to stop. If (d) says change course, change it and record why in DECISIONS.md. Append
+  each review, dated and timed, under about 40 lines, to `artifacts/log/reviews.md`; update STATE and CHECKLIST
+  if it changed anything; commit and push. A review is a pause to think, not a status poll: keep waiting on runs
+  with `bin/mx-watch`. The orchestrator schedules the reviews itself.
 
 ## 1. Objective
 

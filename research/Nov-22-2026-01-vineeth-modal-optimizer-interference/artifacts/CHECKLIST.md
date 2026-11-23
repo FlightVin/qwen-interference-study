@@ -7,6 +7,10 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 - [ ] Keep every control of PROJECT.md sections 3–8; a forced change applies to the whole comparison (DECISIONS).
 - [ ] All results by end of 2026-11-27; report, handover, audit pushed by 2026-11-28.
 - [ ] Commit to main and push after every change. Contact the owner only for the 4 cases of PROJECT.md §0.
+- [ ] NON-NEGOTIABLE (owner 2026-11-23): all Adam state fp32 (m, v, both states; CPU fallback too). Verified for
+      every run so far: checkpoint sizes 27.53 / 34.41 GB = all-fp32 prediction (F10).
+- [~] NON-NEGOTIABLE (owner 2026-11-23): two-hour review (a–g) → `artifacts/log/reviews.md`, until `mx freeze`.
+      Scheduled as session cron job (every 2 h at :17); a new session must re-create it (CronCreate).
 
 ## 1. Setup
 - [x] Self-tests pass under this study (results/mx-smoke*)
