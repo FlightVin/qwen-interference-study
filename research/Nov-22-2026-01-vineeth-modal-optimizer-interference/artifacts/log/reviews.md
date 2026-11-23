@@ -187,3 +187,33 @@ F-core-more rule beside, not inside, the pre-set verdict.
 
 **g. Next 2 hours.** Harvest h-s5, usep-s5, usep-s6; rerun analysis/competing/figures; F30; W&B batch for the
 remaining runs; final report wording; start the audit. Stop: no new GPU runs; no new arms.
+
+## Review 7 — 2026-11-23 10:55 EST
+
+**a. Progress.** Since 08:17: all six seed-5/6 core runs harvested (rounds 1–48 once); F30 (core over 5 seeds), F31
+(seed 4 from logs); W&B copy complete (41 runs). Owner extension (§12, $280): F-heldout running (s6 done; s2–s5 on
+their 2nd–3rd model), F-seed4 done at no cost, hard-puzzle re-evaluation submitted (D29). Owner §13 (law, related
+work): all 8 papers read by fetch agents; law table and figure built (`reports/tables/law.md`). PROJECT §7: ahead.
+
+**b. Money.** Metered $251.57; committed $256.3 before the hpz job (+$10.17 worst case). Remaining: F-heldout tail
+~$5, hpz ~$6–10, storage ~$8 → end ≈ $270–275 < $280. No room for any training run (uh/uhsep s4 dropped, D29).
+
+**c. Evidence.** H1 supported (s2, s4; s3 via step-1 artifact) — and the law holds in 85/90 shared-state blocks within
+2× (87/90 without step 1), with R above S in most blocks (median R/S 1.1–1.6) — confident on step size. H2 supported
+(valid seed s3) — fairly confident. H3: pre-set supported on 33–48, undecided on 49–64; five seeds: usep mean 13.1 ≈ h
+11.9, u 4.6 — confident for training fit. Held-out (F-heldout, partial): s6 h 3.0 / u 3.1 / usep 4.2; s5 h 6.9 / u 3.5;
+s2, s3 h = u — so far the training-fit gap does not carry to held-out problems. H4, H5 undecided; H6, H7 supported (1 seed).
+
+**d. Direction.** No change beyond D29. Finishing F-heldout is the most informative open item (owner priority 1).
+Starting now I would have measured cost on one model before writing per-seed jobs with 3 models and a 2 h limit:
+jobs s2–s4 may time out on their third model (66 min/model on s4). The per-model skip makes a resubmission cheap.
+
+**e. Risk.** Stating "separate states help" without qualifying that it is training fit while held-out shows nothing
+— the opposite error is also possible with partial data. Response: verdict only by the pre-set F-heldout rule once
+all 15 models are in; report both sets side by side from the same models.
+
+**f. Waste.** The hpz cost estimate was too low (2× per model); a re-run of any timed-out third model costs ~5 min
+start-up. Rule: measure cost on one unit before sizing time limits of the rest (applied to hpz: 3 h).
+
+**g. Next 2 hours.** Resubmit any timed-out F-heldout model; harvest; run heldout.py; write the report's held-out
+answer, Section A ("The quantitative law") and Section B ("Related work"). Stop: no new runs beyond hpz.
