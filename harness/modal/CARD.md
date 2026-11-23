@@ -60,6 +60,7 @@ canary before you forecast a fleet.
 | 2026-11-23 | vLLM model load + CUDA graphs, per process | about 60–80 s |
 | 2026-11-23 | **Trap:** `torch.cuda.max_memory_allocated` counts vLLM's sleeping pool (KV cache + weights, about 27 GiB at 0.35) as allocated | it read 83.8 GiB on a 79.3 GiB A100; use `torch.cuda.mem_get_info` for physical memory |
 | 2026-11-23 | Physical free memory with vLLM awake, round 3 | shared state 21.8 GiB; two Adam states 15.2 GiB |
+| 2026-11-23 | Concurrent A100-80GB containers for this account (study s01, ~01:00 EST) | about 10 ran at once; further runs stayed PENDING (unbilled) until one ended |
 
 ## What the cost estimate leaves out
 
