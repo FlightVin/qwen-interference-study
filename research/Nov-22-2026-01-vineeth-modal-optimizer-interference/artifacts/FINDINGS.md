@@ -318,3 +318,4 @@
   rounds 33–48 to 49–64 in both seeds (6.1 → 10.8; 8.6 → 14.8). Round-64 evaluations (h / u / usep): hard held-out
   s2 0.035 / 0.027 / 0.031; s3 0.047 / 0.016 / 0.023 (all within noise); easy held-out s2 0.38 / 0.75 / 0.81; s3 0.37
   / 0.71 / 0.75. Seed 4 (running) is the third trajectory for both windows.
+- 2026-11-23 harvested `s01-uh-s3` job `fc-01M83G9P1VFBWCRMDC7JTQB2FD` sha `08eff86` recipe `706c25a` state COMPLETED used 2:06:02 (est. $7.122) -> `artifacts/results/s01-uh-s3/` (11 files, 1183.6 KB)
