@@ -304,3 +304,4 @@
   (momentum plus a v that decays between arrivals) double how far the weights move, yet in 48 rounds this extra
   movement buys little measurable learning. Together with F6 (Related: step cut to ~0.45 without a slowdown) this
   suggests hard learning is insensitive to a ~2× change of step size here, which matters for H2: u's cut is ~5×.
+- 2026-11-23 harvested `s01-usep-s3-x64` job `fc-01M83K7DA7M4WZZPRAT7VEQ7GV` sha `9b0cfae` recipe `1e534e1` state COMPLETED used 1:04:17 (est. $3.633) -> `artifacts/results/s01-usep-s3-x64/` (13 files, 1584.3 KB)
