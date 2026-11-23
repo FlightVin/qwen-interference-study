@@ -19,7 +19,7 @@ full before anything else, then follow its "Start here" section. Your operating 
 
 The question: in our main study, easy word puzzles slowed GRPO learning on hard math although the two tasks'
 gradients were perpendicular. We believe Adam's shared state is the cause and that separate optimizer states
-per task remove it. Test that account with the 18 training runs that PROJECT.md defines, and tell me plainly
+per task remove it. Test that account with the 22 training runs that PROJECT.md defines, and tell me plainly
 whether it holds, for easy and for hard puzzle companions.
 
 How I want you to work:

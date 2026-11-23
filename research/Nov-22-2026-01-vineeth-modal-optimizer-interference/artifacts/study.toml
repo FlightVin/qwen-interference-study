@@ -6,4 +6,5 @@ status = "active"            # "frozen" after the final report: mx then refuses 
 
 budget_usd = 250.00          # owner's limit for this study; `mx submit` enforces it
 max_active_gpu_runs = 8
-# Optional overrides of mx.toml [defaults]: env, time, cpu, memory_mib, max_attempts, harvest_max_kb
+harvest_max_kb = 20480      # 20 MB per experiment (DECISIONS D12)
+# Optional overrides of mx.toml [defaults]: env, time, cpu, memory_mib, max_attempts

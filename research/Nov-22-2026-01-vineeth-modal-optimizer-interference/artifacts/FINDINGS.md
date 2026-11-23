@@ -62,3 +62,34 @@
   of every run. Consequence: the free check of hypothesis H1 on update sizes has one seed; on gradient shares it
   has two.
 - 2026-11-23 harvested `s01-verify-wandb` job `fc-01M831SP9N1N6XH58ZHRE1R9SM` sha `7fd72aa` recipe `6877383` state COMPLETED used 0:00:01 (est. $0.000) -> `artifacts/results/s01-verify-wandb/` (3 files, 5.0 KB)
+
+- **F4 (2026-11-22, old logs, exploratory: one seed) — in the main study the hard part of the update was about
+  one fifth of the Hard-only update, close to √(hard share).** From `../babel-export/data/runs/`
+  `unrelated-s1-r128` and `hard-s1-r128`. Per block of 8 rounds: R = (sum of `update.norm_u_hard` in Unrelated) /
+  (sum of `update.norm_u` in Hard only); S = √(cumulative hard share), from `norm_hard`, `norm_comp` and
+  `clip_coef`.
+
+  | Rounds | R | S | Hard success, Unrelated / Hard only (%) | Puzzle success (%) | Steps with a puzzle gradient |
+  |---|---|---|---|---|---|
+  | 1–8 | 0.21 | 0.12 | 2.9 / 3.1 | 48 | 32 of 32 |
+  | 9–16 | 0.20 | 0.12 | 2.9 / 1.4 | 61 | 32 |
+  | 17–24 | 0.21 | 0.16 | 3.3 / 5.1 | 70 | 29 |
+  | 25–32 | 0.15 | 0.15 | 4.7 / 7.0 | 78 | 31 |
+  | 33–40 | 0.30 | 0.19 | 6.2 / 10.4 | 89 | 21 |
+  | 41–48 | 0.22 | 0.21 | 10.2 / 14.1 | 88 | 23 |
+  | 49–56 | 0.27 | 0.22 | 8.0 / 15.6 | 91 | 16 |
+  | 57–64 | 0.29 | 0.23 | 12.3 / 17.2 | 93 | 19 |
+
+  R is 0.15–0.30 in every block and within a factor of 2 of S. R stays low after the puzzles pass 88% success
+  and stop giving a gradient in a third of the steps, as a divisor with a long memory predicts. Limits: one
+  seed (the update split was not logged for seed 0, F3); the two runs differ in which steps carry a hard
+  gradient; computed with a throwaway script, to be redone by the study's analysis code.
+- **F5 (2026-11-22, old logs) — scale of the effect and cost in the first 48 rounds.** Hard training success, mean
+  over rounds 33–48 (rounds 1–48 in brackets), seeds 0 / 1: Hard only 12.4 / 12.2 (7.7 / 6.8); Unrelated 2.6 / 8.2
+  (2.4 / 5.1); Related 11.0 / 14.8 (6.4 / 8.6). So the gap Hard only − Unrelated is 9.8 and 4.0 points in rounds
+  33–48, and 5.2 and 1.8 over rounds 1–48; two seeds of one arm differ by up to 5.6 points. In rounds 49–64 the
+  gap is 13.4 and 6.2. Steps with a hard gradient in rounds 1–48: 87 and 93 of 192 in Hard only, 57 and 78 in
+  Unrelated. Mean gradient norm before clipping: hard 0.50–0.53, easy puzzles 2.8–3.4. Time per round: 2.3–3.1
+  minutes (Related up to 4.4). One evaluation of 1,024 hard attempts plus MATH-500 took 22–38 minutes. A round
+  record is 24 KB. `trainer_peak_gb` reads 49.7 (Hard only) and 52.9 (joint) on an L40S, above the card's memory
+  and above the 39 GiB of the phase-2 notes; unexplained.

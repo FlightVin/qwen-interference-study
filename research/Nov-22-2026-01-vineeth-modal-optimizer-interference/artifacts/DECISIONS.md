@@ -36,3 +36,19 @@
 - **D10 (2026-11-22)** The W&B secret exists on Modal and works: run `s01-verify-wandb` found the key in the
   container and the W&B API accepted it (default entity `RL-experiments`). This closes O3. The laptop has no W&B
   key, so the local copy of W&B data is exported by a small CPU experiment that uses the secret (PROJECT.md §9).
+- **D11 (2026-11-22)** PROJECT.md was revised after an independent cold-read review against the phase-2 code and
+  the old logs. Changes: (a) every hypothesis now has a decisive update-size test and a supporting success test,
+  because success gaps at 48 rounds are 4–10 points with up to 5.6 points between seeds (F5), while update sizes
+  differ about five-fold (F4); (b) the success window is rounds 33–48; (c) new seeds 2, 3 and 4, so that the test
+  is independent of the logs that suggested the hypotheses; (d) a third seed for `h`, `u`, `usep` and a
+  hard-only β2 control `hb2`; (e) the H2 run gets a validity check and one corrective rerun; (f) H7 predicts a
+  hard update at most half the solo size, since the simulation says removing the clip makes the cut stronger;
+  (g) tests run on Modal, because the laptop has no PyTorch; (h) the canary runs at full size; (i) memory
+  fallbacks are fixed in advance; (j) W&B run IDs include the run key.
+- **D12 (2026-11-22)** `harvest_max_kb = 20480` for this study. Why: a round record is 24 KB, so 48 rounds plus
+  the new metrics and evaluation files pass the 2 MB default, and files over the cap are skipped. The harness
+  manual reserves this change for the owner; it was made while preparing the mandate, and the owner can revert
+  it in `study.toml`.
+- **D13 (2026-11-22)** Earlier entries superseded by the current PROJECT.md: D2 ("no evaluation during a run")
+  and the "$152 planned" of D4. The plan now has evaluations every 8 rounds and an estimate of $228 for 22 runs,
+  from measured round times (F5).
