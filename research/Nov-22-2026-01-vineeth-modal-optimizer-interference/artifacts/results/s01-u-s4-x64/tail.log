@@ -1,0 +1,200 @@
+(MainProcess pid=26) INFO 11-23 09:19:34 [block_pool.py:864] Successfully reset prefix cache
+(MainProcess pid=26) INFO 11-23 09:19:34 [sleep_mode_backend.py:197] Using sleep-mode backend: cumem
+(MainProcess pid=26) INFO 11-23 09:19:36 [cumem.py:282] CuMemAllocator: sleep freed 26.64 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.21 GiB is discarded directly.
+(MainProcess pid=26) INFO 11-23 09:19:36 [gpu_worker.py:303] Sleep mode freed 26.63 GiB memory, 27.13 GiB memory is still in use.
+(MainProcess pid=26) INFO 11-23 09:19:36 [abstract.py:355] It took 1.177803 seconds to fall asleep.
+(MainProcess pid=26) INFO 11-23 09:19:36 [abstract.py:373] It took 0.437455 seconds to wake up tags ['weights'].
+(MainProcess pid=26) INFO 11-23 09:19:36 [abstract.py:373] It took 0.011592 seconds to wake up tags ['kv_cache'].
+(MainProcess pid=26) INFO 11-23 09:19:36 [scheduler.py:2691] setting pause state to UNPAUSED
+(MainProcess pid=26) INFO 11-23 09:19:36 [block_pool.py:864] Successfully reset prefix cache
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Detected [openai] in use.
+wandb: Use W&B Weave for improved LLM call tracing. Install Weave with `pip install weave` then add `import weave` to the top of your script.
+wandb: For more information, check out the docs at: https://weave-docs.wandb.ai
+== wandb online: RL-experiments/qis-optimizer-interference/s01-u-s4-x64-s01-u-s4-8d2a500-b7826ba
+(MainProcess pid=26) INFO 11-23 09:20:48 [scheduler.py:2691] setting pause state to PAUSED_NEW
+(MainProcess pid=26) INFO 11-23 09:20:48 [block_pool.py:864] Successfully reset prefix cache
+(MainProcess pid=26) INFO 11-23 09:20:49 [cumem.py:282] CuMemAllocator: sleep freed 26.64 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.21 GiB is discarded directly.
+(MainProcess pid=26) INFO 11-23 09:20:49 [gpu_worker.py:303] Sleep mode freed 26.73 GiB memory, 27.15 GiB memory is still in use.
+(MainProcess pid=26) INFO 11-23 09:20:49 [abstract.py:355] It took 0.681765 seconds to fall asleep.
+(MainProcess pid=26) WARNING 11-23 09:20:49 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _bmm_outer_product_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(MainProcess pid=26) INFO 11-23 09:22:10 [abstract.py:373] It took 0.462127 seconds to wake up tags ['weights'].
+(MainProcess pid=26) INFO 11-23 09:22:10 [abstract.py:373] It took 0.037962 seconds to wake up tags ['kv_cache'].
+(MainProcess pid=26) INFO 11-23 09:22:10 [scheduler.py:2691] setting pause state to UNPAUSED
+(MainProcess pid=26) INFO 11-23 09:22:10 [block_pool.py:864] Successfully reset prefix cache
+r049 hard 0.000 comp 0.969 | U_hard 1.74e-02 U_comp 4.59e-02 | share 0.043 | arrivals {'hard': 0, 'comp': 1} skipped 0 | lik -0.335 | dist 9.787e-01 | gen 65s train 79s sync 1s round 144s | peak 69.07 GiB
+(MainProcess pid=26) INFO 11-23 09:23:36 [scheduler.py:2691] setting pause state to PAUSED_NEW
+(MainProcess pid=26) INFO 11-23 09:23:36 [block_pool.py:864] Successfully reset prefix cache
+(MainProcess pid=26) INFO 11-23 09:23:37 [cumem.py:282] CuMemAllocator: sleep freed 26.64 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.21 GiB is discarded directly.
+(MainProcess pid=26) INFO 11-23 09:23:37 [gpu_worker.py:303] Sleep mode freed 26.74 GiB memory, 27.18 GiB memory is still in use.
+(MainProcess pid=26) INFO 11-23 09:23:37 [abstract.py:355] It took 0.225666 seconds to fall asleep.
+(MainProcess pid=26) INFO 11-23 09:24:40 [abstract.py:373] It took 0.464588 seconds to wake up tags ['weights'].
+(MainProcess pid=26) INFO 11-23 09:24:41 [abstract.py:373] It took 0.411073 seconds to wake up tags ['kv_cache'].
+(MainProcess pid=26) INFO 11-23 09:24:41 [scheduler.py:2691] setting pause state to UNPAUSED
+(MainProcess pid=26) INFO 11-23 09:24:41 [block_pool.py:864] Successfully reset prefix cache
+r050 hard 0.078 comp 1.000 | U_hard 1.94e-02 U_comp 3.05e-02 | share 0.045 | arrivals {'hard': 2, 'comp': 0} skipped 0 | lik -0.335 | dist 9.849e-01 | gen 86s train 61s sync 1s round 148s | peak 71.5 GiB
+(MainProcess pid=26) INFO 11-23 09:25:50 [scheduler.py:2691] setting pause state to PAUSED_NEW
+(MainProcess pid=26) INFO 11-23 09:25:50 [block_pool.py:864] Successfully reset prefix cache
+(MainProcess pid=26) INFO 11-23 09:25:50 [cumem.py:282] CuMemAllocator: sleep freed 26.64 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.21 GiB is discarded directly.
+(MainProcess pid=26) INFO 11-23 09:25:50 [gpu_worker.py:303] Sleep mode freed 26.74 GiB memory, 27.18 GiB memory is still in use.
+(MainProcess pid=26) INFO 11-23 09:25:50 [abstract.py:355] It took 0.224527 seconds to fall asleep.
+(MainProcess pid=26) INFO 11-23 09:26:54 [abstract.py:373] It took 0.463417 seconds to wake up tags ['weights'].
+(MainProcess pid=26) INFO 11-23 09:26:55 [abstract.py:373] It took 0.539586 seconds to wake up tags ['kv_cache'].
+(MainProcess pid=26) INFO 11-23 09:26:55 [scheduler.py:2691] setting pause state to UNPAUSED
+(MainProcess pid=26) INFO 11-23 09:26:55 [block_pool.py:864] Successfully reset prefix cache
+r051 hard 0.141 comp 0.953 | U_hard 2.32e-02 U_comp 3.51e-02 | share 0.047 | arrivals {'hard': 3, 'comp': 1} skipped 0 | lik -0.336 | dist 9.907e-01 | gen 69s train 63s sync 1s round 132s | peak 76.72 GiB
+(MainProcess pid=26) INFO 11-23 09:27:51 [scheduler.py:2691] setting pause state to PAUSED_NEW
+(MainProcess pid=26) INFO 11-23 09:27:51 [block_pool.py:864] Successfully reset prefix cache
+(MainProcess pid=26) INFO 11-23 09:27:51 [cumem.py:282] CuMemAllocator: sleep freed 26.64 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.21 GiB is discarded directly.
+(MainProcess pid=26) INFO 11-23 09:27:51 [gpu_worker.py:303] Sleep mode freed 26.74 GiB memory, 27.18 GiB memory is still in use.
+(MainProcess pid=26) INFO 11-23 09:27:51 [abstract.py:355] It took 0.215939 seconds to fall asleep.
+(MainProcess pid=26) INFO 11-23 09:28:47 [abstract.py:373] It took 0.461035 seconds to wake up tags ['weights'].
+(MainProcess pid=26) INFO 11-23 09:28:47 [abstract.py:373] It took 0.562947 seconds to wake up tags ['kv_cache'].
+(MainProcess pid=26) INFO 11-23 09:28:47 [scheduler.py:2691] setting pause state to UNPAUSED
+(MainProcess pid=26) INFO 11-23 09:28:47 [block_pool.py:864] Successfully reset prefix cache
+r052 hard 0.047 comp 0.969 | U_hard 2.50e-02 U_comp 3.71e-02 | share 0.047 | arrivals {'hard': 2, 'comp': 2} skipped 0 | lik -0.337 | dist 9.967e-01 | gen 56s train 55s sync 1s round 111s | peak 77.12 GiB
+(MainProcess pid=26) INFO 11-23 09:29:48 [scheduler.py:2691] setting pause state to PAUSED_NEW
+(MainProcess pid=26) INFO 11-23 09:29:48 [block_pool.py:864] Successfully reset prefix cache
+(MainProcess pid=26) INFO 11-23 09:29:48 [cumem.py:282] CuMemAllocator: sleep freed 26.64 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.21 GiB is discarded directly.
+(MainProcess pid=26) INFO 11-23 09:29:49 [gpu_worker.py:303] Sleep mode freed 26.75 GiB memory, 27.18 GiB memory is still in use.
+(MainProcess pid=26) INFO 11-23 09:29:49 [abstract.py:355] It took 0.219950 seconds to fall asleep.
+(MainProcess pid=26) INFO 11-23 09:30:35 [abstract.py:373] It took 0.464004 seconds to wake up tags ['weights'].
+(MainProcess pid=26) INFO 11-23 09:30:35 [abstract.py:373] It took 0.044782 seconds to wake up tags ['kv_cache'].
+(MainProcess pid=26) INFO 11-23 09:30:35 [scheduler.py:2691] setting pause state to UNPAUSED
+(MainProcess pid=26) INFO 11-23 09:30:35 [block_pool.py:864] Successfully reset prefix cache
+r053 hard 0.047 comp 1.000 | U_hard 2.81e-02 U_comp 3.70e-02 | share 0.051 | arrivals {'hard': 2, 'comp': 0} skipped 0 | lik -0.338 | dist 1.003e+00 | gen 61s train 46s sync 1s round 107s | peak 70.7 GiB
+(MainProcess pid=26) INFO 11-23 09:31:50 [scheduler.py:2691] setting pause state to PAUSED_NEW
+(MainProcess pid=26) INFO 11-23 09:31:50 [block_pool.py:864] Successfully reset prefix cache
+(MainProcess pid=26) INFO 11-23 09:31:50 [cumem.py:282] CuMemAllocator: sleep freed 26.64 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.21 GiB is discarded directly.
+(MainProcess pid=26) INFO 11-23 09:31:50 [gpu_worker.py:303] Sleep mode freed 26.77 GiB memory, 27.18 GiB memory is still in use.
+(MainProcess pid=26) INFO 11-23 09:31:50 [abstract.py:355] It took 0.215923 seconds to fall asleep.
+(MainProcess pid=26) INFO 11-23 09:32:54 [abstract.py:373] It took 0.464017 seconds to wake up tags ['weights'].
+(MainProcess pid=26) INFO 11-23 09:32:55 [abstract.py:373] It took 0.525723 seconds to wake up tags ['kv_cache'].
+(MainProcess pid=26) INFO 11-23 09:32:55 [scheduler.py:2691] setting pause state to UNPAUSED
+(MainProcess pid=26) INFO 11-23 09:32:55 [block_pool.py:864] Successfully reset prefix cache
+r054 hard 0.125 comp 0.844 | U_hard 2.90e-02 U_comp 4.45e-02 | share 0.051 | arrivals {'hard': 3, 'comp': 3} skipped 0 | lik -0.339 | dist 1.009e+00 | gen 75s train 63s sync 1s round 138s | peak 77.89 GiB
+(MainProcess pid=26) INFO 11-23 09:33:53 [scheduler.py:2691] setting pause state to PAUSED_NEW
+(MainProcess pid=26) INFO 11-23 09:33:53 [block_pool.py:864] Successfully reset prefix cache
+(MainProcess pid=26) INFO 11-23 09:33:53 [cumem.py:282] CuMemAllocator: sleep freed 26.64 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.21 GiB is discarded directly.
+(MainProcess pid=26) INFO 11-23 09:33:53 [gpu_worker.py:303] Sleep mode freed 26.77 GiB memory, 27.18 GiB memory is still in use.
+(MainProcess pid=26) INFO 11-23 09:33:53 [abstract.py:355] It took 0.223570 seconds to fall asleep.
+(MainProcess pid=26) INFO 11-23 09:34:57 [abstract.py:373] It took 0.487658 seconds to wake up tags ['weights'].
+(MainProcess pid=26) INFO 11-23 09:34:58 [abstract.py:373] It took 0.556200 seconds to wake up tags ['kv_cache'].
+(MainProcess pid=26) INFO 11-23 09:34:58 [scheduler.py:2691] setting pause state to UNPAUSED
+(MainProcess pid=26) INFO 11-23 09:34:58 [block_pool.py:864] Successfully reset prefix cache
+r055 hard 0.156 comp 0.859 | U_hard 2.98e-02 U_comp 5.65e-02 | share 0.054 | arrivals {'hard': 3, 'comp': 2} skipped 0 | lik -0.341 | dist 1.016e+00 | gen 58s train 63s sync 1s round 122s | peak 77.19 GiB
+(MainProcess pid=26) INFO 11-23 09:36:11 [scheduler.py:2691] setting pause state to PAUSED_NEW
+(MainProcess pid=26) INFO 11-23 09:36:11 [block_pool.py:864] Successfully reset prefix cache
+(MainProcess pid=26) INFO 11-23 09:36:11 [cumem.py:282] CuMemAllocator: sleep freed 26.64 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.21 GiB is discarded directly.
+(MainProcess pid=26) INFO 11-23 09:36:12 [gpu_worker.py:303] Sleep mode freed 26.74 GiB memory, 27.18 GiB memory is still in use.
+(MainProcess pid=26) INFO 11-23 09:36:12 [abstract.py:355] It took 0.223738 seconds to fall asleep.
+== checkpoint round 56 written in 36 s
+(MainProcess pid=26) INFO 11-23 09:37:46 [abstract.py:373] It took 0.225408 seconds to wake up tags ['weights'].
+(MainProcess pid=26) INFO 11-23 09:37:46 [abstract.py:373] It took 0.056129 seconds to wake up tags ['kv_cache'].
+(MainProcess pid=26) INFO 11-23 09:37:46 [scheduler.py:2691] setting pause state to UNPAUSED
+(MainProcess pid=26) INFO 11-23 09:37:46 [block_pool.py:864] Successfully reset prefix cache
+r056 hard 0.078 comp 0.953 | U_hard 3.14e-02 U_comp 5.72e-02 | share 0.055 | arrivals {'hard': 2, 'comp': 3} skipped 0 | lik -0.342 | dist 1.023e+00 | gen 73s train 57s sync 0s round 131s | peak 77.17 GiB
+== eval r56: hard_heldout pass@1 0.051, easy_heldout pass@1 0.752, hardpz_heldout pass@1 0.281 (296 s)
+(MainProcess pid=26) INFO 11-23 09:43:51 [scheduler.py:2691] setting pause state to PAUSED_NEW
+(MainProcess pid=26) INFO 11-23 09:43:51 [block_pool.py:864] Successfully reset prefix cache
+(MainProcess pid=26) INFO 11-23 09:43:51 [cumem.py:282] CuMemAllocator: sleep freed 26.64 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.21 GiB is discarded directly.
+(MainProcess pid=26) INFO 11-23 09:43:51 [gpu_worker.py:303] Sleep mode freed 27.17 GiB memory, 27.18 GiB memory is still in use.
+(MainProcess pid=26) INFO 11-23 09:43:51 [abstract.py:355] It took 0.245233 seconds to fall asleep.
+(MainProcess pid=26) INFO 11-23 09:45:29 [abstract.py:373] It took 0.465013 seconds to wake up tags ['weights'].
+(MainProcess pid=26) INFO 11-23 09:45:30 [abstract.py:373] It took 0.377672 seconds to wake up tags ['kv_cache'].
+(MainProcess pid=26) INFO 11-23 09:45:30 [scheduler.py:2691] setting pause state to UNPAUSED
+(MainProcess pid=26) INFO 11-23 09:45:30 [block_pool.py:864] Successfully reset prefix cache
+r057 hard 0.031 comp 0.953 | U_hard 3.29e-02 U_comp 5.24e-02 | share 0.057 | arrivals {'hard': 2, 'comp': 2} skipped 0 | lik -0.343 | dist 1.031e+00 | gen 69s train 97s sync 1s round 166s | peak 71.2 GiB
+(MainProcess pid=26) INFO 11-23 09:46:35 [scheduler.py:2691] setting pause state to PAUSED_NEW
+(MainProcess pid=26) INFO 11-23 09:46:35 [block_pool.py:864] Successfully reset prefix cache
+(MainProcess pid=26) INFO 11-23 09:46:35 [cumem.py:282] CuMemAllocator: sleep freed 26.64 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.21 GiB is discarded directly.
+(MainProcess pid=26) INFO 11-23 09:46:35 [gpu_worker.py:303] Sleep mode freed 26.77 GiB memory, 27.18 GiB memory is still in use.
+(MainProcess pid=26) INFO 11-23 09:46:35 [abstract.py:355] It took 0.216235 seconds to fall asleep.
+(MainProcess pid=26) INFO 11-23 09:47:29 [abstract.py:373] It took 0.464840 seconds to wake up tags ['weights'].
+(MainProcess pid=26) INFO 11-23 09:47:30 [abstract.py:373] It took 0.536803 seconds to wake up tags ['kv_cache'].
+(MainProcess pid=26) INFO 11-23 09:47:30 [scheduler.py:2691] setting pause state to UNPAUSED
+(MainProcess pid=26) INFO 11-23 09:47:30 [block_pool.py:864] Successfully reset prefix cache
+r058 hard 0.062 comp 0.625 | U_hard 2.50e-02 U_comp 5.43e-02 | share 0.056 | arrivals {'hard': 1, 'comp': 3} skipped 0 | lik -0.344 | dist 1.039e+00 | gen 65s train 53s sync 1s round 119s | peak 77.09 GiB
+(MainProcess pid=26) INFO 11-23 09:49:11 [scheduler.py:2691] setting pause state to PAUSED_NEW
+(MainProcess pid=26) INFO 11-23 09:49:11 [block_pool.py:864] Successfully reset prefix cache
+(MainProcess pid=26) INFO 11-23 09:49:12 [cumem.py:282] CuMemAllocator: sleep freed 26.64 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.21 GiB is discarded directly.
+(MainProcess pid=26) INFO 11-23 09:49:12 [gpu_worker.py:303] Sleep mode freed 26.74 GiB memory, 27.18 GiB memory is still in use.
+(MainProcess pid=26) INFO 11-23 09:49:12 [abstract.py:355] It took 0.217944 seconds to fall asleep.
+(MainProcess pid=26) INFO 11-23 09:50:42 [abstract.py:373] It took 0.508790 seconds to wake up tags ['weights'].
+(MainProcess pid=26) INFO 11-23 09:50:42 [abstract.py:373] It took 0.497176 seconds to wake up tags ['kv_cache'].
+(MainProcess pid=26) INFO 11-23 09:50:42 [scheduler.py:2691] setting pause state to UNPAUSED
+(MainProcess pid=26) INFO 11-23 09:50:42 [block_pool.py:864] Successfully reset prefix cache
+r059 hard 0.078 comp 0.906 | U_hard 2.61e-02 U_comp 5.76e-02 | share 0.058 | arrivals {'hard': 4, 'comp': 2} skipped 0 | lik -0.347 | dist 1.046e+00 | gen 101s train 89s sync 1s round 190s | peak 77.89 GiB
+(MainProcess pid=26) INFO 11-23 09:51:58 [scheduler.py:2691] setting pause state to PAUSED_NEW
+(MainProcess pid=26) INFO 11-23 09:51:58 [block_pool.py:864] Successfully reset prefix cache
+(MainProcess pid=26) INFO 11-23 09:51:58 [cumem.py:282] CuMemAllocator: sleep freed 26.64 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.21 GiB is discarded directly.
+(MainProcess pid=26) INFO 11-23 09:51:59 [gpu_worker.py:303] Sleep mode freed 26.74 GiB memory, 27.18 GiB memory is still in use.
+(MainProcess pid=26) INFO 11-23 09:51:59 [abstract.py:355] It took 0.227100 seconds to fall asleep.
+(MainProcess pid=26) INFO 11-23 09:53:16 [abstract.py:373] It took 0.464756 seconds to wake up tags ['weights'].
+(MainProcess pid=26) INFO 11-23 09:53:17 [abstract.py:373] It took 0.526870 seconds to wake up tags ['kv_cache'].
+(MainProcess pid=26) INFO 11-23 09:53:17 [scheduler.py:2691] setting pause state to UNPAUSED
+(MainProcess pid=26) INFO 11-23 09:53:17 [block_pool.py:864] Successfully reset prefix cache
+r060 hard 0.297 comp 0.797 | U_hard 2.97e-02 U_comp 5.22e-02 | share 0.059 | arrivals {'hard': 4, 'comp': 3} skipped 0 | lik -0.349 | dist 1.053e+00 | gen 76s train 77s sync 1s round 152s | peak 77.92 GiB
+(MainProcess pid=26) INFO 11-23 09:54:38 [scheduler.py:2691] setting pause state to PAUSED_NEW
+(MainProcess pid=26) INFO 11-23 09:54:38 [block_pool.py:864] Successfully reset prefix cache
+(MainProcess pid=26) INFO 11-23 09:54:38 [cumem.py:282] CuMemAllocator: sleep freed 26.64 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.21 GiB is discarded directly.
+(MainProcess pid=26) INFO 11-23 09:54:39 [gpu_worker.py:303] Sleep mode freed 26.75 GiB memory, 27.18 GiB memory is still in use.
+(MainProcess pid=26) INFO 11-23 09:54:39 [abstract.py:355] It took 0.374676 seconds to fall asleep.
+(MainProcess pid=26) INFO 11-23 09:55:56 [abstract.py:373] It took 0.463602 seconds to wake up tags ['weights'].
+(MainProcess pid=26) INFO 11-23 09:55:57 [abstract.py:373] It took 0.605232 seconds to wake up tags ['kv_cache'].
+(MainProcess pid=26) INFO 11-23 09:55:57 [scheduler.py:2691] setting pause state to UNPAUSED
+(MainProcess pid=26) INFO 11-23 09:55:57 [block_pool.py:864] Successfully reset prefix cache
+r061 hard 0.062 comp 0.781 | U_hard 2.75e-02 U_comp 5.16e-02 | share 0.059 | arrivals {'hard': 3, 'comp': 3} skipped 0 | lik -0.351 | dist 1.061e+00 | gen 81s train 76s sync 1s round 158s | peak 77.95 GiB
+(MainProcess pid=26) INFO 11-23 09:57:12 [scheduler.py:2691] setting pause state to PAUSED_NEW
+(MainProcess pid=26) INFO 11-23 09:57:12 [block_pool.py:864] Successfully reset prefix cache
+(MainProcess pid=26) INFO 11-23 09:57:13 [cumem.py:282] CuMemAllocator: sleep freed 26.64 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.21 GiB is discarded directly.
+(MainProcess pid=26) INFO 11-23 09:57:13 [gpu_worker.py:303] Sleep mode freed 26.75 GiB memory, 27.18 GiB memory is still in use.
+(MainProcess pid=26) INFO 11-23 09:57:13 [abstract.py:355] It took 0.217000 seconds to fall asleep.
+(MainProcess pid=26) INFO 11-23 09:58:13 [abstract.py:373] It took 0.477612 seconds to wake up tags ['weights'].
+(MainProcess pid=26) INFO 11-23 09:58:13 [abstract.py:373] It took 0.504597 seconds to wake up tags ['kv_cache'].
+(MainProcess pid=26) INFO 11-23 09:58:13 [scheduler.py:2691] setting pause state to UNPAUSED
+(MainProcess pid=26) INFO 11-23 09:58:13 [block_pool.py:864] Successfully reset prefix cache
+r062 hard 0.125 comp 0.984 | U_hard 2.09e-02 U_comp 4.83e-02 | share 0.060 | arrivals {'hard': 2, 'comp': 1} skipped 0 | lik -0.352 | dist 1.067e+00 | gen 76s train 59s sync 1s round 135s | peak 77.74 GiB
+(MainProcess pid=26) INFO 11-23 09:59:43 [scheduler.py:2691] setting pause state to PAUSED_NEW
+(MainProcess pid=26) INFO 11-23 09:59:43 [block_pool.py:864] Successfully reset prefix cache
+(MainProcess pid=26) INFO 11-23 09:59:43 [cumem.py:282] CuMemAllocator: sleep freed 26.64 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.21 GiB is discarded directly.
+(MainProcess pid=26) INFO 11-23 09:59:43 [gpu_worker.py:303] Sleep mode freed 26.74 GiB memory, 27.18 GiB memory is still in use.
+(MainProcess pid=26) INFO 11-23 09:59:43 [abstract.py:355] It took 0.243099 seconds to fall asleep.
+(MainProcess pid=26) INFO 11-23 10:00:36 [abstract.py:373] It took 0.474980 seconds to wake up tags ['weights'].
+(MainProcess pid=26) INFO 11-23 10:00:36 [abstract.py:373] It took 0.506153 seconds to wake up tags ['kv_cache'].
+(MainProcess pid=26) INFO 11-23 10:00:36 [scheduler.py:2691] setting pause state to UNPAUSED
+(MainProcess pid=26) INFO 11-23 10:00:36 [block_pool.py:864] Successfully reset prefix cache
+r063 hard 0.078 comp 0.766 | U_hard 1.85e-02 U_comp 4.93e-02 | share 0.059 | arrivals {'hard': 1, 'comp': 2} skipped 0 | lik -0.353 | dist 1.074e+00 | gen 89s train 52s sync 1s round 141s | peak 77.09 GiB
+(MainProcess pid=26) INFO 11-23 10:02:03 [scheduler.py:2691] setting pause state to PAUSED_NEW
+(MainProcess pid=26) INFO 11-23 10:02:03 [block_pool.py:864] Successfully reset prefix cache
+(MainProcess pid=26) INFO 11-23 10:02:03 [cumem.py:282] CuMemAllocator: sleep freed 26.64 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.21 GiB is discarded directly.
+(MainProcess pid=26) INFO 11-23 10:02:03 [gpu_worker.py:303] Sleep mode freed 26.74 GiB memory, 27.18 GiB memory is still in use.
+(MainProcess pid=26) INFO 11-23 10:02:03 [abstract.py:355] It took 0.220283 seconds to fall asleep.
+== checkpoint round 64 written in 40 s
+(MainProcess pid=26) INFO 11-23 10:04:04 [abstract.py:373] It took 0.240417 seconds to wake up tags ['weights'].
+(MainProcess pid=26) INFO 11-23 10:04:04 [abstract.py:373] It took 0.048783 seconds to wake up tags ['kv_cache'].
+(MainProcess pid=26) INFO 11-23 10:04:04 [scheduler.py:2691] setting pause state to UNPAUSED
+(MainProcess pid=26) INFO 11-23 10:04:04 [block_pool.py:864] Successfully reset prefix cache
+r064 hard 0.188 comp 0.875 | U_hard 1.95e-02 U_comp 5.17e-02 | share 0.059 | arrivals {'hard': 3, 'comp': 3} skipped 0 | lik -0.355 | dist 1.080e+00 | gen 86s train 76s sync 0s round 162s | peak 77.9 GiB
+== eval r64: hard_heldout pass@1 0.090, easy_heldout pass@1 0.736, hardpz_heldout pass@1 0.223 (343 s)
+== RUN s01-u-s4 DONE rounds 49-64 in 52.2 min
+rounds.jsonl: rounds 1 .. 64 exactly once
+[2026-11-23 10:09:55] [+3155s] PHASE train -- ok
+[2026-11-23 10:09:55] [+3155s] ===== MX JOB END  status=0  elapsed=3155s =====
+[2026-11-23 10:09:55] [+3155s] all phases complete; distillates in /mx/results/Nov-22-2026-01-vineeth-modal-optimizer-interference/s01-u-s4-x64/8d2a500-b7826ba:
+[2026-11-23 10:09:55] [+3155s]   drwxr-xr-x 1 root root       0 Nov 23 10:09 .
+[2026-11-23 10:09:55] [+3155s]   drwxr-xr-x 1 root root       0 Nov 23 09:17 ..
+[2026-11-23 10:09:55] [+3155s]   -rw-r--r-- 1 root root     423 Nov 23 10:09 ckpt_log.jsonl
+[2026-11-23 10:09:55] [+3155s]   -rw-r--r-- 1 root root    7150 Nov 23 10:09 eval_r008.json
+[2026-11-23 10:09:55] [+3155s]   -rw-r--r-- 1 root root    7176 Nov 23 10:09 eval_r016.json
+[2026-11-23 10:09:55] [+3155s]   -rw-r--r-- 1 root root   11301 Nov 23 10:09 eval_r024.json
+[2026-11-23 10:09:55] [+3155s]   -rw-r--r-- 1 root root    7171 Nov 23 10:09 eval_r032.json
+[2026-11-23 10:09:55] [+3155s]   -rw-r--r-- 1 root root    7174 Nov 23 10:09 eval_r040.json
+[2026-11-23 10:09:55] [+3155s]   -rw-r--r-- 1 root root   11320 Nov 23 10:09 eval_r048.json
+[2026-11-23 10:09:55] [+3155s]   -rw-r--r-- 1 root root    7188 Nov 23 10:09 eval_r056.json
+[2026-11-23 10:09:55] [+3155s]   -rw-r--r-- 1 root root    7180 Nov 23 10:09 eval_r064.json
+[2026-11-23 10:09:55] [+3155s]   -rw-r--r-- 1 root root    4289 Nov 23 09:17 job.sh
+[2026-11-23 10:09:55] [+3155s]   -rw-r--r-- 1 root root     431 Nov 23 10:09 mx-run.json
+[2026-11-23 10:09:55] [+3155s]   -rw-r--r-- 1 root root 1513159 Nov 23 10:03 rounds.jsonl
+[2026-11-23 10:09:55] [+3155s]   -rw-r--r-- 1 root root   28646 Nov 23 09:19 run.json
+[runner] job script ended with status 0
