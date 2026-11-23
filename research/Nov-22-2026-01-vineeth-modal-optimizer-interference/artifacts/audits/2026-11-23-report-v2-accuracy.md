@@ -106,3 +106,34 @@ affect. The report now says "every block of the 48–64-round runs". This change
 verdict.
 
 No other number, verdict or label changed.
+
+## 7. Second revision (second round of checks b and c)
+
+**Numbers.** The mechanical check was rerun on the final text: 302 decimal tokens. The 16 not found verbatim are each
+accounted for:
+- *Percentages of stored fractions:* MATH-500 74.8, 76.3, 77.0, 78.8, 81.8 (F16, F18, F28); 41.2 and 76.0 (F11);
+  69.8 (F28); 84.8 (= 0.848, F17).
+- *Unrounded values from `blocks.json`:* 12.21, 3.61, 9.67, and the differences derived from them, 5.96 and 6.06.
+- *Derived:* −10.6 (subtraction, F24).
+- *Not a number:* 4.10 (section number).
+
+**Added numbers and their sources.**
+
+| Number | Source |
+|---|---|
+| Main-study gaps 9.8 and 4.0 | F5 |
+| Easy-puzzle success, seeds 2–4 (84.5 / 80.7 / 86.4; 80.6 / 81.7 / 86.5; 88.8) | `summary.md` |
+| Mixed groups 2.00 vs 1.69 | F31 |
+| 15 vs 22 gradient-carrying steps; 1.10× | F16 |
+| Puzzle steps with a gradient 32, 30, 27, 28, 22, 23 | F17 |
+| Hard math alone, success among non-truncated answers (10.6, 14.5, 12.9, 15.4, 11.2) | D1 |
+| Problem 2215: 10 → 1 → 0 | F31 |
+| Hard-puzzle condition −6.4 | F22 |
+| Hard puzzles alone 58% / 55.1% | F13, F22 |
+| Lr-cut multiplier window ±2 rounds, bounds 0.05–1.5 | yoke script, IMPLEMENTATION-LOG |
+
+**Count corrected.** The related-work search covered nine papers, not "eight", plus three classic methods. Report v1
+counted the three loss-aggregation papers as one item.
+
+**Verdicts.** No verdict or label changed. The pre-set rules for H2, H6 and H7, and the held-out rule, are now stated
+in the report.

@@ -58,6 +58,9 @@ Study cap: 24 active GPU runs (owner 2026-11-23, D22); the $250 guard counts eve
 ## Reporting
 - [x] Audit (`artifacts/audits/2026-11-23-independent-review.md`, `2026-11-23-final-audit.md`)
 - [x] `reports/report.md` (final draft), `reports/handover.md`
+- [x] Report rewritten as a paper (owner §17, after the freeze; no compute): `reports/report.md` v2, 24 figures
+      (`reports/build/paper_figs.py`, `style.py`), v1 archived; accuracy check `audits/2026-11-23-report-v2-accuracy.md`;
+      fresh-reader text and figure checks run twice, findings fixed.
 - [x] Delete non-core full checkpoints (record); `mx harvest`; `mx cost --metered` ($270.58); `research/README.md`; `mx freeze` (14:19 EST)
 - [x] Local backup (owner 2026-11-23 §14), done 2026-11-23 14:00 EST: six full checkpoints (h, u, usep seeds 2–3, round 64) + traceability bundle
       + job working dirs → `~/qis-checkpoints/s01/` with Volume layout; manifest (path, size, SHA-256) verified against

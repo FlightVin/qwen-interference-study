@@ -33,3 +33,4 @@ and whether separate optimizer states per task remove it (PROJECT.md H1–H7). B
 - Study frozen 2026-11-23 14:19 EST. Modal wiped 14:20 EST on the owner's approval (D32): all Volumes deleted, app
   stopped, secret `wandb` kept. Local backup: `~/qis-checkpoints/s01/` (verified, `artifacts/backup/`).
 - Reviews ended at the owner's request (§16); the session cron job is deleted.
+- Report rewritten as a paper on the owner's instruction (§17, 2026-11-23), after the freeze; no compute.
