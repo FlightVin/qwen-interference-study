@@ -34,12 +34,11 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 
 ## 2b. Extension to round 64 (owner 2026-11-22, D19) and submission queue
 Study cap: 24 active GPU runs (owner 2026-11-23, D22); the $250 guard counts every active run at full `time=`.
-- [~] `s01-h-s2-x64`, `s01-u-s2-x64` (submitted, waiting on parents)
-- [ ] `s01-usep-s2-x64`, `s01-h-s3-x64`, `s01-u-s3-x64`, `s01-usep-s3-x64` (submit when the parent finishes)
-- [ ] `s01-hyoked-s2` (64 rounds, after h/u-s2-x64; D20) → read its first round → `s01-hyoked-s3`
+- [~] all six `-x64` extensions submitted with `after=` (23:35 EST)
+- [~] `s01-hyoked-s2` submitted (64 rounds, after h/u-s2-x64; D20) → read its first round → `s01-hyoked-s3`
 - [ ] second wave (§3), then seed 4 of the core + its x64 if money allows (D21 rule at each review)
 
-## 3. Second wave
+## 3. Second wave — seed 2 of all nine arms submitted 23:36 EST 11-22; seed 3 of uh/uhsep after their first rounds
 - [ ] `hyoked` s2 as soon as `h`,`u` s2 finish (review 1), s3 after seed 3: μ_r file → Volume + results; validity check; `hyoked2` if needed
 - [ ] `uh`, `uhsep` s2, s3; `phard` s2 (need hard pools)
 - [ ] `peasy` s2; `ub2`, `hb2`, `hevent` s2; `unoclip`, `ualt` s2 (12 rounds)
