@@ -158,3 +158,10 @@
   48; round mixing across seeds is harmless because every comparison is within a seed. Only one number had been seen
   (h-s6 held-out 3.0%). Remaining money after F-heldout (~$23) decides F-hardpz-more (uh/uhsep held-out ~$6;
   uh/uhsep seed 4 training ~$15).
+- **D29 (2026-11-23 10:55 EST) Hard-puzzle case (priority 3): re-evaluate the four uh/uhsep weights; no seed-4
+  training.** Spent $251.6 (metered); remaining F-heldout work ~$5; storage reserve ~$8; so ~$15 is left, which does not
+  cover uh + uhsep seed 4 (~$15 worst case more, with time limits counted in full by the guard). The four existing
+  hard-puzzle models (uh, uhsep seeds 2–3, round 48) are evaluated like F-heldout (held-out hard 64 attempts, training
+  hard 32), which measures the uh–uhsep gap with far less sampling noise than on-policy training success and adds the
+  held-out view. It cannot change the pre-set H5 verdict (seed 2 already fails conditions required in every seed).
+  Time limit 3 h because the first F-heldout jobs took up to 66 min per model.
