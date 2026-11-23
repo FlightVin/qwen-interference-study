@@ -1,54 +1,67 @@
 # Report — study s01: does Adam's shared state make word puzzles slow hard math under GRPO?
 
-Status: **draft of 2026-11-23 10:00 EST.** Sections marked *pending* wait for the owner-requested held-out
-re-evaluation (F-heldout) and the hard-puzzle follow-up.
+Status: **final draft of 2026-11-23 12:45 EST**, after the final audit (F32). Pending: the hard-puzzle re-evaluation
+(item 7).
 Every number comes from `artifacts/FINDINGS.md` (F-numbers) or `reports/tables/`; every claim states its seeds.
 "Exploratory" means one seed or a rule chosen after seeing the data; "confirmed" means the pre-set test of
-PROJECT.md section 2 was met.
+PROJECT.md section 2 was met. Where the pre-set rule and the numbers disagree, both are reported and the rule's
+verdict stands.
 
 ## 1. Answer in brief
 
-**Scope of "learning" in this report.** Hard success is training reward on the same 32 hard problems, each revisited
-every 8 rounds: it measures fit to those problems. On 32 held-out problems the arms differ in the same direction but by
-only ~1.6 points (mean pass@1 over rounds 40–64: h 5.1, u 3.5, usep 5.1%; base 2.3%; noise ±2), within noise (F29).
-Every statement below about slowing or restoring learning is about training fit.
+**Two measures of learning.** *Training success* is the reward on the 32 hard problems the model trains on, each
+revisited every 8 rounds: it measures fit to those problems. *Held-out pass@1* is measured on 32 unseen hard problems
+of the same source, re-evaluated at the end with 64 attempts per problem (F33). The study's effects are large on the
+first and small or absent on the second.
 
-1. **The slowdown is real and grows.** With easy word puzzles, hard-math training success in rounds 33–48 was 3.6,
-   5.9 and 5.2% against 9.7, 14.5 and 12.6% for hard math alone (seeds 2, 3, 4). In rounds 49–64 the gap widened in
-   every seed (10.8, 14.8, 9.2 points). (F14, F18, F24)
-2. **The mechanism is the one we proposed: Adam's shared divisor cuts the hard task's step.** In the joint run the
-   hard part of each update was 0.13–0.38 of its solo size in every block of every seed, within a factor of two of
-   √(hard share of the squared gradient), once the first Adam step is set aside. Confirmed in seeds 2 and 4; seed 3
-   fails the pre-set rule only through an artifact of that first step (which also lifts block 1 of seed 4).
-   (H1; F14, F16, D23, F29)
-3. **The step cut alone is enough to cause the slowdown.** Hard math trained alone, with its learning rate cut each
-   round to the joint run's hard step, stalled exactly like the joint run: within 1.2 points in three runs over two
-   seeds. Pre-set test met in seed 3; seed 2 agrees but fails the per-block validity check twice through chance in
-   arrival counts. (H2; F21, F26, F27)
-4. **Hard learning here is very sensitive to a smaller step, not to a larger one.** Halving the learning rate stalled
-   hard learning about as much as the five-fold cut (3.8% vs 9.7%); doubling it gained nothing (8.1%) and cost 9
-   points of MATH-500 (one seed). What matters is the step taken when a real hard gradient arrives, not total
-   movement: skipping zero-gradient steps halved the movement without stalling learning. (F19, F25, F28, exploratory)
-5. **Separate Adam states per task restore the hard step in every seed and hard learning on average.** Rounds
-   33–48: recovery 2.19, 1.02, 0.33 of the gap (seeds 2, 3, 4) — the pre-set test (≥ 2 of 3 seeds) is met; rounds
-   49–64 (seeds 2–4 only): 1.32, 0.67, −0.16 — undecided. Two added seeds (follow-up, rule set before they ran)
-   recover 1.33 and 1.13. Over seeds 2–6 hard success in rounds 33–48 averages 13.1% with separate states, 11.9%
-   alone and 4.6% with a shared state; every shared-state run is below every other run. The puzzles learned as well
-   as in the shared-state run. (H3; F18, F23, F24, F30)
-6. **The one seed that did not recover (seed 4) is chance, not a second mechanism.** Its hard step was restored and
-   its informative groups were as frequent as hard-alone's; it lost the problem it was starting to learn after a
-   gradient spike from one wrong answer's token (a loss property that hit hard-alone runs too). (F31, logs only)
-7. **With hard puzzles the same picture holds, more weakly.** The hard puzzles cut the hard step less (R ≈ 0.3) and
-   slowed hard math less (3.9 and 5.8 points); separate states again restored the step (R 0.85–1.13). The "never
-   solved" premise was false: the hard puzzles were learned from 9% to about 55% success. Pre-set verdict undecided.
-   (H5; F13, F22)
+1. **The slowdown is real on the training problems.** With easy word puzzles, hard-math training success in rounds
+   33–48 was 3.6–5.9% against 9.7–14.5% for hard math alone, in all five seeds (gap 6.1–8.6 points; 9.2–14.8 in
+   rounds 49–64, seeds 2–4). On held-out problems the gap is +1.3 points on average but appears in only 2 of 5 seeds
+   (unresolved). (F14, F18, F24, F30, F33)
+2. **The mechanism is the one proposed: Adam's shared divisor cuts the hard task's step.** The hard part of each
+   update in the joint run was 0.13–0.38 of its size alone; per real-gradient step 0.21–0.26 (D2). This follows the
+   law *hard step ≈ solo step × √(hard share)* within a factor of 2 in 87 of 90 shared-state blocks across old and new
+   runs and three companions (section 9). Pre-set H1: confirmed in seeds 2 and 4 (follow-up seed 5 too); seeds 3 and
+   6 miss only through an artifact of the first Adam step. (H1; F14, F16, D23, F29, F32)
+3. **The step cut alone is enough to stall learning.** Hard math alone, with its learning rate cut each round to the
+   joint run's hard step, stalled like the joint run (within 1.2 points, three runs, two seeds). Pre-set test met in
+   seed 3; seed 2 agrees but fails the per-block validity check. Hard success here sits near a floor, so this shows the
+   cut is sufficient for a stall, not that nothing else acts. (H2; F21, F26, F27)
+4. **Hard learning is sensitive to a smaller step on real-gradient steps.** Per real-gradient step, cuts to 0.21–0.50
+   of hard-alone stalled learning (u, yoked, lr × ½); keeping it at 0.95 while skipping zero-gradient steps did not;
+   doubling it gained nothing and cost 9 points of MATH-500. One seed for the dose runs. (F19, F25, F28, D2;
+   exploratory)
+5. **Separate Adam states restore the hard step in every seed, and training-set learning on average — but not
+   measurably on held-out problems, and the pre-set test is undecided.**
+   - Step restored: 0.86–1.07 of hard-alone per real-gradient step, all five seeds (D2).
+   - Training success, rounds 33–48, means over seeds 2–6: separate states 13.1%, alone 11.9%, shared 4.6%; recovery
+     of the gap 2.19, 1.02, 0.33, 1.33, 1.13 (F30). Same picture at the final weights: +9.6 points over the shared
+     state (F33).
+   - Held-out, final weights: +0.72 points over the shared state, 95% interval [−0.02, +1.50] — no measurable
+     difference (F33).
+   - Pre-set H3 (seeds 2–4): **undecided**. Its success component is met (2 of 3 seeds), but its validity check fails
+     in seeds 2 and 3, and so does its puzzle condition: easy-puzzle training success 7–8 points below puzzles-only
+     training (held-out puzzles within 5 points or above). (F32)
+6. **Seed 4, where separate states did not recover, looks like chance (exploratory).** Its hard step was restored
+   and its informative groups were as frequent as hard-alone's. The problem it was starting to learn was hit by a
+   gradient spike from one wrong answer's token (a property of the loss that hit hard-alone runs too) and regressed.
+   That event explains 16 of the 51-answer gap; the rest is spread over problems. (F31, D6)
+7. **With hard puzzles the same mechanism acts, more weakly.** The hard puzzles cut the hard step less (R ≈ 0.3, per
+   real-gradient step 0.29–0.36) and slowed hard math less (3.9 and 5.8 points); separate states restored the step
+   (0.95–1.00). The "never solved" premise was false: the hard puzzles were learned from 9% to about 55%. Pre-set H5
+   undecided. *Held-out re-evaluation pending.* (H5; F13, F22)
 
-**North star, plainly.** For easy puzzles: yes, on the training problems. Adam's shared state is what slows hard
-math (it cuts the hard step about five-fold, and that cut alone reproduces the slowdown); separate optimizer states
-give the full step back, keep the puzzles learning, and over five seeds bring hard learning to the level of hard math
-trained alone (one seed of five lagged, by chance). For hard puzzles: the same mechanism, weaker — the cut is to
-about 0.3 and the slowdown 4–6 points; separate states restore the step and most of the learning in two seeds; the
-pre-set test is undecided. *Held-out problems: pending F-heldout.*
+**North star, plainly.**
+- *Easy puzzles.* Adam's shared state is what slows hard math on the problems it trains on: it cuts the hard step
+  about four- to five-fold, and that cut alone reproduces the stall. Separate optimizer states give the full step
+  back, keep the puzzles learning (somewhat below puzzles-only training), and over five seeds bring training-set
+  learning to the level of hard math alone. On unseen hard problems, after 48–64 rounds, neither the slowdown nor
+  the repair is clearly measurable: separate states gain +0.7 points (interval includes zero). The pre-set test of
+  the fix is undecided.
+- *Hard puzzles.* The same mechanism, weaker: cut to about 0.3, slowdown 4–6 points, step restored by separate
+  states, learning restored mostly in two seeds; pre-set test undecided. *Held-out pending.*
+- *Credit.* Separate per-task optimizer states are AdaTask's method (section 10); what is new here is the measured
+  mechanism and law in GRPO post-training of a language model.
 
 ## 2. The question and the account
 
