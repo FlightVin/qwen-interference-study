@@ -1,0 +1,15 @@
+[runner] attempt 1 of at most 2; used 0 s of 3600 s
+[2026-11-23 18:30:29] [+0s] ===== MX JOB START =====
+[2026-11-23 18:30:29] [+0s] study=Nov-22-2026-01-vineeth-modal-optimizer-interference exp=s01-hashes sha=dfa3d9acb23ec7225bc50aa6505c36c23d4b600b attempt=1 host=modal
+[2026-11-23 18:30:29] [+0s] PHASE hash -- running
+6092 files, 171.61 GB
+wrote /mx/results/Nov-22-2026-01-vineeth-modal-optimizer-interference/s01-hashes/dfa3d9a-4fe426d/volume_sha256.jsonl (6092 rows)
+[2026-11-23 18:35:26] [+297s] PHASE hash -- ok
+[2026-11-23 18:35:26] [+297s] ===== MX JOB END  status=0  elapsed=297s =====
+[2026-11-23 18:35:26] [+297s] all phases complete; distillates in /mx/results/Nov-22-2026-01-vineeth-modal-optimizer-interference/s01-hashes/dfa3d9a-4fe426d:
+[2026-11-23 18:35:26] [+297s]   drwxr-xr-x 1 root root       0 Nov 23 18:35 .
+[2026-11-23 18:35:26] [+297s]   drwxr-xr-x 1 root root       0 Nov 23 18:30 ..
+[2026-11-23 18:35:26] [+297s]   -rw-r--r-- 1 root root    3496 Nov 23 18:30 job.sh
+[2026-11-23 18:35:26] [+297s]   -rw-r--r-- 1 root root     397 Nov 23 18:35 mx-run.json
+[2026-11-23 18:35:26] [+297s]   -rw-r--r-- 1 root root 1373246 Nov 23 18:35 volume_sha256.jsonl
+[runner] job script ended with status 0
