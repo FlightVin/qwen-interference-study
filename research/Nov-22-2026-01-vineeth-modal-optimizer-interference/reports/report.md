@@ -1,6 +1,6 @@
 # Report — study s01: does Adam's shared state make word puzzles slow hard math under GRPO?
 
-Status: **final draft of 2026-11-23 13:40 EST**, after the final audit (F32) and all re-evaluations (F33, F34).
+Status: **final draft of 2026-11-23 13:30 EST**, after the final audit (F32) and all re-evaluations (F33, F34).
 Every number comes from `artifacts/FINDINGS.md` (F-numbers) or `reports/tables/`; every claim states its seeds.
 "Exploratory" means one seed or a rule chosen after seeing the data; "confirmed" means the pre-set test of
 PROJECT.md section 2 was met. Where the pre-set rule and the numbers disagree, both are reported and the rule's
