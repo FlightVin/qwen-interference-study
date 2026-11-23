@@ -423,3 +423,6 @@
   threshold, below which hard GRPO learning on 32 problems does not take off within 48 rounds; any cut of ≥ 2× on the
   real-gradient steps — by a smaller lr or by a shared Adam divisor — stalls it. This also explains why the old
   Related runs (cut ~0.45) did not stall: their companions were math and moved hard math directly (F6).
+- **CORRECTION to F25 (2026-11-23).** "This also explains why the old Related runs did not stall" overstates it: that
+  Related companions moved hard math directly is a possibility consistent with F6, not tested in this study. W&B local
+  copy: 30 exported runs in `artifacts/wandb/` (batches s01-wbx-01…05), not 26.
