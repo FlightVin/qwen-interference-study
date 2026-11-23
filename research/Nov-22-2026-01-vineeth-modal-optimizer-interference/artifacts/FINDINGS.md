@@ -535,3 +535,40 @@
 - 2026-11-23 harvested `s01-hx-s2` job `fc-01M84C376K6FZ6MBYBVVF74170` sha `3e9a1f3` recipe `99614a9` state COMPLETED used 1:54:00 (est. $6.442) -> `artifacts/results/s01-hx-s2/` (5 files, 10.7 KB)
 - 2026-11-23 harvested `s01-hx-s4` job `fc-01M84C3C0PC4VAKFWEZ93GW2AD` sha `3e9a1f3` recipe `3fa548b` state TIMEOUT used 2:00:23 (est. $6.803) -> `artifacts/results/s01-hx-s4/` (4 files, 8.5 KB)
 - 2026-11-23 harvested `s01-hx-s5` job `fc-01M84C3F9DGRGTKGDVFX6CVG78` sha `3e9a1f3` recipe `d8cdcf9` state TIMEOUT used 2:00:25 (est. $6.804) -> `artifacts/results/s01-hx-s5/` (4 files, 8.5 KB)
+- **F32 (2026-11-23, final audit `artifacts/audits/2026-11-23-final-audit.md`) — corrections and added diagnostics.**
+  An independent audit reran every build script (all tables byte-identical, all figures pixel-identical) and
+  recomputed 31 report numbers (25 verified). It found these errors, now fixed in the report and the scripts:
+  - **H3 verdict.** The pre-set H3 rule fails in two places:
+    - its validity check (R(usep) in [0.8, 1.25] in ≥ 5 of 6 blocks) fails in seeds 2 (4/6) and 3 (3/6);
+    - its puzzle condition fails in seeds 2 (−8.2 points) and 3 (−7.0). The condition is usep's easy-puzzle
+      training success within 5 points of peasy; seed 4 is −2.2. On held-out puzzles it passes or is close
+      (−0.4, +5.1, +7.0).
+
+    Only the success component is met (2 of 3 seeds). By the pre-set rule H3 is **undecided** on rounds 33–48, as
+    on 49–64. Earlier versions of `analysis.py` ignored these two conditions, while the same kind of check made
+    H2 seed 2 "invalid". The pre-set verdicts now also use only the planned seeds 2–4; seeds 5–6 enter only the
+    follow-up rule.
+  - **H1, follow-up seeds.** Seed 5 supported; seed 6 undecided (block 1 R = 1.13, the step-1 artifact, as in seed 3).
+  - **False statements in the report:**
+    - "within 2× of √share in every block of every seed": two blocks miss even without step 1 (u s4, s6 block 1: 2.46,
+      2.47);
+    - "held-out pass@1 within ±0.04 of base in every run": h-s4 reaches 9.8%, usep-s2 9.4%;
+    - the probe-likelihood "direct effect" argument: the instrument falls when hard math is learned (F12), so it
+      cannot show harm or its absence;
+    - several numbers not traceable to scripts, now computed in `reports/build/diagnostics.py` (D10).
+  - **Unrecorded deviation:** mixed A100 variants (D31).
+  - **Added diagnostics** (`reports/tables/diagnostics.md`, exploratory):
+    - D1: success among non-truncated attempts raises the long-answer arms (usep 19.9/16.0/7.8/17.6/12.1; h-s5 15.4
+      vs 12.1); the 8,192-token cap penalises them.
+    - D2: the hard step per real-gradient step, run / h: u 0.21–0.26, uh 0.29–0.36, ub2 0.25, hyoked 0.23–0.34,
+      hlr05 0.50, hevent 0.95, hlr2 2.09, usep 0.86–1.07, uhsep 0.95–1.00.
+    - D3: the law's misses depend on how many first steps are excluded; with the old runs' convention (round 1 = 4
+      steps) every shared-state block of this study is within 2×.
+    - D4: ub2 against its own β2-weighted share gives R/S_b2 1.09–1.55 instead of R/S 1.14–1.72.
+    - D5: within-run R–S correlations are partly a common time trend; block-to-block differences correlate at
+      −0.19 to 0.91.
+    - D6: recovery is robust to removing the spike problem or each seed's top-3 problems (seed 4: 0.33 → 0.44 / 0.61).
+    - D7: at identical weights, arms whose sampling batch differs (h vs u) differ by up to 3 of 64 correct answers in
+      round 1, a direct measure of sampling noise.
+    - D9: gradient cosines are near-perpendicular (median |cos| 0.014–0.020), but ~600–800× the chance scale for 1.7e9
+      weights; signed mean ≈ 0.

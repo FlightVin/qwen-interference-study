@@ -119,7 +119,10 @@ def hypothesis_tests(B, summ, N, runs):
     """The numeric tests of PROJECT.md section 2, per seed. Each entry: the numbers and a verdict string:
     "supported", "refuted", "undecided" or "not run"."""
     T = {}
-    seeds = sorted({s for (_, s) in runs})
+    # Pre-set tests use the planned seeds 2-4; seeds 5-6 (F-core-more, D26) are follow-up and reported per seed
+    # beside them (audit 2026-11-23: earlier versions let them enter the pre-set verdicts).
+    all_seeds = sorted({s for (_, s) in runs})
+    seeds = [s for s in all_seeds if s in (2, 3, 4)]
     succ = lambda a, s: summ.get(f"{a}-s{s}", {}).get("success_33_48")
     gain = lambda a, s: summ.get(f"{a}-s{s}", {}).get("lik_gain_hard_train")
     # H1: u, every seed: R <= 0.5 in all 6 blocks and 0.5S <= R <= 2S in >= 5 of 6
@@ -189,9 +192,37 @@ def hypothesis_tests(B, summ, N, runs):
                 pz[s_] = {"train_success_33_48_minus_peasy": us["comp_success_33_48"] - pe["comp_success_33_48"],
                           "heldout_pass1_r48_minus_peasy_points": (100 * (e48u - e48p)) if None not in (e48u, e48p) else None}
         T[f"H3_{wname}_puzzle_condition"] = pz
+        # The full pre-set rule (audit 2026-11-23): success recovery in >= 2 eligible seeds AND the validity check in
+        # every seed AND usep's easy-puzzle training success within 5 points of peasy (training success; held-out
+        # pass@1 reported beside it).
+        invalid = [s_ for s_, v in h3.items() if not v["valid"]]
+        pz_fail = [s_ for s_, v in pz.items() if s_ in h3 and abs(v["train_success_33_48_minus_peasy"]) > 5]  # percentage points
+        reasons = ([f"validity check fails in seeds {invalid}"] if invalid else []) + \
+                  ([f"puzzle condition fails in seeds {pz_fail}"] if pz_fail else []) + \
+                  ([f"success recovery in only {len(ok)} seed(s)"] if len(ok) < 2 else [])
         T[f"H3_{wname}"] = {"per_seed": h3, "eligible_seeds": sorted(eligible), "seeds_recovered": ok,
+                            "invalid_seeds": invalid, "puzzle_condition_fails": pz_fail,
+                            "success_component": "met" if len(ok) >= 2 else "not met",
                             "verdict": ("not decidable: h - u < 4 in every seed" if not eligible else
-                                        "supported" if len(ok) >= 2 else "refuted" if refuted else "undecided")}
+                                        "supported" if not reasons else "refuted" if refuted else
+                                        "undecided (" + "; ".join(reasons) + ")")}
+    # Follow-up seeds (5, 6): H1 update-size test and H3 components per seed, not part of the pre-set verdicts
+    fu = {}
+    for s in [x for x in all_seeds if x not in (2, 3, 4)]:
+        b = _blk(B, f"u-s{s}")
+        if len(b) >= 6 and all(b[k].get("R") is not None for k in b):
+            Rs = [b[k]["R"] for k in sorted(b)][:6]
+            Ss = [b[k]["S"] for k in sorted(b)][:6]
+            inband = sum(0.5 * x <= r <= 2 * x for r, x in zip(Rs, Ss))
+            sup = all(r <= 0.5 for r in Rs) and inband >= 5
+            ref = sum(r > 0.8 for r in Rs) > 3 or (6 - inband) >= 3
+            fu[f"H1_s{s}"] = {"R": Rs, "S": Ss, "in_band": inband,
+                              "verdict": "supported" if sup else "refuted" if ref else "undecided"}
+        bs = _blk(B, f"usep-s{s}")
+        if len(bs) >= 6:
+            Rs = [bs[k].get("R") for k in range(1, 7)]
+            fu[f"H3_validity_s{s}"] = {"R": Rs, "in_band": sum(r is not None and 0.8 <= r <= 1.25 for r in Rs)}
+    T["follow_up_seeds"] = fu
     return T
 
 

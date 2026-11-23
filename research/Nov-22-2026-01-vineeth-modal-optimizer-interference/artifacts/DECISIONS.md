@@ -172,3 +172,17 @@
   GPU jobs end, so they don't change during the transfer. The wipe in CHECKLIST includes data this study did not
   create (phase2-main-study, qis-hf, shared code snapshots): PROJECT.md §0 requires the owner for that, and the
   owner has made explicit approval a precondition. No deletion happens before it.
+- **D31 (2026-11-23 12:40 EST, recorded after the final audit) Two A100-80GB variants were used without being recorded,
+  a deviation from PROJECT.md §4.** Every recipe asked for "A100-80GB". Modal assigned either the PCIe card or the
+  SXM4 card, and arms of one seed often ran on different variants:
+  - seed 5: h and u on PCIe, usep on SXM4;
+  - seed 6: h on PCIe, u and usep on SXM4;
+  - seed 4 x64: h on SXM4, u and usep on PCIe.
+
+  `run.json` records the variant of every run. The rule "never mix GPU types inside one hypothesis test" was not
+  enforced at variant level, and the report claimed no deviation in the controls. Both cards are the same chip
+  (sm80) with the same memory. Evidence that the variant did not change the computation: at round 1, runs that start
+  from identical weights and sampling seeds produce bit-identical samples (correct count and total tokens per group)
+  across variants, e.g. h-s2 (PCIe) = hyoked-s2 (SXM4) = hevent-s2 (SXM4), and u-s5 (PCIe) = usep-s5 (SXM4); 10 of 10
+  such pairs are identical (`reports/tables/diagnostics.md`, D7). Later divergence between arms comes from their
+  different updates, as intended. Recorded as a deviation; no rerun.

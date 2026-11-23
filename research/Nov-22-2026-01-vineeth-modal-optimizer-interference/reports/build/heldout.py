@@ -56,34 +56,44 @@ def main():
                 lines.append(f"| {s} | {r} | {v[0]:.1f} | {v[1]:.1f} | {v[2]:.1f} | {v[2] - v[1]:+.1f} | {v[0] - v[1]:+.1f} | "
                              f"{v[2] - v[0]:+.1f} | {tr} |")
         # pre-set rule (amended D28): final weights per seed; bootstrap over problems (same resample for all seeds)
-        for r in ("final",):
-            seeds = [s for s in range(2, 7) if all((a, s, FINAL[s]) in E and st in E[(a, s, FINAL[s])] for a in ("h", "u", "usep"))]
+        # pre-set rule (amended D28): final weights per seed. Each comparison uses every seed that has both of its arms
+        # (audit 2026-11-23: earlier versions required all three arms). Interval 1 (pre-set): bootstrap over problems,
+        # seeds fixed. Interval 2 (added by the audit, labelled): hierarchical bootstrap, seeds then problems.
+        r = "final"
+        res = {}
+        for (a, b) in (("usep", "u"), ("h", "u"), ("usep", "h")):
+            seeds = [s for s in range(2, 7) if all((x, s, FINAL[s]) in E and st in E[(x, s, FINAL[s])] for x in (a, b))]
             if not seeds:
                 continue
-            pids = sorted(k for k in E[("h", seeds[0], FINAL[seeds[0]])][st] if not k.startswith("_"))
+            pids = sorted(k for k in E[(a, seeds[0], FINAL[seeds[0]])][st] if not k.startswith("_"))
+            d = {s: [E[(a, s, FINAL[s])][st][p] - E[(b, s, FINAL[s])][st][p] for p in pids] for s in seeds}
             rng = random.Random(0)
-
-            def diff(a, b, idx):
-                return 100 * sum(sum(E[(a, s, FINAL[s])][st][pids[i]] - E[(b, s, FINAL[s])][st][pids[i]] for i in idx) / len(idx)
-                                 for s in seeds) / len(seeds)
-
-            res = {}
-            for (a, b) in (("usep", "u"), ("h", "u"), ("usep", "h")):
-                full = diff(a, b, range(len(pids)))
-                per = [100 * (p1(E[(a, s, FINAL[s])][st]) - p1(E[(b, s, FINAL[s])][st])) for s in seeds]
-                bs = sorted(diff(a, b, [rng.randrange(len(pids)) for _ in pids]) for _ in range(B))
-                lo, hi = bs[int(0.025 * B)], bs[int(0.975 * B) - 1]
-                pos = sum(x > 0 for x in per)
-                if (a, b) in (("usep", "u"), ("h", "u")):
-                    verdict = ("help" if full >= 1.5 and lo > 0 and pos >= len(seeds) - 1 else
-                               "no measurable difference" if lo <= 0 <= hi else "unresolved")
-                else:
-                    verdict = "-"
-                res[f"{a}-{b}"] = dict(mean=full, lo=lo, hi=hi, per_seed=per, positive=pos, n=len(seeds), verdict=verdict)
-                lines.append(f"- round {r}, seeds {seeds}: mean {a} − {b} = {full:+.2f} points, 95% bootstrap over problems "
-                             f"[{lo:+.2f}, {hi:+.2f}], per seed {', '.join(f'{x:+.1f}' for x in per)} "
-                             f"({pos}/{len(seeds)} positive) → {verdict}")
-            summary[f"{st}_r{r}"] = res
+            full = 100 * sum(sum(v) / len(v) for v in d.values()) / len(seeds)
+            per = [100 * sum(d[s]) / len(pids) for s in seeds]
+            bs = []
+            for _ in range(B):
+                idx = [rng.randrange(len(pids)) for _ in pids]
+                bs.append(100 * sum(sum(d[s][i] for i in idx) / len(idx) for s in seeds) / len(seeds))
+            bs.sort()
+            lo, hi = bs[int(0.025 * B)], bs[int(0.975 * B) - 1]
+            hb = []
+            for _ in range(B):
+                ss = [seeds[rng.randrange(len(seeds))] for _ in seeds]
+                hb.append(100 * sum(sum(d[s][rng.randrange(len(pids))] for _ in pids) / len(pids) for s in ss) / len(ss))
+            hb.sort()
+            hlo, hhi = hb[int(0.025 * B)], hb[int(0.975 * B) - 1]
+            pos = sum(x > 0 for x in per)
+            if (a, b) in (("usep", "u"), ("h", "u")):
+                verdict = ("help" if full >= 1.5 and lo > 0 and pos >= len(seeds) - 1 else
+                           "no measurable difference" if lo <= 0 <= hi else "unresolved")
+            else:
+                verdict = "-"
+            res[f"{a}-{b}"] = dict(mean=full, lo=lo, hi=hi, h_lo=hlo, h_hi=hhi, per_seed=per, seeds=seeds, positive=pos,
+                                   n=len(seeds), verdict=verdict)
+            lines.append(f"- {a} − {b}, final weights, seeds {seeds}: mean {full:+.2f} points; 95% bootstrap over problems "
+                         f"[{lo:+.2f}, {hi:+.2f}] (pre-set); over seeds then problems [{hlo:+.2f}, {hhi:+.2f}] (audit "
+                         f"addition); per seed {', '.join(f'{x:+.1f}' for x in per)} ({pos}/{len(seeds)} positive) → {verdict}")
+        summary[f"{st}_final"] = res
         lines.append("")
     (ROOT / "reports" / "tables" / "heldout.md").write_text("\n".join(lines) + "\n")
     (ROOT / "reports" / "tables" / "heldout.json").write_text(json.dumps(summary, indent=1))
