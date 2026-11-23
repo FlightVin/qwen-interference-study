@@ -6,6 +6,6 @@
 
 export PYTHONPATH="$PWD/src"
 phase export 'test -f $MX_RUNDIR/export.ok' '
-    python src/scripts/wandb_export.py s01-hlr05-s2 s01-hlr2-s2 s01-hyoked-s3 s01-hyoked2-s2 s01-h-s5 s01-u-s5
+    python src/scripts/wandb_export.py s01-hlr05-s2 s01-hyoked-s3 s01-hyoked2-s2 s01-h-s5 s01-u-s5
     touch $MX_RUNDIR/export.ok
 '
