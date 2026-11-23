@@ -39,7 +39,7 @@ itself was not measurable on unseen problems in this horizon.
 
 ### 2.1 The mechanism
 
-![Figure 1](figures/paper/fig01_mechanism.png)
+<img src="figures/paper/fig01_mechanism.png" alt="Figure 1" width="59%">
 
 *Figure 1. The mechanism, schematically (no data). Left: with one shared Adam state, the running average of squared
 gradients is filled mostly by the puzzle task, whose gradients are larger and arrive more often; dividing the hard-math
@@ -68,7 +68,7 @@ and arrive on every step until step 64 and on 30% of steps after it. The two tas
 is no feedback from success to data. The measure is how far the weights move along the hard task's true direction,
 relative to the hard task trained alone.
 
-![Figure 2](figures/paper/fig02_simulation.png)
+<img src="figures/paper/fig02_simulation.png" alt="Figure 2" width="59%">
 
 *Figure 2. Simulation of two perpendicular gradient streams (12 seeds; error bars are standard deviations over seeds).
 With one shared Adam state the hard task progresses at a quarter of its solo rate; without gradient clipping the cut is
@@ -88,7 +88,7 @@ The main study had logged, for one seed, the exact split of each Adam update int
 part. We reanalysed these logs (128 rounds, seed 1) for two companions: easy word puzzles, and "related math" (other
 competition problems).
 
-![Figure 3](figures/paper/fig03_main_study_logs.png)
+<img src="figures/paper/fig03_main_study_logs.png" alt="Figure 3" width="59%">
 
 *Figure 3. Main-study logs, seed 1, 128 rounds: the hard-math step in joint training relative to hard math alone
 (solid lines, per 8-round block, first round excluded), against the prediction √(hard-math share) (dashed). With easy
@@ -152,7 +152,7 @@ reward. Runs last 48 rounds; the three core setups of seeds 2–4 and the learni
 *pass@1* is the fraction of attempts that are correct, averaged over problems; *training success* is the same fraction
 over the answers sampled during training.
 
-![Figure 4](figures/paper/fig04_base_model.png)
+<img src="figures/paper/fig04_base_model.png" alt="Figure 4" width="59%">
 
 *Figure 4. The base model before any training, on every evaluation set (pass@1; problems × attempts in brackets).
 Hard math is solved 2.3% of the time on both the training and the held-out problems; easy puzzles 41.2%, hard puzzles
@@ -240,7 +240,7 @@ stays within a few points of the base model's 2.3% (for example 3.6–5.9% again
 
 *Planned (seeds 2–4); seeds 5–6 added.*
 
-![Figure 5](figures/paper/fig05_core_success.png)
+<img src="figures/paper/fig05_core_success.png" alt="Figure 5" width="59%">
 
 *Figure 5. Hard-math training success over 48 rounds for hard math alone, joint training with easy puzzles and one
 shared Adam state, and joint training with separate Adam states (bold: mean of seeds 2–6; thin: individual seeds;
@@ -250,7 +250,7 @@ stays near the base model; with separate states it learns like hard math alone.*
 With one shared Adam state, hard-math training success in rounds 33–48 was 3.6–5.9% in the five seeds, against
 9.7–14.5% for hard math alone. The gap was 6.1–8.6 points in every seed (Figure 5).
 
-![Figure 6](figures/paper/fig06_core_success_64.png)
+<img src="figures/paper/fig06_core_success_64.png" alt="Figure 6" width="59%">
 
 *Figure 6. The same three setups continued to round 64 (seeds 2–4; bold: mean; thin: seeds; 8-round moving average).
 The gap between hard math alone and the shared state widens in the second window (rounds 49–64).*
@@ -262,7 +262,7 @@ transient delay within this horizon.
 
 *Planned.*
 
-![Figure 7](figures/paper/fig07_hard_step.png)
+<img src="figures/paper/fig07_hard_step.png" alt="Figure 7" width="59%">
 
 *Figure 7. Size of the hard-math part of the applied update per round for the three core setups (bold: mean of seeds
 2–6; thin: seeds; 4-round moving average; round 1 omitted, where Adam's first step makes the split unreliable). With one
@@ -272,13 +272,13 @@ In joint training with one shared state, the block step ratio was 0.13–0.38 in
 The per-gradient step ratio was 0.21–0.26, about a quarter. With separate states the per-gradient step ratio was
 0.86–1.07, in every seed.
 
-![Figure 8](figures/paper/fig08_hard_share.png)
+<img src="figures/paper/fig08_hard_share.png" alt="Figure 8" width="59%">
 
 *Figure 8. Hard math's share of all squared gradient that entered the shared Adam state, cumulative from the first
 step (log scale), with easy puzzles (5 seeds) and hard puzzles (2 seeds); bold: mean, thin: seeds. With easy puzzles
 hard math contributes 1–4%; with hard puzzles about 7–10%.*
 
-![Figure 9](figures/paper/fig09_gradient_size.png)
+<img src="figures/paper/fig09_gradient_size.png" alt="Figure 9" width="59%">
 
 *Figure 9. Gradient norm of each task before clipping (median over the steps on which the task has a gradient; bold:
 mean over seeds, thin: seeds; 8-round moving average). Puzzle gradients are 3.5 to 7 times larger than hard-math
@@ -308,7 +308,7 @@ run's hard-math update divided by hard math alone's, averaged over a window of �
 shared-state run's in every block; H2 is supported if its success is within the noise floor of the shared-state run,
 and refuted if it is above or below the shared-state run by more than the floor in every seed.
 
-![Figure 10](figures/paper/fig10_lr_cut.png)
+<img src="figures/paper/fig10_lr_cut.png" alt="Figure 10" width="59%">
 
 *Figure 10. Hard-math training success for hard math alone, joint training with a shared Adam state, and hard math
 alone with its learning rate cut to the shared-state step size (left: seed 2, with the corrected rerun; right: seed 3,
@@ -319,7 +319,7 @@ In both seeds the learning-rate-cut run stalled like the shared-state run, withi
 (Figure 10). Without puzzles, it also kept the short answers of the shared-state run (2.2–2.5k tokens, against
 2.1–2.6k with the shared state in seed 2; Appendix A.5). The puzzles do not teach short answers; the small step does.
 
-![Figure 11](figures/paper/fig11_lr_cut_validity.png)
+<img src="figures/paper/fig11_lr_cut_validity.png" alt="Figure 11" width="59%">
 
 *Figure 11. Why the learning-rate cut was rerun in seed 2. The pre-set validity check requires the cut run's hard-math
 step to match the shared-state run's within ±15% in every 8-round block (green band). In seed 2 the first run missed
@@ -346,7 +346,7 @@ The learning-rate-cut result raised the question of how hard-math learning depen
 alone at half and at twice the learning rate. Together with the other single-task runs, these runs place the standard
 learning rate (2e-6) on a dose–response curve.
 
-![Figure 12](figures/paper/fig12_dose_response.png)
+<img src="figures/paper/fig12_dose_response.png" alt="Figure 12" width="59%">
 
 *Figure 12. Dose response, seed 2: hard-math training success in rounds 33–48 against the hard-math step on steps that
 carry a hard gradient, relative to hard math alone (log scale). Cuts to 0.23–0.50 of the solo step stall learning near
@@ -370,7 +370,7 @@ and 4.6% with one shared state. As a fraction of the gap between hard math alone
 recovered 2.19, 1.02, 0.33, 1.33 and 1.13 in seeds 2–6. In rounds 33–48 every shared-state run lies below every run of
 the other two setups.
 
-![Figure 13](figures/paper/fig13_puzzle_success.png)
+<img src="figures/paper/fig13_puzzle_success.png" alt="Figure 13" width="59%">
 
 *Figure 13. Puzzle training success when puzzles are trained together with hard math (one shared state or separate
 states) and when they are trained alone (left: easy puzzles, 5 seeds joint and 1 seed alone; right: hard puzzles, 2
@@ -397,7 +397,7 @@ In seed 2 separate states even exceeded hard math alone by 7.2 points; a doubled
 **undecided** in the pre-set window. In the second window it is also **undecided**: recovery was 1.32,
 0.67 and −0.16 in seeds 2–4. We report the rule's verdict and do not override it.
 
-![Figure 14](figures/paper/fig14_length_truncation.png)
+<img src="figures/paper/fig14_length_truncation.png" alt="Figure 14" width="59%">
 
 *Figure 14. Hard-math answers in rounds 33–48 for the three core setups (bars: mean of seeds 2–6; points: seeds).
 Left: mean answer length. Right: share of answers cut off at the 8,192-token limit. Shared-state answers are short and
@@ -423,7 +423,7 @@ Two competing explanations were checked:
 In seed 4, separate states restored the hard-math step but recovered only a third of the gap (0.33). We asked from
 the logs alone whether something specific to separate states held hard math back.
 
-![Figure 15](figures/paper/fig15_per_problem.png)
+<img src="figures/paper/fig15_per_problem.png" alt="Figure 15" width="59%">
 
 *Figure 15. Correct answers out of 16 at each visit, for the six hard-math problems learned most in seed 3, under hard
 math alone, separate states and one shared state. Learning is carried by a few problems that "take off", and which
@@ -435,7 +435,7 @@ supply 40–47% of its correct answers in rounds 33–48. Which problems take of
 alone's, and in rounds 17–32, before its success fell behind, as many mixed (informative) hard-math groups per round
 (2.00 against 1.69).
 
-![Figure 16](figures/paper/fig16_seed4.png)
+<img src="figures/paper/fig16_seed4.png" alt="Figure 16" width="59%">
 
 *Figure 16. Seed 4. Left: correct answers out of 16 on the problem the separate-state run was starting to learn,
 under three setups; dotted lines mark two gradient spikes. Right: the separate-state run's hard-math gradient norm
@@ -464,7 +464,7 @@ That premise turned out false. Trained alone, the hard puzzles went from 9% trai
 (base model 5.9%) to 58% in the last 8 (55.1% over rounds 33–48),
 and their gradients shrank as they were learned (Figure 13, right; Figure 9).
 
-![Figure 17](figures/paper/fig17_hard_puzzles.png)
+<img src="figures/paper/fig17_hard_puzzles.png" alt="Figure 17" width="59%">
 
 *Figure 17. Hard-math training success with hard puzzles as the companion (seeds 2–3; bold: mean, thin: seeds; 8-round
 moving average) for hard math alone, one shared state and separate states. The shared state slows hard math less
@@ -486,7 +486,7 @@ The never-solved premise behind H5 did not hold for this pool.
 
 *Planned (one seed).*
 
-![Figure 18](figures/paper/fig18_beta2.png)
+<img src="figures/paper/fig18_beta2.png" alt="Figure 18" width="59%">
 
 *Figure 18. Hard-math step in joint training with easy puzzles and one shared state, relative to hard math alone with
 the same β2, per 8-round block (seed 2). With β2 = 0.95 the cut is the same as with the standard 0.999.*
@@ -504,7 +504,7 @@ of the 32 steps of blocks 1–6. **H4 is undecided**: its pre-set test needs blo
 
 *Planned (one seed).*
 
-![Figure 19](figures/paper/fig19_skip_zero_gradient.png)
+<img src="figures/paper/fig19_skip_zero_gradient.png" alt="Figure 19" width="59%">
 
 *Figure 19. Hard math alone with the standard optimizer and with no optimizer step on steps that have no hard-math
 gradient (seed 2). Left: distance of the weights from the base model. Right: hard-math training success (8-round moving
@@ -526,7 +526,7 @@ movement and the step on gradient-carrying steps.
 
 *Planned (one seed, 12 rounds).*
 
-![Figure 20](figures/paper/fig20_clip_and_alternation.png)
+<img src="figures/paper/fig20_clip_and_alternation.png" alt="Figure 20" width="59%">
 
 *Figure 20. Hard-math step relative to hard math alone in the first 12 rounds (seed 2) for joint training with easy
 puzzles and one shared state: standard, without gradient clipping, and with one task per optimizer step. Every variant
@@ -578,7 +578,7 @@ puzzle gradient is large on steps without a hard-math gradient, which is why rem
 
 ### 5.2 Test against every run with an update split
 
-![Figure 21](figures/paper/fig21_law.png)
+<img src="figures/paper/fig21_law.png" alt="Figure 21" width="59%">
 
 *Figure 21. The law tested: measured hard-math step relative to hard math alone (per 8-round block, first Adam step
 excluded) against the prediction √(hard-math share), for every run that logged the update split. Main-study runs:
@@ -658,14 +658,14 @@ mechanism. A separate analysis rule, written before the re-evaluation ran, class
 *gain* (mean ≥ 1.5 points, interval over problems excluding zero, ≥ 4 of 5 seeds positive), *no measurable difference*
 (interval including zero) or *unresolved* (anything else).
 
-![Figure 22](figures/paper/fig22_final_weights.png)
+<img src="figures/paper/fig22_final_weights.png" alt="Figure 22" width="59%">
 
 *Figure 22. Final weights of the three core setups re-evaluated with many attempts (seeds 2–6; final round 64 for seeds
 2–4 and 48 for seeds 5–6). Left: on the 32 problems trained on (32 attempts each). Right: on the 32 held-out problems
 (64 attempts each). Faint points are seeds; large points are means with 95% intervals from resampling problems. On the
 training problems both differences are about +10 points; on held-out problems they are +1.3 and +0.7.*
 
-![Figure 23](figures/paper/fig23_heldout_over_training.png)
+<img src="figures/paper/fig23_heldout_over_training.png" alt="Figure 23" width="59%">
 
 *Figure 23. Held-out hard-math pass@1 at the routine evaluations every 8 rounds (32 problems × 8 attempts; bold: mean
 over seeds 2–6 up to round 48 and seeds 2–4 after; thin: seeds). All setups stay within a few points of the base
@@ -698,7 +698,7 @@ clearly; effects of 1–2 points, the size observed, cannot be told apart from n
 standard error of 0.28–0.30 of the total 0.39–0.40. More attempts would therefore help little, and more problems and
 more seeds would help more.
 
-![Figure 24](figures/paper/fig24_hard_puzzles_final_weights.png)
+<img src="figures/paper/fig24_hard_puzzles_final_weights.png" alt="Figure 24" width="59%">
 
 *Figure 24. The same re-evaluation for the hard-puzzle companion (round-48 weights, seeds 2–3): separate states minus
 one shared state. Faint points: seeds; large point: mean with a 95% interval over problems. On the training problems
