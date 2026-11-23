@@ -205,3 +205,18 @@
   for that reason. The pre-set test stays; the report will state this premise failure beside its verdict.
 - 2026-11-23 harvested `s01-h-s3` job `fc-01M83A5XYZZ3T15TQBE1QD31R6` sha `70d5dd1` recipe `a4320c4` state COMPLETED used 1:27:31 (est. $4.946) -> `artifacts/results/s01-h-s3/` (11 files, 958.0 KB)
 - 2026-11-23 harvested `s01-u-s2` job `fc-01M839W7NXJS57424VQYB39ZD6` sha `d56499d` recipe `c2c680b` state COMPLETED used 1:42:53 (est. $5.814) -> `artifacts/results/s01-u-s2/` (11 files, 1183.8 KB)
+- 2026-11-23 harvested `s01-h-s2` job `fc-01M839W5ZQE7966NYQ0C6A1A18` sha `d56499d` recipe `29cda14` state COMPLETED used 1:50:12 (est. $6.228) -> `artifacts/results/s01-h-s2/` (11 files, 955.7 KB)
+- **F14 (2026-11-23, interim, one seed — not a verdict) — seed 2: the hard update in `u` is 0.15–0.32 of `h`'s in
+  every block, within a factor of 2 of √(hard share), and hard learning stalls.** `reports/tables/blocks.json`
+  (`reports/build/analysis.py`), runs `s01-h-s2`, `s01-u-s2` (rounds 1–48, each once).
+  | Block | 1 | 2 | 3 | 4 | 5 | 6 |
+  |---|---|---|---|---|---|---|
+  | R | 0.15 | 0.23 | 0.25 | 0.21 | 0.20 | 0.32 |
+  | S | 0.12 | 0.15 | 0.17 | 0.17 | 0.18 | 0.20 |
+  | hard success h / u (%) | 3.3 / 2.7 | 2.7 / 2.7 | 3.1 / 4.3 | 5.3 / 2.3 | 7.6 / 3.5 | 11.7 / 3.7 |
+  | steps with a hard gradient h / u (of 32) | 12 / 12 | 10 / 11 | 9 / 14 | 15 / 9 | 17 / 9 | 17 / 15 |
+  Rounds 33–48: h 9.7%, u 3.6% (gap 6.1 points; each 1,024 attempts). H1's update-size condition holds in seed 2
+  (R ≤ 0.5 in 6/6 blocks; in [0.5·S, 2·S] in 6/6; R/S 1.1–1.6, as in the old logs, F6). Hard answers in `u` stay
+  shorter (2.1–2.6k tokens) than in `h` (2.1k → 3.9k), as in old Unrelated seed 0 (F6). `h` seed 3: 14.5% in
+  rounds 33–48. Likelihood gain on the stored hard solutions, round 0 → 48: h −0.085 (s2), −0.147 (s3); u −0.008;
+  it falls with learning (F6, F12), so its sign is opposite to progress here.
