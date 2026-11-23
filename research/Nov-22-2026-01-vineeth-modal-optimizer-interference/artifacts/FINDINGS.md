@@ -259,3 +259,4 @@
 - 2026-11-23 harvested `s01-u-s2-x64` job `fc-01M83FRR0WEFMX1BHT39SHBKGW` sha `c4a9680` recipe `01948b5` state COMPLETED used 0:37:27 (est. $2.116) -> `artifacts/results/s01-u-s2-x64/` (13 files, 1566.6 KB)
 - 2026-11-23 harvested `s01-u-s3-x64` job `fc-01M83GH40BBSF9E1V3TFY9ZGFW` sha `9b0cfae` recipe `327cd36` state COMPLETED used 0:38:51 (est. $2.196) -> `artifacts/results/s01-u-s3-x64/` (13 files, 1575.4 KB)
 - 2026-11-23 harvested `s01-hb2-s2` job `fc-01M83AZHSPZDSXH0MNETWGGR9V` sha `9b0cfae` recipe `fb0e188` state COMPLETED used 1:33:02 (est. $5.258) -> `artifacts/results/s01-hb2-s2/` (11 files, 957.6 KB)
+- 2026-11-23 harvested `s01-ub2-s2` job `fc-01M83AZC2H9QS10ZRXP59ZG0KW` sha `9b0cfae` recipe `6d52623` state COMPLETED used 1:52:42 (est. $6.369) -> `artifacts/results/s01-ub2-s2/` (11 files, 1190.1 KB)
