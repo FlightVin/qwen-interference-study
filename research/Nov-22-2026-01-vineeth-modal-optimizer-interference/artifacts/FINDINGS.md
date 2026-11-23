@@ -93,3 +93,7 @@
   minutes (Related up to 4.4). One evaluation of 1,024 hard attempts plus MATH-500 took 22–38 minutes. A round
   record is 24 KB. `trainer_peak_gb` reads 49.7 (Hard only) and 52.9 (joint) on an L40S, above the card's memory
   and above the 39 GiB of the phase-2 notes; unexplained.
+- 2026-11-23 harvested `mx-smoke` job `fc-01M833P272A56CT1QK84S5MG2D` sha `115c206` recipe `f83dea1` state COMPLETED used 0:00:01 (est. $0.000) -> `artifacts/results/mx-smoke/` (3 files, 5.0 KB)
+- 2026-11-23 harvested `mx-smoke-dep` job `fc-01M833P6V0HPHV2B86845R17PJ` sha `115c206` recipe `4a3cba8` state COMPLETED used 0:00:01 (est. $0.000) -> `artifacts/results/mx-smoke-dep/` (3 files, 4.6 KB)
+- 2026-11-23 harvested `mx-smoke-resume` job `fc-01M833P4ZTE87GC4E448JDZ0EY` sha `115c206` recipe `be3e333` state COMPLETED used 0:00:32 (est. $0.000) -> `artifacts/results/mx-smoke-resume/` (3 files, 4.7 KB)
+- 2026-11-23 harvested `mx-smoke-gpu` job `fc-01M833P75B9SNV4DT99QMCP98E` sha `115c206` recipe `6bc4f81` state COMPLETED used 0:00:00 (est. $0.000) -> `artifacts/results/mx-smoke-gpu/` (3 files, 4.4 KB)

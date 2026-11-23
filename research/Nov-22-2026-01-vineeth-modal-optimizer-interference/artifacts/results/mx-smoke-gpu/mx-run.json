@@ -1,0 +1,21 @@
+{
+ "study": "Nov-22-2026-01-vineeth-modal-optimizer-interference",
+ "expid": "mx-smoke-gpu",
+ "sha": "115c206d9c6cd4ee2840965d963daaa500bdb217",
+ "expsha": "6bc4f814852d556304d9bd07e424cfb54c66d5e468cd118a0e6a95cd3c0c66a2",
+ "attempts": [
+  {
+   "n": 1,
+   "start": 1795400869.9425979,
+   "seconds": 0.8,
+   "state": "COMPLETED",
+   "gpu": "Tesla T4, 15360 MiB",
+   "call_id": "fc-01M833P75B9SNV4DT99QMCP98E",
+   "status": 0,
+   "end": 1795400870.6930513
+  }
+ ],
+ "state": "COMPLETED",
+ "status": 0,
+ "used_s": 0.8
+}
