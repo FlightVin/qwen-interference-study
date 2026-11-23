@@ -454,3 +454,16 @@
   **Narrowing of F21:** h s3 learns strongly with short answers (1.8–2.4k tokens), so answer growth does not
   generally follow learning; what stands is that the short answers of u are not taught by the puzzles (hyoked, with no
   puzzles, has the same lengths: s3 2.2–2.4k).
+- 2026-11-23 harvested `s01-hlr2-s2` job `fc-01M83VM5HGJX7QPER4P9V01A72` sha `1965bcc` recipe `6c40e29` state FAILED used 0:05:46 (est. $0.326) -> `artifacts/results/s01-hlr2-s2/` (4 files, 39.0 KB)
+- 2026-11-23 harvested `s01-hlr2-s2` job `fc-01M83WN6PK5GXW1A3XZNZ87XKM` sha `3e5aec3` recipe `6c40e29` state COMPLETED used 1:41:58 (est. $5.762) -> `artifacts/results/s01-hlr2-s2/` (11 files, 954.8 KB)
+- **F28 (2026-11-23, exploratory: one seed; F-dose complete) — the dose response of hard learning to the learning rate
+  is steep below the protocol's lr and flat above it.** Run `s01-hlr2-s2` (lr 4e-6, 48 rounds once; attempt 1 was the
+  early-preemption failure, IMPLEMENTATION-LOG). Seed 2, hard success rounds 33–48 / per block 1–6 (%):
+  hlr05 (×0.5) 3.8 / 2.5, 3.7, 2.9, 2.7, 3.7, 3.9; h (×1) 9.7 / 3.3, 2.7, 3.1, 5.3, 7.6, 11.7; hlr2 (×2) 8.1 / 2.3, 6.4,
+  5.5, 6.4, 8.0, 8.2. Σ U_hard 1.67 / 3.45 / 7.23. hlr2 rises earlier then flattens; its answers do not lengthen (2.2–3.0k
+  tokens) and truncation stays ≤ 2%. Clip rate ≤ 9% in all three. Round-48 evaluation hlr2 vs h: MATH-500 0.698 vs
+  0.788 (−9 points, 400 attempts, above the ±4 noise of one evaluation), hard held-out 0.031 vs 0.047, easy held-out
+  0.361 vs 0.322. F-dose predictions: neither "graded midway" nor "knee above 0.5" — halving stalls (F25) and doubling
+  gains nothing and costs general math. Reading: lr 2e-6 lies near the best value for this task, and the learning
+  curve falls steeply below it; a shared-state cut of 3–5× therefore lands deep in the stalled region. A larger step
+  does not explain usep's seed-2 overshoot (F18): a 2× step did not raise hard success.

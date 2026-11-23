@@ -50,7 +50,7 @@ Study cap: 24 active GPU runs (owner 2026-11-23, D22); the $250 guard counts eve
 - [ ] Figures of PROJECT.md §9
 
 ## 5. Follow-up (2026-11-26/27) — designed from results, predictions in FAMILIES first
-- [~] F-dose (D25): `hlr05` done (F25); `hlr2` running (resubmitted after the early-preemption fix)
+- [x] F-dose (D25): `hlr05` (F25), `hlr2` (F28)
 - [~] F-core-more (D26): h, u, usep seeds 5 and 6, 48 rounds, submitted 06:25 EST 11-23 at `fc149e7` (trainer
       identical to seeds 2–4; `train.py` differs only in the early-preemption restart)
 - [ ] Report the core comparison over seeds 2–6 per F-core-more's analysis rule
