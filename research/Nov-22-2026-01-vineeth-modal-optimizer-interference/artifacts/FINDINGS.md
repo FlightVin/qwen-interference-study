@@ -485,3 +485,4 @@
   mixed groups (62 vs 88, 73) than the other usep seeds; the review reads it as seed variance at n = 3. Note: usep
   changes clipping (per task) together with the Adam state; its recovery does not separate the two (H7 shows the clip
   is not the cause of the cut).
+- 2026-11-23 harvested `s01-u-s6` job `fc-01M8423DYQ3BEJ2CTHBV3868BA` sha `fc149e7` recipe `0757eea` state COMPLETED used 1:38:10 (est. $5.548) -> `artifacts/results/s01-u-s6/` (11 files, 1187.7 KB)
