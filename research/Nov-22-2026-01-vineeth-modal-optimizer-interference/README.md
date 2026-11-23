@@ -4,7 +4,7 @@
 one task slow another under GRPO when their gradients do not conflict, and which optimizer change removes it?
 
 Qwen3-1.7B, GRPO, hard Omni-MATH problems trained with word-puzzle companions (the setting of the midway report).
-The study tests one account, a shared Adam divisor, with seven predictions, and aims at the owner's north star:
+The study tests one account, a shared Adam divisor, with seven predictions in 20 training runs, and aims at the owner's north star:
 joint training that matches Hard-only on the hard problems while the companion still learns. Budget $250, deadline
 2026-11-28.
 

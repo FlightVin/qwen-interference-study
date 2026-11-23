@@ -45,7 +45,41 @@ tasks, and the run table. `PROJECT.md` is that plan in operational form.
 
 > No, arnav does not draw from the same 250 USD.
 
-## 4. Standing instructions from the same session
+## 4. Received 2026-11-22: decisions on the plan (in order)
 
-- Commit to `main` and push after every change.
-- The agent may act without prompts as far as `.claude/settings.json` allows.
+> Why are we doing 48 rounds and not 64?
+
+> For "5. Hard math + hard puzzles, one state and separate states (seed 0 only)" -- have we explicitly asked the agent to figure out the hard puzzles from the dataset based on the screening? Let's also authorize it to find additional datasets and curate problems itself if the base dataset proves insufficient. Further, let's do 2 seeds.
+>
+> Let's also have evaluation on held out problems at every 8th round instead of just the 48; I agree with retraining.
+
+> Let's do " Evaluate every 16th round (3 evaluations)". [...] I agree. Let's do 48 and not 64 as well.
+
+(The agreement is to: 16-bit weights kept for every run; the full checkpoint only for the six core runs, deleted
+after the report.)
+
+> "I would add it: one number per step." Let's add it to your pending project.md checklists. The same goes for all points under "What PROJECT.md has not yet pinned down"
+>
+> FOr the open question,
+> 1. Every run that trains hard math
+> 2. I agree with your default
+> 3. Per your judgement
+> 4. Accept until 250 USD
+> 5. Only hard, unrelated and related
+> 6. Per your judgement
+> 7. Yes; please also take some time and deeply figure out everything that we should be logging such as J-objective function plots, pre and post Adam gradients, etc. etc.
+> 8. Start a CPU job to delete all of them and remove slurm-agentic-engineering/ clone
+>
+> Additionally, do you not thing that we should track performance on held out problems at a lower granularity, and also over companion easy and hard problems (that is, we would have 4 held out sets - easy and hard, math and companion)? If it is economically infeasble to have such over all runs, which experiments should we have these over necessarily at least?
+
+## 5. Received 2026-11-22: rewrite PROJECT.md
+
+> I agree with the revised execution plan. Please update project.md exactly with these new instructions — ensure that you are being precise and dealing in pedantics to not leave important experimental controls to the agent. Please make the project.md coherent and without any amendments as appendices - update in place.
+>
+> Please do a 2 passes after your initial draft to ensure that you've noted down everything that we should be instructing the agent to do starting from logging everything to wandb to downloading wandb things offline to this laptop periodically, and also instructing it to have sound judgement and tackle blockers autonomously. It's crucial to treat the agent as an independent, competent researcher that proceeds autonomously.
+
+"The revised execution plan" is the evaluation plan with four held-out sets: hard math held-out every 8 rounds at
+8 attempts, both puzzle sets every 8 rounds, MATH-500 at rounds 24 and 48, one shared round-0 evaluation. It
+replaces "every 16th round".
+
+## 6. Standing instructions from the same session

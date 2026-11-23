@@ -5,9 +5,10 @@
 
 ## Open
 
-- **O2 (2026-11-21) — inputs from Arnav.** The phase-2 dataset files (`data/final/*.json`) and the `rounds.jsonl`
-  and `run.json` of the six main-study runs are on Babel under his storage. Nothing in this study can start
-  without the datasets; the free check of H1 needs the logs.
+- **O3 (2026-11-22) — the W&B secret.** PROJECT.md §9 logs to W&B through a Modal Secret named `wandb`. It does
+  not exist. The owner creates it once: `modal secret create wandb WANDB_API_KEY=<key>`. For the laptop copy
+  through the W&B API, the owner also runs `wandb login` on the laptop (after the package is installed). Until
+  then runs log offline to the Volume and nothing is blocked.
 
 ## Decided
 
@@ -22,3 +23,18 @@
 - **D4 (owner, 2026-11-22)** The $250 belongs to this study alone; Arnav's runs do not draw on it. `budget_usd`
   stays at 250.00. This closes the earlier open question O1. Planned runs are $152; the remaining $98 covers
   porting, canaries, failed runs and one extension.
+- **D5 (owner, 2026-11-22)** PROJECT.md was rewritten in place with the owner's decisions of 2026-11-22
+  (`project-instructions.md` §5): hard puzzles on two seeds; four held-out sets; hard held-out every 8 rounds at
+  8 attempts; 48 rounds; baselines retrained; 16-bit weights kept for all runs and full checkpoints for the six
+  core runs; W&B logging with a local copy; spend up to $250; free analysis on Hard, Unrelated and Related only.
+- **D6 (2026-11-22)** The inputs from Babel are on Modal and verified (FINDINGS F2). This closes the earlier open
+  question O2.
+- **D7 (2026-11-22)** Hard-puzzle screening uses two stages, 16 then 48 more attempts, with the band 2–6 correct
+  of 64. Why: the owner agreed to "64 problems, screened at 16 attempts, 2–10%", but 16 attempts give only whole
+  sixteenths, so the band would mean "exactly 1 correct of 16", which mostly selects luck. Puzzle answers are
+  short, so 64 attempts cost little.
+- **D8 (2026-11-22)** Every run uses one GPU type (default A100-80GB). Why: the separate-state runs need 80 GB,
+  and a comparison between arms on different GPU types would add a hardware difference to every hypothesis test.
+- **D9 (2026-11-22)** Fallback for the hard pool (owner: "per your judgement"): any automatically graded task with
+  correct answers under about 300 tokens, same screening. One seed is accepted for the free check of update
+  sizes on the old logs, labelled exploratory.
