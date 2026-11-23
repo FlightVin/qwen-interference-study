@@ -79,3 +79,47 @@ unchanged and is reported with this note. `uhsep` is unaffected.
   range over seeds; no pooled test (PROJECT.md §8). The pre-set H3 rule ("≥ 2 of 3 seeds") is not changed; the
   extra seeds are reported beside it as follow-up evidence.
 - **Budget.** 2 × (h ~$6 + u ~$6.5 + usep ~$8) ≈ $41. Committed after submission ≤ $250 (guard).
+
+## Owner-requested extensions (owner, 2026-11-23 08:39 EST; budget $280; project-instructions §12)
+
+### F-heldout — evaluation only of saved weights (written 2026-11-23 09:05 EST, before any job runs)
+- **Question.** Do separate states help on held-out hard problems, or only on the training problems?
+- **Models.** Saved bf16 weights (`weights_r<NNN>.safetensors`, the exact weights the sampler used): h, u, usep at
+  round 48 for seeds 2–6 (the common point of all seeds) and at round 64 for seeds 2–4 (their final weights); base
+  model; uh, uhsep seeds 2–3 at round 48 (hard-puzzle case, F-hardpz-more).
+- **Measurement.** 32 held-out hard problems × 64 attempts, and the 32 hard training problems × 32 attempts with the
+  same model, so that training fit and held-out ability are measured in the same way. Temperature 1.0, top_p 1.0,
+  8,192 tokens, per-problem seeds seed_for(id, "eval") as in every evaluation (paired across models). No training.
+- **Predictions.** Account + "fit only": training-set gap as in training (h − u ≈ 6–9 points, usep ≈ h), held-out
+  gaps under 1.5 points. Account + "real learning": held-out u below h and usep by 1.5–3 points (rounds 40–64 at 8
+  attempts: h 5.1, u 3.5, usep 5.1, base 2.3). Seed 4's usep should be lowest of its seed on both sets.
+- **Analysis rule (pre-set here).** Per seed: pass@1 (mean of correct/attempts over problems) of h, u, usep, base on
+  each set, and the differences usep − u and h − u. Across seeds 2–6 at round 48: the mean difference with the range
+  over seeds and a 95% interval from a bootstrap over problems (10,000 resamples of the 32 problems, the same
+  resample for all seeds). Verdict on held-out: **separate states help** if mean(usep − u) ≥ 1.5 points, its interval
+  excludes 0, and ≥ 4 of 5 seeds are positive; **no measurable help** if the interval includes 0; otherwise
+  **unresolved**. Same rule for h − u (does the slowdown show on held-out?). Round 64 (seeds 2–4) reported beside it.
+- **Cannot establish.** 32 held-out problems from one distribution; a difference smaller than ~1 point is below what
+  32 problems resolve.
+- **Budget.** Measured on the first job (seed 6) before the others are released; expected $15–25 in all.
+
+### F-seed4 — why usep seed 4 restored the step but not learning (written 2026-11-23 09:05 EST)
+- From logs only (no cost). Candidate explanations, each with the log quantity that would show it: (a) fewer
+  informative hard groups (mixed groups per round) in usep-s4 than h-s4: arrivals per block; (b) a different
+  balance of which problems are solved (per-problem success); (c) gradient spikes / clipping hitting the hard state
+  (clip rate, pre-clip norm); (d) answer length and truncation; (e) direction: the hard update itself in usep-s4
+  points less along the hard-solution likelihood (d_H projections per unit update); (f) the puzzle part of the
+  update harming hard math (pred_vs_real comp part, hard likelihood probes); (g) take-off timing noise (compare h,
+  usep across all five seeds: is usep-s4 within the spread of h trajectories?). A run is added only if these logs
+  cannot separate the explanations.
+
+### F-hardpz-more — deciding the hard-puzzle case (written 2026-11-23 09:05 EST)
+- **Why the pre-set H5 test cannot be decided by a further run.** It requires the update-size and success
+  conditions "in every seed"; seed 2 already fails two of them (R block 1 = 0.57; gap 3.9 < N), so no added seed
+  can make it "supported" — only refuted or still undecided. The open substantive question is the H3 analogue for
+  hard puzzles: do separate states remove the (smaller) slowdown?
+- **Decisive additions.** (1) held-out and training-set re-evaluation of uh, uhsep s2–s3 (in F-heldout, no new
+  training); (2) if money remains after F-heldout: `uh` and `uhsep` seed 4 (48 rounds; `h` s4 exists with the same
+  schedule), giving three seeds for the H3-style test "uhsep recovers ≥ 0.5 of the h − uh gap in ≥ 2 of 3 seeds,
+  rounds 33–48". Prediction (account): R(uh-s4) ≈ 0.3, R(uhsep-s4) in [0.8, 1.25]; gap h − uh 4–6 points; recovery
+  ≥ 0.5. Budget ~$15; released only if committed spend after F-heldout leaves ≥ $17.

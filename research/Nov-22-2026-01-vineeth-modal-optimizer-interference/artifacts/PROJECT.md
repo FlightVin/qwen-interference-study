@@ -1,7 +1,8 @@
 # PROJECT — study `Nov-22-2026-01-vineeth-modal-optimizer-interference`
 
 Purpose: the complete mandate of this study. Short name: **s01**. Owner: Vineeth. Deadline: **2026-11-28**.
-Budget: **$250** of Modal credits, for this study alone.
+Budget: **$280** of Modal credits, for this study alone (raised from $250 by the owner on 2026-11-23 08:39 EST
+for three owner-requested extensions: held-out re-evaluation, the seed-4 exception, the hard-puzzle case).
 
 This file is always the current mandate. The owner's changes are written into it in place; it has no amendment
 list. The owner's words are kept verbatim, with dates, in `project-instructions.md`; where the two differ, that
@@ -46,7 +47,7 @@ You are an independent, competent researcher. The owner will not watch the runs.
 - **Keep the controls fixed.** Sections 3 to 8 fix every setting that a comparison depends on. Do not change one
   to make a run easier or cheaper. If a fixed setting proves impossible, change it for every run of the affected
   comparison, record the deviation in `DECISIONS.md`, and state it in the report.
-- **Ask the owner only for these:** spending beyond $250; deleting data that this study did not create; a secret
+- **Ask the owner only for these:** spending beyond $280; deleting data that this study did not create; a secret
   that only the owner can create; a change to the objective or to a hypothesis. Ask in one message, with your
   recommendation, and continue with all work that does not depend on the answer.
 - **Follow evidence, not the plan.** If a result contradicts the account in section 2, that is a finding. Design
@@ -449,7 +450,7 @@ and push the result. If W&B and `rounds.jsonl` disagree, `rounds.jsonl` wins; re
 
 Estimates use the old logs: about 3.0 minutes per training round (F5), a 256-attempt hard evaluation of about
 7 minutes, and $3.39 per hour for an A100-80GB with 8 cores and 64 GiB. That gives about $11 per 48-round run.
-Step 3 of section 7 replaces these numbers. `mx submit` enforces the $250 total.
+Step 3 of section 7 replaces these numbers. `mx submit` enforces the total, $280 since 2026-11-23 (owner).
 
 | Item | Runs | Estimate |
 |---|---|---|

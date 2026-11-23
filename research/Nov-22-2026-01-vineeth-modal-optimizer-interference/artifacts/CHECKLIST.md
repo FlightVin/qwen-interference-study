@@ -3,7 +3,7 @@
 Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 
 ## 0. Owner instructions (NON-NEGOTIABLE)
-- [ ] Stay inside $250 (`mx cost`); never `--over-budget`.
+- [ ] Stay inside $280 (raised from $250, owner 2026-11-23 08:39 EST; `mx cost`); never `--over-budget`.
 - [ ] Keep every control of PROJECT.md sections 3–8; a forced change applies to the whole comparison (DECISIONS).
 - [ ] All results by end of 2026-11-27; report, handover, audit pushed by 2026-11-28.
 - [ ] Commit to main and push after every change. Contact the owner only for the 4 cases of PROJECT.md §0.

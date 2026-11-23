@@ -181,3 +181,28 @@ The owner started the orchestrator with the prompt of `initial_prompt.md`, verba
 > Owner instruction: set max_active_gpu_runs = 24 in study.toml. The $250 budget guard and the rule to read
 > the first metrics of a new arm before releasing its other seeds stay as they are. Record this in
 > project-instructions.md and DECISIONS.md.
+
+## 12. Received 2026-11-23 08:39 EST: budget extension to $280 and three extensions
+
+> Owner extension: the budget is now $280. Set budget_usd = 280 in study.toml, record this instruction
+> verbatim in project-instructions.md, and write the new budget into PROJECT.md in place.
+>
+> Do not delete the kept checkpoints or weights, and do not freeze the study, until this extra work is done.
+>
+> Use the extra money to deepen the account, not to add breadth. My priorities, in order; change the order
+> if your evidence says otherwise, and record why:
+>
+> 1. Held-out performance. You report that held-out differences are within noise. Re-evaluate the saved
+>    final weights of h, u and usep, every seed, on the 32 held-out hard problems with many more attempts
+>    (32 per problem or more), evaluation only, same sampling settings and fixed seeds. Tell me plainly
+>    whether separate states help on held-out problems or only on the training problems.
+>
+> 2. The seed-4 exception. Explain why separate states restored the hard step but not hard learning in
+>    seed 4. Start with the logs you already have, at no cost; run something only if the logs cannot answer.
+>
+> 3. The hard-puzzle case, whose pre-set test is undecided. Say what one further run or analysis would
+>    decide it, and do it if money remains.
+>
+> Write the prediction for each new run in FAMILIES.md before it starts, label everything added here as an
+> owner-requested extension, and keep the two-hour reviews going. Then finish the report, audit and
+> handover as planned.

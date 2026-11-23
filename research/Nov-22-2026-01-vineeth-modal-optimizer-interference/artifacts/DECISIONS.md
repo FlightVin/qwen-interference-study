@@ -140,3 +140,12 @@
   better than any further mechanism probe at this budget. Not chosen: a third dose point (lr × 0.75, ~$6) — it would
   locate the threshold but not change the verdict; the round-64 extension of seeds 5–6 (money). After these runs,
   remaining money is ~$15 (storage until the checkpoints are deleted ~$6).
+- **D27 (2026-11-23 09:05 EST) Owner extension: budget $280, three owner-requested extensions (§12).** Order kept
+  as the owner gave it, with one change: the seed-4 analysis (priority 2) runs first in wall time because it costs
+  nothing and the GPU jobs of priority 1 run meanwhile. Priority 1 (F-heldout): evaluation only of saved weights,
+  64 attempts on held-out and 32 on training problems from the same model, so "held-out vs training" is measured
+  the same way; round 48 for all five seeds (the common point) and round 64 for seeds 2–4. First job (seed 6) sets
+  the cost before the rest are released. Priority 3 (F-hardpz-more): the pre-set H5 test cannot be decided by more
+  runs (seed 2 fails conditions that hold "in every seed"); the substantive question is decided by (i) the held-out
+  re-evaluation of uh/uhsep and (ii) uh/uhsep seed 4 if money remains. No checkpoint or weight is deleted and the
+  study is not frozen until this work is done (owner).
