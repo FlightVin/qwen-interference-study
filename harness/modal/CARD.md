@@ -53,7 +53,13 @@ canary before you forecast a fleet.
 | 2026-11-21 | First build of the `grpo` image (CUDA 12.9 devel, vllm 0.31.0) | about 4.5 min, inside `mx submit` |
 | 2026-11-21 | Restart after a killed container (`mx-smoke-resume`) | attempt 2 started 32 s after the kill |
 
-<!-- Add here: seconds and USD per GRPO round on each GPU type, model download time, preemptions seen. -->
+| 2026-11-23 | GRPO round, Qwen3-1.7B, 4 hard + 4 easy-puzzle groups × 16, A100-80GB, cpu=8 mem=64G (s01-canary) | 72–80 s without direction recompute; 135–148 s with it (directions 44 s); sampling 26–52 s; 4 steps 20–29 s; probes 23 s |
+| 2026-11-23 | Same, cost | $3.39/h list → about $0.08 per round; one 48-round run with evaluations about $6 (forecast, DECISIONS D18) |
+| 2026-11-23 | Full checkpoint (fp32 weights + Adam), Modal Volume `qis-data` | shared state 27.5 GB in 33–35 s; two Adam states 34.4 GB in 38–42 s |
+| 2026-11-23 | Evaluation, A100-80GB, vLLM at 0.35 of memory | hard held-out 32×8 + MATH-500 100×4 + 64 easy puzzles ×8: 155 s together |
+| 2026-11-23 | vLLM model load + CUDA graphs, per process | about 60–80 s |
+| 2026-11-23 | **Trap:** `torch.cuda.max_memory_allocated` counts vLLM's sleeping pool (KV cache + weights, about 27 GiB at 0.35) as allocated | it read 83.8 GiB on a 79.3 GiB A100; use `torch.cuda.mem_get_info` for physical memory |
+| 2026-11-23 | Physical free memory with vLLM awake, round 3 | shared state 21.8 GiB; two Adam states 15.2 GiB |
 
 ## What the cost estimate leaves out
 

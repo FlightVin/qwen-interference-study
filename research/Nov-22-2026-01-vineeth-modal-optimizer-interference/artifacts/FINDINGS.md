@@ -129,3 +129,4 @@
 - 2026-11-23 harvested `mx-smoke-dep` job `fc-01M834TBATP63H9NWAFQD2JWXR` sha `e295dd1` recipe `4a3cba8` state COMPLETED used 0:00:01 (est. $0.000) -> `artifacts/results/mx-smoke-dep/` (3 files, 4.6 KB)
 - 2026-11-23 harvested `mx-smoke-resume` job `fc-01M834T9R7XCKCK8YN4V858M7F` sha `e295dd1` recipe `be3e333` state COMPLETED used 0:00:32 (est. $0.000) -> `artifacts/results/mx-smoke-resume/` (3 files, 4.7 KB)
 - 2026-11-23 harvested `mx-smoke-gpu` job `fc-01M834TD6QE837R8G4KT2DVX19` sha `e295dd1` recipe `6bc4f81` state COMPLETED used 0:00:00 (est. $0.000) -> `artifacts/results/mx-smoke-gpu/` (3 files, 4.4 KB)
+- 2026-11-23 harvested `s01-canary` job `fc-01M834N6JV4DWT2CB9N99YF5Q6` sha `e0f8926` recipe `c68881f` state COMPLETED used 0:25:30 (est. $1.441) -> `artifacts/results/s01-canary/` (15 files, 309.6 KB)

@@ -69,3 +69,19 @@
 - **D17 (2026-11-23)** Hard spell-backward levels are 7–9, 8–10 and 10 letters, the hardest the generator allows
   (IMPLEMENTATION-LOG 2026-11-23). If spell-backward cannot give 16 problems in the 2–6/64 band, the pool takes
   fewer of it and fills from the other two types, as PROJECT.md §5 allows ("aim for at least 16").
+- **D18 (2026-11-23) GPU and budget, from the canary (`s01-canary`).** All runs on A100-80GB, cpu=8, mem=64G
+  ($3.39/h list). Both state modes fit (physical free memory ≥ 15 GiB with vLLM awake; CARD.md). No H100 test:
+  a 48-round run costs about $6, so a faster GPU could save at most a few dollars per run and the test itself
+  costs about $2. Forecast per 48-round run (rounds + 6 evaluations + 2 MATH-500 + 6 checkpoints + start-up):
+  | Case | Mean round | Evaluations | Hours | USD |
+  |---|---|---|---|---|
+  | best | 80 s | 12 min | 1.4 | 4.7 |
+  | expected | 105 s | 18 min | 1.8 | 6.2 |
+  | worst | 140 s | 30 min | 2.5 | 8.5 |
+  Hard answers lengthen during training (2.7k → 4.1k tokens in old Hard-only seed 1), so later rounds cost more;
+  the expected case allows for that. 12-round runs: about $1.2. Plan of 20 + 2 runs: best $96, expected $126,
+  worst $173. Add spent so far (~$2), pools, base evaluation, tests and exports (~$10), and storage (~360 GB of
+  checkpoints and weights for about a week: ~$8). Expected total about $145, worst about $195, against $250.
+  Nothing from the cut list of PROJECT.md §10 is needed. The remainder ($55–105) goes to follow-up work.
+  `time=02:45:00` per 48-round run: 1.5 × the expected need, because answer length grows (PROJECT.md asks for 1.3 ×
+  the measured need; the measured rounds are the shortest of a run). 12-round runs: `time=00:45:00`.

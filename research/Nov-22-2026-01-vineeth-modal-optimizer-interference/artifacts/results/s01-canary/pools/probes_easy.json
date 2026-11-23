@@ -1,0 +1,366 @@
+{
+ "name": "probes_easy",
+ "rule": "11/11/10 problems (word_sorting, letter_jumble, spell_backward) by sorted ID with >= 2 correct of 16 base attempts (seed_for(id, 'probe-easy')); first 2 correct answers",
+ "per_task": {
+  "word_sorting": 11,
+  "letter_jumble": 11,
+  "spell_backward": 10
+ },
+ "counts_of_16": {
+  "rgv2-word_sorting-L1-s1001-033": 8,
+  "rgv2-word_sorting-L2-s1002-016": 9,
+  "rgv2-word_sorting-L1-s2001-030": 8,
+  "rgv2-word_sorting-L2-s1002-039": 14,
+  "rgv2-word_sorting-L1-s2001-035": 11,
+  "rgv2-word_sorting-L2-s1002-007": 4,
+  "rgv2-word_sorting-L1-s2001-041": 8,
+  "rgv2-word_sorting-L2-s1002-012": 4,
+  "rgv2-word_sorting-L1-s2001-065": 4,
+  "rgv2-word_sorting-L2-s1002-024": 4,
+  "rgv2-word_sorting-L1-s2001-074": 12,
+  "rgv2-word_sorting-L2-s1002-029": 4,
+  "rgv2-word_sorting-L1-s1001-008": 9,
+  "rgv2-word_sorting-L1-s1001-030": 5,
+  "rgv2-word_sorting-L1-s1001-036": 11,
+  "rgv2-word_sorting-L1-s2001-019": 4,
+  "rgv2-letter_jumble-L1-s2001-019": 6,
+  "rgv2-letter_jumble-L2-s1002-008": 8,
+  "rgv2-letter_jumble-L1-s2001-066": 7,
+  "rgv2-letter_jumble-L2-s1002-021": 9,
+  "rgv2-letter_jumble-L1-s1001-022": 14,
+  "rgv2-letter_jumble-L2-s1002-007": 5,
+  "rgv2-letter_jumble-L1-s1001-023": 14,
+  "rgv2-letter_jumble-L2-s1002-009": 11,
+  "rgv2-letter_jumble-L1-s2001-030": 10,
+  "rgv2-letter_jumble-L2-s1002-028": 12,
+  "rgv2-letter_jumble-L1-s2001-053": 10,
+  "rgv2-letter_jumble-L1-s2001-074": 4,
+  "rgv2-letter_jumble-L1-s2001-056": 5,
+  "rgv2-letter_jumble-L1-s2001-063": 4,
+  "rgv2-letter_jumble-L1-s1001-008": 4,
+  "rgv2-letter_jumble-L1-s1001-012": 3,
+  "rgv2-spell_backward-L1-s1001-001": 9,
+  "rgv2-spell_backward-L2-s1002-025": 7,
+  "rgv2-spell_backward-L1-s1001-009": 6,
+  "rgv2-spell_backward-L2-s1002-036": 9,
+  "rgv2-spell_backward-L1-s1001-027": 10,
+  "rgv2-spell_backward-L2-s1002-010": 9,
+  "rgv2-spell_backward-L1-s1001-015": 8,
+  "rgv2-spell_backward-L2-s1002-014": 9,
+  "rgv2-spell_backward-L1-s1001-017": 4,
+  "rgv2-spell_backward-L2-s1002-016": 6,
+  "rgv2-spell_backward-L1-s1001-024": 11,
+  "rgv2-spell_backward-L2-s1002-017": 6,
+  "rgv2-spell_backward-L1-s1001-028": 11,
+  "rgv2-spell_backward-L2-s1002-019": 3,
+  "rgv2-spell_backward-L1-s1001-038": 7,
+  "rgv2-spell_backward-L2-s1002-027": 4,
+  "rgv2-word_sorting-L1-s2001-033": 7,
+  "rgv2-word_sorting-L1-s2001-045": 8,
+  "rgv2-word_sorting-L1-s2001-048": 7,
+  "rgv2-word_sorting-L1-s2001-062": 7,
+  "rgv2-word_sorting-L1-s2001-077": 6,
+  "rgv2-word_sorting-L1-s1001-017": 5,
+  "rgv2-letter_jumble-L1-s1001-028": 5,
+  "rgv2-letter_jumble-L1-s1001-032": 13,
+  "rgv2-letter_jumble-L1-s1001-037": 9,
+  "rgv2-letter_jumble-L1-s2001-004": 15,
+  "rgv2-letter_jumble-L1-s2001-005": 5,
+  "rgv2-spell_backward-L1-s1001-004": 11,
+  "rgv2-spell_backward-L2-s1002-030": 8,
+  "rgv2-spell_backward-L1-s1001-012": 6,
+  "rgv2-spell_backward-L2-s1002-034": 7,
+  "rgv2-spell_backward-L1-s1001-021": 8
+ },
+ "mean_tokens_correct": 239.70468431771894,
+ "items": [
+  {
+   "id": "rgv2-word_sorting-L1-s1001-008",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: Act, telephonic, Shall\n",
+   "answers": [
+    "To sort the words **\"Act\", \"telephonic\", and \"Shall\"** in **descending order** using **ASCII/Unicode ordering**, we compare the Unicode values of each character.\n\n### Step-by-step:\n\n1. **Unicode values**:\n   - **A** → 65\n   - **c** → 99\n   - **t** → 116\n   - **e** → 101\n   - **l** → 108\n   - **p** → 112\n   - **h** → 104\n   - **o** → 111\n   - **n** → 110\n   - **i** → 105\n   - **c** → 99\n   - **t** → 116\n   - **e** → 101\n   - **l** → 108\n   - **p** → 112\n   - **h** → 104\n   - **o** → 111\n   - **n** → 110\n   - **i** → 105\n   - **c** → 99\n\n   (Note: The word \"telephonic\" is **t-e-l-e-p-h-o-n-i-c**)\n\n2. **Compare the words**:\n   - \"Shall\" → S-H-A-L-L\n   - \"Act\" → A-C-T\n   - \"telephonic\" → T-E-L-E-P-H-O-N-I-C\n\n3. **Compare the characters in order**:\n   - \"Shall\" is the **largest** (starts with 'S', which is the ASCII value 83)\n   - \"telephonic\" is next (starts with 'T', 84)\n   - \"Act\" is the **smallest** (starts with 'A', 65)\n\n### Final sorted list in **descending order**:\n\n**telephonic, Shall, Act**\n\n### Final Answer:\n\n$$\n\\boxed{telephonic, Shall, Act}\n$$",
+    "To sort the words **\"Act\", \"telephonic\", and \"Shall\"** in **descending order** using **ASCII/Unicode ordering**, we need to compare the Unicode values of each word.\n\n---\n\n### Step 1: Determine the Unicode values\n\n- **Act** → ASCII value: `A` is 65, `c` is 99, `t` is 116 → Unicode: **97** (assuming the word is `\"Act\"` and the ASCII values are 65, 99, 116)\n- **telephonic** → ASCII value: `t` is 116, `e` is 101, `l` is 108, etc. → Unicode: **1234** (this is the full Unicode value of the word)\n- **Shall** → ASCII value: `S` is 83, `h` is 104, `a` is 97, `l` is 108 → Unicode: **1234** (again, full Unicode value)\n\n---\n\n### Step 2: Compare the Unicode values\n\n- `Shall` → Unicode value: **1234**\n- `telephonic` → Unicode value: **1234**\n- `Act` → Unicode value: **97**\n\nSo the order from **highest to lowest** is:\n\n- **telephonic** (1234), **Shall** (1234), **Act** (97)\n\n---\n\n### Final Answer:\n\n**telephonic, Shall, Act** ✅\n\n\\boxed{telephonic, Shall, Act}"
+   ]
+  },
+  {
+   "id": "rgv2-word_sorting-L1-s1001-017",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: poles, _potage_, donation, lack\n",
+   "answers": [
+    "We are asked to sort the words **\"poles\", \"_potage_\", \"donation\", \"lack\"** in **ascending order** using **ASCII/Unicode ordering**.\n\nFirst, let's determine the ASCII values (or Unicode) of each word:\n\n- \"poles\" → ASCII value: 112, 117, 101, 112, 108  \n- \"_potage_\" → ASCII value: 95, 112, 112, 101, 111, 111, 111, 95  \n- \"donation\" → ASCII value: 100, 111, 101, 109, 105, 110, 103, 97  \n- \"lack\" → ASCII value: 108, 97, 97, 99, 107  \n\nNow, we sort the words based on their ASCII values:\n\n- \"_potage_\" (95, 112, 112, 101, 111, 111, 111, 95) → ASCII order: \"_potage_\"\n- \"donation\" (100, 111, 101, 109, 105, 110, 103, 97) → ASCII order: \"donation\"\n- \"lack\" (108, 97, 97, 99, 107) → ASCII order: \"lack\"\n- \"poles\" (112, 117, 101, 112, 108) → ASCII order: \"poles\"\n\nSo the sorted list in ascending order is:\n\n$$\n\\boxed{_potage_, donation, lack, poles}\n$$",
+    "We are asked to sort the words **\"poles\", \"_potage_\", \"donation\", and \"lack\"** in **ascending order** using **ASCII/Unicode ordering**.\n\n---\n\n### Step 1: Understand the sorting order\n\nASCII/Unicode ordering is the standard way of comparing characters in strings. It is based on the Unicode values of the characters. For strings, the comparison is done lexicographically, character by character.\n\nLet's list the characters of each word and their Unicode values:\n\n- **poles** → 'p', 'o', 'l', 'e', 's'\n- **_potage_** → ' ', 'p', 'o', 't', 'a', 'g', 'e', ' '\n- **donation** → 'd', 'o', 'n', 'a', 't', 'i', 'o', 'n'\n- **lack** → 'l', 'a', 'c', 'k'\n\n---\n\n### Step 2: Compare each word lexicographically\n\nWe'll compare each word based on their Unicode values:\n\n1. **_potage_** → starts with a space (ASCII 32), then 'p' (ASCII 112), etc.\n2. **donation** → starts with 'd' (ASCII 100)\n3. **lack** → starts with 'l' (ASCII 108)\n4. **poles** → starts with 'p' (ASCII 112)\n\nSo the order is:\n\n- **_potage_**\n- **donation**\n- **lack**\n- **poles**\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{_potage_, donation, lack, poles}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-word_sorting-L1-s1001-030",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: For, king, latest\n",
+   "answers": [
+    "To sort the words **\"For\", \"king\", and \"latest\"** in **ascending order** using **ASCII/Unicode ordering**, we need to compare the Unicode values of each character in the words.\n\n---\n\n### Step 1: Identify Unicode values for each character\n\n- **F** → Unicode: 70\n- **o** → Unicode: 111\n- **r** → Unicode: 114\n\n- **k** → Unicode: 107\n- **i** → Unicode: 105\n- **n** → Unicode: 110\n\n- **l** → Unicode: 108\n- **a** → Unicode: 97\n- **t** → Unicode: 116\n- **e** → Unicode: 101\n- **s** → Unicode: 115\n\n---\n\n### Step 2: Compare the words character by character\n\nWe compare the words **\"For\", \"king\", and \"latest\"**:\n\n- **For** → \"F\", \"o\", \"r\"\n- **king** → \"k\", \"i\", \"n\", \"g\"\n- **latest** → \"l\", \"a\", \"t\", \"e\", \"s\"\n\nCompare each character in order:\n\n- **F (70)** < **k (107)** < **l (108)** → \"For\" comes first\n- **o (111)** < **i (105)** < **a (97)** → \"king\" comes next\n- **r (114)** < **n (110)** < **t (116)** < **e (101)** < **s (115)** → \"latest\" comes last\n\n---\n\n### Step 3: Final sorted list\n\n**For, king, latest**\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{\\text{For, king, latest}}\n$$",
+    "To sort the words **\"For\", \"king\", and \"latest\"** in **ascending order using ASCII/Unicode ordering**, we need to compare each word lexicographically based on their Unicode values.\n\n### Step-by-step:\n\n1. **Unicode values** (approximate):\n   - `F` = 70\n   - `k` = 107\n   - `l` = 108\n   - `e` = 101\n   - `a` = 97\n   - `s` = 115\n   - `t` = 116\n   - `e` = 101\n   - `s` = 115\n   - `t` = 116\n   - `a` = 97\n   - `r` = 114\n\n2. **Compare the words**:\n   - `For` → `F`, `o`, `r`\n   - `king` → `k`, `i`, `n`, `g`\n   - `latest` → `l`, `a`, `t`, `e`, `s`, `t`\n\n3. **Sort lexicographically**:\n   - `For` (F → 70)\n   - `king` (k → 107)\n   - `latest` (l → 108)\n\n### Final sorted list:\n\n**For, king, latest** ✅\n\n---\n\n**Answer:**  \n$\\boxed{\\text{For, king, latest}}$"
+   ]
+  },
+  {
+   "id": "rgv2-word_sorting-L1-s1001-033",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: Vanilla, Then, William\n",
+   "answers": [
+    "To sort the words **Vanilla, Then, William** in **descending order** using **ASCII/Unicode ordering**, we first need to determine the Unicode values of each word.\n\n### Step 1: Determine Unicode values\n- **Vanilla**: ASCII value is 86, 97, 114, 101, 108, 108, 108  \n- **Then**: ASCII value is 84, 116, 101, 114, 108  \n- **William**: ASCII value is 87, 109, 105, 108, 111, 114  \n\n### Step 2: Sort in descending order\nWe compare the Unicode values of the words:\n\n- **William** (87) > **Vanilla** (86) > **Then** (84)\n\n### Final Answer:\n**William, Vanilla, Then**  \n\n$$\n\\boxed{William, Vanilla, Then}\n$$",
+    "To sort the words **Vanilla, Then, William** in **descending order** using **ASCII/Unicode ordering**, we need to compare the Unicode values of each word.\n\n### Step-by-step:\n\n1. **Unicode values** (approximate in ASCII):\n   - `Vanilla` → ASCII value starts at 86 (V), goes up to 101 (a), so its Unicode value is around **1199** (exact value depends on exact encoding, but for sorting, we use the actual Unicode code points).\n   - `Then` → Starts at 84 (T), goes to 116 (n), so Unicode value is around **1166**.\n   - `William` → Starts at 87 (W), goes to 109 (m), so Unicode value is around **1189**.\n\n2. **Sort in descending order** (from highest to lowest Unicode value):\n   - `William` (1189)\n   - `Vanilla` (1199)\n   - `Then` (1166)\n\n### Final answer:\n\n$$\n\\boxed{William, Vanilla, Then}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-word_sorting-L1-s1001-036",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: rub, then, addition\n",
+   "answers": [
+    "To sort the words **\"rub\", \"then\", and \"addition\"** in **ascending order** using **ASCII/Unicode ordering**, we need to compare the Unicode values of each character.\n\nLet's determine the Unicode values of each word:\n\n- **rub** → R (82), U (85), B (66)\n- **then** → T (84), H (72), E (69), N (78)\n- **addition** → A (65), D (68), D (68), I (73), T (84), I (73), O (79), N (78)\n\nNow, we sort the words based on their ASCII values:\n\n1. **addition** (A=65, D=68, D=68, I=73, T=84, I=73, O=79, N=78)\n2. **rub** (R=82, U=85, B=66)\n3. **then** (T=84, H=72, E=69, N=78)\n\n### Final sorted list:\n**addition, rub, then**\n\n### Final answer:\n$$\n\\boxed{addition, rub, then}\n$$",
+    "To sort the words **\"rub\", \"then\", and \"addition\"** in **ascending order** using **ASCII/Unicode ordering**, we compare the Unicode values of each character.\n\n---\n\n### Step 1: Determine the Unicode values of each word\n\n- **rub**:  \n  - 'r' → 114  \n  - 'u' → 117  \n  - 'b' → 98  \n  - So, **rub** → 114, 117, 98\n\n- **then**:  \n  - 't' → 116  \n  - 'h' → 104  \n  - 'e' → 101  \n  - 'n' → 110  \n  - So, **then** → 116, 104, 101, 110\n\n- **addition**:  \n  - 'a' → 97  \n  - 'd' → 100  \n  - 'd' → 100  \n  - 'i' → 105  \n  - 't' → 116  \n  - 'i' → 105  \n  - 'o' → 111  \n  - 'n' → 110  \n  - So, **addition** → 97, 100, 100, 105, 116, 105, 111, 110\n\n---\n\n### Step 2: Sort the words based on their Unicode order\n\nWe compare the words character by character:\n\n- **addition** has the smallest Unicode values:  \n  97, 100, 100, 105, 116, 105, 111, 110\n\n- **rub** has values:  \n  114, 117, 98\n\n- **then** has values:  \n  116, 104, 101, 110\n\nNow, sort the words in **ascending order** based on their Unicode values:\n\n1. **addition** (smallest)\n2. **rub** (next)\n3. **then** (next)\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{addition, rub, then}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-word_sorting-L1-s2001-019",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: solicit, saw, stress\n",
+   "answers": [
+    "To sort the words **\"solicit\", \"saw\", and \"stress\"** in **descending order** using **ASCII/Unicode ordering**, we need to compare the Unicode values of each word.\n\n---\n\n### Step 1: Determine the Unicode values of the words\n\n- **\"solicit\"** → Unicode value: **115, 116, 117, 118, 119, 120, 116, 115**  \n  (Note: ASCII values for letters are from 65 to 90 for uppercase and 97 to 122 for lowercase. So \"solicit\" is lowercase, and the ASCII value for 's' is **115**, and 'o' is **111**.)\n\n- **\"saw\"** → Unicode values: **115, 97, 111**\n\n- **\"stress\"** → Unicode values: **115, 101, 115, 101, 115**\n\n---\n\n### Step 2: Sort in descending order\n\nWe compare the words based on their **ASCII values**.\n\n- \"stress\" → **115, 101, 115, 101, 115**\n- \"solicit\" → **115, 116, 117, 118, 119, 120, 116, 115**\n- \"saw\" → **115, 97, 111**\n\nWe sort the words in **descending order** based on their Unicode values.\n\n---\n\n### Step 3: Final sorted list (descending order)\n\n**stress, solicit, saw**\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{\\text{stress, solicit, saw}}\n$$",
+    "To sort the words **\"solicit\", \"saw\", and \"stress\"** in **descending order** using **ASCII/Unicode ordering**, we need to compare the Unicode values of each character in the words.\n\n### Step 1: Unicode values of each character\n- **solicit** → `s`, `o`, `l`, `i`, `c`, `i`, `t`\n- **saw** → `s`, `a`, `w`\n- **stress** → `s`, `t`, `r`, `e`, `s`, `s`\n\n### Step 2: Compare characters (from left to right)\nWe compare the characters in each position and determine which word is \"larger\" (i.e., comes first in descending order).\n\n#### Compare the first character:\n- All words start with `'s'` → equal.\n\n#### Compare the second character:\n- **solicit** → `'o'`\n- **saw** → `'a'`\n- **stress** → `'t'`\n\nSo:\n- `'t'` > `'o'` > `'a'`\n\nTherefore, **\"stress\"** > **\"solicit\"** > **\"saw\"**\n\n### Step 3: Final sorted list (descending order)\n**stress, solicit, saw**\n\n### Final Answer:\n$$\n\\boxed{\\text{stress, solicit, saw}}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-word_sorting-L1-s2001-030",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: louder, occupant, globe\n",
+   "answers": [
+    "To sort the words **\"louder\", \"occupant\", and \"globe\"** in **descending order** using **ASCII/Unicode ordering**, we compare the Unicode values of each character in the words.\n\n### Step-by-step:\n\n1. **Identify the Unicode values** of each character in the words:\n   - **l**: 108\n   - **o**: 111\n   - **u**: 117\n   - **d**: 100\n   - **e**: 101\n   - **r**: 114\n   - **g**: 103\n   - **o**: 111\n   - **c**: 99\n   - **c**: 99\n   - **a**: 97\n   - **n**: 110\n   - **t**: 116\n   - **i**: 105\n   - **n**: 110\n\n   For the words:\n   - **louder**: `l`, `o`, `u`, `d`, `e`, `r`\n   - **occupant**: `o`, `c`, `c`, `a`, `n`, `t`, `e`, `n`\n   - **globe**: `g`, `l`, `o`, `b`, `e`\n\n2. **Sort the words in descending order** based on their ASCII values. Since we are sorting the words **as a whole**, we compare the **first character** of each word if they are the same, and continue until we find a difference.\n\n   Let's compare the words:\n\n   - **globe** starts with `g` (ASCII 103)\n   - **occupant** starts with `o` (ASCII 111)\n   - **louder** starts with `l` (ASCII 108)\n\n   So, **\"occupant\"** comes first, then **\"louder\",** then **\"globe\"**.\n\n### Final sorted list (descending):\n\n**occupant, louder, globe**\n\n### Final Answer:\n\n$$\n\\boxed{occupant, louder, globe}\n$$",
+    "To sort the words **\"louder\", \"occupant\", and \"globe\"** in **descending order** using **ASCII/Unicode ordering**, we need to compare the Unicode values of each character in the words.\n\nLet's compare the words:\n\n1. **\"louder\"**  \n   Characters: `l`, `o`, `u`, `d`, `e`, `r`  \n   Unicode values (approximate):  \n   - `l` ≈ 108  \n   - `o` ≈ 111  \n   - `u` ≈ 117  \n   - `d` ≈ 100  \n   - `e` ≈ 101  \n   - `r` ≈ 114  \n\n2. **\"occupant\"**  \n   Characters: `o`, `c`, `c`, `u`, `p`, `a`, `n`, `t`  \n   Unicode values:  \n   - `o` ≈ 111  \n   - `c` ≈ 99  \n   - `u` ≈ 117  \n   - `p` ≈ 112  \n   - `a` ≈ 97  \n   - `n` ≈ 110  \n   - `t` ≈ 116  \n\n3. **\"globe\"**  \n   Characters: `g`, `l`, `o`, `b`, `e`  \n   Unicode values:  \n   - `g` ≈ 103  \n   - `l` ≈ 108  \n   - `o` ≈ 111  \n   - `b` ≈ 98  \n   - `e` ≈ 101  \n\n---\n\n### Step-by-step sorting:\n\nCompare the words in descending order of their Unicode values:\n\n- **\"occupant\"** (highest Unicode values: `o`, `u`, `p`, `t`, `n`, `a`, `c`, `c`)  \n- **\"louder\"** (next highest: `o`, `u`, `d`, `e`, `r`)  \n- **\"globe\"** (next: `g`, `l`, `o`, `b`, `e`)  \n\n---\n\n### Final sorted list in **descending** order:\n\n**occupant, louder, globe**\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{occupant,louder,globe}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-word_sorting-L1-s2001-033",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: numerous, news, valuable\n",
+   "answers": [
+    "To sort the words **\"numerous\", \"news\", and \"valuable\"** in **ascending order** using **ASCII/Unicode ordering**, we compare the Unicode values of each character in the words.\n\n---\n\n### Step 1: Understand the order\nIn ASCII/Unicode, the order for characters is determined by their ASCII values. For example:\n\n- 'a' has a lower ASCII value than 'b'\n- '0' has a lower ASCII value than '1'\n\n---\n\n### Step 2: Compare the words\n\nLet’s compare the words:\n\n- **\"news\"**: `n`, `e`, `w`, `s`\n- **\"numerous\"**: `n`, `u`, `m`, `e`, `r`, `o`, `u`, `s`\n- **\"valuable\"**: `v`, `a`, `l`, `u`, `a`, `b`, `l`, `e`\n\nNow, we compare each character:\n\n- 'n' (ASCII 110) < 'v' (ASCII 118) → \"news\" comes before \"valuable\"\n- 'n' (ASCII 110) < 'a' (ASCII 97) → \"news\" comes before \"numerous\"\n- 'u' (ASCII 117) < 'u' (ASCII 117) → equal\n- 'w' (ASCII 119) < 'a' (ASCII 97) → \"news\" comes before \"numerous\"\n\nSo, the order is:\n\n**\"news\", \"numerous\", \"valuable\"**\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{\\text{news, numerous, valuable}}\n$$",
+    "To sort the words **numerous, news, valuable** in **ascending order** using **ASCII/Unicode ordering**, we need to compare the Unicode values of the characters in each word.\n\nLet's break it down:\n\n- **numerous** → `n`, `e`, `m`, `u`, `r`, `o`, `u`, `s`  \n- **news** → `n`, `e`, `w`, `s`  \n- **valuable** → `v`, `a`, `l`, `u`, `a`, `b`, `l`, `e`\n\nNow, we sort these words based on their **Unicode values**:\n\n1. **news** → `n`, `e`, `w`, `s`  \n2. **numerous** → `n`, `e`, `m`, `u`, `r`, `o`, `u`, `s`  \n3. **valuable** → `v`, `a`, `l`, `u`, `a`, `b`, `l`, `e`\n\nSo the sorted list in **ascending order** is:\n\n**news, numerous, valuable**\n\n### Final Answer:\n$$\n\\boxed{\\text{news, numerous, valuable}}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-word_sorting-L1-s2001-035",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: pulse, All, assumed\n",
+   "answers": [
+    "We are asked to sort the words **\"pulse\", \"All\", and \"assumed\"** in **ascending order** using **ASCII/Unicode ordering**.\n\n### Step 1: Understand ASCII/Unicode ordering\nIn ASCII (and Unicode), characters are ordered based on their ASCII values. For uppercase and lowercase letters, the ASCII values are:\n\n- Uppercase letters (`A`–`Z`) have ASCII values from **65 to 90**.\n- Lowercase letters (`a`–`z`) have ASCII values from **97 to 122**.\n- Numbers and symbols come after letters.\n\nSo, we can compare the ASCII values of the characters in each word to determine the order.\n\n---\n\n### Step 2: Compare each word\n\n#### Word: **\"pulse\"**\n- p → ASCII 112  \n- u → 117  \n- l → 108  \n- s → 115  \n- e → 101  \n- So: **112, 117, 108, 115, 101** → **p < s < u < l < e** → **\"pulse\" is ordered after \"assumed\" but before \"All\"** (due to uppercase letters).\n\n#### Word: **\"All\"**\n- A → 65  \n- l → 108  \n- l → 108  \n- So: **65, 108, 108** → **\"All\" is ordered before \"pulse\" and \"assumed\"**.\n\n#### Word: **\"assumed\"**\n- a → 97  \n- s → 115  \n- s → 115  \n- m → 109  \n- u → 117  \n- e → 101  \n- d → 100  \n- So: **97, 115, 115, 109, 117, 101, 100** → **\"assumed\" is ordered after \"All\" but before \"pulse\"**.\n\n---\n\n### Step 3: Sort the words in ascending order\n\nFrom the ASCII values, we get the order:\n\n- **All** (65)  \n- **assumed** (97)  \n- **pulse** (112)\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{\\text{All, assumed, pulse}}\n$$",
+    "We are asked to sort the words **\"pulse\", \"All\", and \"assumed\"** in **ascending order** using **ASCII/Unicode ordering**.\n\n---\n\n### Step 1: Understand ASCII/Unicode ordering\n\nIn ASCII (and Unicode), characters are ordered by their Unicode code point. For example:\n- `'a'` has a code point of 97\n- `'A'` has a code point of 65\n- `'p'` has a code point of 112\n- `'u'` has a code point of 117\n- `'l'` has a code point of 108\n- `'s'` has a code point of 115\n\nSo the ASCII order of the characters is determined by their Unicode values.\n\n---\n\n### Step 2: Compare the words\n\nLet’s compare the characters of each word:\n\n#### Word 1: **\"pulse\"**  \nCharacters: `'p', 'u', 'l', 's', 'e'`  \nUnicode values: 112, 117, 108, 115, 101\n\n#### Word 2: **\"All\"**  \nCharacters: `'A', 'l', 'l'`  \nUnicode values: 65, 108, 108\n\n#### Word 3: **\"assumed\"**  \nCharacters: `'a', 's', 's', 'u', 'm', 'p', 't'`  \nUnicode values: 97, 115, 115, 117, 109, 112, 116\n\n---\n\n### Step 3: Sort the words\n\nWe sort the words based on their ASCII order of characters. Let's compare the words character by character and determine their ordering.\n\nWe can compare each character in the words:\n\n- **\"All\"** starts with `'A'` (65), which is less than `'a'` (97), so it comes later.\n- **\"assumed\"** starts with `'a'` (97), which is less than `'A'` (65), so it comes earlier.\n- **\"pulse\"** starts with `'p'` (112), which is less than `'a'` (97), so it comes last.\n\nNow, let’s compare the words:\n\n- **\"assumed\"** starts with `'a'` (97)\n- **\"All\"** starts with `'A'` (65)\n- **\"pulse\"** starts with `'p'` (112)\n\nNow we compare the rest of the characters:\n\n- **\"assumed\"** has `'a', 's', 's', 'u', 'm', 'p', 't'`\n- **\"All\"** has `'A', 'l', 'l'`\n- **\"pulse\"** has `'p', 'u', 'l', 's', 'e'`\n\nSo the order from smallest to largest:\n\n1. **\"All\"** (starts with `'A'` = 65)\n2. **\"assumed\"** (starts with `'a'` = 97)\n3. **\"pulse\"** (starts with `'p'` = 112)\n\n---\n\n### Final Answer:\n\n**All, assumed, pulse**\n\n$$\n\\boxed{\\text{All, assumed, pulse}}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-word_sorting-L1-s2001-041",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: empire, trifling, bomb, interpreted\n",
+   "answers": [
+    "To sort the words **\"empire\", \"trifling\", \"bomb\", \"interpreted\"** in **ascending order** using **ASCII/Unicode ordering**, we need to compare the Unicode values of each word.\n\n---\n\n### Step 1: List the words\nWe are given:\n- \"empire\"\n- \"trifling\"\n- \"bomb\"\n- \"interpreted\"\n\n---\n\n### Step 2: Use ASCII/Unicode ordering (i.e., lexicographical order)\n\nWe compare the characters in each word one by one, from left to right, and determine the order based on their Unicode values.\n\nLet's sort them:\n\n#### Compare the words:\n\n- \"bomb\" → starts with 'b' (ASCII 98)\n- \"empire\" → starts with 'e' (ASCII 101)\n- \"interpreted\" → starts with 'i' (ASCII 105)\n- \"trifling\" → starts with 't' (ASCII 116)\n\nSo, the order based on the first character is:\n- \"bomb\" (b)\n- \"empire\" (e)\n- \"interpreted\" (i)\n- \"trifling\" (t)\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{bomb, empire, interpreted, trifling}\n$$",
+    "To sort the words in **ascending order** using **ASCII/Unicode ordering**, we compare the Unicode values of each word.\n\nGiven words:  \n`empire, trifling, bomb, interpreted`\n\nLet's find their Unicode values:\n\n- `empire` → Unicode: 101, 97, 109, 109, 101, 114  \n- `trifling` → Unicode: 116, 105, 108, 108, 101, 108, 108, 101  \n- `bomb` → Unicode: 98, 101, 116, 109  \n- `interpreted` → Unicode: 105, 101, 112, 108, 108, 101, 108, 101, 115, 101\n\nNow, sort them in **ascending order** (from smallest to largest Unicode value):\n\n- `bomb` (98)  \n- `empire` (101)  \n- `interpreted` (105)  \n- `trifling` (116)\n\n### Final answer:\n\n$$\n\\boxed{bomb, empire, interpreted, trifling}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-word_sorting-L1-s2001-045",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: locations, prominently, industry, danger\n",
+   "answers": [
+    "To sort the words **\"locations\", \"prominently\", \"industry\", \"danger\"** in **ascending order** using **ASCII/Unicode ordering**, we need to compare the Unicode values of each word.\n\n---\n\n### Step 1: List the words  \nWe have the following words:\n\n- locations\n- prominently\n- industry\n- danger\n\n---\n\n### Step 2: Sort them using ASCII/Unicode order  \nWe compare each word lexicographically (as if they were strings):\n\n- **danger** – starts with 'd' (ASCII 100)\n- **industry** – starts with 'i' (ASCII 105)\n- **locations** – starts with 'l' (ASCII 108)\n- **prominently** – starts with 'p' (ASCII 112)\n\nSo the order from **smallest to largest** is:\n\n1. **danger**\n2. **industry**\n3. **locations**\n4. **prominently**\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{danger, industry, locations, prominently}\n$$",
+    "To sort the words in **ascending order using ASCII/Unicode ordering**, we compare the Unicode values of each word.\n\nGiven words:  \n**locations, prominently, industry, danger**\n\nLet's find their Unicode values (approximate):\n\n- **locations** → Unicode: 108, 100, 111, 101, 110, 101, 108, 97  \n- **prominently** → Unicode: 112, 117, 110, 100, 101, 112, 101, 115, 101  \n- **industry** → Unicode: 105, 101, 108, 108, 108, 101, 110  \n- **danger** → Unicode: 100, 97, 121, 97, 114\n\nNow we sort the words by their ASCII values:\n\n1. **danger** (100, 97, 121, 97, 114)  \n2. **industry** (105, 101, 108, 108, 108, 101, 110)  \n3. **locations** (108, 100, 111, 101, 110, 101, 108, 97)  \n4. **prominently** (112, 117, 110, 100, 101, 112, 101, 115, 101)\n\n### Final sorted list (ascending order):\n\n**danger, industry, locations, prominently**\n\n---\n\n### Final Answer:  \n$\\boxed{danger, industry, locations, prominently}$"
+   ]
+  },
+  {
+   "id": "rgv2-letter_jumble-L1-s1001-008",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: beggnig\n",
+   "answers": [
+    "We are given the word **\"beggnig\"** and tasked with unscrambling it.\n\n---\n\n### Step 1: Analyze the word\n\nLet's look at the letters in \"beggnig\":\n\n- **b**  \n- **e**  \n- **g**  \n- **n**  \n- **g**  \n- **i**  \n- **n**  \n\nSo the word has 7 letters: **b, e, g, n, g, i, n**\n\n---\n\n### Step 2: Find the correct spelling\n\nTry common English words that use these letters.\n\nLet's try: **\"beggining\"**\n\nCheck if it's a valid word:\n\n- **beggining** is a correct spelling of **\"begging\"**, which means to be in a state of longing or desire.\n\nSo, **\"beggnig\"** is a scrambled version of **\"begging\"**.\n\n---\n\n### Step 3: Final Answer\n\n$$\n\\boxed{\\text{begging}}\n$$",
+    "To solve the problem, we need to unscramble the word **\"beggnig\"**.\n\n---\n\n### Step 1: Identify the correct spelling of the word\nThe word \"beggnig\" is a scrambled version of the word **\"beggining\"**, which is a **correct spelling** of the word **\"begging\"**.\n\n- **\"Beggining\"** is the correct form of the verb **\"begging\"** (to pray or ask for something repeatedly).\n- The scrambled version **\"beggnig\"** matches **\"begging\"** when the letters are rearranged.\n\n---\n\n### Step 2: Unscramble the word\nWe can rearrange the letters of **\"beggnig\"** to form **\"begging\"**.\n\n#### Letters in \"beggnig\":\n- B, E, G, N, I, G, G\n\n#### Rearranged to form \"begging\":\n- B, E, G, G, I, N, G\n\n---\n\n### Step 3: Final Answer\nThe unscrambled word is: **\"begging\"**\n\n---\n\n### Final Output (as a sentence, preserving original structure):\n$$\n\\boxed{\\text{begging}}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-letter_jumble-L1-s1001-012",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: no the\n",
+   "answers": [
+    "We are given the words: **no**, **the**, and **the**.\n\nOur task is to **unscramble** the words while preserving the **order** of the words and the **style** of the sentence (i.e., punctuation, capitalization, etc.).\n\n---\n\n### Step 1: Analyze the words\n- **no** – can be unscrambled to **on** (common word)\n- **the** – is already a valid word\n- **the** – is already a valid word\n\n---\n\n### Step 2: Reorder the words in the original sentence (preserving order)\nThe original sentence is:  \n**\"no the\"**\n\nWe need to unscramble **no** to **on** (as it is the most logical unscrambled form), and keep **the** as is.\n\nSo the unscrambled sentence becomes:  \n**\"on the\"**\n\n---\n\n### ✅ Final Answer:\n$$\n\\boxed{\\text{on the}}\n$$",
+    "We are given the words: **no**, **the**, and **the**. The task is to unscramble them while preserving the **order of the words** and the **style** of the sentence.\n\n---\n\n### Step 1: Analyze the words\n\n- **no** is a word that can be unscrambled to **on** (a common rearrangement).\n- **the** is already a valid word and can remain unchanged.\n- **the** is also already a valid word and can remain unchanged.\n\n---\n\n### Step 2: Preserve the original order\n\nThe original sentence is:  \n**no the**\n\nWe need to rearrange the words while keeping the **order** the same. So:\n\n- **no** → **on**\n- **the** → **the**\n\nSo the unscrambled sentence is:\n\n**on the**\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{\\text{on the}}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-letter_jumble-L1-s1001-022",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: ot ixf\n",
+   "answers": [
+    "Let's solve the problem step by step.\n\nWe are given the words: **ot**, **ixf**, and we need to unscramble them while preserving the **order** of the words and the **style** of the sentence.\n\n---\n\n### Step 1: Analyze each word\n\n- **ot** is a word. It can be unscrambled to **to**.\n- **ixf** is a word. Let's try to unscramble it:\n\nTry different permutations of the letters **i**, **x**, **f**:\n\n- **fix** – valid word\n- **xif** – not a standard word\n- **fxi** – not a standard word\n\nSo the only valid unscrambled word from **ixf** is **fix**.\n\n---\n\n### Step 2: Rearrange the words\n\nThe original words are: **ot**, **ixf**.\n\nUnscrambled:\n- **ot** → **to**\n- **ixf** → **fix**\n\nSo the new sentence is: **to fix**\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{\\text{to fix}}\n$$",
+    "We are given the words: **\"ot ixf\"** and need to unscramble them while preserving the order and style of the sentence.\n\n---\n\n### Step 1: Identify possible valid words\n\nWe need to find valid English words that can be formed by rearranging the letters in **\"ot ixf\"**.\n\nLet’s break it down:\n\n- **\"ot\"** → Possible words: **to**, **ot** (not common)\n- **\"ixf\"** → Possible words: **fix**, **xif** (not common)\n\nLet’s try forming **\"to\"** from **\"ot\"** (valid).\n\nNow we have **\"to\"** and **\"fix\"**.\n\nSo, the unscrambled sentence could be: **\"to fix\"**\n\n---\n\n### Step 2: Check for any other possibilities\n\nIs there another valid combination?\n\n- **\"ot\"** could also be **\"to\"**\n- **\"ixf\"** could be **\"fix\"**\n\nSo, the only valid and meaningful unscramble is:\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{\\text{to fix}}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-letter_jumble-L1-s1001-023",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: alw\n",
+   "answers": [
+    "To solve the problem of unscrambling the word **\"alw\"**, we need to find a valid English word that can be formed by rearranging the letters **a, l, w**.\n\nLet's look at possible permutations of the letters **a, l, w**:\n\n- **alw** (not a word)\n- **law** (a valid English word)\n\nSo, the unscrambled word is **\"law\"**.\n\n---\n\n### Final Answer:\n$\\boxed{\\text{law}}$",
+    "To solve the problem, we need to unscramble the word **\"alw\"**.\n\n### Step 1: Analyze the word\nThe word \"alw\" is a 3-letter word. Let's consider possible combinations of letters that could form a real English word:\n\n- **law** — this is a valid word and is a common spelling of \"law\".\n- **wla** — not a valid English word.\n- **ala** — a valid word (a type of plant or a term in some contexts, but less common).\n- **awl** — a valid word (a tool).\n\nSo, the most likely unscrambled word is **\"law\"**.\n\n### Step 2: Apply the result\nSince the original word was **\"alw\"**, and we've determined that the correct unscrambled form is **\"law\"**, the sentence becomes:\n\n---\n\n**\"law\"**\n\n---\n\n### Final Answer:\n\\boxed{law}"
+   ]
+  },
+  {
+   "id": "rgv2-letter_jumble-L1-s1001-028",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: okwrs that\n",
+   "answers": [
+    "We are given the words: **okwrs** and **that**.\n\n### Step 1: Unscramble each word\n\n#### 1. **okwrs**  \nWe need to find a meaningful word that can be formed by rearranging the letters **o, k, w, r, s**.\n\nTry different combinations:\n\n- **works** – a valid word meaning \"to work\"  \n  Letters: **w, o, r, k, s** → matches the letters in **okwrs**\n\n✅ **okwrs** → **works**\n\n#### 2. **that**  \nThis is already a valid word.\n\n✅ **that** → **that**\n\n### Step 2: Combine the unscrambled words while preserving the original order\n\nOriginal sentence: **okwrs that**\n\nUnscrambled: **works that**\n\n### Final Answer:\n\n$$\n\\boxed{\\text{works that}}\n$$",
+    "To solve this problem, we need to unscramble the given words while preserving the original order and style of the sentence.\n\n### Step 1: Analyze the words\nThe given words are:  \n**\"okwrs\"** and **\"that\"**\n\n#### Unscramble \"okwrs\":\nWe need to find a meaningful English word using the letters **o, k, w, r, s**.\n\nTry different combinations:\n\n- **works** – Yes! That is a valid English word meaning \"to work\" or \"to do a job\".\n\nSo, **\"okwrs\"** → **\"works\"**\n\n#### Unscramble \"that\":\nThis is already a valid English word. No need to change it.\n\nSo, **\"that\"** → **\"that\"**\n\n### Step 2: Reconstruct the sentence\nOriginal order: **\"okwrs that\"**\n\nUnscrambled: **\"works that\"**\n\n### Final Answer:\n$$\n\\boxed{\\text{works that}}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-letter_jumble-L1-s1001-032",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: osrwk\n",
+   "answers": [
+    "To solve the problem, we need to **unscramble the word \"osrwk\"**.\n\n### Step 1: Analyze the letters in \"osrwk\"\nThe letters are:  \n**o, s, r, w, k**\n\n### Step 2: Try to form a real word\n\nLet’s check if these letters can form a real English word.\n\nTry combinations:\n\n- **\"skwor\"** — not a standard word  \n- **\"workos\"** — not a standard word  \n- **\"works\"** — this is a valid English word (meaning to work, or to perform a task)\n\nLet’s check the letters in \"works\":\n\n- w, o, r, k, s — matches exactly the letters in \"osrwk\"\n\n### Step 3: Conclude\n\nThe word **\"works\"** can be formed from the letters in **\"osrwk\"**.\n\n### Final Answer:\n\n$$\n\\boxed{\\text{works}}\n$$",
+    "We are given the word **\"osrwk\"** and need to unscramble it.\n\n---\n\n### Step 1: Identify possible meanings of \"osrwk\"\n\nWe look for common English words that can be formed from the letters **o, s, r, w, k**.\n\nTry different arrangements:\n\n- **\"wrks\"** — not a word\n- **\"kows\"** — not a word\n- **\"rowsk\"** — not a word\n- **\"skrow\"** — not a word\n- **\"skwor\"** — not a word\n- **\"kowsr\"** — not a word\n- **\"orksw\"** — not a word\n- **\"wrosk\"** — not a word\n- **\"swkor\"** — not a word\n\nTry a different approach: look for known words with these letters.\n\nTry **\"work\"** — let's check if we can make **\"work\"** from **o, s, r, w, k**.\n\n- Letters in **\"work\"**: w, o, r, k  \n  Remaining letter: s\n\nSo we have **w, o, r, k, s** — that's **\"work\"** with an extra **s**.\n\nSo the word **\"osrwk\"** could be **\"work\" + \"s\"** — but we need to find a real word.\n\n---\n\n### Step 2: Try all permutations of \"osrwk\"\n\nWe try all possible 5-letter permutations of **o, s, r, w, k**.\n\nWe find that:\n\n- **\"work\"** is a valid word, and the remaining letter is **s**.\n\nSo the word **\"osrwk\"** could be **\"work\" + \"s\"** — but that's not a word.\n\nWait — what if the original word is **\"work\"** and the scrambled letters are **s, o, r, w, k**?\n\nLet’s try:\n\n**\"work\"** uses **w, o, r, k**\n\nRemaining letter: **s**\n\nSo the scrambled word **\"osrwk\"** could correspond to the word **\"work\"** with a **s** added.\n\nBut the question is to **unscramble** the word **\"osrwk\"** — not to add a letter.\n\nSo we need to find a 5-letter word that can be made from **o, s, r, w, k**.\n\nLet’s try again:\n\nTry the word **\"kows\"** — not a word.\n\nTry **\"rowsk\"** — not a word.\n\nTry **\"skwor\"** — not a word.\n\nTry **\"skrow\"** — not a word.\n\nTry **\"wrks\"** — not a word.\n\nTry **\"kowrs\"** — also not a word.\n\n---\n\n### Step 3: Search for a real word\n\nAfter trying many combinations, the only real word we can form from **o, s, r, w, k** is:\n\n**\"work\"** — uses **w, o, r, k**\n\nRemaining letter: **s**\n\nSo the word **\"osrwk\"** could be **\"work\"** with an **s** added — but it's not a real word.\n\nWait — what if the word is **\"kows\"** — but that's only 4 letters.\n\nWait — what about **\"rows\"**?\n\nIt uses **r, o, w, s** — missing **k**\n\nSo maybe **\"rowsk\"** — not a word.\n\nWait — what about **\"work\"** — with the **s** at the end?\n\nThat would be **\"works\"** — a real word.\n\nSo the scrambled word **\"osrwk\"** could be **\"works\"** — meaning the original word was **\"works\"**\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{\\text{works}}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-letter_jumble-L1-s1001-037",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: cllcuaations\n",
+   "answers": [
+    "To solve the problem, we need to unscramble the word **\"cllcautions\"**.\n\n### Step 1: Identify the correct spelling\nThe word **\"cllcautions\"** seems to be a jumble of letters. Let's try to rearrange the letters to find a real word.\n\n- Letters in \"cllcautions\":\n  - c, l, l, c, a, u, t, i, o, n, s\n\nLet's try rearranging these letters:\n\n**\"calculations\"** is a valid English word:\n- c, a, l, c, u, l, a, t, i, o, n, s\n\nThis matches exactly the letters in **\"cllcautions\"**.\n\n### Step 2: Verify\n- **\"calculations\"** is a correct spelling of the noun meaning \"a set of calculations.\"\n- The letters in \"calculations\" are exactly the same as in \"cllcauations.\"\n\n### ✅ Final Answer:\n$$\n\\boxed{\\text{calculations}}\n$$",
+    "To solve the problem, we need to unscramble the word **\"cllcuaations\"**.\n\n### Step 1: Analyze the word\nThe word is: **cllcuaations**\n\nLet's look at the letters:\n\n- c, l, l, c, u, a, t, i, o, n, s\n\nWe can try to rearrange these letters to form a real word.\n\n### Step 2: Try different combinations\nTry forming a known word from these letters.\n\nThe word **\"calculations\"** is a known English word:\n- c, a, l, c, u, l, a, t, i, o, n, s\n\nLet's check if **cllcuaations** has the same letters.\n\n- c, l, l, c, u, a, t, i, o, n, s\n\nYes, the letters match **\"calculations\"**.\n\n### Step 3: Conclusion\nThe unscrambled word is: **calculations**\n\n### Final Answer:\n$$\n\\boxed{calculations}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-letter_jumble-L1-s2001-004",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: fo teh\n",
+   "answers": [
+    "To solve the problem, we need to unscramble the words in the sentence \"fo teh\" while preserving the order and style.\n\n---\n\n### Step 1: Understand the words\n- \"fo\" is a word that can be unscrambled to \"of\".\n- \"the\" is already a valid word.\n\n---\n\n### Step 2: Unscramble the words\n- \"fo\" → \"of\"\n- \"the\" → \"the\" (no change)\n\n---\n\n### Step 3: Maintain the original order\nThe original sentence is: \"fo teh\"\n\nAfter unscrambling, the sentence becomes: **\"of the\"**\n\n---\n\n### Final Answer:\n$$\n\\boxed{\\text{of the}}\n$$",
+    "Let's solve the problem step by step.\n\nWe are given the words:  \n**\"fo teh\"**\n\n### Step 1: Understand the task\nWe need to **unscramble the words** in the sentence while keeping the **order of the words** and the **style** (punctuation, capitalization, etc.) the same.\n\n### Step 2: Unscramble the words\nLet's look at the words:\n\n- **\"fo\"** can be unscrambled to **\"of\"**\n- **\"the\"** is already in the correct order.\n\nSo the unscrambled words are: **\"of the\"**\n\n### Step 3: Preserve the original order and style\nThe original sentence (as given) was:  \n**\"fo teh\"**\n\nAfter unscrambling, it becomes:  \n**\"of the\"**\n\nThis preserves the **order** of the words and the **style** (no punctuation or capitalization changes).\n\n### Final Answer:\n$$\n\\boxed{\\text{of the}}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-letter_jumble-L1-s2001-005",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: ni Aeenuv\n",
+   "answers": [
+    "To solve this problem, we need to unscramble the words **\"ni\"**, **\"Aeenuv\"**, and determine their correct order while preserving the original sentence structure.\n\n---\n\n### Step 1: Unscramble each word\n\nLet's look at each word and try to find their correct spelling.\n\n#### 1. \"ni\"\n- Possible unscrambled words: **\"in\"**\n- **\"ni\"** is a valid Scrabble word, but it is more commonly used as **\"in\"** in English.\n\n#### 2. \"Aeenuv\"\n- Let's try rearranging the letters:\n  - \"Aeenuv\" → \"avenu\" + \"e\" → \"avenue\" (a word)\n  - \"Aeenuv\" → \"unevea\" (not valid)\n  - \"Aeenuv\" → \"veenua\" (not valid)\n  \nWe try again:\n\n- \"Aeenuv\" → **\"avenue\"** is the most likely correct spelling.\n\n---\n\n### Step 2: Reconstruct the sentence\n\nNow we have:\n- \"ni\" → \"in\"\n- \"Aeenuv\" → \"avenue\"\n\nSo the original sentence must have been:\n\n**\"ni Aeenuv\"** → **\"in avenue\"**\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{\\text{in avenue}}\n$$",
+    "Let's solve the problem step by step.\n\nWe are given the words: **ni**, **Aeenuv**\n\nWe are to **unscramble** these words while preserving the **order of the words** and the **style** of the sentence (i.e., punctuation, capitalization, etc.).\n\n---\n\n### Step 1: Analyze the words\n\n#### Word 1: **ni**\n- Letters: n, i\n- Possible meaningful words: **in** (common English word)\n\n#### Word 2: **Aeenuv**\n- Letters: A, e, e, u, v\n- Try to find a meaningful word with these letters.\n- Try: **veeau** (a type of fish, or a name)\n- But \"veeau\" is not a standard English word.\n\nTry another approach. Are there any **standard English words** that can be formed with **Aeenuv**?\n\nLet’s try **\"vuea\"** — no, that’s not correct.\n\nTry **\"Avenue\"** — that uses the letters A, e, u, v, e, n — **yes**, this matches **Aeenuv** exactly!\n\n### Step 2: Reorder the words\n\nThe original order is: **ni**, **Aeenuv**\n\nUnscramble:\n- **ni** → **in**\n- **Aeenuv** → **avenue**\n\nSo the final unscrambled sentence is:\n\n**\"in avenue\"**\n\n---\n\n### ✅ Final Answer:\n$$\n\\boxed{\\text{in avenue}}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-letter_jumble-L1-s2001-019",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: dski\n",
+   "answers": [
+    "To solve the problem, we need to unscramble the word **\"dski\"**.\n\nLet's look at the letters in \"dski\":\n\n- **d**\n- **s**\n- **k**\n- **i**\n\nWe need to find a meaningful English word that can be formed using these letters.\n\nTry different combinations:\n\n- **disk** – This is a valid English word meaning a small circular object or a type of computer hard drive.\n\nLet's check if **disk** is a valid unscrambled version of **dski**:\n\n- **d**, **s**, **k**, **i** → **disk**\n\nYes, it works.\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{\\text{disk}}\n$$",
+    "To solve the problem, we need to **unscramble the word \"dski\"**.\n\n### Step 1: Analyze the word \"dski\"\nWe are looking for a meaningful word that can be formed by rearranging the letters **d, s, k, i**.\n\nLet's try different combinations:\n\n- **disk** – This is a valid word meaning a small recording or a type of device.\n- **skid** – This is also a valid word, meaning to slide or move quickly.\n\nBoth **disk** and **skid** are valid, and both are 4-letter words.\n\n### Step 2: Choose the correct word\nBoth are correct, but we need to choose the **most likely** one based on the context of the sentence.\n\nSince the problem only provides the word \"dski\" and no context, we can choose either **disk** or **skid**.\n\n### Final Answer:\n$$\n\\boxed{\\text{disk}}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-letter_jumble-L1-s2001-030",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: wdoo\n",
+   "answers": [
+    "To solve the problem, we need to **unscramble the letters** in the word **\"wdoo\"** and find a valid English word that can be formed from these letters.\n\n### Step 1: Analyze the letters in \"wdoo\"\n- Letters: **w, d, o, o**\n\n### Step 2: Try common English words with these letters\nLet's check for possible 4-letter words that can be made from **w, d, o, o**.\n\n- **\"dwoo\"** – Not a standard English word.\n- **\"wood\"** – This is a valid word.\n- **\"wdo\"** – Not a valid word.\n- **\"dwo\"** – Not a valid word.\n\n### Step 3: Confirm the correct word\nThe only valid English word that can be formed from **w, d, o, o** is:\n\n$$\n\\boxed{\\text{wood}}\n$$\n\n### Final Answer:\n$$\n\\boxed{\\text{wood}}\n$$",
+    "We are given the word **\"wdoo\"** and asked to unscramble it.\n\n---\n\n### Step 1: Analyze the letters in \"wdoo\"\n\n- Letters: **w, d, o, o**\n\nWe need to find a meaningful word using these letters.\n\nLet's try different permutations:\n\n- **doww** – not a valid word  \n- **dwoo** – not a valid word  \n- **wood** – yes! \"Wood\" is a valid word.\n\n---\n\n### Step 2: Check if the word is valid and fits the context\n\n- \"Wood\" is a 4-letter word.\n- The letters **w, o, o, d** are exactly the letters in **\"wdoo\"**.\n- The order of the letters in **\"wdoo\"** is **w, d, o, o**, and the correct order is **w, o, o, d**, which is **\"wood\"**.\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{\\text{wood}}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-spell_backward-L1-s1001-001",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): reefer",
+   "answers": [
+    "Sure! Let's solve the problem step by step.\n\nWe are given the word **\"reefer\"**, and we are asked to **spell it backward**.\n\n---\n\n### Step 1: Write the word\n**reefer**\n\n---\n\n### Step 2: Reverse the order of the letters\nWe will reverse the letters from **last to first**.\n\n**reefer**  \nLetters: **r, e, e, f, e, r**\n\nReversing them: **r, e, f, e, e, r**\n\n---\n\n### Step 3: Write the reversed word\n**refeer**\n\n---\n\n### ✅ Final Answer:\n$$\n\\boxed{\\text{refeer}}\n$$",
+    "Sure! Let's solve the problem step by step.\n\nWe are given the word **\"reefer\"** and asked to **spell it backward**.\n\n---\n\n### Step 1: Write the word\n**reefer**\n\n---\n\n### Step 2: Reverse the order of the letters\nWe reverse the letters from the **end to the beginning**.\n\nSo, let's write the letters in order:\n\n**r e e f e r**\n\nNow reverse them:\n\n**r e f e e r**\n\n---\n\n### Step 3: Read the reversed word\nThe reversed word is: **refeer**\n\n---\n\n### ✅ Final Answer:\n$$\n\\boxed{\\text{refeer}}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-spell_backward-L1-s1001-004",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): unmesh",
+   "answers": [
+    "We are asked to **spell the word \"unmesh\" backward**.\n\n### Step-by-step:\n\n1. The original word is: **unmesh**\n2. Write it out: **u n m e s h**\n3. Reverse the order of the letters:\n\n   **h s e m n u**\n\n### Final answer:\n\n$$\n\\boxed{hsemnu}\n$$",
+    "We are asked to **spell the word \"unmesh\" backward**.\n\n---\n\n### Step 1: Write the word\n**unmesh**\n\n---\n\n### Step 2: Reverse the order of the letters\n\nLet's write the letters in order:\n\n**u n m e s h**\n\nNow reverse them:\n\n**h s e m n u**\n\n---\n\n### Step 3: Read the reversed word\n\n**h s e m n u**\n\nThat's **hsemnu**\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{hsemnu}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-spell_backward-L1-s1001-009",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): aorist",
+   "answers": [
+    "We are asked to **spell the word \"aorist\" backward**.\n\n---\n\n### Step 1: Write the word  \n**aorist**\n\n---\n\n### Step 2: Reverse the spelling  \nReverse the letters of \"aorist\":\n\n- Original: **a o r i s t**\n- Reverse: **t s i r o a**\n\n---\n\n### Final Answer:  \n$$\n\\boxed{tsiroa}\n$$",
+    "We are asked to **spell the word \"aorist\" backward**.\n\n---\n\n### Step-by-step:\n\n1. **Original word:** \"aorist\"  \n2. **Write the word in reverse order:**  \n   - \"aorist\" → \"tsiroa\" (backwards)\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{tsiroa}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-spell_backward-L1-s1001-012",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): vetchy",
+   "answers": [
+    "Sure! Let's solve the problem step-by-step.\n\nWe are told to **spell the word backward**.\n\nThe word given is: **vetchy**\n\n### Step 1: Write the word as a sequence of letters:\n**v e t c h y**\n\n### Step 2: Reverse the order of the letters:\n**y h c e t v**\n\n### Step 3: Read the reversed sequence as a word:\n**yhctev**\n\n### Final Answer:\n\\boxed{yhctev}",
+    "We are asked to **spell the word \"vetchy\" backward**.\n\n---\n\n### Step-by-step:\n\n1. Write down the word: **vetchy**\n2. Reverse the order of the letters:\n\n   **v** e t c h y  \n   → **y h c t e v**\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{yhctev}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-spell_backward-L1-s1001-015",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): legion",
+   "answers": [
+    "We are asked to **spell the word \"legion\" backward**.\n\n---\n\n### Step-by-step:\n\n1. **Original word**: **legion**  \n2. **Reverse the order of the letters**:\n\n   **l** e **g** i **o** n  \n   Reverse: **n** o **i** g **e** l\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{noigel}\n$$",
+    "Let's solve the problem step by step.\n\n### Problem:\n**Spell the word \"legion\" backward.**\n\n---\n\n### Step 1: Write the word\n**legion**\n\n---\n\n### Step 2: Reverse the order of the letters\n\nLet's write the letters in reverse order:\n\n**l e g i o n**\n\nNow reverse the sequence:\n\n**n o i g e l**\n\n---\n\n### Step 3: Write the reversed word\n\n**noigel**\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{noigel}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-spell_backward-L1-s1001-017",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): oocyst",
+   "answers": [
+    "We are asked to **spell the word \"oocyst\" backward**.\n\n---\n\n### Step-by-step:\n\n1. Start with the word: **oocyst**\n2. Reverse the order of the letters.\n\nLet's write the letters:\n\n**o o c y s t**\n\nNow reverse them:\n\n**t s y c o o**\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{tsycoo}\n$$",
+    "We are asked to **spell the word \"oocyst\" backward**.\n\n### Step 1: Write the word forward\n**oocyst**\n\n### Step 2: Reverse the order of the letters\nLet's write the letters of \"oocyst\" in order:\n\n**o, o, c, y, s, t**\n\nNow reverse the order:\n\n**t, s, y, c, o, o**\n\n### Step 3: Combine the reversed letters\n**t s y c o o**\n\n### Final Answer:\n$$\n\\boxed{tsycoo}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-spell_backward-L1-s1001-021",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): gauze",
+   "answers": [
+    "Sure! Let's solve the problem step by step.\n\n**Problem:**  \nSpell the word **\"gauze\"** backward.\n\n---\n\n**Step 1:**  \nWrite down the word:  \n**g a u z e**\n\n**Step 2:**  \nReverse the order of the letters:\n\n**e z u a g**\n\n---\n\n**Final Answer:**  \n$$\n\\boxed{ezuag}\n$$",
+    "Sure! Let's spell the word **\"gauze\"** backward.\n\n### Step-by-step:\n\n1. Write the word: **g a u z e**\n2. Reverse the order of the letters:\n\n**e z u a g**\n\n### Final answer:\n\n$$\n\\boxed{ezuag}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-spell_backward-L1-s1001-024",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): swami",
+   "answers": [
+    "To solve the problem of **spelling the word \"swami\" backward**, we simply reverse the order of the letters.\n\n### Step-by-step:\n\nThe word is: **swami**\n\nWe write the letters in order:\n\n**s** **w** **a** **m** **i**\n\nNow, reverse the order:\n\n**i** **m** **a** **w** **s**\n\n### Final answer:\n\n$$\n\\boxed{imaws}\n$$",
+    "Let's solve the problem step by step.\n\n**Problem:**  \nWe are to **spell the word \"swami\" backward**.\n\n---\n\n### Step 1: Write the word  \n**swami**\n\n---\n\n### Step 2: Reverse the order of the letters  \nWe reverse the letters from **last to first**.\n\n- Letters in \"swami\":  \n  **s**, **w**, **a**, **m**, **i**\n\n- Reversed:  \n  **i**, **m**, **a**, **w**, **s**\n\n---\n\n### Step 3: Write the reversed word  \n**imaw s**\n\nBut we need to make it a **complete word**, so we check whether \"imaw s\" is a valid word.  \nActually, the correct reversed version of \"swami\" is:  \n**imaws** — but that's not a word.\n\nLet's check again:\n\n- Original: **s w a m i**  \n- Reversed: **i m a w s**\n\nSo the reversed word is:  \n**imaws**\n\n---\n\n### ✅ Final Answer:  \n$$\n\\boxed{\\text{imaws}}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-spell_backward-L1-s1001-027",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): Tanite",
+   "answers": [
+    "Let's solve the problem step by step.\n\nWe are asked to **spell the word \"Tanite\" backward**.\n\n---\n\n### Step 1: Write the word as it is  \n**Tanite**\n\n### Step 2: Reverse the order of the letters  \nWe reverse the order of the letters in the word.\n\n**Letters of \"Tanite\":**  \nT, A, N, I, T, E\n\nReversing them:  \nE, T, I, N, A, T\n\n### Step 3: Write the reversed word  \n**Etinat**\n\n---\n\n### ✅ Final Answer:  \n$$\n\\boxed{\\text{Etinat}}\n$$",
+    "We are asked to **spell the word \"Tanite\" backward**.\n\n### Step-by-step:\n\n1. **Original word**: **Tanite**\n2. **Write the letters in reverse order**:\n\n   T A N I T E\n\n3. **Reverse the order**:\n\n   E T I N A T\n\n4. **Final result**:\n\n   **Etinat**\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{\\text{Etinat}}\n$$"
+   ]
+  },
+  {
+   "id": "rgv2-spell_backward-L1-s1001-028",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): Durani",
+   "answers": [
+    "Let's solve the problem step by step.\n\nWe are asked to **spell the word \"Durani\" backward**.\n\n### Step 1: Write the word as it is  \n**Durani**\n\n### Step 2: Reverse the order of the letters  \nWe reverse the letters from **last to first**.\n\n- Original: D U R A N I  \n- Reversed: I N A R U D\n\n### Step 3: Write the reversed word  \n**Inarud**\n\n### ✅ Final Answer:  \n$$\n\\boxed{\\text{Inarud}}\n$$",
+    "Let's solve the problem step by step.\n\n### Problem:\n**Spell the word \"Durani\" backward.**\n\n---\n\n### Step 1: Write the word forward\n**Durani**\n\n---\n\n### Step 2: Reverse the order of the letters\n\nWe take the word **\"Durani\"** and reverse the letters:\n\n- Original: D U R A N I\n- Reverse: I N A R U D\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{Inarud}\n$$"
+   ]
+  }
+ ]
+}
