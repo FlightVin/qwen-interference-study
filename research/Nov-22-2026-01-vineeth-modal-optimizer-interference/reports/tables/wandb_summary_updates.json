@@ -1,0 +1,222 @@
+{
+ "s01-uh-s2-9b0cfae-561ecb5": {
+  "reeval_final/hard_heldout/pass@1": 4.1015625,
+  "reeval_final/hard_heldout/attempts": 64,
+  "reeval_final/round": 48,
+  "reeval_final/hard_train/pass@1": 5.76171875,
+  "reeval_final/hard_train/attempts": 32,
+  "law/median_R_over_S_ex_step1": 1.1493839760953444,
+  "law/blocks_within_2x": 6,
+  "law/blocks": 6
+ },
+ "s01-uh-s3-08eff86-706c25a": {
+  "reeval_final/hard_heldout/pass@1": 6.982421875,
+  "reeval_final/hard_heldout/attempts": 64,
+  "reeval_final/round": 48,
+  "reeval_final/hard_train/pass@1": 10.83984375,
+  "reeval_final/hard_train/attempts": 32,
+  "law/median_R_over_S_ex_step1": 1.056498297687158,
+  "law/blocks_within_2x": 6,
+  "law/blocks": 6
+ },
+ "s01-uhsep-s2-9b0cfae-5722f56": {
+  "reeval_final/hard_heldout/pass@1": 5.6640625,
+  "reeval_final/hard_heldout/attempts": 64,
+  "reeval_final/round": 48,
+  "reeval_final/hard_train/pass@1": 13.76953125,
+  "reeval_final/hard_train/attempts": 32,
+  "law/median_R_over_S_ex_step1": 0.9346650299759651,
+  "law/blocks_within_2x": 6,
+  "law/blocks": 6
+ },
+ "s01-uhsep-s3-08eff86-b51aa9f": {
+  "reeval_final/hard_heldout/pass@1": 6.0546875,
+  "reeval_final/hard_heldout/attempts": 64,
+  "reeval_final/round": 48,
+  "reeval_final/hard_train/pass@1": 20.1171875,
+  "reeval_final/hard_train/attempts": 32,
+  "law/median_R_over_S_ex_step1": 0.9829270884327829,
+  "law/blocks_within_2x": 6,
+  "law/blocks": 6
+ },
+ "s01-h-s2-x64-s01-h-s2-c4a9680-4690998": {
+  "reeval_final/hard_heldout/pass@1": 3.466796875,
+  "reeval_final/hard_heldout/attempts": 64,
+  "reeval_final/round": 64,
+  "reeval_final/hard_train/pass@1": 14.84375,
+  "reeval_final/hard_train/attempts": 32
+ },
+ "s01-u-s2-x64-s01-u-s2-c4a9680-01948b5": {
+  "reeval_final/hard_heldout/pass@1": 3.662109375,
+  "reeval_final/hard_heldout/attempts": 64,
+  "reeval_final/round": 64,
+  "reeval_final/hard_train/pass@1": 8.69140625,
+  "reeval_final/hard_train/attempts": 32,
+  "law/median_R_over_S_ex_step1": 1.420563671645414,
+  "law/blocks_within_2x": 8,
+  "law/blocks": 8
+ },
+ "s01-usep-s2-x64-s01-usep-s2-9b0cfae-00ca996": {
+  "reeval_final/hard_heldout/pass@1": 4.39453125,
+  "reeval_final/hard_heldout/attempts": 64,
+  "reeval_final/round": 64,
+  "reeval_final/hard_train/pass@1": 21.58203125,
+  "reeval_final/hard_train/attempts": 32,
+  "law/median_R_over_S_ex_step1": 1.0315883678868507,
+  "law/blocks_within_2x": 8,
+  "law/blocks": 8
+ },
+ "s01-h-s3-x64-s01-h-s3-9b0cfae-27beb04": {
+  "reeval_final/hard_heldout/pass@1": 4.6875,
+  "reeval_final/hard_heldout/attempts": 64,
+  "reeval_final/round": 64,
+  "reeval_final/hard_train/pass@1": 25.87890625,
+  "reeval_final/hard_train/attempts": 32
+ },
+ "s01-u-s3-x64-s01-u-s3-9b0cfae-327cd36": {
+  "reeval_final/hard_heldout/pass@1": 4.736328125,
+  "reeval_final/hard_heldout/attempts": 64,
+  "reeval_final/round": 64,
+  "reeval_final/hard_train/pass@1": 10.3515625,
+  "reeval_final/hard_train/attempts": 32,
+  "law/median_R_over_S_ex_step1": 1.2705823435635197,
+  "law/blocks_within_2x": 8,
+  "law/blocks": 8
+ },
+ "s01-usep-s3-x64-s01-usep-s3-9b0cfae-1e534e1": {
+  "reeval_final/hard_heldout/pass@1": 4.8828125,
+  "reeval_final/hard_heldout/attempts": 64,
+  "reeval_final/round": 64,
+  "reeval_final/hard_train/pass@1": 19.140625,
+  "reeval_final/hard_train/attempts": 32,
+  "law/median_R_over_S_ex_step1": 0.8318171367982151,
+  "law/blocks_within_2x": 8,
+  "law/blocks": 8
+ },
+ "s01-h-s4-x64-s01-h-s4-8d2a500-6d0d65c": {
+  "reeval_final/hard_heldout/pass@1": 9.08203125,
+  "reeval_final/hard_heldout/attempts": 64,
+  "reeval_final/round": 64,
+  "reeval_final/hard_train/pass@1": 21.875,
+  "reeval_final/hard_train/attempts": 32
+ },
+ "s01-u-s4-x64-s01-u-s4-8d2a500-b7826ba": {
+  "reeval_final/hard_heldout/pass@1": 5.712890625,
+  "reeval_final/hard_heldout/attempts": 64,
+  "reeval_final/round": 64,
+  "reeval_final/hard_train/pass@1": 12.40234375,
+  "reeval_final/hard_train/attempts": 32,
+  "law/median_R_over_S_ex_step1": 1.6037899178889257,
+  "law/blocks_within_2x": 7,
+  "law/blocks": 8
+ },
+ "s01-h-s5-fc149e7-c52a212": {
+  "reeval_final/hard_heldout/pass@1": 6.93359375,
+  "reeval_final/hard_heldout/attempts": 64,
+  "reeval_final/round": 48,
+  "reeval_final/hard_train/pass@1": 15.33203125,
+  "reeval_final/hard_train/attempts": 32
+ },
+ "s01-u-s5-fc149e7-7ae2424": {
+  "reeval_final/hard_heldout/pass@1": 3.466796875,
+  "reeval_final/hard_heldout/attempts": 64,
+  "reeval_final/round": 48,
+  "reeval_final/hard_train/pass@1": 6.15234375,
+  "reeval_final/hard_train/attempts": 32,
+  "law/median_R_over_S_ex_step1": 1.5744001984990919,
+  "law/blocks_within_2x": 6,
+  "law/blocks": 6
+ },
+ "s01-h-s6-fc149e7-8a42300": {
+  "reeval_final/hard_heldout/pass@1": 2.978515625,
+  "reeval_final/hard_heldout/attempts": 64,
+  "reeval_final/round": 48,
+  "reeval_final/hard_train/pass@1": 12.59765625,
+  "reeval_final/hard_train/attempts": 32
+ },
+ "s01-u-s6-fc149e7-0757eea": {
+  "reeval_final/hard_heldout/pass@1": 3.076171875,
+  "reeval_final/hard_heldout/attempts": 64,
+  "reeval_final/round": 48,
+  "reeval_final/hard_train/pass@1": 4.4921875,
+  "reeval_final/hard_train/attempts": 32,
+  "law/median_R_over_S_ex_step1": 1.3660473816514453,
+  "law/blocks_within_2x": 5,
+  "law/blocks": 6
+ },
+ "s01-usep-s6-fc149e7-20e6590": {
+  "reeval_final/hard_heldout/pass@1": 4.150390625,
+  "reeval_final/hard_heldout/attempts": 64,
+  "reeval_final/round": 48,
+  "reeval_final/hard_train/pass@1": 17.48046875,
+  "reeval_final/hard_train/attempts": 32,
+  "law/median_R_over_S_ex_step1": 1.0009890731917683,
+  "law/blocks_within_2x": 6,
+  "law/blocks": 6
+ },
+ "s01-usep-s4-x64-s01-usep-s4-8d2a500-47d08d1": {
+  "reeval_final/hard_heldout/pass@1": 3.7109375,
+  "reeval_final/hard_heldout/attempts": 64,
+  "reeval_final/round": 64,
+  "reeval_final/hard_train/pass@1": 10.05859375,
+  "reeval_final/hard_train/attempts": 32,
+  "law/median_R_over_S_ex_step1": 1.0141473099401117,
+  "law/blocks_within_2x": 8,
+  "law/blocks": 8
+ },
+ "s01-usep-s5-fc149e7-408bfd7": {
+  "reeval_final/hard_heldout/pass@1": 7.12890625,
+  "reeval_final/hard_heldout/attempts": 64,
+  "reeval_final/round": 48,
+  "reeval_final/hard_train/pass@1": 21.97265625,
+  "reeval_final/hard_train/attempts": 32,
+  "law/median_R_over_S_ex_step1": 1.0276890236913294,
+  "law/blocks_within_2x": 6,
+  "law/blocks": 6
+ },
+ "s01-u-s2-d56499d-c2c680b": {
+  "law/median_R_over_S_ex_step1": 1.420563671645414,
+  "law/blocks_within_2x": 8,
+  "law/blocks": 8
+ },
+ "s01-u-s3-70d5dd1-0924306": {
+  "law/median_R_over_S_ex_step1": 1.2705823435635197,
+  "law/blocks_within_2x": 8,
+  "law/blocks": 8
+ },
+ "s01-u-s4-8d2a500-a106179": {
+  "law/median_R_over_S_ex_step1": 1.6037899178889257,
+  "law/blocks_within_2x": 7,
+  "law/blocks": 8
+ },
+ "s01-ualt-s2-9b0cfae-878b946": {
+  "law/median_R_over_S_ex_step1": 1.444017273176687,
+  "law/blocks_within_2x": 2,
+  "law/blocks": 2
+ },
+ "s01-ub2-s2-9b0cfae-6d52623": {
+  "law/median_R_over_S_ex_step1": 1.5129649540150851,
+  "law/blocks_within_2x": 6,
+  "law/blocks": 6
+ },
+ "s01-unoclip-s2-9b0cfae-260bdad": {
+  "law/median_R_over_S_ex_step1": 2.029332068672195,
+  "law/blocks_within_2x": 1,
+  "law/blocks": 2
+ },
+ "s01-usep-s2-d56499d-955fb7c": {
+  "law/median_R_over_S_ex_step1": 1.0315883678868507,
+  "law/blocks_within_2x": 8,
+  "law/blocks": 8
+ },
+ "s01-usep-s3-70d5dd1-bc92f5b": {
+  "law/median_R_over_S_ex_step1": 0.8318171367982151,
+  "law/blocks_within_2x": 8,
+  "law/blocks": 8
+ },
+ "s01-usep-s4-8d2a500-c16c368": {
+  "law/median_R_over_S_ex_step1": 1.0141473099401117,
+  "law/blocks_within_2x": 8,
+  "law/blocks": 8
+ }
+}
