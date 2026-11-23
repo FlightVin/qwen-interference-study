@@ -103,6 +103,68 @@ def lik_gain(run, key="hard_train", r=48):
     return rs[r]["likelihood_mean"].get(key) - sum(r0.values()) / len(r0)
 
 
+def _blk(B, key):
+    return {x["block"]: x for x in B.get(key, []) if "block" in x}
+
+
+def hypothesis_tests(B, summ, N, runs):
+    """The numeric tests of PROJECT.md section 2, per seed. Each entry: the numbers and a verdict string:
+    "supported", "refuted", "undecided" or "not run"."""
+    T = {}
+    seeds = sorted({s for (_, s) in runs})
+    succ = lambda a, s: summ.get(f"{a}-s{s}", {}).get("success_33_48")
+    gain = lambda a, s: summ.get(f"{a}-s{s}", {}).get("lik_gain_hard_train")
+    # H1: u, every seed: R <= 0.5 in all 6 blocks and 0.5S <= R <= 2S in >= 5 of 6
+    h1 = {}
+    for s in seeds:
+        b = _blk(B, f"u-s{s}")
+        if len(b) < 6 or any(b[k].get("R") is None for k in b):
+            continue
+        Rs = [b[k]["R"] for k in sorted(b)][:6]
+        Ss = [b[k]["S"] for k in sorted(b)][:6]
+        inband = sum(0.5 * x <= r <= 2 * x for r, x in zip(Rs, Ss))
+        sup = all(r <= 0.5 for r in Rs) and inband >= 5
+        ref = sum(r > 0.8 for r in Rs) > 3 or (6 - inband) >= 3
+        h1[s] = {"R": Rs, "S": Ss, "in_band": inband, "verdict": "supported" if sup else "refuted" if ref else "undecided",
+                 "success_u_minus_h": (succ("u", s) - succ("h", s)) if succ("u", s) is not None and succ("h", s) is not None else None}
+    T["H1"] = h1
+    # H2: hyoked validity (U within 15% of u every block) and success within N of u
+    h2 = {}
+    for s in seeds:
+        for arm in ("hyoked2", "hyoked"):
+            y, u = _blk(B, f"{arm}-s{s}"), _blk(B, f"u-s{s}")
+            if len(y) >= 6 and len(u) >= 6:
+                ratio = [y[k]["U_hard"] / u[k]["U_hard"] for k in range(1, 7)]
+                valid = all(abs(r - 1) <= 0.15 for r in ratio)
+                d = succ(arm, s) - succ("u", s)
+                h2[s] = {"arm": arm, "U_ratio_to_u": ratio, "valid": valid, "success_minus_u": d,
+                         "lik_gain_minus_u": (gain(arm, s) - gain("u", s)) if gain(arm, s) is not None and gain("u", s) is not None else None,
+                         "verdict": ("supported" if abs(d) <= N else "refuted") if valid else "invalid (validity check failed)"}
+                break
+    T["H2"] = h2
+    # H3: usep validity (0.8 <= R <= 1.25 in >= 5 of 6); decisive: in >= 2 of 3 seeds with h - u >= 4: ratio >= 0.8
+    h3 = {}
+    for s in seeds:
+        b = _blk(B, f"usep-s{s}")
+        if len(b) < 6 or None in (succ("h", s), succ("u", s), succ("usep", s)):
+            continue
+        Rs = [b[k].get("R") for k in range(1, 7)]
+        valid = sum(r is not None and 0.8 <= r <= 1.25 for r in Rs) >= 5
+        gap = succ("h", s) - succ("u", s)
+        ratio = (succ("usep", s) - succ("u", s)) / gap if gap else None
+        lg = (gain("h", s) - gain("u", s))
+        lratio = (gain("usep", s) - gain("u", s)) / lg if lg else None
+        h3[s] = {"R": Rs, "valid": valid, "h_minus_u": gap, "recovery_ratio": ratio, "lik_recovery_ratio": lratio,
+                 "usep_minus_u": succ("usep", s) - succ("u", s)}
+    eligible = {s: v for s, v in h3.items() if v["h_minus_u"] >= 4}
+    ok = [s for s, v in eligible.items() if (v["recovery_ratio"] or 0) >= 0.8 and (v["lik_recovery_ratio"] or 0) >= 0.8]
+    refuted = eligible and all(v["valid"] and abs(v["usep_minus_u"]) <= N for v in eligible.values())
+    T["H3"] = {"per_seed": h3, "eligible_seeds": sorted(eligible), "seeds_recovered": ok,
+               "verdict": ("not decidable: slowdown did not reproduce (h - u < 4 in every seed)" if not eligible else
+                           "supported" if len(ok) >= 2 else "refuted" if refuted else "undecided")}
+    return T
+
+
 def main():
     runs = load_runs()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -135,7 +197,8 @@ def main():
             seeds.setdefault(a, []).append(summ[f"{a}-s{s}"]["success_33_48"])
     spread = [max(v) - min(v) for v in seeds.values() if len(v) > 1]
     N = max([3.0] + spread)
-    json.dump({"blocks": B, "summary": summ, "noise_floor_N": N}, open(OUT / "blocks.json", "w"), indent=1)
+    tests = hypothesis_tests(B, summ, N, runs)
+    json.dump({"blocks": B, "summary": summ, "noise_floor_N": N, "tests": tests}, open(OUT / "blocks.json", "w"), indent=1)
     lines = [f"# Block table (built by reports/build/analysis.py)\n", f"Noise floor N = {N:.1f} points.\n"]
     for k, bl in sorted(B.items()):
         lines.append(f"\n## {k}\n\n| block | U_hard | R | S | A | hard succ | comp succ | clip rate | hard tok | dist |\n|---|---|---|---|---|---|---|---|---|---|")
