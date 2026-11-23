@@ -131,7 +131,16 @@ def main():
         print(f"== {run} is already complete ({max(done)} rounds); nothing to do", flush=True)
         return
     if done and not ckpt.exists():
-        sys.exit(f"!! {run} has {len(done)} recorded rounds but no checkpoint; refusing to restart from round 1")
+        if (run_dir / "ckpt_log.jsonl").exists():
+            # a checkpoint was written and is now missing: never silently start over
+            sys.exit(f"!! {run} has {len(done)} recorded rounds and a lost checkpoint; refusing to restart from round 1")
+        # interrupted before its first checkpoint: nothing durable exists, so the run restarts from round 1; the
+        # partial record is kept aside (IMPLEMENTATION-LOG 2026-11-23)
+        aside = run_dir / f"rounds.before-first-ckpt.attempt{os.environ.get('MX_ATTEMPT', 'x')}.jsonl"
+        rounds_path.rename(aside)
+        print(f"== {run}: interrupted before its first checkpoint after {len(done)} rounds; restarting from round 1 "
+              f"(partial record kept as {aside.name})", flush=True)
+        done = []
     t_start = time.time()
 
     # ---- data -------------------------------------------------------------------------------------------

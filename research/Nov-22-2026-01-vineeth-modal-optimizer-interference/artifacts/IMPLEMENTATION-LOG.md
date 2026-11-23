@@ -36,3 +36,12 @@
 - **2026-11-23 — hard-puzzle screening volume.** Stage 1 kept 2,124 of 2,611 candidates (0–3 correct of 16; 1,385
   of them at 0/16), so stage 2 samples about 102k attempts (~75 min on one A100). The protocol's 0–3 rule is kept;
   a narrower rule would have saved about $3 but changed the screening of PROJECT.md §5.
+- **2026-11-23 — a preemption before the first checkpoint made a run unrecoverable.** Symptom: `s01-hlr2-s2`
+  FAILED after 5.8 min: Modal interrupted attempt 1 in round 2; attempt 2 stopped with "has 1 recorded rounds but no
+  checkpoint; refusing to restart from round 1". Cause: phase 2's guard (kept in `train.py`) refuses to restart a
+  run that has records but no checkpoint; checkpoints come every 8 rounds, so any interruption in rounds 1–8 hit it.
+  Change: if no checkpoint was ever written (no `ckpt_log.jsonl`), move the partial `rounds.jsonl` aside
+  (`rounds.before-first-ckpt.attempt<N>.jsonl`) and restart from round 1; if a checkpoint was written and is gone,
+  refuse as before. Test: phase `early-preempt` in `s01-tests`. Rule: a resume guard must distinguish "nothing
+  durable yet" from "durable state lost". Runs at risk until their round 8: those in their first 8 rounds at the
+  time (`hlr05` s2); none had failed.
