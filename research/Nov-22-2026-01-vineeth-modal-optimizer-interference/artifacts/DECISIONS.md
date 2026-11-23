@@ -58,3 +58,14 @@
   its "late blocks" are defined by the block mean of puzzle success. H6 defines the update per arrival and a 0.9
   margin on weight distance. The canary builds the easy-puzzle probes itself. Full checkpoints are kept for the
   nine core runs (`h`, `u`, `usep`, seeds 2–4), which corrects "six" in D5.
+- **D15 (2026-11-23)** The separate-state canary runs no evaluations. Why: evaluation cost does not depend on the
+  optimizer state; the joint canary measures it once. The separate-state canary still measures memory, round
+  time, checkpoint size, resume and weight sync.
+- **D16 (2026-11-23)** W&B export code lives in `src/scripts/wandb_export.py` (runs on Modal); 
+  `reports/build/wandb_pull.py` is the laptop side that unpacks the harvested export into `artifacts/wandb/`.
+  Why: `mx` pins code with `git archive` and excludes `research/`, so a script under `reports/` cannot run on
+  Modal. History is split into `history_step.csv` (against `opt_step`) and `history_round.csv` (against `round`,
+  with evaluations), the last row per key, because the two series have different x-axes.
+- **D17 (2026-11-23)** Hard spell-backward levels are 7–9, 8–10 and 10 letters, the hardest the generator allows
+  (IMPLEMENTATION-LOG 2026-11-23). If spell-backward cannot give 16 problems in the 2–6/64 band, the pool takes
+  fewer of it and fills from the other two types, as PROJECT.md §5 allows ("aim for at least 16").
