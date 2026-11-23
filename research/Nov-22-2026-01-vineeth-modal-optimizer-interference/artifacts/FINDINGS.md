@@ -224,3 +224,17 @@
 - 2026-11-23 harvested `s01-unoclip-s2` job `fc-01M83AZYX23ZY1XT8TBMTT73W2` sha `9b0cfae` recipe `260bdad` state COMPLETED used 0:24:30 (est. $1.385) -> `artifacts/results/s01-unoclip-s2/` (5 files, 291.4 KB)
 - 2026-11-23 harvested `s01-h-s3-x64` job `fc-01M83F86XRKK0ZFSGRJ93DACGQ` sha `9b0cfae` recipe `27beb04` state COMPLETED used 0:35:55 (est. $2.030) -> `artifacts/results/s01-h-s3-x64/` (13 files, 1271.5 KB)
 - 2026-11-23 harvested `s01-uh-s2` job `fc-01M83AYPWGN9CAR10QGTR0622Z` sha `9b0cfae` recipe `561ecb5` state COMPLETED used 1:53:39 (est. $6.423) -> `artifacts/results/s01-uh-s2/` (11 files, 1185.2 KB)
+- 2026-11-23 harvested `s01-ualt-s2` job `fc-01M83B070EZMMM57DNAD4XB7JB` sha `9b0cfae` recipe `878b946` state COMPLETED used 0:24:05 (est. $1.362) -> `artifacts/results/s01-ualt-s2/` (5 files, 353.4 KB)
+- **F15 (2026-11-23, exploratory: one seed, 12 rounds) — H7 holds: neither the gradient-norm clip nor sharing one
+  step between the tasks is needed for the cut.** R = U_hard(X)/U_hard(`h` s2) over rounds 1–8 and 9–12
+  (`reports/tables/blocks.json`, `*-short`):
+  | Run | R rounds 1–8 | R rounds 9–12 | Cumulative hard share at round 12 |
+  |---|---|---|---|
+  | `unoclip` (no clipping) | 0.11 | 0.22 | 0.012 |
+  | `ualt` (one group per step, lr 1e-6, 8 steps per round) | 0.20 | 0.37 | 0.064 |
+  | `u` (reference, same seed), block 1 | 0.15 | — | 0.029 at round 30 |
+  Both are ≤ 0.5 (H7's condition; refuted only if R ≥ 0.8). Without the clip the cut is stronger than in `u` (0.11 vs
+  0.15), as the simulation predicted (F1: 0.17 vs 0.25): unclipped puzzle gradients enter Adam at full size, so the
+  hard share falls further. With one group per step the cut is weaker but still large: the shared second moment
+  carries the puzzles' squares into the hard steps. Caveat for `ualt`: 8 steps per round halve the rounds covered by
+  Adam's averaging windows. Runs `s01-unoclip-s2`, `s01-ualt-s2`.
