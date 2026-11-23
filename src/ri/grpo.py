@@ -532,6 +532,10 @@ class Trainer:
             if d is not None:
                 setattr(self, attr, [x.to(dev) if x is not None else None for x in d])
 
+    def likelihood_seqs(self, sols: dict) -> dict:
+        """Mean token log-likelihood of every answer: {problem_id: [value per answer]}, no gradient."""
+        return {pid: [float(self.token_logps(p, c, grad=False).mean()) for p, c in seqs] for pid, seqs in sols.items()}
+
     def likelihood(self, sols: dict) -> dict:
         """Mean token log-likelihood per problem (mean over its answers), no gradient."""
         out = {}

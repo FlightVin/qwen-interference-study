@@ -188,7 +188,17 @@ def main():
         cut = lambda v: {k: [(p, c[:48]) for p, c in seqs] for k, seqs in list(v.items())[:4]}
         sols = {k: (cut(v) if v else v) for k, v in sols.items()}
         dir_sols = cut({k: v[:2] for k, v in dir_sols.items()})
-    lik_sets = {"hard_train_all": dir_sols, **{k: v for k, v in sols.items() if v}}
+    lik_sets = {k: v for k, v in sols.items() if v and k != "hard_train"}
+    # the hard-training probe (first 2 stored solutions) is a subset of the direction set (all stored solutions):
+    # evaluate the direction set once and take the probe from it
+    assert all(dir_sols[k][:2] == v for k, v in sols["hard_train"].items()), "probe is not the first 2 solutions"
+
+    def likelihoods():
+        per = trainer.likelihood_seqs(dir_sols)
+        out = {"hard_train_all": {k: sum(v) / len(v) for k, v in per.items()},
+               "hard_train": {k: sum(v[:2]) / len(v[:2]) for k, v in per.items()}}
+        out.update({k: trainer.likelihood(v) for k, v in lik_sets.items()})
+        return out
     puzzle_dir_sols = sols[A["pool"]] if A["pool"] else None
 
     start = 1
@@ -253,7 +263,7 @@ def main():
     if "likelihood_r0" not in info:
         if start != 1:
             sys.exit("!! run.json lost likelihood_r0 after round 1")
-        info["likelihood_r0"] = {k: trainer.likelihood(v) for k, v in lik_sets.items()}
+        info["likelihood_r0"] = likelihoods()
         save_json(meta_path, info)
         shutil.copy2(meta_path, out_dir / "run.json")
     if start > 1:
@@ -349,7 +359,7 @@ def main():
         del old
         T["steps"] = time.time() - tl
         tl = time.time()
-        lik = {k: trainer.likelihood(v) for k, v in lik_sets.items()}
+        lik = likelihoods()
         T["likelihood"] = time.time() - tl
         tl = time.time()
         wstats = trainer.weight_stats(base_w, prev_w)
