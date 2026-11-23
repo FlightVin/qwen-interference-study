@@ -309,3 +309,31 @@ The owner started the orchestrator with the prompt of `initial_prompt.md`, verba
 usep seeds 2 and 3 at round 64, 165.1 GB; the traceability bundle — evaluation samples, step records, small run files,
 pools, W&B export, yoke files, job logs and harvested outputs, ~0.5 GB; and the job working directories in
 qis-mx/run, 5.9 GB. The bf16 weights were excluded by the owner at 11:35 EST.)
+
+## 15. Received 2026-11-23 13:00 EST: how the report presents the held-out result (F33)
+
+> Owner instruction on how the report presents the held-out result (F33).
+>
+> 1. Scope. State that every pre-set hypothesis test (H1-H7) was defined on update size and on training
+>    success, and that held-out performance was supporting evidence with no pass or fail rule. The held-out
+>    result therefore neither confirms nor refutes the mechanism. Say this once, plainly, where the held-out
+>    numbers first appear.
+>
+> 2. Do not present the held-out result as a failure of separate states, and do not soften it either. The
+>    accurate reading is: the slowdown itself is not measurable on held-out problems at 48-64 rounds
+>    (hard alone vs shared: +1.3 points, positive in 2 of 5 seeds), so there was no held-out deficit for
+>    separate states to repair. Give both comparisons side by side with their intervals and per-seed values.
+>
+> 3. State the limit on what the study shows: the interference and its repair are established on the
+>    problems the model trains on. Whether they matter for generalization is open. Give the statistical
+>    power of the held-out comparison (32 problems, attempts per problem, the smallest difference it could
+>    have detected), so the reader can tell "no effect" from "too small to see here".
+>
+> 4. North star: say it is met for training-set performance on easy puzzles (with the seed-4 exception and
+>    the undecided H3 rule stated beside it), and not shown for held-out performance.
+>
+> 5. List what would settle the held-out question as future work: a longer horizon (the midway report's
+>    held-out differences were at 128 rounds), more held-out problems, more seeds.
+>
+> Keep the tone factual. Do not call the result good or bad. Record this instruction verbatim in
+> project-instructions.md.

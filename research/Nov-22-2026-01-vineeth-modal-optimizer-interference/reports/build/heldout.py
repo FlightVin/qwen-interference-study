@@ -5,6 +5,7 @@ Run: ~/.venvs/qis-analysis/bin/python reports/build/heldout.py"""
 from __future__ import annotations
 
 import json
+import math
 import random
 import re
 from pathlib import Path
@@ -24,7 +25,7 @@ def load():
         arm, seed = (m.group(2), int(m.group(3))) if m.group(2) else ("base", 0)
         e = json.loads(p.read_text())
         out[(arm, seed, int(m.group(4)))] = {k: {pid: c / v["attempts"] for pid, c in v["per_problem_correct"].items()}
-                                             | {"_trunc": v["truncation_rate"], "_tok": v["mean_tokens"]}
+                                             | {"_trunc": v["truncation_rate"], "_tok": v["mean_tokens"], "_n": v["attempts"]}
                                              for k, v in e["sets"].items()}
     return out
 
@@ -88,11 +89,33 @@ def main():
                            "no measurable difference" if lo <= 0 <= hi else "unresolved")
             else:
                 verdict = "-"
+            # power (owner §15): minimum detectable difference at 80% power, two-sided alpha 0.05 = 2.80 x SE.
+            # SE_problems: problems as the unit (per-problem difference averaged over seeds); SE_hier: SD of the
+            # seed-then-problem bootstrap; SE_sampling: binomial sampling of the attempts alone (what more attempts
+            # per problem could remove).
+            dp = [sum(d[s][i] for s in seeds) / len(seeds) for i in range(len(pids))]
+            m_ = sum(dp) / len(dp)
+            se_p = 100 * math.sqrt(sum((x - m_) ** 2 for x in dp) / (len(dp) - 1)) / math.sqrt(len(dp))
+            mh = sum(hb) / len(hb)
+            se_h = math.sqrt(sum((x - mh) ** 2 for x in hb) / (len(hb) - 1))
+            n_att = E[(a, seeds[0], FINAL[seeds[0]])][st]["_n"]
+            var_s = 0.0
+            for s_ in seeds:
+                for p_ in pids:
+                    for arm in (a, b):
+                        q = E[(arm, s_, FINAL[s_])][st][p_]
+                        var_s += q * (1 - q) / n_att
+            se_s = 100 * math.sqrt(var_s) / (len(seeds) * len(pids))
+            power = dict(se_problems=se_p, mdd_problems=2.80 * se_p, se_hier=se_h, mdd_hier=2.80 * se_h,
+                         se_sampling=se_s, attempts=n_att, problems=len(pids))
             res[f"{a}-{b}"] = dict(mean=full, lo=lo, hi=hi, h_lo=hlo, h_hi=hhi, per_seed=per, seeds=seeds, positive=pos,
-                                   n=len(seeds), verdict=verdict)
+                                   n=len(seeds), verdict=verdict, power=power)
             lines.append(f"- {a} − {b}, final weights, seeds {seeds}: mean {full:+.2f} points; 95% bootstrap over problems "
                          f"[{lo:+.2f}, {hi:+.2f}] (pre-set); over seeds then problems [{hlo:+.2f}, {hhi:+.2f}] (audit "
                          f"addition); per seed {', '.join(f'{x:+.1f}' for x in per)} ({pos}/{len(seeds)} positive) → {verdict}")
+            lines.append(f"  power: {len(pids)} problems × {n_att} attempts × {len(seeds)} seeds; SE {se_p:.2f} points "
+                         f"(problems as unit) → smallest difference detectable with 80% power {2.80 * se_p:.2f}; with seeds "
+                         f"as a random factor SE {se_h:.2f} → {2.80 * se_h:.2f}; attempt sampling alone SE {se_s:.2f}")
         summary[f"{st}_final"] = res
         lines.append("")
     (ROOT / "reports" / "tables" / "heldout.md").write_text("\n".join(lines) + "\n")

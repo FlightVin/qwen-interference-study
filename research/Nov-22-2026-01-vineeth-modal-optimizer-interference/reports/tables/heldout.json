@@ -22,7 +22,16 @@
    ],
    "positive": 4,
    "n": 5,
-   "verdict": "no measurable difference"
+   "verdict": "no measurable difference",
+   "power": {
+    "se_problems": 0.39797458382884193,
+    "mdd_problems": 1.1143288347207574,
+    "se_hier": 0.9132722185118569,
+    "mdd_hier": 2.5571622118331994,
+    "se_sampling": 0.280729872514525,
+    "attempts": 64,
+    "problems": 32
+   }
   },
   "h-u": {
    "mean": 1.298828125,
@@ -46,7 +55,16 @@
    ],
    "positive": 2,
    "n": 5,
-   "verdict": "unresolved"
+   "verdict": "unresolved",
+   "power": {
+    "se_problems": 0.39316447094619666,
+    "mdd_problems": 1.1008605186493505,
+    "se_hier": 0.8836845008314473,
+    "mdd_hier": 2.4743166023280523,
+    "se_sampling": 0.28829017770067245,
+    "attempts": 64,
+    "problems": 32
+   }
   },
   "usep-h": {
    "mean": -0.576171875,
@@ -70,7 +88,16 @@
    ],
    "positive": 4,
    "n": 5,
-   "verdict": "-"
+   "verdict": "-",
+   "power": {
+    "se_problems": 0.3924125869693572,
+    "mdd_problems": 1.0987552435142,
+    "se_hier": 1.2049532476932827,
+    "mdd_hier": 3.3738690935411912,
+    "se_sampling": 0.29661076481576987,
+    "attempts": 64,
+    "problems": 32
+   }
   }
  },
  "hard_train_final": {
@@ -96,7 +123,16 @@
    ],
    "positive": 4,
    "n": 5,
-   "verdict": "help"
+   "verdict": "help",
+   "power": {
+    "se_problems": 2.2522214362495454,
+    "mdd_problems": 6.306220021498727,
+    "se_hier": 3.3314661299718766,
+    "mdd_hier": 9.328105163921254,
+    "se_sampling": 0.5279876169139783,
+    "attempts": 32,
+    "problems": 32
+   }
   },
   "h-u": {
    "mean": 9.6875,
@@ -120,7 +156,16 @@
    ],
    "positive": 5,
    "n": 5,
-   "verdict": "help"
+   "verdict": "help",
+   "power": {
+    "se_problems": 2.42224080223917,
+    "mdd_problems": 6.782274246269676,
+    "se_hier": 2.275478558274649,
+    "mdd_hier": 6.371339963169016,
+    "se_sampling": 0.5428712606386907,
+    "attempts": 32,
+    "problems": 32
+   }
   },
   "usep-h": {
    "mean": -0.05859375,
@@ -144,7 +189,16 @@
    ],
    "positive": 3,
    "n": 5,
-   "verdict": "-"
+   "verdict": "-",
+   "power": {
+    "se_problems": 2.10331967157765,
+    "mdd_problems": 5.889295080417419,
+    "se_hier": 4.045412152965497,
+    "mdd_hier": 11.32715402830339,
+    "se_sampling": 0.5697323709583494,
+    "attempts": 32,
+    "problems": 32
+   }
   }
  }
 }
