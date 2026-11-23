@@ -291,3 +291,4 @@
   a follow-up must separate them. usep's hard answers are the longest (4.1–4.3k tokens in block 6 vs h 1.8–3.9k).
   Round-48 evaluations, seed 2 (h / u / usep): hard held-out 0.047 / 0.016 / 0.051; MATH-500 0.788 / 0.770 / 0.818;
   easy held-out 0.322 / 0.705 / 0.672; hard-puzzle held-out 0.063 / 0.213 / 0.283.
+- 2026-11-23 harvested `s01-wbx-01` job `fc-01M83MDF9A27CTAZVC1JVQXPSY` sha `c804493` recipe `6c75ace` state COMPLETED used 0:00:13 (est. $0.000) -> `artifacts/results/s01-wbx-01/` (26 files, 456.3 KB)
