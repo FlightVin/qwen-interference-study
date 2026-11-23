@@ -533,3 +533,5 @@
 - 2026-11-23 harvested `s01-hx-s6` job `fc-01M84A8EMG1T4FV143APNSFKS5` sha `47ed8a7` recipe `cd0ab2b` state COMPLETED used 1:27:42 (est. $4.956) -> `artifacts/results/s01-hx-s6/` (5 files, 10.7 KB)
 - 2026-11-23 harvested `s01-hx-s3` job `fc-01M84C39S6GG7JB0YA2YR76C0X` sha `3e9a1f3` recipe `a6a5a18` state COMPLETED used 1:48:30 (est. $6.131) -> `artifacts/results/s01-hx-s3/` (5 files, 10.7 KB)
 - 2026-11-23 harvested `s01-hx-s2` job `fc-01M84C376K6FZ6MBYBVVF74170` sha `3e9a1f3` recipe `99614a9` state COMPLETED used 1:54:00 (est. $6.442) -> `artifacts/results/s01-hx-s2/` (5 files, 10.7 KB)
+- 2026-11-23 harvested `s01-hx-s4` job `fc-01M84C3C0PC4VAKFWEZ93GW2AD` sha `3e9a1f3` recipe `3fa548b` state TIMEOUT used 2:00:23 (est. $6.803) -> `artifacts/results/s01-hx-s4/` (4 files, 8.5 KB)
+- 2026-11-23 harvested `s01-hx-s5` job `fc-01M84C3F9DGRGTKGDVFX6CVG78` sha `3e9a1f3` recipe `d8cdcf9` state TIMEOUT used 2:00:25 (est. $6.804) -> `artifacts/results/s01-hx-s5/` (4 files, 8.5 KB)
