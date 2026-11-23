@@ -172,7 +172,7 @@
   GPU jobs end, so they don't change during the transfer. The wipe in CHECKLIST includes data this study did not
   create (phase2-main-study, qis-hf, shared code snapshots): PROJECT.md §0 requires the owner for that, and the
   owner has made explicit approval a precondition. No deletion happens before it.
-- **D31 (2026-11-23 12:40 EST, recorded after the final audit) Two A100-80GB variants were used without being recorded,
+- **D31 (2026-11-23 12:05 EST, recorded after the final audit) Two A100-80GB variants were used without being recorded,
   a deviation from PROJECT.md §4.** Every recipe asked for "A100-80GB". Modal assigned either the PCIe card or the
   SXM4 card, and arms of one seed often ran on different variants:
   - seed 5: h and u on PCIe, usep on SXM4;

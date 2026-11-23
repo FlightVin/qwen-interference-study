@@ -66,16 +66,20 @@ AdamW lr 2e-6 (β 0.9/0.999), global gradient-norm clip 1.0, loss divided by 32 
 `u`, `usep` and the yoked runs; owner, 2026-11-22). All Adam state fp32 (F10). One A100-80GB per run. Seeds 2, 3, 4
 for the core (5, 6 as follow-up); 2 or 1 seed elsewhere. Code ported from phase 2 with exact per-task gradients and
 an exact update split (IMPLEMENTATION-LOG); 26 unit tests, including the separate-state equivalence test, pass.
-Deviations from PROJECT.md: none in the controls. Additions: rounds 49–64 (owner), `hyoked` to 64 rounds (D20), a
-step-1-excluded view of R (D23, exploratory), follow-ups F-dose and F-core-more (D25, D26).
+Deviations from PROJECT.md: one, found by the final audit and recorded late (D31). Modal assigned either of two
+A100-80GB variants (PCIe, SXM4), and arms of one seed sometimes ran on different variants. At identical weights and
+sampling seeds the two variants give bit-identical samples (10 of 10 pairs, `reports/tables/diagnostics.md` D7), so the
+variant did not change the computation. Additions: rounds 49–64 (owner), `hyoked` to 64 rounds (D20), a
+step-1-excluded view of R (D23, exploratory), follow-ups F-dose and F-core-more (D25, D26), owner-requested extensions
+(held-out re-evaluation, seed-4 analysis, hard-puzzle re-evaluation; D27–D29), and the audit's diagnostics (F32).
 
 ## 4. Results per hypothesis
 
 | # | Claim | Verdict | Seeds | Key numbers |
 |---|---|---|---|---|
-| H1 | hard step ≈ solo step × √(hard share) | **supported** (s2, s4); undecided s3 (step-1 artifact only) | 3 | R 0.13–0.38 per block; in [0.5·S, 2·S] in all blocks once step 1 is excluded |
+| H1 | hard step ≈ solo step × √(hard share) | **supported** (s2, s4); undecided s3 (step-1 artifact only). Follow-up: s5 supported, s6 undecided (same artifact) | 3 (+2) | R 0.13–0.38 per block; R/S within [½, 2] in 34 of 36 blocks of seeds 2–6 with step 1 excluded (misses: block 1 of s4 and s6, 2.46 and 2.47) |
 | H2 | the step cut suffices | **supported** in the valid seed (s3, rounds 33–48); s2 consistent, formally invalid | 2 (3 runs) | yoked − u: −0.6 (s3), −0.9 and −1.2 (s2) |
-| H3 | separate states remove the slowdown | **supported** on 33–48 (2 of 3); **undecided** on 49–64 (1 of 3) | 3 | recovery 2.19 / 1.02 / 0.33; 1.32 / 0.67 / −0.16 |
+| H3 | separate states remove the slowdown | **undecided** on both windows by the full pre-set rule: the success component is met on 33–48 (2 of 3 seeds) but the validity check fails in s2, s3 and the puzzle condition fails in s2, s3 (F32) | 3 (+2) | recovery 2.19 / 1.02 / 0.33 (33–48); 1.32 / 0.67 / −0.16 (49–64); follow-up 1.33, 1.13 |
 | H4 | β2's memory keeps the cut | **undecided** (no late block by the pre-set rule) | 1 | β2 0.95 does not lift the cut; puzzles keep arriving |
 | H5 | holds for a hard companion | **undecided** (each seed fails a different condition) | 2 | R(uh) ≈ 0.3; R(uhsep) 0.85–1.13; gaps 3.9, 5.8 |
 | H6 | alone, Adam boosts a sparse task | **supported** on update size | 1 | update per arrival lower in 6/6 blocks; distance 0.70 × h |
@@ -86,23 +90,33 @@ Details: F14–F27. Figures: `reports/figures/J_hard_panels.png` (hard success p
 
 ## 5. Competing explanations (`reports/tables/competing.md`)
 
-- **Behaviour.** The shared-state runs give shorter hard answers (2.3–2.7k tokens vs 2.2–4.3k). The yoked runs, with
-  no puzzles, give the same short answers, so the puzzles do not teach them; they follow the small step (F21, F27).
-  Separate-state runs give the longest answers and the most truncation (s2: 15–21% of hard attempts hit 8,192
-  tokens in blocks 5–8), which caps their success; but the seed that failed to recover (s4) had the least truncation.
-- **Direct effect of puzzle updates on hard math.** Small: training puzzles alone changed the likelihood of the stored
-  hard solutions by −0.008 over 48 rounds (hard training: −0.04 to −0.15).
-- **Total step size.** Separate states take a ~1.4× larger total step (4.7–5.0 vs 3.3–3.9); their hard part equals
-  hard-alone's. Not separated from the recovery by these runs.
+- **Behaviour.** In rounds 33–48 the shared-state runs give hard answers of 2.3–2.7k tokens; hard-alone runs vary more
+  (2.0–4.7k) and separate-state runs are longest (3.1–4.3k; `diagnostics.md` D10). The yoked runs, with no puzzles,
+  give the same short answers as `u`, so the puzzles do not teach them; they follow the small step (F21, F27). Long
+  answers are truncated at 8,192 tokens and earn nothing: among non-truncated attempts usep's success rises to
+  19.9/16.0/7.8/17.6/12.1% (raw 16.9/14.6/7.6/14.6/11.5) and h-s5's to 15.4% (raw 12.1); u is unchanged (≤ 1.2%
+  truncated) (D1). The cap therefore penalises the arms that learn; the ordering of arms does not change.
+- **Direct effect of puzzle updates on hard math.** The probe likelihood cannot answer this: it *falls* when hard math
+  is learned (h seeds 2–6: −0.04 to −0.18 over 48 rounds, F12, D10), so puzzles-alone's −0.008 shows neither harm nor
+  its absence. The valid evidence is behavioural and causal: hard math alone with the shared-state step size
+  (`hyoked`) stalls like `u` (H2), and with separate states the puzzle updates are still applied in full yet hard
+  learning matches hard-alone on average (F30). A small direct effect cannot be excluded.
+- **Total step size.** Separate states take a ~1.4× larger total step (4.7–5.0 vs 3.3–3.9), but the puzzle part is
+  nearly the same in `u` and `usep` (3.13–3.24 vs 3.15–3.69, rounds 1–48), so the extra total step is the restored
+  hard step itself (audit). Separate states also clip each task separately; these runs cannot separate the clip from
+  the state (F29).
 - **Seed variation.** The noise floor N (largest seed spread among h, u, usep in rounds 33–48) is 9.3 points, set by
-  `usep` (7.6–16.9%). h spans 9.7–14.5%. Take-off time of hard learning varies by seed.
+  `usep` (7.6–16.9%). h spans 9.7–14.5%. Take-off time of hard learning varies by seed. Sampling noise at identical
+  weights: arms whose sampling batch differs (h vs u) already differ by up to 3 of 64 correct answers at round 1 (D7).
+  Within-seed bootstraps over problems (audit, rounds 33–48): h − u > 0 in 5 of 5 seeds; usep − u > 0 in 4 of 5.
 
 ## 6. What the study teaches about optimizer coupling
 
 *Draft.* (1) Under Adam, two tasks with perpendicular gradients are coupled through the shared per-weight divisor; the
 task with the smaller gradients takes a step cut by about √(its share). (2) In sparse-reward GRPO on hard problems the
-step on real-gradient steps sits near a threshold: a 2× cut stalls learning in 48 rounds (F25), so a companion with
-5× larger gradients is enough to stop the hard task. (3) The cut does not fade when the companion is mostly solved,
+step on real-gradient steps sits near a threshold. Measured per real-gradient step against hard-alone (D2): 0.21–0.34
+(u, hyoked) and 0.50 (lr × ½) stall learning; 0.95 (hevent) does not; 2.09 (lr × 2) gains nothing. One seed for the
+dose runs; the main-study Related run (cut to ~0.45 in block sums) did not stall, so the threshold is not sharp. (3) The cut does not fade when the companion is mostly solved,
 because a companion at 85–90% success still produces mixed groups in most steps (F17). (4) Removing the shared
 divisor restores the step but not, in every seed, the learning: something else, or seed-to-seed take-off variance
 larger than three seeds resolve, remains. With five seeds the second reading holds: usep's mean equals h's and the low
@@ -111,8 +125,9 @@ seed is explained by a chance event (F30, F31). (5) Learning in sparse-reward GR
 
 ## 7. Optimizer choices for GRPO, ranked
 
-1. **Separate second moments per task (or per reward source)** — tested. Restores the hard step exactly in every
-   seed; restores learning in 2 of 3 seeds (33–48). Costs one extra Adam state (+13.8 GB here).
+1. **Separate second moments per task (or per reward source)** — tested. Restores the hard step in every seed
+   (per real-gradient step 0.86–1.07 of hard-alone, D2); restores training-set learning on average over five seeds
+   (recovery ≥ 1 in 4 of 5); held-out effect not established (section 1). Costs one extra Adam state (+13.8 GB here).
 2. **Watch the effective step on real-gradient steps, not total movement** — tested (F19, F25, F28, one seed). A 2×
    smaller learning rate stalls hard learning; a 2× larger one gains nothing and costs general math; skipping
    zero-gradient steps (half the movement) does not stall it. The protocol's lr sits near the best value, so any
@@ -126,11 +141,18 @@ seed is explained by a chance event (F30, F31). (5) Learning in sparse-reward GR
 
 ## 8. Limits
 
-Five seeds for the core (three for the pre-set test, two follow-up), one or two elsewhere; no pooled test. 48–64 rounds. One model size, two task
-pairs. The pre-set validity checks were stricter than the run-to-run variation of hard-gradient arrivals, so several
-verdicts are "invalid" or "undecided" by rule while the numbers agree with the account. Probe likelihoods measure
-distance from the base model's answer style, not skill (F12). Held-out hard-math pass@1 stayed within the noise of one
-evaluation (±0.04) in every run, so all learning claims rest on training success.
+Five seeds for the core (three for the pre-set tests, two follow-up), one or two elsewhere; no pooled test. 48–64
+rounds. One model size (Qwen3-1.7B), two puzzle companions and one math companion (main study). The pre-set validity
+checks were stricter than the run-to-run variation of hard-gradient arrivals, so H2 (seed 2) and H3 are "invalid" or
+"undecided" by rule while the success numbers agree with the account; we report both and do not override the rule.
+Probe likelihoods measure distance from the base model's answer style, not skill (F12). Training success is fit to
+32 problems revisited every 8 rounds; the held-out re-evaluation (64 attempts, section 1) is the measure of ability.
+Individual in-training evaluations at 8 attempts do rise above base (h-s4 9.8% at round 64, usep-s2 9.4% at round 40,
+base 2.3%), but single evaluations are noisy. Answers longer than 8,192 tokens earn nothing, which penalises the arms
+that learn most (D1). Hard success sits near a floor (base 2.3%; u, hyoked, hlr05 at 2–6%), so H2 shows that the cut is
+sufficient for a stall, not that nothing else acts. Most analyses beyond the pre-set tests were chosen after seeing the
+data and are exploratory (D2–D9 of `diagnostics.md`, the law offset, the seed-4 account). One deviation: GPU variants
+(D31).
 
 ## 9. The quantitative law (owner instruction 2026-11-23, §13)
 
@@ -156,8 +178,10 @@ cross term averages to about zero, so vᵢ ≈ v_hard,ᵢ + v_comp,ᵢ. (3) Alon
 √(v_hard,ᵢ / (v_hard,ᵢ + v_comp,ᵢ)), the square root of the hard share *in weight i*. (4) If both tasks spread their
 squared gradients over the weights in similar proportions, every weight's share equals the global share, and the hard
 step shrinks by √(hard share). With β2 = 0.999 and at most 256 steps, v is close to the cumulative mean, hence the
-cumulative share. Assumptions: (a) perpendicular, unrelated gradients (measured |cosine| between the two tasks' gradients
-on steps where both arrive: median 0.016–0.019, 90th percentile ≤ 0.046 in `u` seeds 2–3 and `uh` seed 2); (b) similar spread over the weights; (c) ε negligible (√v̂ ≈ 2e-6 ≫ 1e-8);
+cumulative share. Assumptions: (a) near-perpendicular gradients (measured |cosine| between the two tasks' gradients on steps
+where both arrive: median 0.014–0.020, 90th percentile ≤ 0.046, signed mean within ±0.008, in `u` seeds 2–6, `uh` seeds
+2–3 and `ub2`; `diagnostics.md` D9). These cosines are ~600–800× the chance scale for random directions in 1.7e9
+weights, so the gradients are not unrelated, but they are small enough for the cross term to be negligible; (b) similar spread over the weights; (c) ε negligible (√v̂ ≈ 2e-6 ≫ 1e-8);
 (d) the hard gradients themselves are comparable in the two runs (they come from different policies, so the test is
 per block, not per step).
 
@@ -166,8 +190,8 @@ groups have all answers wrong and give no gradient); a puzzle gradient has norm 
 three steps the hard squared norm is 0.25 and the puzzle squared norm 3 × 6.25 = 18.75. The hard share is
 0.25 / 19 = 0.013, √0.013 = 0.11: in the joint run the hard step is about one ninth of its size alone. (Clipping
 changes little: it scales both parts of a step by the same factor.) The measured values in this study are close to
-these: hard gradient median 0.48–0.49 on 36–41% of steps, puzzle gradient 2.72–2.78 on 82–84% of steps (`u` seeds 2–3,
-rounds 1–48), S = 0.05–0.12 in block 1.
+these: hard gradient median 0.44–0.49 on 36–41% of steps, puzzle gradient 2.63–3.26 on 82–84% of steps (`u` seeds 2–6,
+rounds 1–48; `diagnostics.md` D10), S = 0.05–0.12 in block 1.
 
 **Test.** Every run with an update split: the main study's Unrelated (easy puzzles) and Related (other math) runs,
 seed 1, 16 blocks of 128 rounds (the only old seed with the split); and this study's shared-state runs with easy
@@ -196,11 +220,16 @@ R, R without step 1, S, R/S) is `reports/tables/law.md`, 138 rows. Per run and s
 [½·S, 2·S] and R ≤ 0.5, and was met in seeds 2 and 4 — confirmed there — and in seed 3 only without step 1.)
 - Within a factor of 2 in 87 of the 90 shared-state blocks with the first Adam step excluded (85 of 90 with it).
   The three misses are block 1 of `u` seeds 4 and 6 (R/S 2.46, 2.47, when S is smallest, 0.05 and 0.11) and the
-  second 4-round block of `unoclip` (2.03). All 48 separate-state blocks are within 0.72–1.34 of the predicted 1.
+  second 4-round block of `unoclip` (2.03). How many early steps are excluded matters and was chosen after seeing the
+  data: excluding the first 4 steps, the convention of the old-run analysis (round 1), leaves every shared-state block
+  of this study within 2× (`diagnostics.md` D3). All 48 separate-state blocks are within 0.72–1.34 of the predicted 1.
+  For `ub2` (β2 = 0.95) the right prediction is the β2-weighted share; against it R/S is 1.09–1.55 instead of 1.14–1.72
+  (D4).
 - R/S ranges from 0.78 to 2.47 (step 1 excluded). Across runs the law follows the share over a tenfold range of S
   (0.05 to 0.55): easy puzzles R = 0.11–0.51, hard puzzles 0.21–0.47, Related math 0.39–0.57 (step 1 excluded; figure).
 - Within a run, R correlates with S across blocks at 0.58–0.98 in 9 of 10 runs with ≥ 6 blocks; `u` seed 6 gives 0.14
-  (S varies only from 0.11 to 0.20 there, so the correlation has little range to work with).
+  (S varies only from 0.11 to 0.20 there). Part of this is a shared time trend (both rise over blocks): block-to-block
+  changes correlate at −0.19 to 0.91 (D5). The stronger evidence is across runs, where S differs tenfold.
 - **Systematic offset.** For easy puzzles R is *above* S in almost every block (median R/S 1.27–1.60 per run): the law
   overstates the cut by about a third. For hard puzzles the offset is small (1.06–1.15); for Related math R is slightly
   below S (median 0.94). The offset grows as the companion's share grows. A layer-resolved prediction (shares per layer
@@ -221,8 +250,11 @@ given step cut did to learning in these runs (hard training success, rounds 33�
 - Constant learning rate ×0.5 (`hlr05`): 3.8% — stalled; ×2 (`hlr2`): 8.1% (no gain, MATH-500 −9 points) (F25, F28;
   one seed).
 - Skipping the optimizer step whenever no hard gradient arrives (`hevent`): the total hard movement roughly halves
-  (distance from the base 0.75 vs 1.07) but success is 8.5% vs 9.7% (F19, one seed).
-- Main-study Related: the hard step was cut to ~0.45 (R = 0.42–0.48), yet hard success equalled or beat hard-alone
+  (distance from the base 0.75 vs 1.07) but the step on real-gradient steps is unchanged (0.95 of h, D2) and success is
+  8.5% vs 9.7% (F19, one seed). Per real-gradient step the cuts were: `u` 0.21–0.26, `hyoked` 0.23–0.34, `hlr05`
+  0.50 — all stalled; `hlr2` 2.09 — no gain (D2).
+- Main-study Related: the hard step was cut to ~0.45 (R = 0.39–0.48 in blocks 2–8; 0.39–0.57 over all 16 blocks),
+  yet hard success equalled or beat hard-alone
   (rounds 49–128: 26.3% vs 24.0%, seed 1; F6). This does **not** contradict the law (the step was cut as predicted),
   but it shows that a cut does not imply a slowdown. It sits uneasily with `hlr05`, where a halved learning rate did
   stall learning; the two differ in seed, horizon (128 vs 48 rounds), and in that Related's companion is itself math,
