@@ -294,7 +294,7 @@ so that its hard-math step matched the shared-state run of the same seed. No puz
 
 *Figure 10. Hard-math training success for hard math alone, joint training with a shared Adam state, and hard math
 alone with its learning rate cut to the shared-state step size (left: seed 2, with the corrected rerun; right: seed 3,
-which needed no rerun; 8-round moving average, raw values faint). Without any puzzles, the learning-rate cut stalls
+which needed no rerun; 8-round moving average). Without any puzzles, the learning-rate cut stalls
 like the shared-state run, within 1.2 points.*
 
 In both seeds the learning-rate-cut run stalled like the shared-state run, within 1.2 points in all three runs
@@ -478,7 +478,7 @@ puzzles have passed 85% success, and seed 2 never reached that within 48 rounds.
 
 *Figure 19. Hard math alone with the standard optimizer and with no optimizer step on steps that have no hard-math
 gradient (seed 2). Left: distance of the weights from the base model. Right: hard-math training success (8-round moving
-average, raw values faint). Skipping empty steps reduces the distance from the base model by about 30%, while learning
+average). Skipping empty steps reduces the distance from the base model by about 30%, while learning
 is similar by round 48.*
 
 Even alone, Adam moves the weights on steps without a gradient, through its momentum. Skipping those steps roughly
