@@ -1,0 +1,21 @@
+{
+ "study": "Nov-22-2026-01-vineeth-modal-optimizer-interference",
+ "expid": "s01-h-s6",
+ "sha": "fc149e75ee398afac1c79c033d7921dce7112690",
+ "expsha": "8a42300ada35b20c61bf4bbd44a2b9136328b2b40315005e34780564bcf94a24",
+ "attempts": [
+  {
+   "n": 1,
+   "start": 1795432756.6628368,
+   "seconds": 6396.0,
+   "state": "COMPLETED",
+   "gpu": "NVIDIA A100 80GB PCIe, 81920 MiB",
+   "call_id": "fc-01M8423AK4020263TS7GX36AZZ",
+   "status": 0,
+   "end": 1795439152.694317
+  }
+ ],
+ "state": "COMPLETED",
+ "status": 0,
+ "used_s": 6396.0
+}
