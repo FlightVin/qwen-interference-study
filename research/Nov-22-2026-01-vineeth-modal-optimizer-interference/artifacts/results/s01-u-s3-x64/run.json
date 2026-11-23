@@ -1,0 +1,1249 @@
+{
+ "run": "s01-u-s3",
+ "arm": "u",
+ "arm_settings": {
+  "hard": true,
+  "pool": "easy",
+  "separate": false,
+  "beta2": 0.999,
+  "max_norm": 1.0,
+  "lr": 2e-06,
+  "rounds": 48,
+  "skip_zero": false,
+  "alternate": false,
+  "lr_mult": false,
+  "keep_ckpt": true,
+  "name": "u"
+ },
+ "seed": 3,
+ "rounds": 64,
+ "eval_plan": {
+  "8": [
+   "hard_heldout",
+   "easy_heldout",
+   "hardpz_heldout"
+  ],
+  "16": [
+   "hard_heldout",
+   "easy_heldout",
+   "hardpz_heldout"
+  ],
+  "24": [
+   "hard_heldout",
+   "easy_heldout",
+   "hardpz_heldout",
+   "math500"
+  ],
+  "32": [
+   "hard_heldout",
+   "easy_heldout",
+   "hardpz_heldout"
+  ],
+  "40": [
+   "hard_heldout",
+   "easy_heldout",
+   "hardpz_heldout"
+  ],
+  "48": [
+   "hard_heldout",
+   "easy_heldout",
+   "hardpz_heldout",
+   "math500"
+  ],
+  "56": [
+   "hard_heldout",
+   "easy_heldout",
+   "hardpz_heldout"
+  ],
+  "64": [
+   "hard_heldout",
+   "easy_heldout",
+   "hardpz_heldout"
+  ]
+ },
+ "model": "Qwen/Qwen3-1.7B",
+ "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+ "attempts": 16,
+ "loss_divisor": 32.0,
+ "ratio_clip": 0.2,
+ "max_tokens": 8192,
+ "max_model_len": 12288,
+ "gpu_mem": 0.35,
+ "commit": "9b0cfae7d3651f579565cd9b0c38c05ba48a2cf7",
+ "expid": "s01-u-s3-x64",
+ "recipe_sha": null,
+ "rundir_key": "9b0cfae-327cd36",
+ "dataset_sha256": {
+  "hard_train": "bdc13de7fc30fa47a853e50ebd311f6ca25c4238e39ba15c5248a6cfbb151884",
+  "hard_heldout": "f42c448591e3c13998e8ffb9983302a6f9d3ad6e440cd190e3836cd3d01ead71",
+  "companion_unrelated": "4d1216f3822e794c21745658c7068f37c5677348acac8a248e9e51dfa8a2cf6c",
+  "math500_check": "6ad274fd7956628952cde971ec0eba46834d27e0c716e99bcc3aa45d6fcb3d15"
+ },
+ "pool_sha256": {
+  "hardpz_train": "a9c74968f4485f959fab5b71c2be7c907a244a8e6f11b24c55cd2a1da90109ce",
+  "hardpz_heldout": "aae42b0fe50a052011bee041e2f489c55f74f4265b012abfc21fea38cef38244",
+  "easy_heldout": "f3338b3df9aec98ef6932acfb28a1fe33037ac4d19079fe5102c6b7fe10ea811",
+  "probes_easy": "c035275d217b64b36d4a93fee0cef768e2bcdbb65acf98806c30e3dcbb6137a2",
+  "probes_hardpz": "837d665db16466b4b6b62d5af2d9b95fe53a426cf4dce9d5d9bef95bf4fa04ac"
+ },
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "packages": {
+  "torch": "2.13.0+cu130",
+  "vllm": "0.31.0",
+  "transformers": "5.10.4",
+  "reasoning_gym": "0.1.19",
+  "math_verify": null,
+  "wandb": "0.31.0"
+ },
+ "n_weights": 1720574976,
+ "lr_mult": null,
+ "hardpz_probes_from_easy": false,
+ "fake": false,
+ "canary": false,
+ "schedule": [
+  {
+   "round": 1,
+   "hard": [
+    "omni-3926",
+    "omni-1728",
+    "omni-0912",
+    "omni-0962"
+   ],
+   "companions": [
+    "rgv2-letter_jumble-L1-s2001-063",
+    "rgv2-word_sorting-L2-s1002-029",
+    "rgv2-word_sorting-L1-s2001-045",
+    "rgv2-spell_backward-L2-s1002-014"
+   ]
+  },
+  {
+   "round": 2,
+   "hard": [
+    "omni-1590",
+    "omni-2140",
+    "omni-3709",
+    "omni-2215"
+   ],
+   "companions": [
+    "rgv2-letter_jumble-L1-s2001-053",
+    "rgv2-letter_jumble-L2-s1002-028",
+    "rgv2-spell_backward-L1-s1001-028",
+    "rgv2-letter_jumble-L1-s1001-023"
+   ]
+  },
+  {
+   "round": 3,
+   "hard": [
+    "omni-1689",
+    "omni-1315",
+    "omni-2546",
+    "omni-0848"
+   ],
+   "companions": [
+    "rgv2-word_sorting-L2-s1002-024",
+    "rgv2-word_sorting-L2-s1002-012",
+    "rgv2-letter_jumble-L1-s1001-008",
+    "rgv2-spell_backward-L1-s1001-027"
+   ]
+  },
+  {
+   "round": 4,
+   "hard": [
+    "omni-2584",
+    "omni-2600",
+    "omni-2207",
+    "omni-1735"
+   ],
+   "companions": [
+    "rgv2-letter_jumble-L1-s2001-066",
+    "rgv2-spell_backward-L1-s1001-017",
+    "rgv2-word_sorting-L1-s2001-077",
+    "rgv2-spell_backward-L1-s1001-004"
+   ]
+  },
+  {
+   "round": 5,
+   "hard": [
+    "omni-2082",
+    "omni-1362",
+    "omni-1814",
+    "omni-0793"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L1-s1001-024",
+    "rgv2-word_sorting-L1-s2001-048",
+    "rgv2-spell_backward-L1-s1001-015",
+    "rgv2-word_sorting-L1-s1001-036"
+   ]
+  },
+  {
+   "round": 6,
+   "hard": [
+    "omni-0757",
+    "omni-1900",
+    "omni-1488",
+    "omni-1346"
+   ],
+   "companions": [
+    "rgv2-letter_jumble-L1-s2001-030",
+    "rgv2-letter_jumble-L2-s1002-021",
+    "rgv2-letter_jumble-L2-s1002-008",
+    "rgv2-word_sorting-L1-s2001-033"
+   ]
+  },
+  {
+   "round": 7,
+   "hard": [
+    "omni-2430",
+    "omni-0166",
+    "omni-1877",
+    "omni-1391"
+   ],
+   "companions": [
+    "rgv2-letter_jumble-L1-s1001-022",
+    "rgv2-word_sorting-L1-s2001-030",
+    "rgv2-letter_jumble-L1-s2001-019",
+    "rgv2-letter_jumble-L2-s1002-009"
+   ]
+  },
+  {
+   "round": 8,
+   "hard": [
+    "omni-0596",
+    "omni-2543",
+    "omni-1299",
+    "omni-0528"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L2-s1002-019",
+    "rgv2-spell_backward-L2-s1002-017",
+    "rgv2-spell_backward-L1-s1001-009",
+    "rgv2-letter_jumble-L1-s2001-004"
+   ]
+  },
+  {
+   "round": 9,
+   "hard": [
+    "omni-2546",
+    "omni-0596",
+    "omni-0793",
+    "omni-2215"
+   ],
+   "companions": [
+    "rgv2-word_sorting-L1-s1001-030",
+    "rgv2-word_sorting-L2-s1002-016",
+    "rgv2-word_sorting-L1-s2001-041",
+    "rgv2-letter_jumble-L1-s1001-032"
+   ]
+  },
+  {
+   "round": 10,
+   "hard": [
+    "omni-2140",
+    "omni-2207",
+    "omni-0757",
+    "omni-0912"
+   ],
+   "companions": [
+    "rgv2-letter_jumble-L1-s2001-074",
+    "rgv2-spell_backward-L2-s1002-036",
+    "rgv2-letter_jumble-L1-s1001-012",
+    "rgv2-word_sorting-L1-s2001-035"
+   ]
+  },
+  {
+   "round": 11,
+   "hard": [
+    "omni-1315",
+    "omni-2584",
+    "omni-0848",
+    "omni-1299"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L2-s1002-025",
+    "rgv2-spell_backward-L2-s1002-030",
+    "rgv2-word_sorting-L1-s2001-074",
+    "rgv2-spell_backward-L2-s1002-010"
+   ]
+  },
+  {
+   "round": 12,
+   "hard": [
+    "omni-1735",
+    "omni-0528",
+    "omni-3926",
+    "omni-2543"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L2-s1002-034",
+    "rgv2-letter_jumble-L1-s2001-005",
+    "rgv2-word_sorting-L1-s1001-017",
+    "rgv2-letter_jumble-L1-s1001-037"
+   ]
+  },
+  {
+   "round": 13,
+   "hard": [
+    "omni-1689",
+    "omni-0166",
+    "omni-0962",
+    "omni-1391"
+   ],
+   "companions": [
+    "rgv2-word_sorting-L2-s1002-039",
+    "rgv2-spell_backward-L1-s1001-021",
+    "rgv2-word_sorting-L1-s2001-062",
+    "rgv2-word_sorting-L1-s1001-008"
+   ]
+  },
+  {
+   "round": 14,
+   "hard": [
+    "omni-1346",
+    "omni-1814",
+    "omni-1488",
+    "omni-1728"
+   ],
+   "companions": [
+    "rgv2-word_sorting-L1-s2001-065",
+    "rgv2-letter_jumble-L1-s2001-056",
+    "rgv2-spell_backward-L1-s1001-001",
+    "rgv2-word_sorting-L1-s2001-019"
+   ]
+  },
+  {
+   "round": 15,
+   "hard": [
+    "omni-1877",
+    "omni-1590",
+    "omni-2430",
+    "omni-3709"
+   ],
+   "companions": [
+    "rgv2-word_sorting-L1-s1001-033",
+    "rgv2-letter_jumble-L1-s1001-028",
+    "rgv2-spell_backward-L1-s1001-012",
+    "rgv2-letter_jumble-L2-s1002-007"
+   ]
+  },
+  {
+   "round": 16,
+   "hard": [
+    "omni-2600",
+    "omni-1362",
+    "omni-1900",
+    "omni-2082"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L1-s1001-038",
+    "rgv2-spell_backward-L2-s1002-016",
+    "rgv2-spell_backward-L2-s1002-027",
+    "rgv2-word_sorting-L2-s1002-007"
+   ]
+  },
+  {
+   "round": 17,
+   "hard": [
+    "omni-1315",
+    "omni-0848",
+    "omni-2543",
+    "omni-1590"
+   ],
+   "companions": [
+    "rgv2-word_sorting-L1-s2001-030",
+    "rgv2-letter_jumble-L1-s1001-028",
+    "rgv2-word_sorting-L1-s1001-030",
+    "rgv2-letter_jumble-L2-s1002-009"
+   ]
+  },
+  {
+   "round": 18,
+   "hard": [
+    "omni-2584",
+    "omni-3709",
+    "omni-2430",
+    "omni-1488"
+   ],
+   "companions": [
+    "rgv2-word_sorting-L1-s2001-065",
+    "rgv2-word_sorting-L2-s1002-007",
+    "rgv2-word_sorting-L1-s1001-036",
+    "rgv2-letter_jumble-L2-s1002-008"
+   ]
+  },
+  {
+   "round": 19,
+   "hard": [
+    "omni-2215",
+    "omni-2082",
+    "omni-1362",
+    "omni-1900"
+   ],
+   "companions": [
+    "rgv2-letter_jumble-L1-s1001-023",
+    "rgv2-letter_jumble-L1-s2001-066",
+    "rgv2-letter_jumble-L1-s1001-008",
+    "rgv2-letter_jumble-L2-s1002-021"
+   ]
+  },
+  {
+   "round": 20,
+   "hard": [
+    "omni-1735",
+    "omni-0528",
+    "omni-1689",
+    "omni-2546"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L2-s1002-025",
+    "rgv2-letter_jumble-L1-s1001-032",
+    "rgv2-spell_backward-L2-s1002-019",
+    "rgv2-letter_jumble-L1-s2001-074"
+   ]
+  },
+  {
+   "round": 21,
+   "hard": [
+    "omni-3926",
+    "omni-0166",
+    "omni-2140",
+    "omni-0962"
+   ],
+   "companions": [
+    "rgv2-word_sorting-L1-s2001-074",
+    "rgv2-letter_jumble-L1-s1001-012",
+    "rgv2-spell_backward-L1-s1001-004",
+    "rgv2-word_sorting-L1-s1001-008"
+   ]
+  },
+  {
+   "round": 22,
+   "hard": [
+    "omni-0596",
+    "omni-1877",
+    "omni-0912",
+    "omni-0757"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L2-s1002-017",
+    "rgv2-word_sorting-L1-s2001-019",
+    "rgv2-spell_backward-L2-s1002-010",
+    "rgv2-word_sorting-L1-s2001-048"
+   ]
+  },
+  {
+   "round": 23,
+   "hard": [
+    "omni-1346",
+    "omni-1299",
+    "omni-1391",
+    "omni-2207"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L1-s1001-001",
+    "rgv2-letter_jumble-L1-s1001-037",
+    "rgv2-spell_backward-L1-s1001-017",
+    "rgv2-letter_jumble-L1-s2001-053"
+   ]
+  },
+  {
+   "round": 24,
+   "hard": [
+    "omni-0793",
+    "omni-1814",
+    "omni-2600",
+    "omni-1728"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L1-s1001-015",
+    "rgv2-spell_backward-L2-s1002-027",
+    "rgv2-letter_jumble-L1-s2001-056",
+    "rgv2-spell_backward-L2-s1002-030"
+   ]
+  },
+  {
+   "round": 25,
+   "hard": [
+    "omni-1877",
+    "omni-1735",
+    "omni-0793",
+    "omni-1728"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L1-s1001-027",
+    "rgv2-word_sorting-L1-s1001-017",
+    "rgv2-spell_backward-L1-s1001-038",
+    "rgv2-spell_backward-L2-s1002-016"
+   ]
+  },
+  {
+   "round": 26,
+   "hard": [
+    "omni-1299",
+    "omni-2140",
+    "omni-2543",
+    "omni-0596"
+   ],
+   "companions": [
+    "rgv2-word_sorting-L1-s2001-035",
+    "rgv2-spell_backward-L1-s1001-009",
+    "rgv2-letter_jumble-L1-s2001-004",
+    "rgv2-letter_jumble-L1-s2001-005"
+   ]
+  },
+  {
+   "round": 27,
+   "hard": [
+    "omni-0912",
+    "omni-0848",
+    "omni-1391",
+    "omni-0757"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L1-s1001-012",
+    "rgv2-letter_jumble-L2-s1002-028",
+    "rgv2-word_sorting-L1-s2001-077",
+    "rgv2-letter_jumble-L1-s2001-030"
+   ]
+  },
+  {
+   "round": 28,
+   "hard": [
+    "omni-1488",
+    "omni-1814",
+    "omni-2546",
+    "omni-2215"
+   ],
+   "companions": [
+    "rgv2-word_sorting-L1-s2001-033",
+    "rgv2-letter_jumble-L1-s2001-063",
+    "rgv2-word_sorting-L1-s2001-045",
+    "rgv2-word_sorting-L2-s1002-024"
+   ]
+  },
+  {
+   "round": 29,
+   "hard": [
+    "omni-1900",
+    "omni-0166",
+    "omni-1346",
+    "omni-2207"
+   ],
+   "companions": [
+    "rgv2-word_sorting-L1-s2001-041",
+    "rgv2-word_sorting-L2-s1002-012",
+    "rgv2-spell_backward-L1-s1001-028",
+    "rgv2-letter_jumble-L2-s1002-007"
+   ]
+  },
+  {
+   "round": 30,
+   "hard": [
+    "omni-2600",
+    "omni-1590",
+    "omni-2584",
+    "omni-3709"
+   ],
+   "companions": [
+    "rgv2-letter_jumble-L1-s1001-022",
+    "rgv2-word_sorting-L2-s1002-039",
+    "rgv2-spell_backward-L1-s1001-024",
+    "rgv2-word_sorting-L1-s1001-033"
+   ]
+  },
+  {
+   "round": 31,
+   "hard": [
+    "omni-0962",
+    "omni-2082",
+    "omni-3926",
+    "omni-2430"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L2-s1002-014",
+    "rgv2-letter_jumble-L1-s2001-019",
+    "rgv2-word_sorting-L2-s1002-016",
+    "rgv2-word_sorting-L1-s2001-062"
+   ]
+  },
+  {
+   "round": 32,
+   "hard": [
+    "omni-1362",
+    "omni-1689",
+    "omni-1315",
+    "omni-0528"
+   ],
+   "companions": [
+    "rgv2-word_sorting-L2-s1002-029",
+    "rgv2-spell_backward-L2-s1002-036",
+    "rgv2-spell_backward-L2-s1002-034",
+    "rgv2-spell_backward-L1-s1001-021"
+   ]
+  },
+  {
+   "round": 33,
+   "hard": [
+    "omni-1315",
+    "omni-1362",
+    "omni-1391",
+    "omni-2215"
+   ],
+   "companions": [
+    "rgv2-word_sorting-L1-s2001-045",
+    "rgv2-word_sorting-L2-s1002-039",
+    "rgv2-letter_jumble-L1-s1001-008",
+    "rgv2-spell_backward-L1-s1001-012"
+   ]
+  },
+  {
+   "round": 34,
+   "hard": [
+    "omni-2584",
+    "omni-1488",
+    "omni-0596",
+    "omni-1689"
+   ],
+   "companions": [
+    "rgv2-letter_jumble-L1-s2001-053",
+    "rgv2-word_sorting-L1-s2001-074",
+    "rgv2-word_sorting-L2-s1002-024",
+    "rgv2-word_sorting-L1-s1001-008"
+   ]
+  },
+  {
+   "round": 35,
+   "hard": [
+    "omni-1877",
+    "omni-2207",
+    "omni-2543",
+    "omni-0793"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L1-s1001-021",
+    "rgv2-word_sorting-L1-s2001-048",
+    "rgv2-spell_backward-L1-s1001-017",
+    "rgv2-letter_jumble-L1-s2001-030"
+   ]
+  },
+  {
+   "round": 36,
+   "hard": [
+    "omni-0166",
+    "omni-0757",
+    "omni-2082",
+    "omni-1900"
+   ],
+   "companions": [
+    "rgv2-word_sorting-L1-s2001-033",
+    "rgv2-word_sorting-L1-s2001-077",
+    "rgv2-letter_jumble-L1-s1001-032",
+    "rgv2-word_sorting-L1-s1001-036"
+   ]
+  },
+  {
+   "round": 37,
+   "hard": [
+    "omni-3709",
+    "omni-1590",
+    "omni-2600",
+    "omni-0962"
+   ],
+   "companions": [
+    "rgv2-word_sorting-L2-s1002-012",
+    "rgv2-letter_jumble-L1-s2001-005",
+    "rgv2-letter_jumble-L1-s1001-037",
+    "rgv2-spell_backward-L2-s1002-025"
+   ]
+  },
+  {
+   "round": 38,
+   "hard": [
+    "omni-3926",
+    "omni-0528",
+    "omni-1728",
+    "omni-2430"
+   ],
+   "companions": [
+    "rgv2-word_sorting-L1-s2001-035",
+    "rgv2-letter_jumble-L1-s2001-019",
+    "rgv2-word_sorting-L1-s2001-019",
+    "rgv2-letter_jumble-L1-s1001-022"
+   ]
+  },
+  {
+   "round": 39,
+   "hard": [
+    "omni-1346",
+    "omni-1735",
+    "omni-0912",
+    "omni-1814"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L2-s1002-019",
+    "rgv2-spell_backward-L2-s1002-034",
+    "rgv2-letter_jumble-L1-s2001-063",
+    "rgv2-word_sorting-L1-s2001-062"
+   ]
+  },
+  {
+   "round": 40,
+   "hard": [
+    "omni-2546",
+    "omni-2140",
+    "omni-1299",
+    "omni-0848"
+   ],
+   "companions": [
+    "rgv2-word_sorting-L2-s1002-029",
+    "rgv2-spell_backward-L1-s1001-038",
+    "rgv2-spell_backward-L1-s1001-024",
+    "rgv2-letter_jumble-L2-s1002-009"
+   ]
+  },
+  {
+   "round": 41,
+   "hard": [
+    "omni-1488",
+    "omni-3709",
+    "omni-1315",
+    "omni-2543"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L1-s1001-015",
+    "rgv2-word_sorting-L2-s1002-007",
+    "rgv2-spell_backward-L2-s1002-017",
+    "rgv2-word_sorting-L1-s1001-033"
+   ]
+  },
+  {
+   "round": 42,
+   "hard": [
+    "omni-2082",
+    "omni-1391",
+    "omni-1735",
+    "omni-1814"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L2-s1002-036",
+    "rgv2-letter_jumble-L1-s2001-004",
+    "rgv2-word_sorting-L1-s2001-030",
+    "rgv2-letter_jumble-L1-s2001-056"
+   ]
+  },
+  {
+   "round": 43,
+   "hard": [
+    "omni-1590",
+    "omni-2600",
+    "omni-0596",
+    "omni-2546"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L2-s1002-030",
+    "rgv2-word_sorting-L2-s1002-016",
+    "rgv2-letter_jumble-L1-s2001-066",
+    "rgv2-spell_backward-L2-s1002-016"
+   ]
+  },
+  {
+   "round": 44,
+   "hard": [
+    "omni-2140",
+    "omni-0166",
+    "omni-0793",
+    "omni-0528"
+   ],
+   "companions": [
+    "rgv2-letter_jumble-L1-s1001-023",
+    "rgv2-spell_backward-L1-s1001-004",
+    "rgv2-spell_backward-L1-s1001-028",
+    "rgv2-spell_backward-L2-s1002-010"
+   ]
+  },
+  {
+   "round": 45,
+   "hard": [
+    "omni-2430",
+    "omni-0962",
+    "omni-1299",
+    "omni-2584"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L2-s1002-014",
+    "rgv2-word_sorting-L1-s2001-041",
+    "rgv2-spell_backward-L1-s1001-027",
+    "rgv2-letter_jumble-L2-s1002-008"
+   ]
+  },
+  {
+   "round": 46,
+   "hard": [
+    "omni-1877",
+    "omni-1728",
+    "omni-3926",
+    "omni-0757"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L1-s1001-001",
+    "rgv2-letter_jumble-L1-s2001-074",
+    "rgv2-word_sorting-L1-s1001-030",
+    "rgv2-letter_jumble-L2-s1002-028"
+   ]
+  },
+  {
+   "round": 47,
+   "hard": [
+    "omni-1346",
+    "omni-1900",
+    "omni-0848",
+    "omni-0912"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L1-s1001-009",
+    "rgv2-word_sorting-L1-s1001-017",
+    "rgv2-letter_jumble-L1-s1001-028",
+    "rgv2-letter_jumble-L2-s1002-007"
+   ]
+  },
+  {
+   "round": 48,
+   "hard": [
+    "omni-2207",
+    "omni-2215",
+    "omni-1362",
+    "omni-1689"
+   ],
+   "companions": [
+    "rgv2-letter_jumble-L1-s1001-012",
+    "rgv2-spell_backward-L2-s1002-027",
+    "rgv2-word_sorting-L1-s2001-065",
+    "rgv2-letter_jumble-L2-s1002-021"
+   ]
+  },
+  {
+   "round": 49,
+   "hard": [
+    "omni-2207",
+    "omni-3709",
+    "omni-2546",
+    "omni-1814"
+   ],
+   "companions": [
+    "rgv2-word_sorting-L2-s1002-016",
+    "rgv2-letter_jumble-L1-s1001-028",
+    "rgv2-letter_jumble-L1-s2001-053",
+    "rgv2-letter_jumble-L1-s2001-030"
+   ]
+  },
+  {
+   "round": 50,
+   "hard": [
+    "omni-0528",
+    "omni-2215",
+    "omni-0962",
+    "omni-1299"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L1-s1001-015",
+    "rgv2-word_sorting-L2-s1002-007",
+    "rgv2-word_sorting-L1-s2001-062",
+    "rgv2-letter_jumble-L1-s2001-005"
+   ]
+  },
+  {
+   "round": 51,
+   "hard": [
+    "omni-0166",
+    "omni-0912",
+    "omni-1728",
+    "omni-1735"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L2-s1002-034",
+    "rgv2-word_sorting-L1-s1001-008",
+    "rgv2-spell_backward-L1-s1001-024",
+    "rgv2-word_sorting-L2-s1002-024"
+   ]
+  },
+  {
+   "round": 52,
+   "hard": [
+    "omni-2584",
+    "omni-1391",
+    "omni-1689",
+    "omni-3926"
+   ],
+   "companions": [
+    "rgv2-word_sorting-L1-s2001-030",
+    "rgv2-word_sorting-L2-s1002-029",
+    "rgv2-letter_jumble-L1-s2001-056",
+    "rgv2-letter_jumble-L1-s1001-012"
+   ]
+  },
+  {
+   "round": 53,
+   "hard": [
+    "omni-0757",
+    "omni-1346",
+    "omni-2600",
+    "omni-1488"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L2-s1002-014",
+    "rgv2-spell_backward-L2-s1002-019",
+    "rgv2-word_sorting-L1-s2001-065",
+    "rgv2-word_sorting-L1-s2001-077"
+   ]
+  },
+  {
+   "round": 54,
+   "hard": [
+    "omni-1315",
+    "omni-2082",
+    "omni-0793",
+    "omni-1590"
+   ],
+   "companions": [
+    "rgv2-word_sorting-L1-s1001-033",
+    "rgv2-letter_jumble-L1-s1001-032",
+    "rgv2-spell_backward-L2-s1002-017",
+    "rgv2-letter_jumble-L1-s2001-019"
+   ]
+  },
+  {
+   "round": 55,
+   "hard": [
+    "omni-2430",
+    "omni-1877",
+    "omni-0596",
+    "omni-1362"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L2-s1002-025",
+    "rgv2-spell_backward-L1-s1001-004",
+    "rgv2-word_sorting-L1-s1001-036",
+    "rgv2-spell_backward-L2-s1002-010"
+   ]
+  },
+  {
+   "round": 56,
+   "hard": [
+    "omni-2140",
+    "omni-1900",
+    "omni-0848",
+    "omni-2543"
+   ],
+   "companions": [
+    "rgv2-letter_jumble-L2-s1002-009",
+    "rgv2-letter_jumble-L1-s2001-066",
+    "rgv2-letter_jumble-L1-s1001-008",
+    "rgv2-spell_backward-L1-s1001-001"
+   ]
+  },
+  {
+   "round": 57,
+   "hard": [
+    "omni-2543",
+    "omni-2082",
+    "omni-2430",
+    "omni-1346"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L1-s1001-028",
+    "rgv2-spell_backward-L1-s1001-021",
+    "rgv2-letter_jumble-L2-s1002-007",
+    "rgv2-word_sorting-L1-s2001-048"
+   ]
+  },
+  {
+   "round": 58,
+   "hard": [
+    "omni-1814",
+    "omni-0793",
+    "omni-1391",
+    "omni-0596"
+   ],
+   "companions": [
+    "rgv2-word_sorting-L1-s2001-033",
+    "rgv2-letter_jumble-L2-s1002-021",
+    "rgv2-letter_jumble-L1-s2001-063",
+    "rgv2-word_sorting-L1-s1001-017"
+   ]
+  },
+  {
+   "round": 59,
+   "hard": [
+    "omni-0912",
+    "omni-0166",
+    "omni-3709",
+    "omni-0848"
+   ],
+   "companions": [
+    "rgv2-letter_jumble-L2-s1002-028",
+    "rgv2-word_sorting-L1-s2001-074",
+    "rgv2-word_sorting-L1-s2001-045",
+    "rgv2-word_sorting-L1-s2001-035"
+   ]
+  },
+  {
+   "round": 60,
+   "hard": [
+    "omni-1877",
+    "omni-1735",
+    "omni-1362",
+    "omni-0962"
+   ],
+   "companions": [
+    "rgv2-letter_jumble-L1-s1001-037",
+    "rgv2-letter_jumble-L2-s1002-008",
+    "rgv2-spell_backward-L1-s1001-038",
+    "rgv2-letter_jumble-L1-s1001-023"
+   ]
+  },
+  {
+   "round": 61,
+   "hard": [
+    "omni-1900",
+    "omni-0757",
+    "omni-1488",
+    "omni-2584"
+   ],
+   "companions": [
+    "rgv2-word_sorting-L1-s2001-041",
+    "rgv2-spell_backward-L2-s1002-016",
+    "rgv2-word_sorting-L2-s1002-012",
+    "rgv2-letter_jumble-L1-s1001-022"
+   ]
+  },
+  {
+   "round": 62,
+   "hard": [
+    "omni-2215",
+    "omni-1590",
+    "omni-2207",
+    "omni-1299"
+   ],
+   "companions": [
+    "rgv2-letter_jumble-L1-s2001-074",
+    "rgv2-spell_backward-L2-s1002-027",
+    "rgv2-word_sorting-L2-s1002-039",
+    "rgv2-spell_backward-L1-s1001-017"
+   ]
+  },
+  {
+   "round": 63,
+   "hard": [
+    "omni-0528",
+    "omni-2600",
+    "omni-1689",
+    "omni-1728"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L1-s1001-027",
+    "rgv2-word_sorting-L1-s1001-030",
+    "rgv2-word_sorting-L1-s2001-019",
+    "rgv2-spell_backward-L1-s1001-012"
+   ]
+  },
+  {
+   "round": 64,
+   "hard": [
+    "omni-2140",
+    "omni-2546",
+    "omni-1315",
+    "omni-3926"
+   ],
+   "companions": [
+    "rgv2-spell_backward-L2-s1002-030",
+    "rgv2-letter_jumble-L1-s2001-004",
+    "rgv2-spell_backward-L1-s1001-009",
+    "rgv2-spell_backward-L2-s1002-036"
+   ]
+  }
+ ],
+ "starts": [
+  {
+   "round": 1,
+   "time": 1795407898.032203,
+   "attempt": "1"
+  },
+  {
+   "round": 49,
+   "time": 1795415364.24571,
+   "attempt": "1"
+  }
+ ],
+ "likelihood_r0": {
+  "hard_train_all": {
+   "omni-0793": -0.149753175675869,
+   "omni-1735": -0.2841869294643402,
+   "omni-1814": -0.14170167595148087,
+   "omni-2140": -0.315218985080719,
+   "omni-2430": -0.2973587363958359,
+   "omni-0962": -0.29640160501003265,
+   "omni-0528": -0.529622495174408,
+   "omni-0596": -0.2863110974431038,
+   "omni-1877": -0.5303166508674622,
+   "omni-0757": -0.36225244402885437,
+   "omni-1299": -0.6071347892284393,
+   "omni-0848": -0.27269695699214935,
+   "omni-1590": -0.2097981870174408,
+   "omni-0912": -0.1901318778594335,
+   "omni-1315": -0.23193983733654022,
+   "omni-2082": -0.20270364979902902,
+   "omni-2543": -0.40068913499514264,
+   "omni-2584": -0.2431692828734716,
+   "omni-2215": -0.07754858334859212,
+   "omni-2546": -0.2614843199650447,
+   "omni-1362": -0.23045924802621207,
+   "omni-2207": -0.2534505675236384,
+   "omni-1689": -0.30461888015270233,
+   "omni-2600": -0.5511049032211304,
+   "omni-1346": -0.5950956121087074,
+   "omni-1728": -0.11461896076798439,
+   "omni-1900": -0.16242581605911255,
+   "omni-3709": -0.45490527153015137,
+   "omni-1391": -0.20790249481797218,
+   "omni-0166": -0.5318716540932655,
+   "omni-1488": -0.4874589666724205,
+   "omni-3926": -0.3461059182882309
+  },
+  "hard_train": {
+   "omni-0793": -0.149753175675869,
+   "omni-1735": -0.2841869294643402,
+   "omni-1814": -0.14170167595148087,
+   "omni-2140": -0.315218985080719,
+   "omni-2430": -0.2973587363958359,
+   "omni-0962": -0.29640160501003265,
+   "omni-0528": -0.529622495174408,
+   "omni-0596": -0.2863110974431038,
+   "omni-1877": -0.5303166508674622,
+   "omni-0757": -0.36225244402885437,
+   "omni-1299": -0.6071347892284393,
+   "omni-0848": -0.27269695699214935,
+   "omni-1590": -0.2097981870174408,
+   "omni-0912": -0.19486207515001297,
+   "omni-1315": -0.2750454694032669,
+   "omni-2082": -0.175407774746418,
+   "omni-2543": -0.37988321483135223,
+   "omni-2584": -0.23854049295186996,
+   "omni-2215": -0.06769061461091042,
+   "omni-2546": -0.26550524681806564,
+   "omni-1362": -0.22614014893770218,
+   "omni-2207": -0.2668265402317047,
+   "omni-1689": -0.32823996245861053,
+   "omni-2600": -0.4913793206214905,
+   "omni-1346": -0.67130908370018,
+   "omni-1728": -0.08087807521224022,
+   "omni-1900": -0.16985153406858444,
+   "omni-3709": -0.47477681934833527,
+   "omni-1391": -0.20659439265727997,
+   "omni-0166": -0.4802575260400772,
+   "omni-1488": -0.4830576628446579,
+   "omni-3926": -0.35677535831928253
+  },
+  "hard_heldout": {
+   "omni-1321": -0.2697461172938347,
+   "omni-1510": -0.3265465795993805,
+   "omni-2617": -0.5035045444965363,
+   "omni-3380": -0.146331325173378,
+   "omni-0634": -0.2371048852801323,
+   "omni-1427": -0.23845427483320236,
+   "omni-1607": -0.27884021401405334,
+   "omni-1978": -0.3123355209827423,
+   "omni-1222": -0.16284330934286118,
+   "omni-1409": -0.2131054922938347,
+   "omni-3369": -0.2916991040110588,
+   "omni-2461": -0.18518009036779404,
+   "omni-2575": -0.454564705491066,
+   "omni-1177": -0.3926784545183182,
+   "omni-2072": -0.2356489598751068,
+   "omni-2104": -0.5185955911874771,
+   "omni-2258": -0.28171131014823914,
+   "omni-0970": -0.15279032289981842,
+   "omni-1963": -0.25525371730327606,
+   "omni-0817": -0.3307761549949646,
+   "omni-0996": -0.3552810251712799,
+   "omni-1681": -0.5357517898082733,
+   "omni-1502": -0.406063050031662,
+   "omni-1613": -0.16669215261936188,
+   "omni-2211": -0.3579832762479782,
+   "omni-2606": -0.41837547719478607,
+   "omni-2204": -0.2896380126476288,
+   "omni-1259": -0.18703512102365494,
+   "omni-1562": -0.4175998866558075,
+   "omni-0563": -0.4933471977710724,
+   "omni-0238": -0.5350460112094879,
+   "omni-1605": -0.32792994379997253
+  },
+  "easy": {
+   "rgv2-word_sorting-L1-s1001-008": -0.17961536347866058,
+   "rgv2-word_sorting-L1-s1001-017": -0.14140504226088524,
+   "rgv2-word_sorting-L1-s1001-030": -0.10359779372811317,
+   "rgv2-word_sorting-L1-s1001-033": -0.16137255355715752,
+   "rgv2-word_sorting-L1-s1001-036": -0.09313153475522995,
+   "rgv2-word_sorting-L1-s2001-019": -0.174984410405159,
+   "rgv2-word_sorting-L1-s2001-030": -0.11005595326423645,
+   "rgv2-word_sorting-L1-s2001-033": -0.12324527278542519,
+   "rgv2-word_sorting-L1-s2001-035": -0.18382474035024643,
+   "rgv2-word_sorting-L1-s2001-041": -0.13881511986255646,
+   "rgv2-word_sorting-L1-s2001-045": -0.13879918307065964,
+   "rgv2-letter_jumble-L1-s1001-008": -0.3032141178846359,
+   "rgv2-letter_jumble-L1-s1001-012": -0.23031532764434814,
+   "rgv2-letter_jumble-L1-s1001-022": -0.26046038419008255,
+   "rgv2-letter_jumble-L1-s1001-023": -0.2538579925894737,
+   "rgv2-letter_jumble-L1-s1001-028": -0.31076083332300186,
+   "rgv2-letter_jumble-L1-s1001-032": -0.41000089049339294,
+   "rgv2-letter_jumble-L1-s1001-037": -0.28817902505397797,
+   "rgv2-letter_jumble-L1-s2001-004": -0.17436635494232178,
+   "rgv2-letter_jumble-L1-s2001-005": -0.3851417452096939,
+   "rgv2-letter_jumble-L1-s2001-019": -0.264988511800766,
+   "rgv2-letter_jumble-L1-s2001-030": -0.2774926722049713,
+   "rgv2-spell_backward-L1-s1001-001": -0.14731551706790924,
+   "rgv2-spell_backward-L1-s1001-004": -0.15124134719371796,
+   "rgv2-spell_backward-L1-s1001-009": -0.20000796765089035,
+   "rgv2-spell_backward-L1-s1001-012": -0.19932401180267334,
+   "rgv2-spell_backward-L1-s1001-015": -0.18153372406959534,
+   "rgv2-spell_backward-L1-s1001-017": -0.14305277168750763,
+   "rgv2-spell_backward-L1-s1001-021": -0.09843795001506805,
+   "rgv2-spell_backward-L1-s1001-024": -0.21451336145401,
+   "rgv2-spell_backward-L1-s1001-027": -0.17466477304697037,
+   "rgv2-spell_backward-L1-s1001-028": -0.1667875088751316
+  },
+  "hardpz": {
+   "hpt-word_sorting-L1-s5001-023": -0.15266530588269234,
+   "hpt-word_sorting-L1-s5001-041": -0.2101731300354004,
+   "hpt-word_sorting-L1-s5001-042": -0.14396555349230766,
+   "hpt-word_sorting-L1-s5001-078": -0.09210166335105896,
+   "hpt-word_sorting-L1-s5001-117": -0.19855647534132004,
+   "hpt-word_sorting-L1-s5001-123": -0.1600709855556488,
+   "hpt-word_sorting-L1-s5001-138": -0.21070997416973114,
+   "hpt-word_sorting-L1-s5001-145": -0.16556527465581894,
+   "hpt-word_sorting-L2-s5002-031": -0.2742513343691826,
+   "hpt-word_sorting-L2-s5002-050": -0.14577563852071762,
+   "hpt-word_sorting-L2-s5002-070": -0.19619294255971909,
+   "hpt-letter_jumble-L1-s5001-004": -0.37904082238674164,
+   "hpt-letter_jumble-L1-s5001-037": -0.30412067472934723,
+   "hpt-letter_jumble-L1-s5001-044": -0.3078761696815491,
+   "hpt-letter_jumble-L1-s5001-054": -0.3208991587162018,
+   "hpt-letter_jumble-L1-s5001-057": -0.23521167039871216,
+   "hpt-letter_jumble-L1-s5001-060": -0.23030565679073334,
+   "hpt-letter_jumble-L1-s5001-110": -0.26255425810813904,
+   "hpt-letter_jumble-L2-s5002-028": -0.21382860839366913,
+   "hpt-letter_jumble-L2-s5002-051": -0.36233149468898773,
+   "hpt-letter_jumble-L3-s5003-019": -0.2630947604775429,
+   "hpt-letter_jumble-L3-s5003-027": -0.20751264691352844,
+   "hpt-spell_backward-L1-s5001-011": -0.28162911534309387,
+   "hpt-spell_backward-L1-s5001-020": -0.20031196624040604,
+   "hpt-spell_backward-L1-s5001-029": -0.15740898251533508,
+   "hpt-spell_backward-L1-s5001-051": -0.19406460225582123,
+   "hpt-spell_backward-L1-s5001-087": -0.19299235194921494,
+   "hpt-spell_backward-L1-s5001-105": -0.2804642468690872,
+   "hpt-spell_backward-L1-s5001-119": -0.1883641481399536,
+   "hpt-spell_backward-L1-s5001-125": -0.27388836443424225,
+   "hpt-spell_backward-L1-s5001-133": -0.24979595839977264,
+   "hpt-spell_backward-L1-s5001-134": -0.20119144022464752
+  }
+ }
+}
