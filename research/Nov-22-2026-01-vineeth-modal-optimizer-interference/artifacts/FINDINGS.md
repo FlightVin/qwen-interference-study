@@ -467,3 +467,21 @@
   gains nothing and costs general math. Reading: lr 2e-6 lies near the best value for this task, and the learning
   curve falls steeply below it; a shared-state cut of 3–5× therefore lands deep in the stalled region. A larger step
   does not explain usep's seed-2 overshoot (F18): a 2× step did not raise hard success.
+- **F29 (2026-11-23, verified by an independent recomputation) — the numbers stand; the slowdown is an effect on
+  training fit, and its held-out counterpart is small.** Review `artifacts/audits/2026-11-23-independent-review.md`
+  (own scripts, not `reports/build/`): every value of F14–F28 checked agrees to 0.1 point, except one.
+  **CORRECTION (H1 wording):** the step-1 split artifact (D23) also lifts block 1 of `u` s4 (R 0.44, norm_hard 0.214,
+  cos −0.945; 0.13 without step 1), not only `u` s3. Further results of the review: h, u, usep get identical problems
+  in every round; hard-gradient arrivals in blocks 1–3 are similar (h vs u 31 vs 37, 38 vs 30, 39 vs 35) while the
+  update per arrival differs ~5×; u truncates least; 25–29 of the 32 problems are solved at least once in rounds
+  33–64; without the 3 most-solved problems the ordering h > u holds in every seed (h 7.9 / 12.5 / 10.7, u 2.6 / 5.1 /
+  5.7, usep 12.9 / 9.8 / 5.1 %); data clean (no missing or duplicate rounds, x64 rounds 1–48 identical to the
+  originals). **Held-out hard math, mean pass@1 of the evaluations at rounds 40, 48, 56, 64 (4 × 256 attempts,
+  ±2 points), seeds 2 / 3 / 4:** h 4.8 / 3.5 / 7.1 (mean 5.1), u 2.4 / 3.2 / 4.9 (3.5), usep 5.9 / 6.2 / 3.3 (5.1);
+  base 2.3. Same order as training success, but a 1.6-point difference within noise, with overlapping seeds. Hard
+  success in this study is training reward on the same 32 problems (each seen once per 8 rounds): it measures fit to
+  those problems. The interference and its repair are established for training fit; their effect on held-out ability
+  is small and not resolved. usep-s4 (no recovery) had more hard-gradient spikes (5 steps above norm 1.5) and fewer
+  mixed groups (62 vs 88, 73) than the other usep seeds; the review reads it as seed variance at n = 3. Note: usep
+  changes clipping (per task) together with the Adam state; its recovery does not separate the two (H7 shows the clip
+  is not the cause of the cut).

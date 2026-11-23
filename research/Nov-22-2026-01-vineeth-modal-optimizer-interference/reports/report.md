@@ -7,13 +7,19 @@ PROJECT.md section 2 was met.
 
 ## 1. Answer in brief
 
+**Scope of "learning" in this report.** Hard success is training reward on the same 32 hard problems, each revisited
+every 8 rounds: it measures fit to those problems. On 32 held-out problems the arms differ in the same direction but by
+only ~1.6 points (mean pass@1 over rounds 40–64: h 5.1, u 3.5, usep 5.1%; base 2.3%; noise ±2), within noise (F29).
+Every statement below about slowing or restoring learning is about training fit.
+
 1. **The slowdown is real and grows.** With easy word puzzles, hard-math training success in rounds 33–48 was 3.6,
    5.9 and 5.2% against 9.7, 14.5 and 12.6% for hard math alone (seeds 2, 3, 4). In rounds 49–64 the gap widened in
    every seed (10.8, 14.8, 9.2 points). (F14, F18, F24)
 2. **The mechanism is the one we proposed: Adam's shared divisor cuts the hard task's step.** In the joint run the
    hard part of each update was 0.13–0.38 of its solo size in every block of every seed, within a factor of two of
-   √(hard share of the squared gradient). Confirmed in seeds 2 and 4; seed 3 fails the pre-set rule only through an
-   artifact of the very first Adam step. (H1; F14, F16, D23)
+   √(hard share of the squared gradient), once the first Adam step is set aside. Confirmed in seeds 2 and 4; seed 3
+   fails the pre-set rule only through an artifact of that first step (which also lifts block 1 of seed 4).
+   (H1; F14, F16, D23, F29)
 3. **The step cut alone is enough to cause the slowdown.** Hard math trained alone, with its learning rate cut each
    round to the joint run's hard step, stalled exactly like the joint run: within 1.2 points in three runs over two
    seeds. Pre-set test met in seed 3; seed 2 agrees but fails the per-block validity check twice through chance in
