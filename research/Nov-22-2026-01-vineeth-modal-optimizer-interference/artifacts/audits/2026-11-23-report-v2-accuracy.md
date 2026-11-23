@@ -83,3 +83,26 @@ Planned and added experiments are stated in Section 3 and at the head of each su
 
 The related-work paraphrases rest on the reading notes behind report v1 section 10. Their quotes were carried over
 unchanged, and their coverage is noted in Appendix B.
+
+## 6. Revision after the fresh-reader checks (checks b and c, first round)
+
+Numbers newly written into the report, with their sources:
+
+| Number in the report | Source |
+|---|---|
+| Shared state, standard: block step ratio 0.15 / 0.24 in rounds 1–8 / 9–12 (seed 2) | computed in `paper_figs.py` (Figure 20) from the round records, the same way as F15 |
+| β2 pair gaps 5.96 and 6.06 points (6.25 vs 12.21; 3.61 vs 9.67) | `blocks.json` summary |
+| Their difference +0.1 | as stated in F17 (computed from the unrounded values) |
+| Power, seeds-random standard error 0.88–1.20 | `heldout.md` |
+| Stored-moment memory "13.8 GB" | 1.72e9 weights × 2 moments × 4 bytes |
+| Hard-puzzle start "9% in the first 8 rounds", base 5.9% | F13, F11 |
+| Puzzle condition seed 4 −2.2; held-out easy −0.4 / +5.1 / +7.0 | F32 |
+| Block step ratio 0.13–0.38 "in every block of every seed" | shared state seeds 2–6, first step excluded: `law.json`, min 0.127, max 0.383 |
+
+**One correction to a claim carried over from report v1.** Report v1 said that excluding the first four steps
+leaves *every* shared-state block of the study within a factor of two. The diagnostics behind it (D3) cover only the
+48–64-round runs. The 12-round run without clipping keeps its rounds 9–12 block at 2.03, which early steps do not
+affect. The report now says "every block of the 48–64-round runs". This changes a description, not a number or a
+verdict.
+
+No other number, verdict or label changed.
