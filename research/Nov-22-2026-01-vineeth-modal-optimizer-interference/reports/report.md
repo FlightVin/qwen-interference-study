@@ -1,7 +1,6 @@
 # Report — study s01: does Adam's shared state make word puzzles slow hard math under GRPO?
 
-Status: **final draft of 2026-11-23 12:45 EST**, after the final audit (F32). Pending: the hard-puzzle re-evaluation
-(item 7).
+Status: **final draft of 2026-11-23 13:40 EST**, after the final audit (F32) and all re-evaluations (F33, F34).
 Every number comes from `artifacts/FINDINGS.md` (F-numbers) or `reports/tables/`; every claim states its seeds.
 "Exploratory" means one seed or a rule chosen after seeing the data; "confirmed" means the pre-set test of
 PROJECT.md section 2 was met. Where the pre-set rule and the numbers disagree, both are reported and the rule's
@@ -49,8 +48,10 @@ refutes the mechanism. The held-out comparison and its power are given below the
    That event explains 16 of the 51-answer gap; the rest is spread over problems. (F31, D6)
 7. **With hard puzzles the same mechanism acts, more weakly.** The hard puzzles cut the hard step less (R ≈ 0.3, per
    real-gradient step 0.29–0.36) and slowed hard math less (3.9 and 5.8 points); separate states restored the step
-   (0.95–1.00). The "never solved" premise was false: the hard puzzles were learned from 9% to about 55%. Pre-set H5
-   undecided. *Held-out re-evaluation pending.* (H5; F13, F22)
+   (0.95–1.00). Re-evaluated at round 48 with many attempts, separate states score +8.6 points above the shared state
+   on the training problems (mean of 2 seeds, interval [+4.0, +14.1]) and +0.3 on held-out problems ([−0.9, +1.7]).
+   The "never solved" premise was false: the hard puzzles were learned from 9% to about 55%. Pre-set H5 undecided.
+   (H5; F13, F22, F34)
 
 **Held-out problems: what the study shows and what it does not.** Final weights, 32 held-out problems × 64
 attempts, five seeds (`reports/tables/heldout.md`, F33). Pass@1 differences in points:
@@ -85,8 +86,9 @@ attempts, five seeds (`reports/tables/heldout.md`, F33). Pass@1 differences in p
   recover (item 6), and the pre-set H3 rule is undecided because its validity check and puzzle condition fail in seeds
   2 and 3 (F32). *Not shown for held-out performance:* at 48–64 rounds neither the slowdown nor its repair is
   measurable on unseen problems (above).
-- *Hard puzzles.* The same mechanism, weaker: cut to about 0.3, slowdown 4–6 points, step restored by separate
-  states, learning restored mostly in two seeds; pre-set test undecided. *Held-out pending.*
+- *Hard puzzles.* The same mechanism, weaker: cut to about 0.3, slowdown 4–6 points in on-policy training success;
+  separate states restore the step and lift training-problem performance by +8.6 points (two seeds, re-evaluated);
+  on held-out problems +0.3 points, not measurable. Pre-set H5 undecided.
 - *Credit.* Separate per-task optimizer states are AdaTask's method (section 10); what is new here is the measured
   mechanism and law in GRPO post-training of a language model.
 

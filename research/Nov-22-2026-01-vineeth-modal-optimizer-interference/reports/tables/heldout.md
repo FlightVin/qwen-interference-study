@@ -34,3 +34,14 @@ pass@1 in % (mean over problems of correct/attempts). held-out: 32 problems × 6
 - usep − h, final weights, seeds [2, 3, 4, 5, 6]: mean -0.06 points; 95% bootstrap over problems [-3.91, +4.12] (pre-set); over seeds then problems [-8.44, +7.32] (audit addition); per seed +6.7, -6.7, -11.8, +6.6, +4.9 (3/5 positive) → -
   power: 32 problems × 32 attempts × 5 seeds; SE 2.10 points (problems as unit) → smallest difference detectable with 80% power 5.89; with seeds as a random factor SE 4.05 → 11.33; attempt sampling alone SE 0.57
 
+## Hard-puzzle companion (D29): uh and uhsep, round-48 weights
+
+| set | seed | uh | uhsep | uhsep − uh | trunc uh/uhsep (%) |
+|---|---|---|---|---|---|
+| hard_heldout | 2 | 4.1 | 5.7 | +1.6 | 1.2/13.3 |
+| hard_heldout | 3 | 7.0 | 6.1 | -0.9 | 3.8/4.2 |
+| hard_heldout | mean | | | +0.32 [-0.93, +1.73] (problems resampled) | |
+| hard_train | 2 | 5.8 | 13.8 | +8.0 | 2.1/15.1 |
+| hard_train | 3 | 10.8 | 20.1 | +9.3 | 5.2/5.1 |
+| hard_train | mean | | | +8.64 [+3.96, +14.11] (problems resampled) | |
+

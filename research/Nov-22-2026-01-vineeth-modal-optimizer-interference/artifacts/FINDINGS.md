@@ -602,3 +602,21 @@
   seeds), so there was no held-out deficit for separate states to repair. Power: the comparison detects about 1.1
   points with 80% power (problems as the unit; 32 problems × 64 attempts × 5 seeds), 2.5–3.4 points with seeds as a
   random factor (`reports/tables/heldout.md`). Differences of the observed size (1–2 points) cannot be told from none.
+- 2026-11-23 harvested `s01-hx-hpz` job `fc-01M84HPXRJWAYGD63J41654PGW` sha `ffa2fb0` recipe `85e3b43` state COMPLETED used 2:38:09 (est. $8.937) -> `artifacts/results/s01-hx-hpz/` (6 files, 12.9 KB)
+- **F34 (2026-11-23, owner-requested extension, D29; 2 seeds, exploratory) — hard-puzzle companion, re-evaluated:
+  separate states lift training-problem performance clearly, held-out not measurably.** Job `s01-hx-hpz`
+  (`reports/tables/heldout.md`, last section). The round-48 weights of uh and uhsep, seeds 2–3, were evaluated on
+  32 held-out problems × 64 attempts and 32 training problems × 32 attempts.
+  | pass@1 (%) | uh s2 | uhsep s2 | uh s3 | uhsep s3 |
+  |---|---|---|---|---|
+  | training problems | 5.8 | 13.8 | 10.8 | 20.1 |
+  | held-out | 4.1 | 5.7 | 7.0 | 6.1 |
+  - **Training problems:** uhsep − uh = +8.0 and +9.3, mean +8.64 [+3.96, +14.11] (problems resampled). This is
+    larger and more precise than the on-policy training success of rounds 33–48 (+3.7, +3.8; F22).
+  - **Held-out:** +1.6 and −0.9, mean +0.32 [−0.93, +1.73]; no measurable difference.
+  - **Comparison with hard-alone:** not available at round 48. h was re-evaluated only at its final round-64 weights
+    (D28).
+
+  The hard-puzzle case therefore shows the same pattern as easy puzzles (F33): the repair is visible on the
+  training problems, and no held-out deficit or gain is measurable at 48 rounds. The pre-set H5 verdict (undecided)
+  is unchanged; this is supporting evidence.

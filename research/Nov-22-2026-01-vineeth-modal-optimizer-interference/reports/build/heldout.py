@@ -118,6 +118,30 @@ def main():
                          f"as a random factor SE {se_h:.2f} → {2.80 * se_h:.2f}; attempt sampling alone SE {se_s:.2f}")
         summary[f"{st}_final"] = res
         lines.append("")
+    # hard-puzzle companion (D29): uh vs uhsep, round 48, seeds 2-3 (h at round 48 was not re-evaluated, D28)
+    lines += ["## Hard-puzzle companion (D29): uh and uhsep, round-48 weights", "",
+              "| set | seed | uh | uhsep | uhsep − uh | trunc uh/uhsep (%) |", "|---|---|---|---|---|---|"]
+    hp = {}
+    for st in ("hard_heldout", "hard_train"):
+        ds = []
+        for s in (2, 3):
+            ka, kb = ("uh", s, 48), ("uhsep", s, 48)
+            if ka in E and kb in E and st in E[ka] and st in E[kb]:
+                va, vb = 100 * p1(E[ka][st]), 100 * p1(E[kb][st])
+                pids = sorted(k for k in E[ka][st] if not k.startswith("_"))
+                ds.append([E[kb][st][p] - E[ka][st][p] for p in pids])
+                lines.append(f"| {st} | {s} | {va:.1f} | {vb:.1f} | {vb - va:+.1f} | "
+                             f"{100 * E[ka][st]['_trunc']:.1f}/{100 * E[kb][st]['_trunc']:.1f} |")
+        if ds:
+            rng = random.Random(0)
+            n = len(ds[0])
+            full = 100 * sum(sum(d) / n for d in ds) / len(ds)
+            bs = sorted(100 * sum(sum(d[i] for i in idx) / n for d in ds) / len(ds)
+                        for idx in ([rng.randrange(n) for _ in range(n)] for _ in range(B)))
+            hp[st] = dict(mean=full, lo=bs[int(0.025 * B)], hi=bs[int(0.975 * B) - 1], seeds=len(ds))
+            lines.append(f"| {st} | mean | | | {full:+.2f} [{hp[st]['lo']:+.2f}, {hp[st]['hi']:+.2f}] (problems resampled) | |")
+    summary["hardpz_companion"] = hp
+    lines.append("")
     (ROOT / "reports" / "tables" / "heldout.md").write_text("\n".join(lines) + "\n")
     (ROOT / "reports" / "tables" / "heldout.json").write_text(json.dumps(summary, indent=1))
     print("\n".join(lines))
