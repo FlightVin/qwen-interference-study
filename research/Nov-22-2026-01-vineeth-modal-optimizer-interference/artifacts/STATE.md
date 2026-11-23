@@ -19,7 +19,7 @@ and whether separate optimizer states per task remove it (PROJECT.md H1–H7). B
 - One deviation: two A100 variants (D31), shown not to change the computation.
 
 ## Uncertain
-- usep s5 held-out (s01-hx-tail), hard-puzzle re-evaluation (s01-hx-hpz).
+- Hard-puzzle re-evaluation (s01-hx-hpz, running). Generalization of the effect: open (no held-out deficit at 48–64 rounds).
 
 ## Decisions (and why)
 - Owner: fp32 Adam state; two-hour reviews (session cron, every 2 h at :17; a new session must re-create it);
