@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Training run s01-u-s4 (PROJECT.md section 6, arm `u`).
+#EXP gpu=A100-80GB cpu=8 mem=64G time=02:45:00 env=grpo_wb secrets=wandb attempts=8
+
+# HYPOTHESIS: see FAMILIES.md (F-core). The run follows section 4 except what section 6 lists for `u`.
+
+export PYTHONPATH="$PWD/src"
+export RUN="$PROJ_DATA/$MX_STUDY/runs/s01-u-s4"
+
+phase train 'test -f $MX_RUNDIR/train.ok' '
+    python src/scripts/train.py --arm u --seed 4 
+    python - <<PY
+import json, os
+rs = [json.loads(l)["round"] for l in open(os.environ["RUN"] + "/rounds.jsonl") if l.strip()]
+assert rs == list(range(1, max(rs) + 1)), "rounds.jsonl does not hold each round exactly once"
+print("rounds.jsonl: rounds 1 ..", max(rs), "exactly once")
+PY
+    cp $RUN/ckpt_log.jsonl $MX_RESULTS/ 2>/dev/null || true
+    touch $MX_RUNDIR/train.ok
+'
