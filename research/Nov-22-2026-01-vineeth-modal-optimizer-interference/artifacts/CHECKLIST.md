@@ -27,11 +27,11 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 - [ ] `reports/build/wandb_pull.py` + CPU export recipe
 
 ## 2. Core (start by end of 2026-11-24)
-- [ ] `h`, `u`, `usep` seed 2 → read first metrics line of each arm → seed 3
+- [~] `h`, `u`, `usep` seed 2 (submitted 11-22 23:20 EST) → read first metrics line of each arm → seed 3
 - [ ] Per run after finish: rounds.jsonl has each round once; harvest; W&B export
 
 ## 3. Second wave
-- [ ] `hyoked` s2, s3 (after `h`,`u` same seed): μ_r file → Volume + results; validity check; `hyoked2` if needed
+- [ ] `hyoked` s2 as soon as `h`,`u` s2 finish (review 1), s3 after seed 3: μ_r file → Volume + results; validity check; `hyoked2` if needed
 - [ ] `uh`, `uhsep` s2, s3; `phard` s2 (need hard pools)
 - [ ] `peasy` s2; `ub2`, `hb2`, `hevent` s2; `unoclip`, `ualt` s2 (12 rounds)
 - [ ] `h`, `u`, `usep` seed 4
