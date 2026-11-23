@@ -487,3 +487,4 @@
   is not the cause of the cut).
 - 2026-11-23 harvested `s01-u-s6` job `fc-01M8423DYQ3BEJ2CTHBV3868BA` sha `fc149e7` recipe `0757eea` state COMPLETED used 1:38:10 (est. $5.548) -> `artifacts/results/s01-u-s6/` (11 files, 1187.7 KB)
 - 2026-11-23 harvested `s01-h-s6` job `fc-01M8423AK4020263TS7GX36AZZ` sha `fc149e7` recipe `8a42300` state COMPLETED used 1:46:36 (est. $6.024) -> `artifacts/results/s01-h-s6/` (11 files, 957.0 KB)
+- 2026-11-23 harvested `s01-u-s5` job `fc-01M842350EKW1NDCTAZT5Y56Y9` sha `fc149e7` recipe `7ae2424` state COMPLETED used 1:50:57 (est. $6.270) -> `artifacts/results/s01-u-s5/` (11 files, 1189.1 KB)
