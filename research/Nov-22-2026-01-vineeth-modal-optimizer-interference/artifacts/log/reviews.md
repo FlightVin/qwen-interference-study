@@ -130,3 +130,34 @@ background tasks.
 
 **g. Next 2 hours.** Run the tests for the new arms, then submit hlr05/hlr2; harvest usep s4 and the s4
 extensions; W&B batch 2; start the figures and the report's results section. Stop: no more second-wave seeds.
+
+## Review 5 — 2026-11-23 06:18 EST
+
+**a. Progress.** Since 04:18: all 22 planned runs have ended (usep s4 last) and all six-plus-three x64 extensions;
+hyoked s3, hyoked2 s2, hlr05 done; W&B copy of 30 runs; competing-explanations table. Running: hlr2 (round 44/48).
+PROJECT §7 wanted the planned runs done by end of 11-25: **done 2.7 days early**. Report, audit and figures remain.
+
+**b. Money.** Metered $182.36; committed $186.03. Plan: hlr2 (~$1 more), storage ~$6. That leaves ~$55, which this
+review assigns to seeds 5–6 of the core (~$41, D26). End total ≈ $235.
+
+**c. Evidence.** H1: supported s2, s4; undecided s3 only via the step-1 artifact — confident. H2: supported in the one
+valid seed (s3, 33–48); s2's two yoked runs agree within 1.2 points but fail the per-block check — fairly confident.
+H3: pre-set window supported (2 of 3), second window undecided (1 of 3); seed variance large — **not sure**. H4:
+undecided by rule; persistence comes from continued puzzle arrivals (one seed). H5: undecided by pre-set rules; update
+sizes as predicted. H6: supported on update size (one seed). H7: supported (one seed). New: halving lr stalls hard
+learning like the 5× cut (F25, one seed): learning is very sensitive to the step on real-gradient steps.
+
+**d. Direction — change course.** The most informative next step is not a mechanism probe but more trajectories of
+the core comparison, because the fix's verdict (H3) is the weakest link and the owner's main question (D26). Starting
+now I would also have run 5 seeds of the core from the beginning instead of 3 + one-seed side arms; noted for the
+report's limits. Nothing in progress is wasted.
+
+**e. Risk.** Mis-stating H3: "separate states remove the slowdown" would be over-claimed from 2 of 3 seeds with a
+seed that fails completely. Response: report per seed and per window, give the north-star comparison usep vs h with
+ranges, and state plainly that the step is restored in all seeds while learning is restored in some.
+
+**f. Waste.** The early-preemption defect cost one failed hlr2 attempt (~$0.30) and a test cycle; rule recorded
+(IMPLEMENTATION-LOG). No other waste.
+
+**g. Next 2 hours.** Submit seeds 5–6 (h, u, usep); write the report's results sections and figures from the 30+
+harvested runs; start the audit checklist. Stop: no further new arms.

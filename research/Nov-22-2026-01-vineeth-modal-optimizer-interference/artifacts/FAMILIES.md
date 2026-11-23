@@ -67,3 +67,15 @@ unchanged and is reported with this note. `uhsep` is unaffected.
   seed-2 overshoot is then not a step-size effect.
 - **Cannot establish.** One seed; N = 4.8 points; differences under N are unresolved.
 - **Budget.** 2 × ~$6.5 = ~$13 (committed $190 + $13 + storage ~$8 < $250).
+
+## F-core-more — `h`, `u`, `usep` seeds 5 and 6 (48 rounds; follow-up, written 2026-11-23 06:25 EST before the runs)
+- **Question.** Does restoring the step with separate states restore hard learning on average? Three seeds give
+  recovery ratios 2.19, 1.02, 0.33 (rounds 33–48) and seed-to-seed spreads of 4.8 (h) and 9.3 (usep) points.
+- **Held fixed.** Everything of F-core; new seeds 5 and 6 (schedule and sampling seeds from the seed number).
+- **Predictions.** Account (step cut is the cause, F21/F27): mean over seeds of usep ≈ mean of h in rounds 33–48
+  (difference < half the seed spread), u below both. Residual coupling (something besides the step): usep's mean
+  stays between u and h. Pure take-off noise: usep's spread stays ~2× h's.
+- **Analysis rule (pre-set here).** Report each seed, and the mean over seeds 2–6 of usep − h and of h − u with the
+  range over seeds; no pooled test (PROJECT.md §8). The pre-set H3 rule ("≥ 2 of 3 seeds") is not changed; the
+  extra seeds are reported beside it as follow-up evidence.
+- **Budget.** 2 × (h ~$6 + u ~$6.5 + usep ~$8) ≈ $41. Committed after submission ≤ $250 (guard).

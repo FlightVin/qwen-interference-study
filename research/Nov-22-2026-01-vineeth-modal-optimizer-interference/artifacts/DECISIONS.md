@@ -133,3 +133,10 @@
   Two hard-only runs at lr ×0.5 and ×2 (seed 2), ~$13. Chosen over (i) more seeds of second-wave arms (they mostly
   restate F-entries) and (ii) the round-64 extension of other arms (money). Arms `hlr05`, `hlr2` added to
   `src/ri/arms.py` with a test.
+- **D26 (2026-11-23 06:25 EST) Second follow-up: seeds 5 and 6 of h, u, usep (48 rounds), ~$41 (F-core-more).** Why:
+  H2 now says the step cut suffices (F26, F27), and F25 says hard learning here is very sensitive to the step on real
+  gradients; the remaining uncertainty is whether separate states restore learning on average or only in some seeds
+  (F23, F24). That is the owner's main question ("tell me plainly whether it holds"), and more trajectories answer it
+  better than any further mechanism probe at this budget. Not chosen: a third dose point (lr × 0.75, ~$6) — it would
+  locate the threshold but not change the verdict; the round-64 extension of seeds 5–6 (money). After these runs,
+  remaining money is ~$15 (storage until the checkpoints are deleted ~$6).
