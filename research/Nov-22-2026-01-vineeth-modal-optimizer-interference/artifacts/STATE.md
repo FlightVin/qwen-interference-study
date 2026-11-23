@@ -1,5 +1,5 @@
 # STATE — study `Nov-22-2026-01-vineeth-modal-optimizer-interference` — keep under ~60 lines; rewrite in place
-Updated: 2026-11-23 10:55 EST (review 7)
+Updated: 2026-11-23 12:17 EST (review 8)
 
 ## Objective
 Test whether Adam's shared state causes the slowdown of hard math by easy (and hard) word puzzles under GRPO,

@@ -217,3 +217,34 @@ start-up. Rule: measure cost on one unit before sizing time limits of the rest (
 
 **g. Next 2 hours.** Resubmit any timed-out F-heldout model; harvest; run heldout.py; write the report's held-out
 answer, Section A ("The quantitative law") and Section B ("Related work"). Stop: no new runs beyond hpz.
+
+## Review 8 — 2026-11-23 12:17 EST
+
+**a. Progress.** Since 10:55: report sections 9 (law) and 10 (related work, 8 papers + 3 methods read) done (owner
+§13); final audit done, all its errors fixed (F32, audits/2026-11-23-final-audit.md), diagnostics D1–D10; D31 (GPU
+variants) recorded; offline copies of all 168 W&B charts; W&B upload and backup tooling built. F-heldout: 13 of 15
+models + usep-s4 done; hpz 1 of 4. Local checkpoint download 3 of 6. Well ahead of PROJECT §7 (deadline 11-27).
+
+**b. Money.** Metered $264.22; committed $276.18 (hpz and tail at full 3 h limits). Expected end ≈ $272–276 incl.
+storage until the wipe (~$1.6/day; the wipe needs the owner's approval). Fits $280 only if nothing else GPU runs; if
+hpz hits its limit before the 4th model, I report 3 of 4 models rather than resubmit. Download egress: cost unknown.
+
+**c. Evidence.** H1 supported s2, s4 (+s5 follow-up); s3, s6 undecided via the step-1 artifact — confident; the law
+holds within 2× in 87/90 shared-state blocks. H2 supported in the valid seed s3 — fairly confident (floor effect
+noted). H3 **undecided** by the full pre-set rule (validity and puzzle condition fail in s2, s3; success met 2 of 3) —
+correction from earlier reviews; training-fit recovery over 5 seeds is clear (13.1 vs 11.9 vs 4.6). Held-out:
+usep − u +0.65 [−0.39, +1.82] in 3 seeds so far — no measurable help; h − u +1.30, positive only in s4, s5. H4, H5
+undecided; H6, H7 supported (one seed).
+
+**d. Direction.** No change. Remaining value is in finishing F-heldout and writing the verdict honestly. Starting
+now I would have run the audit before drafting the report's verdict lines, not after.
+
+**e. Risk.** Overstating the fix: "separate states restore learning" must say training fit, with held-out showing no
+measurable gain, and H3 undecided by its own rule. Response: section 1 is rewritten from the final numbers only.
+
+**f. Waste.** An H3 verdict that ignored part of its rule survived four reviews; a units bug (×100) in the new
+puzzle-condition check was caught on first run. Rule: every pre-set test is coded with all its clauses and printed
+clause by clause; any rule change is diffed against PROJECT.md §2 text.
+
+**g. Next 2 hours.** Harvest tail and hpz; final F-heldout verdict; rewrite section 1 and north star; F33; hashes
+job → bundle download → verify; W&B upload; handover. Stop: no new GPU work of any kind.
