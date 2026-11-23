@@ -356,3 +356,5 @@
   gradients 1.1–2.5 vs 2.1–3.2) and slow less (gap 4–6): a graded relation between the cut and the slowdown. The
   "never solved" premise is false for this pool (F13).
 - 2026-11-23 harvested `s01-u-s4` job `fc-01M83MBMGHP6YHYQRYY7GA6MS1` sha `8d2a500` recipe `a106179` state COMPLETED used 1:57:03 (est. $6.614) -> `artifacts/results/s01-u-s4/` (11 files, 1189.1 KB)
+- 2026-11-23 harvested `s01-tests` job `fc-01M83AF748NS237AFX73VH9WWS` sha `c4a9680` recipe `23d9f0a` state COMPLETED used 0:06:25 (est. $0.054) -> `artifacts/results/s01-tests/` (8 files, 62.4 KB)
+- 2026-11-23 harvested `s01-tests` job `fc-01M83V7TTQSMGCVE1CY2M6Z1FD` sha `78f6f83` recipe `23d9f0a` state COMPLETED used 0:06:05 (est. $0.051) -> `artifacts/results/s01-tests/` (8 files, 62.4 KB)

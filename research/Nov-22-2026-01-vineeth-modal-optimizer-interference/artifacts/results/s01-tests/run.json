@@ -26,10 +26,10 @@
  "max_tokens": 8192,
  "max_model_len": 12288,
  "gpu_mem": 0.35,
- "commit": "ee837e9a4daaa2742fff8bc17a0fd6ddce98f4b8",
+ "commit": "78f6f83d09f5e42feb9620eab0719efb150569f5",
  "expid": "s01-tests",
  "recipe_sha": null,
- "rundir_key": "ee837e9-23d9f0a",
+ "rundir_key": "78f6f83-23d9f0a",
  "dataset_sha256": {
   "hard_train": "bdc13de7fc30fa47a853e50ebd311f6ca25c4238e39ba15c5248a6cfbb151884",
   "hard_heldout": "f42c448591e3c13998e8ffb9983302a6f9d3ad6e440cd190e3836cd3d01ead71",
@@ -107,12 +107,12 @@
  "starts": [
   {
    "round": 1,
-   "time": 1795403820.157533,
+   "time": 1795425900.512356,
    "attempt": "1"
   },
   {
    "round": 3,
-   "time": 1795403843.9851463,
+   "time": 1795425925.4908938,
    "attempt": "1"
   }
  ],

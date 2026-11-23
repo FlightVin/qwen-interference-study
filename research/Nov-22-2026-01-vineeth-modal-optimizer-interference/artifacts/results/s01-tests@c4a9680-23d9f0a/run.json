@@ -1,0 +1,151 @@
+{
+ "run": "resume-test",
+ "arm": "usep",
+ "arm_settings": {
+  "hard": true,
+  "pool": "easy",
+  "separate": true,
+  "beta2": 0.999,
+  "max_norm": 1.0,
+  "lr": 2e-06,
+  "rounds": 48,
+  "skip_zero": false,
+  "alternate": false,
+  "lr_mult": false,
+  "keep_ckpt": true,
+  "name": "usep"
+ },
+ "seed": 3,
+ "rounds": 3,
+ "eval_plan": {},
+ "model": "Qwen/Qwen3-1.7B",
+ "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+ "attempts": 16,
+ "loss_divisor": 32.0,
+ "ratio_clip": 0.2,
+ "max_tokens": 8192,
+ "max_model_len": 12288,
+ "gpu_mem": 0.35,
+ "commit": "c4a9680d1454c752778e6bb7dd9f3e2e710087a3",
+ "expid": "s01-tests",
+ "recipe_sha": null,
+ "rundir_key": "c4a9680-23d9f0a",
+ "dataset_sha256": {
+  "hard_train": "bdc13de7fc30fa47a853e50ebd311f6ca25c4238e39ba15c5248a6cfbb151884",
+  "hard_heldout": "f42c448591e3c13998e8ffb9983302a6f9d3ad6e440cd190e3836cd3d01ead71",
+  "companion_unrelated": "4d1216f3822e794c21745658c7068f37c5677348acac8a248e9e51dfa8a2cf6c",
+  "math500_check": "6ad274fd7956628952cde971ec0eba46834d27e0c716e99bcc3aa45d6fcb3d15"
+ },
+ "pool_sha256": {
+  "hardpz_train": null,
+  "hardpz_heldout": null,
+  "easy_heldout": null,
+  "probes_easy": null,
+  "probes_hardpz": null
+ },
+ "gpu": "cpu",
+ "packages": {
+  "torch": "2.13.0+cu130",
+  "vllm": "0.31.0",
+  "transformers": "5.10.4",
+  "reasoning_gym": "0.1.19",
+  "math_verify": null,
+  "wandb": "0.31.0"
+ },
+ "n_weights": 4872032,
+ "lr_mult": null,
+ "hardpz_probes_from_easy": false,
+ "fake": true,
+ "canary": false,
+ "schedule": [
+  {
+   "round": 1,
+   "hard": [
+    "omni-3926",
+    "omni-1728",
+    "omni-0912",
+    "omni-0962"
+   ],
+   "companions": [
+    "rgv2-letter_jumble-L1-s2001-063",
+    "rgv2-word_sorting-L2-s1002-029",
+    "rgv2-word_sorting-L1-s2001-045",
+    "rgv2-spell_backward-L2-s1002-014"
+   ]
+  },
+  {
+   "round": 2,
+   "hard": [
+    "omni-1590",
+    "omni-2140",
+    "omni-3709",
+    "omni-2215"
+   ],
+   "companions": [
+    "rgv2-letter_jumble-L1-s2001-053",
+    "rgv2-letter_jumble-L2-s1002-028",
+    "rgv2-spell_backward-L1-s1001-028",
+    "rgv2-letter_jumble-L1-s1001-023"
+   ]
+  },
+  {
+   "round": 3,
+   "hard": [
+    "omni-1689",
+    "omni-1315",
+    "omni-2546",
+    "omni-0848"
+   ],
+   "companions": [
+    "rgv2-word_sorting-L2-s1002-024",
+    "rgv2-word_sorting-L2-s1002-012",
+    "rgv2-letter_jumble-L1-s1001-008",
+    "rgv2-spell_backward-L1-s1001-027"
+   ]
+  }
+ ],
+ "starts": [
+  {
+   "round": 1,
+   "time": 1795408333.785617,
+   "attempt": "1"
+  },
+  {
+   "round": 3,
+   "time": 1795408360.0673165,
+   "attempt": "1"
+  }
+ ],
+ "likelihood_r0": {
+  "hard_train_all": {
+   "omni-0793": -11.953460693359375,
+   "omni-1735": -11.940486431121826,
+   "omni-1814": -11.937625885009766,
+   "omni-2140": -11.952438831329346
+  },
+  "hard_train": {
+   "omni-0793": -11.953460693359375,
+   "omni-1735": -11.940486431121826,
+   "omni-1814": -11.937625885009766,
+   "omni-2140": -11.952438831329346
+  },
+  "hard_heldout": {
+   "omni-1321": -11.973954677581787,
+   "omni-1510": -11.941663265228271,
+   "omni-2617": -11.938783645629883,
+   "omni-3380": -11.914315700531006
+  },
+  "easy": {
+   "rgv2-word_sorting-L1-s1001-033": -11.995918273925781,
+   "rgv2-word_sorting-L2-s1002-016": -11.89294719696045,
+   "rgv2-word_sorting-L1-s2001-030": -11.921036720275879,
+   "rgv2-word_sorting-L2-s1002-039": -11.944868087768555
+  },
+  "hardpz": {
+   "rgv2-word_sorting-L1-s1001-033": -11.995918273925781,
+   "rgv2-word_sorting-L2-s1002-016": -11.89294719696045,
+   "rgv2-word_sorting-L1-s2001-030": -11.921036720275879,
+   "rgv2-word_sorting-L2-s1002-039": -11.944868087768555
+  }
+ }
+}

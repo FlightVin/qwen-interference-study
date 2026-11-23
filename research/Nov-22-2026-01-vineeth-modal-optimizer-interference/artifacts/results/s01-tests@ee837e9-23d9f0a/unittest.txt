@@ -1,0 +1,32 @@
+test_beta2 (test_trainer.TestArmOptions.test_beta2) ... ok
+test_checkpoint_resume_exact (test_trainer.TestArmOptions.test_checkpoint_resume_exact) ... ok
+test_direction_and_projection (test_trainer.TestArmOptions.test_direction_and_projection) ... ok
+test_lr_mult (test_trainer.TestArmOptions.test_lr_mult) ... ok
+test_skip_on_zero (test_trainer.TestArmOptions.test_skip_on_zero) ... ok
+test_weight_stats (test_trainer.TestArmOptions.test_weight_stats) ... ok
+test_math_and_boxed (test_trainer.TestGrading.test_math_and_boxed) ... ok
+test_word_task (test_trainer.TestGrading.test_word_task) ... ok
+test_chunked_logps (test_trainer.TestLoss.test_chunked_logps) ... ok
+test_on_policy_gradient (test_trainer.TestLoss.test_on_policy_gradient) ... ok
+test_step_splits_tasks_exactly (test_trainer.TestLoss.test_step_splits_tasks_exactly)
+step() keeps the two tasks' gradients apart: its measured norms equal separate backward passes. ... ok
+test_arms (test_trainer.TestScheduleArms.test_arms) ... ok
+test_hard_once_per_block (test_trainer.TestScheduleArms.test_hard_once_per_block) ... ok
+test_pass_at_2 (test_trainer.TestScheduleArms.test_pass_at_2) ... ok
+test_peasy_matches_u (test_trainer.TestScheduleArms.test_peasy_matches_u) ... ok
+test_phase2_order (test_trainer.TestScheduleArms.test_phase2_order)
+The easy pool keeps phase 2's shuffle key, so u's puzzle order equals phase 2's Unrelated order. ... ok
+test_equivalence_hard_part_equals_hard_only (test_trainer.TestSeparateStates.test_equivalence_hard_part_equals_hard_only)
+PROJECT.md section 6: on a recorded gradient stream, the hard part of the separate-state update equals ... ok
+test_separate_clips_each_task (test_trainer.TestSeparateStates.test_separate_clips_each_task) ... ok
+test_separate_total_is_sum_of_states (test_trainer.TestSeparateStates.test_separate_total_is_sum_of_states) ... ok
+test_global_clip (test_trainer.TestSharedState.test_global_clip) ... ok
+test_hard_share (test_trainer.TestSharedState.test_hard_share) ... ok
+test_no_clip (test_trainer.TestSharedState.test_no_clip) ... ok
+test_split_sums_to_applied_update (test_trainer.TestSharedState.test_split_sums_to_applied_update) ... ok
+test_zero_gradient_step_still_moves (test_trainer.TestSharedState.test_zero_gradient_step_still_moves) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 3.274s
+
+OK

@@ -1,0 +1,129 @@
+[runner] attempt 1 of at most 4; used 0 s of 2700 s
+[2026-11-23 03:11:24] [+0s] ===== MX JOB START =====
+[2026-11-23 03:11:24] [+0s] study=Nov-22-2026-01-vineeth-modal-optimizer-interference exp=s01-tests sha=ee837e9a4daaa2742fff8bc17a0fd6ddce98f4b8 attempt=1 host=modal
+[2026-11-23 03:11:24] [+0s] PHASE freeze -- running
+2.13.0+cu130 0.31.0 0.31.0
+[2026-11-23 03:11:35] [+11s] PHASE freeze -- ok
+[2026-11-23 03:11:35] [+11s] PHASE unit -- running
+test_beta2 (test_trainer.TestArmOptions.test_beta2) ... ok
+test_checkpoint_resume_exact (test_trainer.TestArmOptions.test_checkpoint_resume_exact) ... ok
+test_direction_and_projection (test_trainer.TestArmOptions.test_direction_and_projection) ... ok
+test_lr_mult (test_trainer.TestArmOptions.test_lr_mult) ... ok
+test_skip_on_zero (test_trainer.TestArmOptions.test_skip_on_zero) ... ok
+test_weight_stats (test_trainer.TestArmOptions.test_weight_stats) ... ok
+test_math_and_boxed (test_trainer.TestGrading.test_math_and_boxed) ... ok
+test_word_task (test_trainer.TestGrading.test_word_task) ... ok
+test_chunked_logps (test_trainer.TestLoss.test_chunked_logps) ... ok
+test_on_policy_gradient (test_trainer.TestLoss.test_on_policy_gradient) ... ok
+test_step_splits_tasks_exactly (test_trainer.TestLoss.test_step_splits_tasks_exactly)
+step() keeps the two tasks' gradients apart: its measured norms equal separate backward passes. ... ok
+test_arms (test_trainer.TestScheduleArms.test_arms) ... ok
+test_hard_once_per_block (test_trainer.TestScheduleArms.test_hard_once_per_block) ... ok
+test_pass_at_2 (test_trainer.TestScheduleArms.test_pass_at_2) ... ok
+test_peasy_matches_u (test_trainer.TestScheduleArms.test_peasy_matches_u) ... ok
+test_phase2_order (test_trainer.TestScheduleArms.test_phase2_order)
+The easy pool keeps phase 2's shuffle key, so u's puzzle order equals phase 2's Unrelated order. ... ok
+test_equivalence_hard_part_equals_hard_only (test_trainer.TestSeparateStates.test_equivalence_hard_part_equals_hard_only)
+PROJECT.md section 6: on a recorded gradient stream, the hard part of the separate-state update equals ... ok
+test_separate_clips_each_task (test_trainer.TestSeparateStates.test_separate_clips_each_task) ... ok
+test_separate_total_is_sum_of_states (test_trainer.TestSeparateStates.test_separate_total_is_sum_of_states) ... ok
+test_global_clip (test_trainer.TestSharedState.test_global_clip) ... ok
+test_hard_share (test_trainer.TestSharedState.test_hard_share) ... ok
+test_no_clip (test_trainer.TestSharedState.test_no_clip) ... ok
+test_split_sums_to_applied_update (test_trainer.TestSharedState.test_split_sums_to_applied_update) ... ok
+test_zero_gradient_step_still_moves (test_trainer.TestSharedState.test_zero_gradient_step_still_moves) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 3.274s
+
+OK
+[2026-11-23 03:11:49] [+25s] PHASE unit -- ok
+[2026-11-23 03:11:49] [+25s] PHASE e2e -- running
+=== arm h
+r001 hard 0.062 comp - | U_hard 1.06e-02 U_comp 0.00e+00 | share 1.000 | arrivals {'hard': 2, 'comp': 0} skipped 0 | lik -11.946 | dist 9.655e-03 | gen 0s train 2s sync 0s round 2s | peak None GiB
+r002 hard 0.094 comp - | U_hard 6.65e-03 U_comp 0.00e+00 | share 1.000 | arrivals {'hard': 3, 'comp': 0} skipped 0 | lik -11.946 | dist 1.269e-02 | gen 0s train 2s sync 0s round 2s | peak None GiB
+== eval r2: hard_heldout pass@1 0.188, easy_heldout pass@1 0.469, hardpz_heldout pass@1 0.219, math500 pass@1 0.438 (0 s)
+== RUN s01-h-s2-fake DONE rounds 1-2 in 0.3 min
+=== arm u
+r001 hard 0.062 comp 0.453 | U_hard 2.58e-02 U_comp 2.94e-02 | share 0.270 | arrivals {'hard': 2, 'comp': 4} skipped 0 | lik -11.946 | dist 1.026e-02 | gen 0s train 5s sync 0s round 5s | peak None GiB
+r002 hard 0.094 comp 0.547 | U_hard 4.54e-03 U_comp 5.69e-03 | share 0.379 | arrivals {'hard': 3, 'comp': 4} skipped 0 | lik -11.946 | dist 1.477e-02 | gen 0s train 4s sync 0s round 4s | peak None GiB
+== eval r2: hard_heldout pass@1 0.188, easy_heldout pass@1 0.469, hardpz_heldout pass@1 0.219, math500 pass@1 0.438 (0 s)
+== RUN s01-u-s2-fake DONE rounds 1-2 in 0.4 min
+=== arm usep
+r001 hard 0.062 comp 0.453 | U_hard 1.06e-02 U_comp 1.12e-02 | share 0.270 | arrivals {'hard': 2, 'comp': 4} skipped 0 | lik -11.946 | dist 1.250e-02 | gen 0s train 5s sync 0s round 5s | peak None GiB
+r002 hard 0.094 comp 0.547 | U_hard 6.65e-03 U_comp 6.02e-03 | share 0.379 | arrivals {'hard': 3, 'comp': 4} skipped 0 | lik -11.946 | dist 1.785e-02 | gen 0s train 5s sync 0s round 5s | peak None GiB
+== eval r2: hard_heldout pass@1 0.188, easy_heldout pass@1 0.469, hardpz_heldout pass@1 0.219, math500 pass@1 0.438 (0 s)
+== RUN s01-usep-s2-fake DONE rounds 1-2 in 0.4 min
+=== arm hyoked
+r001 hard 0.062 comp - | U_hard 5.30e-03 U_comp 0.00e+00 | share 1.000 | arrivals {'hard': 2, 'comp': 0} skipped 0 | lik -11.946 | dist 4.827e-03 | gen 0s train 3s sync 0s round 3s | peak None GiB
+r002 hard 0.094 comp - | U_hard 3.33e-03 U_comp 0.00e+00 | share 1.000 | arrivals {'hard': 3, 'comp': 0} skipped 0 | lik -11.946 | dist 6.346e-03 | gen 0s train 3s sync 0s round 3s | peak None GiB
+== eval r2: hard_heldout pass@1 0.188, easy_heldout pass@1 0.469, hardpz_heldout pass@1 0.219, math500 pass@1 0.438 (0 s)
+== RUN s01-hyoked-s2-fake DONE rounds 1-2 in 0.3 min
+=== arm uh
+r001 hard 0.062 comp 0.469 | U_hard 1.95e-02 U_comp 2.19e-02 | share 0.255 | arrivals {'hard': 2, 'comp': 4} skipped 0 | lik -11.946 | dist 9.988e-03 | gen 0s train 5s sync 0s round 5s | peak None GiB
+r002 hard 0.094 comp 0.453 | U_hard 4.19e-03 U_comp 5.29e-03 | share 0.360 | arrivals {'hard': 3, 'comp': 4} skipped 0 | lik -11.946 | dist 1.428e-02 | gen 0s train 4s sync 0s round 4s | peak None GiB
+== eval r2: hard_heldout pass@1 0.188, easy_heldout pass@1 0.469, hardpz_heldout pass@1 0.219, math500 pass@1 0.438 (0 s)
+== RUN s01-uh-s2-fake DONE rounds 1-2 in 0.4 min
+=== arm uhsep
+r001 hard 0.062 comp 0.469 | U_hard 1.06e-02 U_comp 1.10e-02 | share 0.255 | arrivals {'hard': 2, 'comp': 4} skipped 0 | lik -11.946 | dist 1.403e-02 | gen 0s train 5s sync 0s round 5s | peak None GiB
+r002 hard 0.094 comp 0.453 | U_hard 6.65e-03 U_comp 6.18e-03 | share 0.360 | arrivals {'hard': 3, 'comp': 4} skipped 0 | lik -11.946 | dist 1.972e-02 | gen 0s train 4s sync 0s round 4s | peak None GiB
+== eval r2: hard_heldout pass@1 0.188, easy_heldout pass@1 0.469, hardpz_heldout pass@1 0.219, math500 pass@1 0.438 (0 s)
+== RUN s01-uhsep-s2-fake DONE rounds 1-2 in 0.4 min
+=== arm peasy
+r001 hard - comp 0.453 | U_hard 4.91e-10 U_comp 1.12e-02 | share 0.000 | arrivals {'hard': 0, 'comp': 4} skipped 0 | lik -11.946 | dist 9.470e-03 | gen 0s train 3s sync 0s round 3s | peak None GiB
+r002 hard - comp 0.547 | U_hard 6.77e-10 U_comp 6.02e-03 | share 0.000 | arrivals {'hard': 0, 'comp': 4} skipped 0 | lik -11.946 | dist 1.352e-02 | gen 0s train 2s sync 0s round 2s | peak None GiB
+== eval r2: hard_heldout pass@1 0.188, easy_heldout pass@1 0.469, hardpz_heldout pass@1 0.219, math500 pass@1 0.438 (0 s)
+== RUN s01-peasy-s2-fake DONE rounds 1-2 in 0.3 min
+=== arm phard
+r001 hard - comp 0.469 | U_hard 4.43e-10 U_comp 1.10e-02 | share 0.000 | arrivals {'hard': 0, 'comp': 4} skipped 0 | lik -11.946 | dist 8.130e-03 | gen 0s train 4s sync 0s round 4s | peak None GiB
+r002 hard - comp 0.453 | U_hard 6.61e-10 U_comp 6.18e-03 | share 0.000 | arrivals {'hard': 0, 'comp': 4} skipped 0 | lik -11.946 | dist 1.219e-02 | gen 0s train 3s sync 0s round 3s | peak None GiB
+== eval r2: hard_heldout pass@1 0.188, easy_heldout pass@1 0.469, hardpz_heldout pass@1 0.219, math500 pass@1 0.438 (0 s)
+== RUN s01-phard-s2-fake DONE rounds 1-2 in 0.3 min
+=== arm ub2
+r001 hard 0.062 comp 0.453 | U_hard 2.58e-02 U_comp 2.94e-02 | share 0.270 | arrivals {'hard': 2, 'comp': 4} skipped 0 | lik -11.946 | dist 1.028e-02 | gen 0s train 5s sync 0s round 5s | peak None GiB
+r002 hard 0.094 comp 0.547 | U_hard 4.54e-03 U_comp 5.72e-03 | share 0.379 | arrivals {'hard': 3, 'comp': 4} skipped 0 | lik -11.946 | dist 1.483e-02 | gen 0s train 4s sync 0s round 4s | peak None GiB
+== eval r2: hard_heldout pass@1 0.188, easy_heldout pass@1 0.469, hardpz_heldout pass@1 0.219, math500 pass@1 0.438 (0 s)
+== RUN s01-ub2-s2-fake DONE rounds 1-2 in 0.4 min
+=== arm hb2
+r001 hard 0.062 comp - | U_hard 1.07e-02 U_comp 0.00e+00 | share 1.000 | arrivals {'hard': 2, 'comp': 0} skipped 0 | lik -11.946 | dist 9.753e-03 | gen 0s train 2s sync 0s round 2s | peak None GiB
+r002 hard 0.094 comp - | U_hard 6.56e-03 U_comp 0.00e+00 | share 1.000 | arrivals {'hard': 3, 'comp': 0} skipped 0 | lik -11.946 | dist 1.279e-02 | gen 0s train 2s sync 0s round 2s | peak None GiB
+== eval r2: hard_heldout pass@1 0.188, easy_heldout pass@1 0.469, hardpz_heldout pass@1 0.219, math500 pass@1 0.438 (0 s)
+== RUN s01-hb2-s2-fake DONE rounds 1-2 in 0.3 min
+=== arm hevent
+r001 hard 0.062 comp - | U_hard 6.92e-03 U_comp 0.00e+00 | share 1.000 | arrivals {'hard': 2, 'comp': 0} skipped 2 | lik -11.946 | dist 6.067e-03 | gen 0s train 2s sync 0s round 2s | peak None GiB
+r002 hard 0.094 comp - | U_hard 6.14e-03 U_comp 0.00e+00 | share 1.000 | arrivals {'hard': 3, 'comp': 0} skipped 1 | lik -11.946 | dist 9.711e-03 | gen 0s train 2s sync 0s round 2s | peak None GiB
+== eval r2: hard_heldout pass@1 0.188, easy_heldout pass@1 0.469, hardpz_heldout pass@1 0.219, math500 pass@1 0.438 (0 s)
+== RUN s01-hevent-s2-fake DONE rounds 1-2 in 0.3 min
+=== arm unoclip
+r001 hard 0.062 comp 0.453 | U_hard 2.58e-02 U_comp 2.94e-02 | share 0.270 | arrivals {'hard': 2, 'comp': 4} skipped 0 | lik -11.946 | dist 1.026e-02 | gen 0s train 4s sync 0s round 4s | peak None GiB
+r002 hard 0.094 comp 0.547 | U_hard 4.54e-03 U_comp 5.69e-03 | share 0.379 | arrivals {'hard': 3, 'comp': 4} skipped 0 | lik -11.946 | dist 1.477e-02 | gen 0s train 4s sync 0s round 4s | peak None GiB
+== eval r2: hard_heldout pass@1 0.188, easy_heldout pass@1 0.469, hardpz_heldout pass@1 0.219, math500 pass@1 0.438 (0 s)
+== RUN s01-unoclip-s2-fake DONE rounds 1-2 in 0.4 min
+=== arm ualt
+r001 hard 0.062 comp 0.453 | U_hard 5.70e-03 U_comp 5.77e-03 | share 0.270 | arrivals {'hard': 2, 'comp': 4} skipped 0 | lik -11.946 | dist 6.664e-03 | gen 0s train 5s sync 0s round 5s | peak None GiB
+r002 hard 0.094 comp 0.547 | U_hard 3.19e-03 U_comp 3.63e-03 | share 0.379 | arrivals {'hard': 3, 'comp': 4} skipped 0 | lik -11.946 | dist 9.137e-03 | gen 0s train 5s sync 0s round 5s | peak None GiB
+== eval r2: hard_heldout pass@1 0.188, easy_heldout pass@1 0.469, hardpz_heldout pass@1 0.219, math500 pass@1 0.438 (0 s)
+== RUN s01-ualt-s2-fake DONE rounds 1-2 in 0.4 min
+[2026-11-23 03:16:47] [+323s] PHASE e2e -- ok
+[2026-11-23 03:16:47] [+323s] PHASE resume -- running
+/mx/run/Nov-22-2026-01-vineeth-modal-optimizer-interference/s01-tests/ee837e9-23d9f0a/resume1.log:r001 hard 0.219 comp 0.516 | U_hard 1.10e-02 U_comp 1.23e-02 | share 0.506 | arrivals {'hard': 4, 'comp': 4} skipped 0 | lik -11.946 | dist 1.279e-02 | gen 0s train 5s sync 0s round 5s | peak None GiB
+/mx/run/Nov-22-2026-01-vineeth-modal-optimizer-interference/s01-tests/ee837e9-23d9f0a/resume1.log:r002 hard 0.141 comp 0.531 | U_hard 5.60e-03 U_comp 7.77e-03 | share 0.499 | arrivals {'hard': 4, 'comp': 4} skipped 0 | lik -11.946 | dist 1.951e-02 | gen 0s train 4s sync 0s round 4s | peak None GiB
+/mx/run/Nov-22-2026-01-vineeth-modal-optimizer-interference/s01-tests/ee837e9-23d9f0a/resume1.log:== RUN resume-test DONE rounds 1-3 in 0.4 min
+/mx/run/Nov-22-2026-01-vineeth-modal-optimizer-interference/s01-tests/ee837e9-23d9f0a/resume2.log:== resumed from round 2 (attempt 1)
+/mx/run/Nov-22-2026-01-vineeth-modal-optimizer-interference/s01-tests/ee837e9-23d9f0a/resume2.log:r003 hard 0.188 comp 0.625 | U_hard 4.88e-03 U_comp 6.23e-03 | share 0.502 | arrivals {'hard': 4, 'comp': 4} skipped 0 | lik -11.946 | dist 2.422e-02 | gen 0s train 5s sync 0s round 5s | peak None GiB
+/mx/run/Nov-22-2026-01-vineeth-modal-optimizer-interference/s01-tests/ee837e9-23d9f0a/resume2.log:== RUN resume-test DONE rounds 3-3 in 0.3 min
+resume rounds [1, 2, 3]
+[2026-11-23 03:17:30] [+366s] PHASE resume -- ok
+[2026-11-23 03:17:30] [+366s] ===== MX JOB END  status=0  elapsed=366s =====
+[2026-11-23 03:17:30] [+366s] all phases complete; distillates in /mx/results/Nov-22-2026-01-vineeth-modal-optimizer-interference/s01-tests/ee837e9-23d9f0a:
+[2026-11-23 03:17:30] [+366s]   drwxr-xr-x 1 root root     0 Nov 23 03:17 .
+[2026-11-23 03:17:30] [+366s]   drwxr-xr-x 1 root root     0 Nov 23 03:11 ..
+[2026-11-23 03:17:30] [+366s]   -rw-r--r-- 1 root root  8025 Nov 23 03:17 e2e.json
+[2026-11-23 03:17:30] [+366s]   -rw-r--r-- 1 root root  2138 Nov 23 03:16 eval_r002.json
+[2026-11-23 03:17:30] [+366s]   -rw-r--r-- 1 root root  6040 Nov 23 03:11 job.sh
+[2026-11-23 03:17:30] [+366s]   -rw-r--r-- 1 root root   397 Nov 23 03:17 mx-run.json
+[2026-11-23 03:17:30] [+366s]   -rw-r--r-- 1 root root  4676 Nov 23 03:11 pip-freeze.txt
+[2026-11-23 03:17:30] [+366s]   -rw-r--r-- 1 root root 36195 Nov 23 03:17 rounds.jsonl
+[2026-11-23 03:17:30] [+366s]   -rw-r--r-- 1 root root  3562 Nov 23 03:17 run.json
+[2026-11-23 03:17:30] [+366s]   -rw-r--r-- 1 root root  2374 Nov 23 03:11 unittest.txt
+[runner] job script ended with status 0
