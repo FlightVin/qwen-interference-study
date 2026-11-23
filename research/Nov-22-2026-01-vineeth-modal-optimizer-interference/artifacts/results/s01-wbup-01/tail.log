@@ -1,0 +1,55 @@
+[runner] attempt 1 of at most 2; used 0 s of 1800 s
+[2026-11-23 18:32:54] [+0s] ===== MX JOB START =====
+[2026-11-23 18:32:54] [+0s] study=Nov-22-2026-01-vineeth-modal-optimizer-interference exp=s01-wbup-01 sha=1c17567fb7be4233ba1f34a41a0b1cd4b0dd0e14 attempt=1 host=modal
+[2026-11-23 18:32:54] [+0s] PHASE check -- running
+6 tables, 190 figures, 781 files, 28 run summaries; meta {'commit': '60b8ac27177d20875b210681c200387c2a32d7e2', 'study': 'Nov-22-2026-01-vineeth-modal-optimizer-interference'}
+ table law_blocks 138 rows ['arm', 'seed', 'block', 'rounds', 'R', 'R_ex1', 'S', 'S_b2', 'S_L', 'share', 'src']
+ table law_per_run_ex1 19 rows ['run', 'arm', 'seed', 'n', 'S_min', 'S_max', 'ratio_min', 'ratio_max', 'ratio_median', 'within2', 'above1', 'corr']
+ table blocks_all_runs 200 rows ['run', 'block', 'U_hard', 'U_hard_ex_t1', 'U_comp', 'U_total', 'hard_arrivals', 'S', 'share_cum', 'share_b2', 'hard_success', 'comp_success', 'hard_tok_mean', 'hard_trunc_rate', 'clip_rate', 'hard_norm_pre', 'comp_norm_pre', 'dist_base']
+ table core_hard_success 8 rows ['seed', 'rounds', 'h', 'u', 'usep', 'usep_minus_h', 'h_minus_u', 'recovery']
+ table heldout_reeval 38 rows ['run', 'round', 'set', 'attempts', 'problems', 'pass1_pct', 'pass8', 'truncation_rate', 'mean_tokens']
+ table base_eval 5 rows ['set', 'attempts', 'pass1', 'pass8', 'truncation_rate', 'mean_tokens']
+ update s01-uh-s2-9b0cfae-561ecb5 {'reeval_final/hard_heldout/pass@1': 4.1015625, 'reeval_final/hard_heldout/attempts': 64, 'reeval_final/round': 48, 'reeval_final/hard_train/pass@1': 5.76171875, 'reeval_final/hard_train/attempts': 32, 'law/median_R_over_S_ex_step1': 1.1493839760953444, 'law/blocks_within_2x': 6, 'law/blocks': 6}
+ update s01-uh-s3-08eff86-706c25a {'reeval_final/hard_heldout/pass@1': 6.982421875, 'reeval_final/hard_heldout/attempts': 64, 'reeval_final/round': 48, 'reeval_final/hard_train/pass@1': 10.83984375, 'reeval_final/hard_train/attempts': 32, 'law/median_R_over_S_ex_step1': 1.056498297687158, 'law/blocks_within_2x': 6, 'law/blocks': 6}
+ update s01-uhsep-s2-9b0cfae-5722f56 {'reeval_final/hard_heldout/pass@1': 5.6640625, 'reeval_final/hard_heldout/attempts': 64, 'reeval_final/round': 48, 'reeval_final/hard_train/pass@1': 13.76953125, 'reeval_final/hard_train/attempts': 32, 'law/median_R_over_S_ex_step1': 0.9346650299759651, 'law/blocks_within_2x': 6, 'law/blocks': 6}
+ update s01-uhsep-s3-08eff86-b51aa9f {'reeval_final/hard_heldout/pass@1': 6.0546875, 'reeval_final/hard_heldout/attempts': 64, 'reeval_final/round': 48, 'reeval_final/hard_train/pass@1': 20.1171875, 'reeval_final/hard_train/attempts': 32, 'law/median_R_over_S_ex_step1': 0.9829270884327829, 'law/blocks_within_2x': 6, 'law/blocks': 6}
+ update s01-h-s2-x64-s01-h-s2-c4a9680-4690998 {'reeval_final/hard_heldout/pass@1': 3.466796875, 'reeval_final/hard_heldout/attempts': 64, 'reeval_final/round': 64, 'reeval_final/hard_train/pass@1': 14.84375, 'reeval_final/hard_train/attempts': 32}
+[2026-11-23 18:33:04] [+10s] PHASE check -- ok
+[2026-11-23 18:33:04] [+10s] PHASE upload -- running
+6 tables, 190 figures, 781 files, 28 run summaries; meta {'commit': '60b8ac27177d20875b210681c200387c2a32d7e2', 'study': 'Nov-22-2026-01-vineeth-modal-optimizer-interference'}
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from WANDB_API_KEY.
+wandb: Currently logged in as: vineethb (RL-experiments) to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: setting up run s01-analysis-60b8ac2
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /code/1c17567fb7be4233ba1f34a41a0b1cd4b0dd0e14/wandb/run-20261123_183307-s01-analysis-60b8ac2
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run s01-analysis
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/RL-experiments/qis-optimizer-interference
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/RL-experiments/qis-optimizer-interference/runs/s01-analysis-60b8ac2
+wandb: Adding directory to artifact (/data/Nov-22-2026-01-vineeth-modal-optimizer-interference/wbupload/files)... Done. 1.1s
+wandb: uploading media/images/figure/step__cos_h_dP_162_4ee7737430998ee27af4.png; uploading media/images/figure/step__hard__arrived_165_e7f70c4953a805309ffa.png; uploading media/images/figure/step__update__frac_lr_sqrtN_190_4a9fee7a97e23259be04.png; uploading media/images/figure/step__update__has_dH_191_b3bf81a6399229b9db50.png; uploading media/images/figure/step__cos_c_dP_159_dd518e98f1f509553f20.png (+ 42 more)
+wandb: uploading media/images/figure/step__cos_h_dP_162_4ee7737430998ee27af4.png; uploading media/images/figure/step__hard__arrived_165_e7f70c4953a805309ffa.png; uploading media/images/figure/step__update__frac_lr_sqrtN_190_4a9fee7a97e23259be04.png; uploading media/images/figure/step__cos_c_dP_159_dd518e98f1f509553f20.png; uploading media/images/figure/step__hard__tokens_174_5f0ff87c2574da0a6351.png (+ 23 more)
+wandb: uploading media/images/figure/step__hard__arrived_165_e7f70c4953a805309ffa.png; uploading media/images/figure/step__hard__tokens_174_5f0ff87c2574da0a6351.png; uploading media/images/figure/step__cos_h_dH_160_4b535c69a6f3e9c9ef11.png; uploading media/images/figure/step__seconds_178_9d63aecaa6ee78f65951.png; uploading media/images/figure/step__cos_c_dH_157_9a61e822c6ad38958b35.png (+ 3 more)
+wandb: uploading media/images/figure/step__hard__attempts_166_91ec6fc52e81d00f4286.png; uploading artifact s01-report
+wandb: uploading artifact s01-report
+wandb: uploading artifact s01-report; uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: uploading artifact s01-report
+wandb: 
+wandb: Run summary:
+wandb: n_figures 190
+wandb:   n_files 781
+wandb:  n_tables 6
+wandb: 
+wandb: 🚀 View run s01-analysis at: https://forge.coreweave.com/wandb/RL-experiments/qis-optimizer-interference/runs/s01-analysis-60b8ac2
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/RL-experiments/qis-optimizer-interference
+wandb: Synced 5 W&B file(s), 196 media file(s), 756 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261123_183307-s01-analysis-60b8ac2/logs
+summary updates: 28 ok, 0 failed
+[2026-11-23 18:34:03] [+69s] PHASE upload -- ok
+[2026-11-23 18:34:03] [+69s] ===== MX JOB END  status=0  elapsed=69s =====
+[2026-11-23 18:34:03] [+69s] all phases complete; distillates in /mx/results/Nov-22-2026-01-vineeth-modal-optimizer-interference/s01-wbup-01/1c17567-1da0e8d:
+[2026-11-23 18:34:03] [+69s]   drwxr-xr-x 1 root root    0 Nov 23 18:33 .
+[2026-11-23 18:34:03] [+69s]   drwxr-xr-x 1 root root    0 Nov 23 18:32 ..
+[2026-11-23 18:34:03] [+69s]   -rw-r--r-- 1 root root 3941 Nov 23 18:32 job.sh
+[2026-11-23 18:34:03] [+69s]   -rw-r--r-- 1 root root  397 Nov 23 18:33 mx-run.json
+[runner] job script ended with status 0

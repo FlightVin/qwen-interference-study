@@ -45,9 +45,9 @@ everything is and what is still open.
     `~/.venvs/qis-analysis/bin/python reports/build/<script>.py`, for analysis, competing, figures, seed4,
     heldout, law, diagnostics and wandb_plots;
   - old_runs.py, which needs the main study's export in `~/Desktop/Courses/deep-rl/project/babel-export`.
-- **W&B:** project https://wandb.ai/RL-experiments/qis-optimizer-interference
+- **W&B:** project https://forge.coreweave.com/wandb/RL-experiments/qis-optimizer-interference
   - 41 training runs;
-  - the `s01-analysis` run (tables and figures);
+  - the `s01-analysis` run (tables and figures): https://forge.coreweave.com/wandb/RL-experiments/qis-optimizer-interference/runs/s01-analysis-60b8ac2;
   - the `s01-report` artifact;
   - local exports in `artifacts/wandb/`.
 - **Code:**

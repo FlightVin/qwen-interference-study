@@ -45,3 +45,6 @@
   refuse as before. Test: phase `early-preempt` in `s01-tests`. Rule: a resume guard must distinguish "nothing
   durable yet" from "durable state lost". Runs at risk until their round 8: those in their first 8 rounds at the
   time (`hlr05` s2); none had failed.
+- 2026-11-23 13:40 EST: W&B analysis layer uploaded (job s01-wbup-01): run `s01-analysis-60b8ac2` (6 tables, 190
+  figures), artifact `s01-report` (781 files), 28 training-run summaries updated (0 failed). The W&B server of this
+  project is https://forge.coreweave.com/wandb (not wandb.ai); links corrected in the handover and the chart index.

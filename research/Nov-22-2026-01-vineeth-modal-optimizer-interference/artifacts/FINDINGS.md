@@ -620,3 +620,4 @@
   The hard-puzzle case therefore shows the same pattern as easy puzzles (F33): the repair is visible on the
   training problems, and no held-out deficit or gain is measurable at 48 rounds. The pre-set H5 verdict (undecided)
   is unchanged; this is supporting evidence.
+- 2026-11-23 harvested `s01-wbup-01` job `fc-01M84TX2645KB69VDK57ZM2SVW` sha `1c17567` recipe `1da0e8d` state COMPLETED used 0:01:11 (est. $0.003) -> `artifacts/results/s01-wbup-01/` (2 files, 4.3 KB)

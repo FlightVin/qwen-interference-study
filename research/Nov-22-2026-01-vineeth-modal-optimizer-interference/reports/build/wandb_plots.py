@@ -90,7 +90,7 @@ def draw(runs, metric, xlabel, path):
 def main():
     index = ["# Offline copies of the W&B charts", "",
              "Drawn by `reports/build/wandb_plots.py` from the W&B exports in `artifacts/wandb/` (41 W&B runs of all "
-             "training jobs). Project: https://wandb.ai/RL-experiments/qis-optimizer-interference", ""]
+             "training jobs). Project: https://forge.coreweave.com/wandb/RL-experiments/qis-optimizer-interference", ""]
     for kind, xkey, xlabel in (("history_round.csv", "round", "round"), ("history_step.csv", "opt_step", "optimizer step")):
         runs = load(kind, xkey)
         metrics = sorted({m for d in runs.values() for r in d.values() for m in r})
