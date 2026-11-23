@@ -115,3 +115,4 @@
 {"event": "resolved", "gate": false, "gate_id": "fc-01M83AY4T491S6NKH9R7ZPE5ES", "jobid": "fc-01M83M4BM5JD1WGK4K66NH315J", "seq": 30}
 {"attempts": 1, "detail": null, "ended": "2026-11-23T07:16:07Z", "event": "final", "seq": 32, "state": "COMPLETED", "status": 0, "used_s": 9661.9}
 {"event": "harvested", "harvest_kb": 1269.7, "harvested": "2026-11-23T07:16:15Z", "seq": 23}
+{"event": "harvested", "harvest_kb": 1189.2, "harvested": "2026-11-23T07:16:45Z", "seq": 32}

@@ -272,3 +272,4 @@
   ±17%, success 12.2 vs 9.7% (seed noise). Reading: in this setting the cut persists because the companion keeps
   arriving (mixed puzzle groups stay common until success ≈ 90%), not mainly because v remembers old gradients.
 - 2026-11-23 harvested `s01-h-s2-x64` job `fc-01M83G64GWH3F3A5YQJ60YDJR6` sha `c4a9680` recipe `4690998` state COMPLETED used 0:48:29 (est. $2.740) -> `artifacts/results/s01-h-s2-x64/` (13 files, 1269.7 KB)
+- 2026-11-23 harvested `s01-uhsep-s2` job `fc-01M83AYWKHZVDG7MT1DD20837H` sha `9b0cfae` recipe `5722f56` state COMPLETED used 2:41:01 (est. $9.099) -> `artifacts/results/s01-uhsep-s2/` (11 files, 1189.2 KB)
