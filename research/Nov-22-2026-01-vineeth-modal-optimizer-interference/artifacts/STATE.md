@@ -13,11 +13,10 @@ and whether separate optimizer states per task remove it (PROJECT.md H1–H7; 22
 - The likelihood of stored correct solutions falls even in Hard only (F6): use d_H projections as likelihood
   change only, not as progress.
 - Simulation (F1): shared state → hard 0.25 of solo; separate states → 1.00.
-- Code in `src/` (commit `56271e5`+): 24 unit tests pass on Modal incl. the separate-state equivalence test.
+- Code in `src/`: 24 unit tests pass on Modal incl. the separate-state equivalence test (`s01-tests`, `ee837e9`).
 
 ## Uncertain
-- Cost per round and memory on A100-80GB (canary decides).
-- Whether harder reasoning-gym levels fill the 2–6/64 band (pools run decides).
+- Whether the hard puzzles stay unsolved for 48 rounds (base 4/64; P(mixed group) ≈ 0.64 at the start, F9).
 - Whether the slowdown reproduces at 48 rounds with new seeds (gap was 4.0–9.8 points in old rounds 33–48).
 
 ## Decisions (and why)
