@@ -382,3 +382,4 @@
   hard attempts per block, blocks 5–8: h s2 5.7, 12.5, 7.8, 6.2%; usep s2 15.0, 15.4, 15.4, 21.1%; u s2 0.2–0.8%.
   Truncation grows with learning in h too; usep's is about twice h's in the same blocks.
 - 2026-11-23 harvested `s01-u-s4-x64` job `fc-01M83V3ZBRY49DKH80YCDP7BNE` sha `8d2a500` recipe `b7826ba` state COMPLETED used 0:52:36 (est. $2.972) -> `artifacts/results/s01-u-s4-x64/` (13 files, 1574.9 KB)
+- 2026-11-23 harvested `s01-h-s4-x64` job `fc-01M83TRF8PX77GV1K7F7KTPFPT` sha `8d2a500` recipe `6d0d65c` state COMPLETED used 1:04:58 (est. $3.671) -> `artifacts/results/s01-h-s4-x64/` (13 files, 1275.4 KB)

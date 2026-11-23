@@ -168,3 +168,5 @@
 {"event": "harvested", "harvest_kb": 1191.5, "harvested": "2026-11-23T09:44:31Z", "seq": 44}
 {"attempts": 1, "detail": null, "ended": "2026-11-23T10:09:59Z", "event": "final", "seq": 46, "state": "COMPLETED", "status": 0, "used_s": 3156.2}
 {"event": "harvested", "harvest_kb": 1574.9, "harvested": "2026-11-23T10:10:19Z", "seq": 46}
+{"attempts": 1, "detail": null, "ended": "2026-11-23T10:16:41Z", "event": "final", "seq": 45, "state": "COMPLETED", "status": 0, "used_s": 3898.0}
+{"event": "harvested", "harvest_kb": 1275.4, "harvested": "2026-11-23T10:17:02Z", "seq": 45}
