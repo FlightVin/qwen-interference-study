@@ -378,3 +378,6 @@
   rises to **9.3 points** (usep s2 16.9 vs s4 7.6); every "within N" judgement uses this value from now on.
   Also: usep's hard answers are truncated more often (s2: 15–21% of hard attempts in blocks 5–8 hit 8,192 tokens,
   h s2: 3%), which caps its success — a behaviour effect of the larger hard step.
+- **CORRECTION to F23 (2026-11-23).** "h s2: 3%" truncation is wrong; it was written before computing. Truncated
+  hard attempts per block, blocks 5–8: h s2 5.7, 12.5, 7.8, 6.2%; usep s2 15.0, 15.4, 15.4, 21.1%; u s2 0.2–0.8%.
+  Truncation grows with learning in h too; usep's is about twice h's in the same blocks.
