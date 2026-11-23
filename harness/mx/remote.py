@@ -191,7 +191,7 @@ def run_account(cfg: dict, study: Study, row: dict) -> dict | None:
     raw = read_file(cfg, f"results/{study.id}/{row['expid']}/{row['key']}/mx-run.json")
     try:
         return json.loads(raw) if raw else None
-    except json.JSONDecodeError:
+    except ValueError:   # JSONDecodeError, or UnicodeDecodeError on a file read while being written
         return None
 
 

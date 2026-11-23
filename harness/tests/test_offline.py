@@ -225,5 +225,22 @@ class Templates(unittest.TestCase):
             self.assertEqual(p.returncode, 0, f"{f}: {p.stderr}")
 
 
+class TestRunAccount(unittest.TestCase):
+    def test_partial_file_is_none(self):
+        """A run-account file read while the container writes it (NUL bytes) gives None, not a crash."""
+        from mx import remote
+
+        orig = remote.read_file
+        try:
+            for raw in (b'{"a": 1', b'{"x\x00\x00\x00', b"\x00\x00\x00\x00{"):
+                remote.read_file = lambda *a, raw=raw, **k: raw
+                self.assertIsNone(remote.run_account({}, None.__class__, {"expid": "e", "key": "k"})
+                                  if False else remote.run_account({}, type("S", (), {"id": "s"}), {"expid": "e", "key": "k"}))
+            remote.read_file = lambda *a, **k: b'{"ok": 1}'
+            self.assertEqual(remote.run_account({}, type("S", (), {"id": "s"}), {"expid": "e", "key": "k"}), {"ok": 1})
+        finally:
+            remote.read_file = orig
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

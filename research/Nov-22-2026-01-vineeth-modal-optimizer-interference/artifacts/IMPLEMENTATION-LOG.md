@@ -13,3 +13,21 @@
   copy; the originals under `/data` are untouched (`data/final` still 1.6 MB). Result: FINDINGS F2.
   Lesson: `/data/user_data` is visible on compute nodes only, but harvested results and Slurm logs of phase 2
   were already on `/home` (`~/arnav/drl-results`, `~/arnav/drl-logs`).
+- **2026-11-23 — `mx watch` crashed on a partly written run-account file.** Symptom: the watcher exited with
+  `UnicodeDecodeError: 'utf-32-be' codec can't decode` in `remote.run_account`. Cause: it read `mx-run.json`
+  while the container was writing it; the bytes held NULs, and `json.loads` raised `UnicodeDecodeError`, which the
+  handler (`except json.JSONDecodeError`) did not catch. Change: catch `ValueError` (both errors are subclasses);
+  test `TestRunAccount` added; `bin/mx-test` passes 15/15 (run with `MX_STUDY` unset: with it set, the test
+  `Studies.test_new_and_resolve` resolves the real study instead of its temporary one; pre-existing, not changed).
+  Rule: after a watcher crash, re-arm it; it carries no state.
+- **2026-11-23 — reasoning-gym word lengths.** `spell_backward` in reasoning-gym 0.1.25 has no word longer than 10
+  letters; `min_word_len=11` raises `IndexError` (run `s01-pools`, first attempt, 3 s). Hard spell-backward levels
+  are now 7–9, 8–10 and 10 letters. Checked with a laptop venv (`reasoning-gym==0.1.25`, analysis only, in the
+  session scratchpad, not in the repository).
+- **2026-11-23 — code port.** `src/ri/` and `src/scripts/` replace phase 2's `ri/` and `scripts/train_grpo.py`.
+  Removed phase-2 behaviours (PROJECT.md §7.1): the checkpoint lock file, the free-disk check, the deletion of the
+  checkpoint at the end of a run (non-core checkpoints are deleted by an explicit recipe phase instead). Changed:
+  the two tasks' gradients are kept apart exactly in fp32 (phase 2 used total minus a bf16 copy); the companion
+  first moment for the update split is fp32 on the GPU (phase 2: bf16 in pinned CPU memory); checkpoints are
+  written synchronously from the GPU (no CPU snapshot) after the round record, so a resume never loses a record.
+  Tests: `tests/test_trainer.py`, 24 tests, pass on Modal (`s01-tests`).

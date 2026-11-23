@@ -39,8 +39,9 @@ PROBE_QUOTA = {"word_sorting": 11, "letter_jumble": 11, "spell_backward": 10}
 HARD_LEVELS = {
     "word_sorting": [dict(min_words=4, max_words=5), dict(min_words=5, max_words=6), dict(min_words=6, max_words=8)],
     "letter_jumble": [dict(min_words=1, max_words=2), dict(min_words=2, max_words=3), dict(min_words=3, max_words=4)],
-    "spell_backward": [dict(min_word_len=7, max_word_len=9), dict(min_word_len=9, max_word_len=11),
-                       dict(min_word_len=11, max_word_len=14)],
+    # reasoning-gym 0.1.25's word list has no word longer than 10 letters (11-14 raises IndexError)
+    "spell_backward": [dict(min_word_len=7, max_word_len=9), dict(min_word_len=8, max_word_len=10),
+                       dict(min_word_len=10, max_word_len=10)],
 }
 HARD_PER_LEVEL = 150
 HARD_SEEDS = {"train": 5000, "heldout": 6000}      # generator seed = base + level
