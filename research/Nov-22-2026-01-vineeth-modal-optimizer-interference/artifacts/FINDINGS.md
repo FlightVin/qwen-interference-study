@@ -305,3 +305,16 @@
   movement buys little measurable learning. Together with F6 (Related: step cut to ~0.45 without a slowdown) this
   suggests hard learning is insensitive to a ~2× change of step size here, which matters for H2: u's cut is ~5×.
 - 2026-11-23 harvested `s01-usep-s3-x64` job `fc-01M83K7DA7M4WZZPRAT7VEQ7GV` sha `9b0cfae` recipe `1e534e1` state COMPLETED used 1:04:17 (est. $3.633) -> `artifacts/results/s01-usep-s3-x64/` (13 files, 1584.3 KB)
+- 2026-11-23 harvested `s01-usep-s2-x64` job `fc-01M83K7N6V4QKRNG6QSS3033PX` sha `9b0cfae` recipe `00ca996` state COMPLETED used 1:10:13 (est. $3.968) -> `artifacts/results/s01-usep-s2-x64/` (13 files, 1578.9 KB)
+- **F20 (2026-11-23, 2 seeds; window added by owner instruction of 2026-11-22) — H3 on rounds 49–64 is undecided:
+  one seed recovers fully, the other two thirds.** Runs `s01-{h,u,usep}-s{2,3}-x64` (rounds 1–64 each once).
+  | Rounds 49–64 | h | u | usep | h − u | (usep − u)/(h − u) | same on likelihood |
+  |---|---|---|---|---|---|---|
+  | seed 2 | 15.0 | 4.2 | 18.6 | 10.8 | 1.32 | 2.27 |
+  | seed 3 | 22.7 | 7.8 | 17.8 | 14.8 | 0.67 | 0.81 |
+  Both seeds eligible; one recovers (≥ 0.8 on both measures) → "undecided" by the 2-seed rule. usep reaches a similar
+  level in both seeds (18.6, 17.8%); h differs by 7.7 points between seeds, more than N = 4.8. R(usep) in blocks 7–8:
+  0.84, 0.99 (s2); 0.83, 0.74 (s3). usep hard answers 4.0–4.4k tokens (h s3 2.2–2.4k). The gap h − u widened from
+  rounds 33–48 to 49–64 in both seeds (6.1 → 10.8; 8.6 → 14.8). Round-64 evaluations (h / u / usep): hard held-out
+  s2 0.035 / 0.027 / 0.031; s3 0.047 / 0.016 / 0.023 (all within noise); easy held-out s2 0.38 / 0.75 / 0.81; s3 0.37
+  / 0.71 / 0.75. Seed 4 (running) is the third trajectory for both windows.
