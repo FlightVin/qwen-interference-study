@@ -1,5 +1,5 @@
 # STATE — study `Nov-22-2026-01-vineeth-modal-optimizer-interference` — keep under ~60 lines; rewrite in place
-Updated: 2026-11-23 02:20 EST
+Updated: 2026-11-23 04:25 EST
 
 ## Objective
 Test whether Adam's shared state causes the slowdown of hard math by easy (and hard) word puzzles under GRPO,
@@ -13,11 +13,16 @@ and whether separate optimizer states per task remove it (PROJECT.md H1–H7; 22
   Validity check and the puzzle-training condition miss (F16, F18). Seed 2 usep > h by 7.2 (> N = 4.8).
 - H7 supported (unoclip R 0.11/0.22; ualt 0.20/0.37; F15). H4 undecided by rule; β2 = 0.95 does not lift the cut
   (F17). Hard puzzles get learned (F13): H5 premise fails; uh s2 slows by 3.9 only; uhsep restores (0.95).
+- H2 (seed 2): hyoked (hard alone, step cut to u's size) = u within 1 point in both windows; short answers
+  without puzzles → "behaviour" explanation ruled out for s2 (F21). Validity fails 1/8 blocks → hyoked2 (D24).
+- H3 window 49–64 undecided (1 of 2 seeds recovers; F20). H5 undecided by pre-set rules, update sizes as
+  predicted (F22). H6 supported on update size, learning barely changed (F19). H1 supported in s4 too.
 - Probes fall as skill rises (F12): likelihood gain measures change, not progress.
 - All Adam state fp32 (F10). Base evaluation F11. Pools F9.
 
 ## Uncertain
-- H2: is the step cut sufficient? (`hyoked` s2 running, 64 rounds; s3 next.)
+- H2 confirmation: hyoked s3, hyoked2 s2 (running).
+- How hard learning depends on step size (knee or graded?) — follow-up F-dose (D25): hlr05, hlr2.
 - Why usep exceeds h in seed 2: larger total step, help from puzzle updates, or noise (seed 4 + a follow-up).
 - usep answers grow longest (4.1–4.3k tokens): behaviour as a competing explanation.
 
@@ -31,6 +36,6 @@ and whether separate optimizer states per task remove it (PROJECT.md H1–H7; 22
 - None.
 
 ## Next actions
-1. Seed 4 of h, u, usep + x64 (submitted at review 3). hyoked s3 after hyoked s2's first round.
-2. Harvest as runs end; `analysis.py`; F-entries for H2, H5, H6, H3 window 49–64.
-3. W&B export (`s01-wbx-01`); figures; report draft. Follow-up design after H2 (FAMILIES first).
+1. After `s01-tests` passes: submit `s01-hlr05-s2`, `s01-hlr2-s2` (F-dose).
+2. Harvest usep s4, s4 extensions, hyoked s3, hyoked2 s2; F-entries; W&B batch 2.
+3. Figures and report results section as results arrive; audit before the report.
