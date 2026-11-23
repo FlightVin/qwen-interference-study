@@ -256,3 +256,4 @@
   different arrival counts, so the band is tighter than run-to-run variation. Reported as failed, with this reason.
   Hard held-out pass@1 differences (0.016–0.082) are within the ±0.04 noise of one evaluation except usep vs h.
   `usep` hard answers grow longest (4.1k tokens): a behaviour difference to keep in view (competing explanation).
+- 2026-11-23 harvested `s01-u-s2-x64` job `fc-01M83FRR0WEFMX1BHT39SHBKGW` sha `c4a9680` recipe `01948b5` state COMPLETED used 0:37:27 (est. $2.116) -> `artifacts/results/s01-u-s2-x64/` (13 files, 1566.6 KB)
