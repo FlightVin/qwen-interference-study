@@ -18,9 +18,10 @@ PROJECT.md section 2 was met.
    round to the joint run's hard step, stalled exactly like the joint run: within 1.2 points in three runs over two
    seeds. Pre-set test met in seed 3; seed 2 agrees but fails the per-block validity check twice through chance in
    arrival counts. (H2; F21, F26, F27)
-4. **Hard learning here is very sensitive to the step.** Halving the learning rate stalled hard learning about as much
-   as the five-fold cut (one seed). What matters is the step taken when a real hard gradient arrives, not total
-   movement. (F25, exploratory) *pending: `hlr2`.*
+4. **Hard learning here is very sensitive to a smaller step, not to a larger one.** Halving the learning rate stalled
+   hard learning about as much as the five-fold cut (3.8% vs 9.7%); doubling it gained nothing (8.1%) and cost 9
+   points of MATH-500 (one seed). What matters is the step taken when a real hard gradient arrives, not total
+   movement: skipping zero-gradient steps halved the movement without stalling learning. (F19, F25, F28, exploratory)
 5. **Separate Adam states per task restore the hard step in every seed, but restore hard learning only in some.**
    Rounds 33–48: recovery 2.19, 1.02 and 0.33 of the gap (seeds 2, 3, 4) — the pre-set test (≥ 2 of 3 seeds) is met.
    Rounds 49–64: 1.32, 0.67, −0.16 — undecided. The puzzles learned as well as in the shared-state run. (H3; F18,
@@ -96,8 +97,10 @@ larger than three seeds resolve, remains. *pending seeds 5–6.*
 
 1. **Separate second moments per task (or per reward source)** — tested. Restores the hard step exactly in every
    seed; restores learning in 2 of 3 seeds (33–48). Costs one extra Adam state (+13.8 GB here).
-2. **Watch the effective step on real-gradient steps, not total movement** — tested (F25, F19, one seed). A 2× smaller
-   learning rate stalls hard learning; skipping zero-gradient steps (half the movement) does not.
+2. **Watch the effective step on real-gradient steps, not total movement** — tested (F19, F25, F28, one seed). A 2×
+   smaller learning rate stalls hard learning; a 2× larger one gains nothing and costs general math; skipping
+   zero-gradient steps (half the movement) does not stall it. The protocol's lr sits near the best value, so any
+   mechanism that shrinks the step of one task (a shared divisor) pushes it into the stalled region.
 3. **Clipping per task instead of one global clip** — tested as part of separate states; a global clip is not the cause
    (H7) and removing it makes the cut stronger.
 4. **Shorter β2 memory** — tested (one seed): no benefit while the companion keeps producing gradients.
