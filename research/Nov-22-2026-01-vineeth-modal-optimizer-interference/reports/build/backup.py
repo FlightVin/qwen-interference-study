@@ -71,6 +71,12 @@ def fetch(item: dict) -> dict:
 def items_for(which: str) -> list[dict]:
     if which == "ckpt":
         return [x for r in CKPT_RUNS for x in walk("qis-data", f"{STUDY}/runs/{r}") if x["path"].endswith("/ckpt.pt")]
+    remote = Path(__file__).resolve().parents[2] / "artifacts" / "results" / "s01-hashes" / "volume_sha256.jsonl"
+    if remote.exists():  # the Volume hash list is the authoritative file list (it also covers symlinked files,
+        # which `modal volume ls` cannot descend)
+        rows = [json.loads(l) for l in open(remote)]
+        return [{"volume": r["volume"], "path": r["path"], "size": r["size"]} for r in rows
+                if not (r["volume"] == "qis-data" and r["path"].endswith("/ckpt.pt"))]  # the six real ckpts: set "ckpt"
     its = []
     for run in [e["filename"] for e in ls("qis-data", f"{STUDY}/runs")]:
         its += [x for x in walk("qis-data", run) if not x["path"].endswith((".safetensors", "/ckpt.pt"))]
