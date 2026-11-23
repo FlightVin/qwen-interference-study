@@ -532,3 +532,4 @@
 - 2026-11-23 harvested `s01-wbx-08` job `fc-01M84CKTD1TQ107D6N47YW9BDC` sha `de977b1` recipe `5da04ee` state COMPLETED used 0:00:05 (est. $0.000) -> `artifacts/results/s01-wbx-08/` (10 files, 58.3 KB)
 - 2026-11-23 harvested `s01-hx-s6` job `fc-01M84A8EMG1T4FV143APNSFKS5` sha `47ed8a7` recipe `cd0ab2b` state COMPLETED used 1:27:42 (est. $4.956) -> `artifacts/results/s01-hx-s6/` (5 files, 10.7 KB)
 - 2026-11-23 harvested `s01-hx-s3` job `fc-01M84C39S6GG7JB0YA2YR76C0X` sha `3e9a1f3` recipe `a6a5a18` state COMPLETED used 1:48:30 (est. $6.131) -> `artifacts/results/s01-hx-s3/` (5 files, 10.7 KB)
+- 2026-11-23 harvested `s01-hx-s2` job `fc-01M84C376K6FZ6MBYBVVF74170` sha `3e9a1f3` recipe `99614a9` state COMPLETED used 1:54:00 (est. $6.442) -> `artifacts/results/s01-hx-s2/` (5 files, 10.7 KB)
