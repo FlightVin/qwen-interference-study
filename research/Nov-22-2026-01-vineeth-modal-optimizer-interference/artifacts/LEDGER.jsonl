@@ -79,3 +79,6 @@
 {"attempts": 1, "detail": null, "ended": "2026-11-23T05:50:05Z", "event": "final", "seq": 20, "state": "COMPLETED", "status": 0, "used_s": 5251.9}
 {"event": "resolved", "gate": false, "gate_id": "fc-01M83AXSHM6CQ20WWBCMJCE99G", "jobid": "fc-01M83F86XRKK0ZFSGRJ93DACGQ", "seq": 27}
 {"event": "harvested", "harvest_kb": 958.0, "harvested": "2026-11-23T05:50:29Z", "seq": 20}
+{"attempts": 1, "detail": null, "ended": "2026-11-23T05:59:29Z", "event": "final", "seq": 18, "state": "COMPLETED", "status": 0, "used_s": 6173.4}
+{"event": "resolved", "gate": false, "gate_id": "fc-01M83AEKAMGWTHNWM5E7HJ6DTB", "jobid": "fc-01M83FRR0WEFMX1BHT39SHBKGW", "seq": 24}
+{"event": "harvested", "harvest_kb": 1183.8, "harvested": "2026-11-23T05:59:57Z", "seq": 18}
