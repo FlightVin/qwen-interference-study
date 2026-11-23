@@ -238,3 +238,21 @@
   hard share falls further. With one group per step the cut is weaker but still large: the shared second moment
   carries the puzzles' squares into the hard steps. Caveat for `ualt`: 8 steps per round halve the rounds covered by
   Adam's averaging windows. Runs `s01-unoclip-s2`, `s01-ualt-s2`.
+- 2026-11-23 harvested `s01-usep-s3` job `fc-01M83A64MJVYES0MJ19X8W0B8G` sha `70d5dd1` recipe `bc92f5b` state COMPLETED used 2:36:53 (est. $8.865) -> `artifacts/results/s01-usep-s3/` (11 files, 1195.1 KB)
+- **F16 (2026-11-23, interim, seed 3 — H3 needs 2 seeds) — seed 3: separate Adam states restore hard learning
+  completely; the puzzles still learn.** Runs `s01-h-s3`, `s01-u-s3`, `s01-usep-s3` (rounds 1–48 each once).
+  | Rounds 33–48 | h | u | usep |
+  |---|---|---|---|
+  | hard training success (% of 1,024) | 14.5 | 5.9 | 14.6 |
+  | easy-puzzle training success (%) | — | 80.7 | 81.7 |
+  | hard held-out pass@1, round 48 (256 attempts) | 0.016 | 0.066 | 0.082 |
+  | MATH-500 pass@1, round 48 | 0.763 | 0.748 | 0.788 |
+  | hard answer length, block 6 (tokens) | 1,753 | 2,704 | 4,095 |
+  Recovery ratio (usep − u)/(h − u) = 1.02 on success; 1.20 on likelihood gain (probe caveat F12). R(usep) per block
+  1.06, 0.77, 0.86, 0.79, 0.75, 0.95 against R(u) 0.13–0.30 (blocks 2–6). **H3's validity check fails narrowly**
+  (0.8 ≤ R ≤ 1.25 in 3 of 6 blocks, needed 5): the shortfall follows hard arrivals, not step size — block 5 has 15
+  hard arrivals in usep vs 22 in h (R 0.75) with update per arrival 1.10× h's; per-arrival ratios 0.71–1.10. The
+  separate-state hard step equals the solo step on the same gradients by the unit test; different trajectories give
+  different arrival counts, so the band is tighter than run-to-run variation. Reported as failed, with this reason.
+  Hard held-out pass@1 differences (0.016–0.082) are within the ±0.04 noise of one evaluation except usep vs h.
+  `usep` hard answers grow longest (4.1k tokens): a behaviour difference to keep in view (competing explanation).
