@@ -29,13 +29,13 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 ## 2. Core (start by end of 2026-11-24)
 - [x] `h`, `u`, `usep` seed 2 (48 rounds; harvested; F14, F18)
 - [x] `h`, `u`, `usep` seed 3 (48 rounds; harvested; F16, F18)
-- [~] `h`, `u`, `usep` seed 4 + x64 (submitted 02:20 EST 11-23; usep time 3:15)
+- [x] `h`, `u`, `usep` seed 4 + x64 (F23, F24)
 - [~] Per run after finish: rounds.jsonl has each round once (checked in every recipe); harvest; W&B export
 
 ## 2b. Extension to round 64 (owner 2026-11-22, D19) and submission queue
 Study cap: 24 active GPU runs (owner 2026-11-23, D22); the $250 guard counts every active run at full `time=`.
-- [~] six `-x64` extensions: h, u s2/s3 done (rounds 1–64 once each); usep s2/s3 running
-- [~] `s01-hyoked-s2` submitted (64 rounds, after h/u-s2-x64; D20) → read its first round → `s01-hyoked-s3`
+- [x] nine `-x64` extensions (seeds 2–4), rounds 1–64 once each (F20, F24)
+- [x] `hyoked` s2, s3 and `hyoked2` s2 (F21, F26, F27)
 - [ ] second wave (§3), then seed 4 of the core + its x64 if money allows (D21 rule at each review)
 
 ## 3. Second wave — done: peasy, phard, ub2, hb2, unoclip, ualt, uh s2, uhsep s2 (F12, F13, F15, F17). Running: hevent s2, uh s3, uhsep s3, hyoked s2
@@ -50,7 +50,10 @@ Study cap: 24 active GPU runs (owner 2026-11-23, D22); the $250 guard counts eve
 - [ ] Figures of PROJECT.md §9
 
 ## 5. Follow-up (2026-11-26/27) — designed from results, predictions in FAMILIES first
-- [~] F-dose (D25): `hlr05`, `hlr2` seed 2 submitted 04:35 EST 11-23 after `s01-tests` passed (26 tests, `1965bcc`)
+- [~] F-dose (D25): `hlr05` done (F25); `hlr2` running (resubmitted after the early-preemption fix)
+- [~] F-core-more (D26): h, u, usep seeds 5 and 6, 48 rounds, submitted 06:25 EST 11-23 at `fc149e7` (trainer
+      identical to seeds 2–4; `train.py` differs only in the early-preemption restart)
+- [ ] Report the core comparison over seeds 2–6 per F-core-more's analysis rule
 
 ## Reporting
 - [ ] Audit (`artifacts/audits/<date>.md`)
