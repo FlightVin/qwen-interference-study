@@ -6,7 +6,6 @@
       "NotebookEdit",
       "WebSearch",
       "WebFetch",
-
       "Bash(bin/mx *)",
       "Bash(./bin/mx *)",
       "Bash(bin/mx-watch)",
@@ -17,9 +16,7 @@
       "Bash(MX_STUDY=*)",
       "Bash(MX_PYTHON=*)",
       "Bash(PYTHONPATH=*)",
-
       "Bash(modal *)",
-
       "Bash(git *)",
       "Bash(git status)",
       "Bash(git status *)",
@@ -33,7 +30,6 @@
       "Bash(git pull *)",
       "Bash(git fetch)",
       "Bash(git fetch *)",
-
       "Bash(python *)",
       "Bash(python3 *)",
       "Bash(pytest *)",
@@ -42,7 +38,6 @@
       "Bash(bash *)",
       "Bash(bash -n *)",
       "Bash(sh *)",
-
       "Bash(ls)",
       "Bash(ls *)",
       "Bash(pwd)",
@@ -84,7 +79,6 @@
       "Bash(date)",
       "Bash(date *)",
       "Bash(timeout *)",
-
       "Bash(mkdir *)",
       "Bash(touch *)",
       "Bash(cp *)",
@@ -100,10 +94,14 @@
       "Bash(shasum *)",
       "Bash(sha256sum *)",
       "Bash(md5 *)",
-
       "Bash(latexmk *)",
       "Bash(pdflatex *)",
-      "Bash(bibtex *)"
+      "Bash(bibtex *)",
+      "Bash(conda run *)",
+      "Bash(conda env list)",
+      "Bash(conda env list *)",
+      "Bash(conda list *)",
+      "Bash(/opt/homebrew/Caskroom/miniconda/base/envs/*/bin/python *)"
     ],
     "ask": [
       "Bash(git push --force*)",
