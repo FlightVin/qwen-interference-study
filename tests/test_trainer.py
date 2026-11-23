@@ -141,6 +141,22 @@ class TestSeparateStates(unittest.TestCase):
         self.assertLess(diag["comp"]["coef"], 1.0)
 
 
+class TestPrecision(unittest.TestCase):
+    def test_all_adam_state_fp32(self):
+        """Owner 2026-11-23: every Adam moment stays fp32 (both states when separate), and so does m^c."""
+        for sep in (False, True):
+            t = trainer(separate=sep)
+            t.apply_gradients(grads_like(t, 0.3, 1), grads_like(t, 2.0, 2))
+            opts = [t.opt] + ([t.opt_c] if sep else [])
+            for o in opts:
+                for p in t.params:
+                    st = o.state[p]
+                    self.assertEqual(st["exp_avg"].dtype, torch.float32)
+                    self.assertEqual(st["exp_avg_sq"].dtype, torch.float32)
+            if not sep:
+                self.assertTrue(all(m.dtype == torch.float32 for m in t.comp_m))
+
+
 class TestSharedState(unittest.TestCase):
     def test_split_sums_to_applied_update(self):
         t = trainer(double=True)
