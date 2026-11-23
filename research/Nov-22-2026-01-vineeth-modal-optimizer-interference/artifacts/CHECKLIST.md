@@ -56,17 +56,20 @@ Study cap: 24 active GPU runs (owner 2026-11-23, D22); the $250 guard counts eve
 - [ ] Report the core comparison over seeds 2–6 per F-core-more's analysis rule
 
 ## Reporting
-- [ ] Audit (`artifacts/audits/<date>.md`)
-- [ ] `reports/report.md`, `reports/handover.md`
+- [x] Audit (`artifacts/audits/2026-11-23-independent-review.md`, `2026-11-23-final-audit.md`)
+- [x] `reports/report.md` (final draft), `reports/handover.md`
 - [ ] Delete non-core full checkpoints (record); `mx harvest`; `mx cost --metered`; `research/README.md`; `mx freeze`
-- [~] Local backup (owner 2026-11-23 §14): six full checkpoints (h, u, usep seeds 2–3, round 64) + traceability bundle
+- [x] Local backup (owner 2026-11-23 §14), done 2026-11-23 14:00 EST: six full checkpoints (h, u, usep seeds 2–3, round 64) + traceability bundle
       + job working dirs → `~/qis-checkpoints/s01/` with Volume layout; manifest (path, size, SHA-256) verified against
-      SHA-256 computed on the Volume; manifest committed to `artifacts/`.
+      SHA-256 computed on the Volume; manifest committed to `artifacts/`. Result (`artifacts/backup/`): checkpoints
+      6/6 hash-verified (165.2 GB); bundle 6,083/6,086 hash-verified (6.4 GB) + 3 annotated exceptions (two symlinks
+      whose content is a verified file; the hashing job's own log). `~/qis-checkpoints/s01/` = 160 GiB. Before the
+      wipe: re-sync `qis-mx/out` and `qis-mx/results` for jobs that ran after the hash snapshot (s01-hashes, s01-wbup-01).
 - [x] Offline copies of all W&B charts (owner 2026-11-23): `reports/figures/wandb/{round,step}/` (168 metric plots, every
       training run) from the W&B exports in `artifacts/wandb/` (41 W&B runs); `reports/build/wandb_plots.py`.
       What is uploaded to W&B by the analysis run is saved too (`reports/tables/wandb_upload_tables.json`,
       `wandb_summary_updates.json`; figures are the PNGs in `reports/figures/`). Re-export W&B after the upload.
-- [ ] Final audit (owner §14): all results, diagnostics, evaluations, metrics, plots, configurations and artifacts present,
+- [x] Final audit (owner §14; `audits/2026-11-23-final-audit.md`, F32, diagnostics D1–D10, W&B upload s01-wbup-01): all results, diagnostics, evaluations, metrics, plots, configurations and artifacts present,
       reproducible where practical, and logged to W&B; missing diagnostics generated and uploaded within budget.
 - [ ] **Complete Modal Cleanup (MANDATORY FINAL STEP, owner 2026-11-23 §14).** Preconditions, all required: every
       evaluation and diagnostic done; final report, audit and handover pushed; local download verified (manifest
