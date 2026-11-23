@@ -99,6 +99,8 @@ unchanged and is reported with this note. `uhsep` is unaffected.
   resample for all seeds). Verdict on held-out: **separate states help** if mean(usep − u) ≥ 1.5 points, its interval
   excludes 0, and ≥ 4 of 5 seeds are positive; **no measurable help** if the interval includes 0; otherwise
   **unresolved**. Same rule for h − u (does the slowdown show on held-out?). Round 64 (seeds 2–4) reported beside it.
+- **Amended 09:50 EST (D28, money; before any comparison was seen):** the rule is applied to the final weights
+  (round 64 for seeds 2–4, round 48 for seeds 5–6); round 48 of seeds 2–4 and the 64-attempt base are dropped.
 - **Cannot establish.** 32 held-out problems from one distribution; a difference smaller than ~1 point is below what
   32 problems resolve.
 - **Budget.** Measured on the first job (seed 6) before the others are released; expected $15–25 in all.

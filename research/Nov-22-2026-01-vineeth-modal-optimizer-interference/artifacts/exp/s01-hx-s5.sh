@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Owner-requested extension (2026-11-23, F-heldout): evaluation only of saved weights on held-out hard (64 attempts)
 # and hard training problems (32 attempts), same sampler settings and per-problem seeds as every evaluation.
-#EXP gpu=A100-80GB cpu=8 mem=64G time=TIME env=grpo_wb attempts=4 after=s01-h-s5,s01-usep-s5
+#EXP gpu=A100-80GB cpu=8 mem=64G time=02:00:00 env=grpo_wb attempts=4
 
 # HYPOTHESIS: see FAMILIES.md F-heldout (and F-hardpz-more for uh/uhsep).
 

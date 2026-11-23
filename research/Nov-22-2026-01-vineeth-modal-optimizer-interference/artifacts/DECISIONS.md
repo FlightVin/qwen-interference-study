@@ -149,3 +149,12 @@
   runs (seed 2 fails conditions that hold "in every seed"); the substantive question is decided by (i) the held-out
   re-evaluation of uh/uhsep and (ii) uh/uhsep seed 4 if money remains. No checkpoint or weight is deleted and the
   study is not frozen until this work is done (owner).
+- **D28 (2026-11-23 09:50 EST) F-heldout scope cut to the owner's words, for money; amends the pre-set rule before
+  any comparison is seen.** The first job measured 1,661 s per model (64 + 32 attempts; long answers): ~$1.56 per
+  model, ~2× the estimate. Spent $226.0, storage reserve ~$8, so ~$46 remain. Kept: the owner's "saved final weights"
+  of h, u, usep in every seed — round 64 for seeds 2–4, round 48 for seeds 5–6 (15 models, ~$23). Dropped: round 48
+  of seeds 2–4 and the base model at 64 attempts (my additions; base stays at its 16-attempt evaluation, F11). The
+  analysis rule of F-heldout is applied to the final weights (one model per arm and seed; seeds 2–6) instead of round
+  48; round mixing across seeds is harmless because every comparison is within a seed. Only one number had been seen
+  (h-s6 held-out 3.0%). Remaining money after F-heldout (~$23) decides F-hardpz-more (uh/uhsep held-out ~$6;
+  uh/uhsep seed 4 training ~$15).

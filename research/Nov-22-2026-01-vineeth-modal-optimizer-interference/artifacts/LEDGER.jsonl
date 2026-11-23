@@ -212,3 +212,7 @@
 {"event": "harvested", "harvest_kb": 959.9, "harvested": "2026-11-23T13:50:41Z", "seq": 61}
 {"attempts": 1, "detail": null, "ended": "2026-11-23T13:51:45Z", "event": "final", "seq": 63, "state": "COMPLETED", "status": 0, "used_s": 9141.7}
 {"event": "harvested", "harvest_kb": 1194.7, "harvested": "2026-11-23T13:52:01Z", "seq": 63}
+{"app": "qis-nov22-01", "cpu": 2.0, "deps": [], "env": "grpo_wb", "expid": "s01-wbx-06", "expsha": "4654f2e1d04b5bd2a380f118fa124b93ec21063a52f9119fabc720e7cb70f53f", "gate": false, "gpu": null, "gpu_count": 0, "jobid": "fc-01M84AZ4KH4R6TAPGMPSB6M436", "key": "93c536a-4654f2e", "max_attempts": 2, "memory_mib": 4096, "rate_usd_h": 0.1266, "seq": 68, "sha": "93c536a2c5135ec3a670a0ef82b129ee261b34e3", "submitted": "2026-11-23T13:54:13Z", "time_s": 1800}
+{"app": "qis-nov22-01", "cpu": 2.0, "deps": [], "env": "grpo_wb", "expid": "s01-wbx-07", "expsha": "ac3cbe25786d3bc74ed908c194427fd0ab9a222151e3649b0d083bfa12dd14bf", "gate": false, "gpu": null, "gpu_count": 0, "jobid": "fc-01M84AZ6M9TA1JPD8QA2YY2QCC", "key": "93c536a-ac3cbe2", "max_attempts": 2, "memory_mib": 4096, "rate_usd_h": 0.1266, "seq": 69, "sha": "93c536a2c5135ec3a670a0ef82b129ee261b34e3", "submitted": "2026-11-23T13:54:15Z", "time_s": 1800}
+{"attempts": 1, "detail": null, "ended": "2026-11-23T14:13:16Z", "event": "final", "seq": 68, "state": "FAILED", "status": 1, "used_s": 2.9}
+{"attempts": 1, "detail": null, "ended": "2026-11-23T14:13:16Z", "event": "final", "seq": 69, "state": "COMPLETED", "status": 0, "used_s": 17.0}
