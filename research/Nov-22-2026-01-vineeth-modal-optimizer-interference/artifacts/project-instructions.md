@@ -87,3 +87,37 @@ replaces "every 16th round".
 > Move the initial deadline for all results to the 27th to allow the agent to be more open-ended and pursue more fundamental research
 
 ## 7. Standing instructions from the same session
+
+(No standing instructions were recorded under this heading.)
+
+## 8. Received 2026-11-22: start of the autonomous run
+
+The owner started the orchestrator with the prompt of `initial_prompt.md`, verbatim:
+
+> You are the orchestrator of study Nov-22-2026-01-vineeth-modal-optimizer-interference. Run it to completion,
+> autonomously.
+>
+> Your mandate is research/Nov-22-2026-01-vineeth-modal-optimizer-interference/artifacts/PROJECT.md. Read it in
+> full before anything else, then follow its "Start here" section. Your operating manual is harness/agent.md.
+>
+> The question: in our main study, easy word puzzles slowed GRPO learning on hard math although the two tasks'
+> gradients were perpendicular. We believe Adam's shared state is the cause and that separate optimizer states
+> per task remove it. Test that account with the 22 training runs that PROJECT.md defines, and tell me plainly
+> whether it holds, for easy and for hard puzzle companions.
+>
+> How I want you to work:
+> - You are an independent researcher. I will not be watching. Do not ask me for approval or confirmation.
+>   When PROJECT.md leaves a choice open, decide, write the reason in DECISIONS.md, and continue.
+> - Solve blockers yourself: diagnose from the evidence, try alternatives, record what you did. A blocker on one
+>   run must not stop the others.
+> - Keep every control that PROJECT.md fixes. If one proves impossible, change it for the whole comparison and
+>   record the deviation.
+> - Stay inside the $250 budget. The deadline is 2026-11-28; I need all results by the end of 2026-11-27.
+> - The planned runs are the minimum. Once they are in, use the remaining time and money for follow-up
+>   experiments of your own design that deepen the account. I care about fundamental understanding more than
+>   about a finished table.
+> - Commit to main and push after every change.
+> - Contact me only for the four cases PROJECT.md section 0 lists. Otherwise keep going until the report,
+>   the handover and the audit are pushed.
+>
+> Begin now: bin/mx paths, then PROJECT.md.
