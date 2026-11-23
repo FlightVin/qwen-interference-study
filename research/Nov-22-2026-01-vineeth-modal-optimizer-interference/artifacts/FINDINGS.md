@@ -426,3 +426,17 @@
 - **CORRECTION to F25 (2026-11-23).** "This also explains why the old Related runs did not stall" overstates it: that
   Related companions moved hard math directly is a possibility consistent with F6, not tested in this study. W&B local
   copy: 30 exported runs in `artifacts/wandb/` (batches s01-wbx-01…05), not 26.
+- 2026-11-23 harvested `s01-hyoked2-s2` job `fc-01M83TMRX2TEJEE6WWKQWXDC4A` sha `dce9475` recipe `fda358e` state COMPLETED used 1:52:58 (est. $6.383) -> `artifacts/results/s01-hyoked2-s2/` (14 files, 1284.3 KB)
+- **F26 (2026-11-23, seed 2, two yoked trajectories) — H2's corrective rerun reproduces the result: a hard-only run
+  with u's step size stalls exactly like u; the validity check fails again in one block, from arrivals.** Run
+  `s01-hyoked2-s2` (64 rounds once; block corrections 0.91, 1.13, 1.02, 1.06, 1.39, 1.01, 0.99, 1.04).
+  | seed 2 | success 33–48 − u | success 49–64 − u | blocks outside ±15% of u's hard update |
+  |---|---|---|---|
+  | hyoked | −0.9 | −0.1 | block 5: 0.72 |
+  | hyoked2 | −1.2 | +0.4 | block 5: 1.21 |
+  hyoked2 hard success per block 3.7, 1.8, 2.5, 1.8, 2.3, 2.5, 4.5, 4.7%; answers 2.2–2.5k tokens (u s2 2.1–2.6k). Pre-set
+  verdict for seed 2: **invalid** (the validity check failed after the one permitted rerun, PROJECT.md §6). Both
+  trajectories agree with u within 1.2 points in both windows (N = 9.3; h − u = 6.1 and 10.8), so the exploratory
+  reading is strong: the step cut alone is sufficient to produce u's slowdown in seed 2. The check's ±15% band per
+  block is narrower than the block-to-block variation of hard arrivals (7–9 vs 9 in block 5 of hyoked; the
+  correction overshot to 1.21 in hyoked2). `hyoked` s3 (running) is the second seed.
