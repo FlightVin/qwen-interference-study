@@ -1,0 +1,14 @@
+[runner] attempt 1 of at most 4; used 0 s of 900 s
+[2026-11-23 01:28:01] [+0s] ===== MX JOB START =====
+[2026-11-23 01:28:01] [+0s] study=Nov-22-2026-01-vineeth-modal-optimizer-interference exp=s01-verify-data sha=c70043a76734ea252e315fb259283ea79a49c5c1 attempt=1 host=modal
+[2026-11-23 01:28:01] [+0s] PHASE verify -- running
+{"manifest_files": 5358, "n_bad": 0, "train_heldout_overlap": 0}
+[2026-11-23 01:30:17] [+136s] PHASE verify -- ok
+[2026-11-23 01:30:17] [+136s] ===== MX JOB END  status=0  elapsed=136s =====
+[2026-11-23 01:30:17] [+136s] all phases complete; distillates in /mx/results/Nov-22-2026-01-vineeth-modal-optimizer-interference/s01-verify-data/c70043a-5465e84:
+[2026-11-23 01:30:17] [+136s]   drwxr-xr-x 1 root root     0 Nov 23 01:30 .
+[2026-11-23 01:30:17] [+136s]   drwxr-xr-x 1 root root     0 Nov 23 01:27 ..
+[2026-11-23 01:30:17] [+136s]   -rw-r--r-- 1 root root  5868 Nov 23 01:28 job.sh
+[2026-11-23 01:30:17] [+136s]   -rw-r--r-- 1 root root   403 Nov 23 01:30 mx-run.json
+[2026-11-23 01:30:17] [+136s]   -rw-r--r-- 1 root root 10850 Nov 23 01:30 verify.json
+[runner] job script ended with status 0

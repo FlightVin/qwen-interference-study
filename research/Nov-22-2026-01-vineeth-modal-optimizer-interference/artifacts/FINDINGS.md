@@ -31,3 +31,33 @@
   **Limits.** This is arithmetic on synthetic gradients: dense random directions, fixed arrival rates, no model,
   no sampling. It shows what the optimizer does to two perpendicular gradient streams. It does not show that the
   language-model runs behave this way; hypotheses H1–H7 of PROJECT.md test that.
+- 2026-11-23 harvested `s01-verify-data` job `fc-01M8308KWC761ERNTW2JFHM47K` sha `c70043a` recipe `5465e84` state COMPLETED used 0:02:18 (est. $0.005) -> `artifacts/results/s01-verify-data/` (3 files, 16.8 KB)
+
+- **F2 (2026-11-22, verified) — the phase-2 main-study data is on the `/data` Volume and intact.** Location:
+  `/data/phase2-main-study/` on Volume `qis-data` (448 MB, 5,358 files, with `MANIFEST.sha256`). Source: Babel,
+  `/data/user_data/vineethb/arnav/deep_rl_project/data` (staged by Slurm job 11250779) and
+  `~/arnav/drl-results`, `~/arnav/drl-logs`. Laptop copy: `../babel-export/` beside the repository (not in git).
+  Run `s01-verify-data` recomputed every hash on Modal: 0 of 5,358 mismatched or missing
+  (`artifacts/results/s01-verify-data/verify.json`).
+
+  | Path under `/data/phase2-main-study/` | Contents |
+  |---|---|
+  | `data/final/` | the seven dataset files that `scripts/train_grpo.py` loads, plus older versions |
+  | `data/runs/<run>/` | `rounds.jsonl`, `run.json`, `eval_r*.json`, and `samples/` (every sampled answer per round, gzip) for 10 runs of 128 rounds and 6 short pilots |
+  | `data/screening/`, `data/candidates/`, `data/raw/` | screening counts, candidate pools, the raw Omni-MATH and MATH-500 files |
+  | `drl-results/`, `drl-logs/` | harvested results and Slurm logs of every phase-2 job |
+
+  Dataset files (SHA-256, first 12 characters): `hard_train.json` 32 items `bdc13de7fc30`; `hard_heldout.json`
+  32 items `f42c448591e3`, no ID shared with the training set; `companion_unrelated.json` 64 items
+  `4d1216f3822e` (22 word sorting, 21 letter jumble, 21 spell backward); `companion_related.json` 62
+  `1c582b3d049a`; `companion_conflicting.json` 59 `3f6fa2d59c2a`; `companion_guided.json` 32 `46050310373f`;
+  `math500_check.json` 100 `6ad274fd7956`. Each hard problem stores 2–4 correct solutions.
+  **Not copied:** model weights (16-bit weights at rounds 64 and 128 of each 128-round run, 3.2 GB each, remain on
+  Babel), the model cache, the Python environment, `raw_outputs/` (148 MB of screening texts). The two
+  `ckpt.pt.tmp` files on Babel (20 GB each) are unfinished writes, not usable checkpoints.
+- **F3 (2026-11-22, verified) — the per-task split of the applied update was logged for seed 1 only.** In the
+  128-round logs, `steps[].update` (hard and companion parts of the Adam update) is present in all 128 rounds of
+  `hard-s1`, `unrelated-s1`, `related-s1`, in rounds 116–128 of `related-s0`, and in no round of `hard-s0` and
+  `unrelated-s0`. Gradient norms of each task (`norm_hard`, `norm_comp`, `grad_norm_preclip`) are in every round
+  of every run. Consequence: the free check of hypothesis H1 on update sizes has one seed; on gradient shares it
+  has two.
