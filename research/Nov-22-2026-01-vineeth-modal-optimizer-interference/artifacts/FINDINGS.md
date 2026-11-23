@@ -1,4 +1,4 @@
-# FINDINGS — study `Nov-21-2026-01-vineeth-modal-optimizer-interference` — append-only
+# FINDINGS — study `Nov-22-2026-01-vineeth-modal-optimizer-interference` — append-only
 
 <!-- `mx harvest` appends one line per harvested run. Add a dated entry F<n> for every durable conclusion:
      the claim, the comparison, the numbers with denominators and uncertainty (and what the interval covers:

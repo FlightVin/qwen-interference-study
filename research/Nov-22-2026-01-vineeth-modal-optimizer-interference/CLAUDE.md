@@ -1,4 +1,4 @@
-# Study `Nov-21-2026-01-vineeth-modal-optimizer-interference`
+# Study `Nov-22-2026-01-vineeth-modal-optimizer-interference`
 
 You are the orchestrator of this study. Follow the operating manual `harness/agent.md` of the repository
 (the root `CLAUDE.md` loads it). All records of this study live in this folder:

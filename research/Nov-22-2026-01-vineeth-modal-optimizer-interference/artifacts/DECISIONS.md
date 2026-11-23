@@ -1,4 +1,4 @@
-# DECISIONS — study `Nov-21-2026-01-vineeth-modal-optimizer-interference`
+# DECISIONS — study `Nov-22-2026-01-vineeth-modal-optimizer-interference`
 
 <!-- Dated decisions with their reason, newest last: D<n> (YYYY-MM-DD) decision. Why. What it rules out.
      Open questions for the owner go in a section "Open" at the top, each with options and a recommendation. -->

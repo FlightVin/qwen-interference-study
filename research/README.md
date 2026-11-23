@@ -23,4 +23,4 @@ Rules:
 | Folder | Study | Status |
 |---|---|---|
 | [`Nov-21-2026-00-vineeth-modal-example-selftest/`](Nov-21-2026-00-vineeth-modal-example-selftest/) | reference example: the self-tests of the Modal harness, run as a complete small study | frozen; read its [`reports/report.md`](Nov-21-2026-00-vineeth-modal-example-selftest/reports/report.md) |
-| [`Nov-21-2026-01-vineeth-modal-optimizer-interference/`](Nov-21-2026-01-vineeth-modal-optimizer-interference/) | how a shared Adam state makes one task slow another without gradient conflict, and the optimizer change that removes it | active; mandate in [`artifacts/PROJECT.md`](Nov-21-2026-01-vineeth-modal-optimizer-interference/artifacts/PROJECT.md), no run yet |
+| [`Nov-22-2026-01-vineeth-modal-optimizer-interference/`](Nov-22-2026-01-vineeth-modal-optimizer-interference/) | how a shared Adam state makes one task slow another without gradient conflict, and the optimizer change that removes it | active; mandate in [`artifacts/PROJECT.md`](Nov-22-2026-01-vineeth-modal-optimizer-interference/artifacts/PROJECT.md), no run yet |

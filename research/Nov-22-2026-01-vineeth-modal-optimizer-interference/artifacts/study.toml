@@ -1,6 +1,6 @@
 # Machine-readable settings of this study, read by `bin/mx`.
-id = "Nov-21-2026-01-vineeth-modal-optimizer-interference"
-short = "nov21-01"          # Modal app: <project>-nov21-01
+id = "Nov-22-2026-01-vineeth-modal-optimizer-interference"
+short = "nov22-01"          # Modal app: <project>-nov22-01
 created = "2026-11-21"
 status = "active"            # "frozen" after the final report: mx then refuses submissions
 

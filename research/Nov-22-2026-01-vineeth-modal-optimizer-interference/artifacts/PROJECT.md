@@ -1,4 +1,4 @@
-# PROJECT — study `Nov-21-2026-01-vineeth-modal-optimizer-interference`
+# PROJECT — study `Nov-22-2026-01-vineeth-modal-optimizer-interference`
 
 Purpose: the mandate of this study, in operational form. The owner's text is in `project-instructions.md`
 (received 2026-11-21). Where the two differ, that file wins. Short name: **s01**. Owner: Vineeth.

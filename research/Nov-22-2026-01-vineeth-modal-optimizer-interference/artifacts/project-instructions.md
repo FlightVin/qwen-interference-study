@@ -1,4 +1,4 @@
-# Owner instructions — study `Nov-21-2026-01-vineeth-modal-optimizer-interference` (verbatim archive)
+# Owner instructions — study `Nov-22-2026-01-vineeth-modal-optimizer-interference` (verbatim archive)
 
 Where `PROJECT.md` and this file differ, this file wins. Email addresses are removed; nothing else is changed.
 

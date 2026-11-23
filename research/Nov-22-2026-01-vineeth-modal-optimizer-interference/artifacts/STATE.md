@@ -1,4 +1,4 @@
-# STATE — study `Nov-21-2026-01-vineeth-modal-optimizer-interference` — keep under ~60 lines; rewrite in place
+# STATE — study `Nov-22-2026-01-vineeth-modal-optimizer-interference` — keep under ~60 lines; rewrite in place
 
 <!-- The compact current scientific state, written so that a fresh orchestrator can continue. Verified facts
      only. Do NOT store what a command can answer (run states, costs: `mx status`, `mx cost`). Before you
