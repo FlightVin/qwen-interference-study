@@ -439,6 +439,13 @@ and push the result. If W&B and `rounds.jsonl` disagree, `rounds.jsonl` wins; re
   explanations; a ranked list of optimizer choices for GRPO (separate second moments, β2, stepping on zero
   gradient, loss averaging, clipping), each marked tested or predicted only; limits. Every claim is labelled
   exploratory or confirmed, with its number of training seeds.
+  Two further sections (owner, 2026-11-23 10:07 EST; project-instructions §13): **"The quantitative law"** — the
+  law hard step (joint) ≈ hard step (alone) × √(hard share), defined, derived from Adam's update with its
+  assumptions, a worked example, tested per run, seed and block against every run with an update split (old Related
+  runs, easy- and hard-puzzle runs) in one table and one R-against-S figure, how well it holds (R/S range, fraction
+  within 2×, correlation, offset; with and without step 1), what it does not claim (step size, not learning), who pays
+  and why, limits, each claim labelled; and **"Related work"** — each listed paper read in full text (or marked
+  unread and not cited), 3–5 sentences each, a comparison table, and "What is and is not new here".
 - Figures, built by scripts in `reports/build/` from harvested files only: success per task and arm (the
   objective J), and per problem per block; likelihood per arm, training and held-out; held-out pass@1 per
   evaluation for all four sets; gradient norm of each task before and after clipping; hard share; R against S

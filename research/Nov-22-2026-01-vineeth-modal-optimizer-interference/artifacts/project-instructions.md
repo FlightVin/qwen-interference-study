@@ -206,3 +206,84 @@ The owner started the orchestrator with the prompt of `initial_prompt.md`, verba
 > Write the prediction for each new run in FAMILIES.md before it starts, label everything added here as an
 > owner-requested extension, and keep the two-hour reviews going. Then finish the report, audit and
 > handover as planned.
+
+## 13. Received 2026-11-23 10:07 EST: two report sections (no GPU, no budget)
+
+> Owner instruction: add two sections to reports/report.md. Neither needs a GPU or any budget.
+> Record this instruction verbatim in project-instructions.md and add both sections to the deliverables in
+> PROJECT.md in place.
+>
+> === Section A: "The quantitative law" ===
+>
+> Write a self-contained section that a reader who has not seen the rest of the report can follow.
+>
+> 1. State the law in one line:
+>      hard step in a joint run ≈ hard step alone × √(hard share)
+>    and define every term in plain words: the hard step (size of the hard part of the applied update), and
+>    the hard share (the hard task's fraction of the summed squared gradient norms that entered the optimizer,
+>    up to that step).
+>
+> 2. Derive it in a few lines from Adam's update: the first moment is a sum over tasks, the second moment is
+>    close to a sum of the tasks' squares when their gradients are perpendicular, so the hard part is divided
+>    by √(v_hard + v_companion) instead of √(v_hard). State the assumptions the derivation needs: perpendicular
+>    gradients, and squared gradients of the two tasks spread over the weights in similar proportions.
+>
+> 3. Give one worked numeric example with round numbers.
+>
+> 4. Test it against every run that has an update split, old and new. One table: run, seed, block, measured
+>    ratio R, predicted S, R/S. Then one figure of R against S with the line R = S. Report per seed; no pooled
+>    statistics. Include the Related runs of the main study and the hard-puzzle runs, not only the easy-puzzle
+>    runs, so the law is tested across different shares.
+>
+> 5. Say how well it holds, with numbers: the range of R/S, the fraction of blocks within a factor of 2, the
+>    correlation of R with S across blocks, and any systematic offset (for example R above S). Explain the
+>    step-1 split artifact once, and show the result with and without that step.
+>
+> 6. State what the law does not claim. It predicts the size of the step, not the amount of learning. Use
+>    your own results to say what a given step cut did to learning: the learning-rate runs, hyoked, and the
+>    Related runs where the step was cut without a slowdown.
+>
+> 7. State who pays and why: the task with the smaller gradients loses most of its step, and what sets
+>    gradient size here (answer length, loss averaging, how often a task has a mixed group).
+>
+> 8. Limits: one model, these tasks, the number of seeds, the horizon. Label each claim exploratory or
+>    confirmed.
+>
+> === Section B: "Related work" ===
+>
+> Read each paper below yourself (WebFetch the arXiv abstract page, then the PDF or HTML). Do not rely on the
+> one-line descriptions I give: they come from search summaries and may be wrong. If you cannot open a paper,
+> say so and do not cite it for any claim.
+>
+> 1. AdaTask: A Task-Aware Adaptive Learning Rate Approach to Multi-Task Learning (AAAI 2023).
+>    https://arxiv.org/abs/2211.15055
+>    Said to give each task its own accumulator per shared parameter in Adam, RMSProp and AdaGrad.
+> 2. Imbalanced Gradients in RL Post-Training of Multi-Task LLMs. https://arxiv.org/abs/2510.19178
+>    Said to report gradient-size differences of up to 33x between tasks, not explained by learning gains.
+> 3. SFT Conflicts, RL Coexists. https://arxiv.org/pdf/2608.03573
+>    Said to report near-orthogonal task gradients under RL and variance-limited interference.
+> 4. Multi-Task GRPO: Reliable LLM Reasoning Across Tasks. https://arxiv.org/html/2602.05547v1
+>    Said to reweight tasks to protect the worst one.
+> 5. lambda-GRPO: Unifying the GRPO Frameworks with Learnable Token Preferences.
+>    https://arxiv.org/html/2510.06870v2
+>    Use it, and the work it discusses (Dr. GRPO, DAPO), for how loss averaging weights short and long answers.
+> 6. Ray interference (Schaul et al., 2019). https://arxiv.org/abs/1904.11455
+> 7. POPE (Qu et al., 2026). https://arxiv.org/abs/2601.18779
+> 8. Any other paper you find while reading these that bears directly on our mechanism (for example PopArt
+>    for per-task normalisation in multi-task deep RL, GradNorm, PCGrad). Add it only if you have read it.
+>
+> For each paper write 3 to 5 sentences: what it claims, on what evidence (model, tasks, method), and how it
+> relates to this study. Then a comparison table: paper, what it shows, what we add or where we differ.
+>
+> End with a paragraph headed "What is and is not new here":
+> - which of our findings a paper above already contains. Check in particular whether papers 1 to 3 already
+>   attribute task slowdown to Adam's shared second moment, whether any states a law like ours for the step
+>   size, and whether any tests separate optimizer states in RL post-training of a language model;
+> - which findings we could not find elsewhere, each with the caveat that the search was limited;
+> - that separate optimizer states are AdaTask's idea, if your reading confirms it. Do not present the fix
+>   as ours.
+>
+> Rules for both sections: quote or paraphrase only what you read or measured; give the file, section or
+> table behind each number; do not overstate novelty or how well the law holds; if a paper or one of our own
+> runs contradicts the law, say so and discuss it. Cross-reference the two sections where a prior paper bears
+> on the law.
