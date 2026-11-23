@@ -1,1 +1,72 @@
-{}
+{
+ "hard_heldout_rfinal": {
+  "usep-u": {
+   "mean": 1.07421875,
+   "lo": -0.634765625,
+   "hi": 2.83203125,
+   "per_seed": [
+    1.07421875
+   ],
+   "positive": 1,
+   "n": 1,
+   "verdict": "no measurable difference"
+  },
+  "h-u": {
+   "mean": -0.09765625,
+   "lo": -1.318359375,
+   "hi": 1.26953125,
+   "per_seed": [
+    -0.09765625
+   ],
+   "positive": 0,
+   "n": 1,
+   "verdict": "no measurable difference"
+  },
+  "usep-h": {
+   "mean": 1.171875,
+   "lo": -0.9765625,
+   "hi": 3.41796875,
+   "per_seed": [
+    1.171875
+   ],
+   "positive": 1,
+   "n": 1,
+   "verdict": "-"
+  }
+ },
+ "hard_train_rfinal": {
+  "usep-u": {
+   "mean": 12.98828125,
+   "lo": 5.078125,
+   "hi": 22.265625,
+   "per_seed": [
+    12.98828125
+   ],
+   "positive": 1,
+   "n": 1,
+   "verdict": "help"
+  },
+  "h-u": {
+   "mean": 8.10546875,
+   "lo": 2.44140625,
+   "hi": 15.234375,
+   "per_seed": [
+    8.10546875
+   ],
+   "positive": 1,
+   "n": 1,
+   "verdict": "help"
+  },
+  "usep-h": {
+   "mean": 4.8828125,
+   "lo": -1.46484375,
+   "hi": 11.9140625,
+   "per_seed": [
+    4.8828125
+   ],
+   "positive": 1,
+   "n": 1,
+   "verdict": "-"
+  }
+ }
+}
