@@ -274,3 +274,20 @@
 - 2026-11-23 harvested `s01-h-s2-x64` job `fc-01M83G64GWH3F3A5YQJ60YDJR6` sha `c4a9680` recipe `4690998` state COMPLETED used 0:48:29 (est. $2.740) -> `artifacts/results/s01-h-s2-x64/` (13 files, 1269.7 KB)
 - 2026-11-23 harvested `s01-uhsep-s2` job `fc-01M83AYWKHZVDG7MT1DD20837H` sha `9b0cfae` recipe `5722f56` state COMPLETED used 2:41:01 (est. $9.099) -> `artifacts/results/s01-uhsep-s2/` (11 files, 1189.2 KB)
 - 2026-11-23 harvested `s01-usep-s2` job `fc-01M839W9JNRDYJXZH4NYM7N8AN` sha `d56499d` recipe `955fb7c` state COMPLETED used 2:43:23 (est. $9.233) -> `artifacts/results/s01-usep-s2/` (11 files, 1188.7 KB)
+- **F18 (2026-11-23, confirmed on 2 seeds, pre-set window) — H3's decisive success test is met: separate Adam states
+  restore hard learning with easy puzzles in both seeds; two side conditions are not met.** Runs `s01-{h,u,usep}-s{2,3}`
+  (rounds 1–48 each once); `reports/tables/blocks.json` → `tests.H3_33-48`. Noise floor N = 4.8 points (h s2 vs s3).
+  | Rounds 33–48 | h | u | usep | h − u | (usep − u)/(h − u) | same on likelihood gain |
+  |---|---|---|---|---|---|---|
+  | seed 2 | 9.7 | 3.6 | 16.9 | 6.1 | 2.19 | 2.49 |
+  | seed 3 | 14.5 | 5.9 | 14.6 | 8.6 | 1.02 | 1.20 |
+  Both seeds are eligible (h − u ≥ 4) and both recover (ratios ≥ 0.8) → **H3 supported** by its decisive test.
+  Side conditions: (1) validity check (0.8 ≤ R(usep) ≤ 1.25 in ≥ 5 of 6 blocks) fails in both seeds — 4/6 (s2: block 1
+  0.72, block 3 1.34) and 3/6 (s3: 0.75–0.79 in three blocks); the deviations follow hard-arrival counts (F16), not
+  the step per arrival. (2) "easy-puzzle metrics of usep within 5 points of peasy": training success misses
+  (−8.2, −7.0 points; u s2 is −4.3), held-out easy pass@1 at round 48 passes or nearly passes (−0.4, +5.1); peasy
+  exists for seed 2 only. **Surprise:** in seed 2 usep exceeds h by 7.2 points (> N); in seed 3 they are equal.
+  Candidates: the larger total step of separate states (√2 at most), help from the puzzle updates, or seed noise;
+  a follow-up must separate them. usep's hard answers are the longest (4.1–4.3k tokens in block 6 vs h 1.8–3.9k).
+  Round-48 evaluations, seed 2 (h / u / usep): hard held-out 0.047 / 0.016 / 0.051; MATH-500 0.788 / 0.770 / 0.818;
+  easy held-out 0.322 / 0.705 / 0.672; hard-puzzle held-out 0.063 / 0.213 / 0.283.

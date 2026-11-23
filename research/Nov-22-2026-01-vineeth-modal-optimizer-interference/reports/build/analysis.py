@@ -178,6 +178,17 @@ def hypothesis_tests(B, summ, N, runs):
         eligible = {s: v for s, v in h3.items() if v["h_minus_u"] >= 4}
         ok = [s for s, v in eligible.items() if (v["recovery_ratio"] or 0) >= 0.8 and (v["lik_recovery_ratio"] or 0) >= 0.8]
         refuted = bool(eligible) and all(v["valid"] and abs(v["usep_minus_u"]) <= N for v in eligible.values())
+        # puzzle condition of H3: easy-puzzle metrics of usep within 5 points of peasy (seed 2 only exists for peasy)
+        pz = {}
+        pe = summ.get("peasy-s2", {})
+        for s_ in seeds:
+            us = summ.get(f"usep-s{s_}", {})
+            if pe and us.get("comp_success_33_48") is not None:
+                e48u = us["evals"].get(48, us["evals"].get("48", {})).get("easy_heldout")
+                e48p = pe["evals"].get(48, pe["evals"].get("48", {})).get("easy_heldout")
+                pz[s_] = {"train_success_33_48_minus_peasy": us["comp_success_33_48"] - pe["comp_success_33_48"],
+                          "heldout_pass1_r48_minus_peasy_points": (100 * (e48u - e48p)) if None not in (e48u, e48p) else None}
+        T[f"H3_{wname}_puzzle_condition"] = pz
         T[f"H3_{wname}"] = {"per_seed": h3, "eligible_seeds": sorted(eligible), "seeds_recovered": ok,
                             "verdict": ("not decidable: h - u < 4 in every seed" if not eligible else
                                         "supported" if len(ok) >= 2 else "refuted" if refuted else "undecided")}

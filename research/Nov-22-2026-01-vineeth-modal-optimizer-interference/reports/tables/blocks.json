@@ -3512,6 +3512,16 @@
    }
   },
   "H2_33-48": {},
+  "H3_33-48_puzzle_condition": {
+   "2": {
+    "train_success_33_48_minus_peasy": -8.203125,
+    "heldout_pass1_r48_minus_peasy_points": -0.390625
+   },
+   "3": {
+    "train_success_33_48_minus_peasy": -7.03125,
+    "heldout_pass1_r48_minus_peasy_points": 5.078125
+   }
+  },
   "H3_33-48": {
    "per_seed": {
     "2": {
@@ -3556,6 +3566,16 @@
    "verdict": "supported"
   },
   "H2_49-64": {},
+  "H3_49-64_puzzle_condition": {
+   "2": {
+    "train_success_33_48_minus_peasy": -8.203125,
+    "heldout_pass1_r48_minus_peasy_points": -0.390625
+   },
+   "3": {
+    "train_success_33_48_minus_peasy": -7.03125,
+    "heldout_pass1_r48_minus_peasy_points": 5.078125
+   }
+  },
   "H3_49-64": {
    "per_seed": {},
    "eligible_seeds": [],
