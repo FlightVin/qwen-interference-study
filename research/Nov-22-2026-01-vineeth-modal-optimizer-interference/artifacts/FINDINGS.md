@@ -335,3 +335,4 @@
   pre-set verdict is "invalid" until the corrective rerun `s01-hyoked2-s2` (D24). Likelihood change −0.0006 vs u
   (same). **Competing explanation "behaviour"** (puzzles teach short answers): ruled out for this seed — hyoked, with
   no puzzles, keeps the same short answers; answer growth in h follows learning, not the companion.
+- 2026-11-23 harvested `s01-h-s4` job `fc-01M83MBGHRANYA301B3NBK1KZR` sha `8d2a500` recipe `bfaae6c` state COMPLETED used 1:51:43 (est. $6.313) -> `artifacts/results/s01-h-s4/` (11 files, 960.1 KB)

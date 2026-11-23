@@ -141,3 +141,6 @@
 {"event": "resolved", "gate": false, "gate_id": "fc-01M83TMJVWVHHWH2X7YKVX7ZH7", "jobid": "fc-01M83TMN79CNEQ3TQ9XD2Y6VZS", "seq": 49}
 {"app": "qis-nov22-01", "cpu": 8.0, "deps": ["s01-hyoked-s2"], "env": "grpo_wb", "expid": "s01-hyoked2-s2", "expsha": "fda358eecd0041b03ddb74164d4eab28005857e09bdf0079bb52cebb79a796f1", "gate": true, "gpu": "A100-80GB", "gpu_count": 1, "jobid": "fc-01M83TMPDCCT13PFGP6D7NQSA5", "key": "dce9475-fda358e", "max_attempts": 8, "memory_mib": 65536, "rate_usd_h": 3.3904, "seq": 50, "sha": "dce9475efd928ee627ff91bdd4963a86b944d2fd", "submitted": "2026-11-23T09:08:54Z", "time_s": 12600}
 {"event": "resolved", "gate": false, "gate_id": "fc-01M83TMPDCCT13PFGP6D7NQSA5", "jobid": "fc-01M83TMRX2TEJEE6WWKQWXDC4A", "seq": 50}
+{"attempts": 1, "detail": null, "ended": "2026-11-23T09:11:30Z", "event": "final", "seq": 42, "state": "COMPLETED", "status": 0, "used_s": 6703.7}
+{"event": "resolved", "gate": false, "gate_id": "fc-01M83MBXPDKYPM96YNPC8MP4NC", "jobid": "fc-01M83TRF8PX77GV1K7F7KTPFPT", "seq": 45}
+{"event": "harvested", "harvest_kb": 960.1, "harvested": "2026-11-23T09:11:49Z", "seq": 42}

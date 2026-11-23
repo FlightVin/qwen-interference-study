@@ -516,6 +516,200 @@
     "dist_base": 1.4094143659514333
    }
   ],
+  "h-s4": [
+   {
+    "block": 1,
+    "rounds": [
+     1,
+     8
+    ],
+    "U_hard": 0.6770539465013135,
+    "U_hard_ex_t1": 0.6770539465013135,
+    "U_comp": 0.0,
+    "U_total": 0.6770539465013135,
+    "hard_arrivals": 12,
+    "A": 0.05642116220844279,
+    "S": 1.0,
+    "share_cum": 1.0,
+    "share_b2": 1.0,
+    "hard_success": 0.025390625,
+    "comp_success": null,
+    "hard_tok_mean": 2098.4296875,
+    "hard_trunc_rate": 0.00390625,
+    "hard_unboxed_rate": 0.00390625,
+    "clip_rate": 0.0,
+    "hard_norm_pre": 0.4953934036791394,
+    "comp_norm_pre": null,
+    "skipped": 0,
+    "lik_hard_train": -0.3180790701881051,
+    "lik_hard_heldout": -0.3226839585695416,
+    "lik_easy": -0.20385856891516596,
+    "lik_hardpz": -0.2283091965946369,
+    "dH_hard": -0.0008055982292826428,
+    "dH_comp": 0.0,
+    "dist_base": 0.4225634257249794
+   },
+   {
+    "block": 2,
+    "rounds": [
+     9,
+     16
+    ],
+    "U_hard": 0.5875789285663157,
+    "U_hard_ex_t1": 0.5875789285663157,
+    "U_comp": 0.0,
+    "U_total": 0.5875789285663157,
+    "hard_arrivals": 15,
+    "A": 0.039171928571087714,
+    "S": 1.0,
+    "share_cum": 1.0,
+    "share_b2": 1.0,
+    "hard_success": 0.04296875,
+    "comp_success": null,
+    "hard_tok_mean": 2211.546875,
+    "hard_trunc_rate": 0.00390625,
+    "hard_unboxed_rate": 0.00390625,
+    "clip_rate": 0.0,
+    "hard_norm_pre": 0.48870046963025504,
+    "comp_norm_pre": null,
+    "skipped": 0,
+    "lik_hard_train": -0.3228357535554096,
+    "lik_hard_heldout": -0.3257496871519834,
+    "lik_easy": -0.21021149831358343,
+    "lik_hardpz": -0.23408026108518243,
+    "dH_hard": -0.0009760426620764038,
+    "dH_comp": 0.0,
+    "dist_base": 0.6271099598443624
+   },
+   {
+    "block": 3,
+    "rounds": [
+     17,
+     24
+    ],
+    "U_hard": 0.5200049581577229,
+    "U_hard_ex_t1": 0.5200049581577229,
+    "U_comp": 0.0,
+    "U_total": 0.5200049581577229,
+    "hard_arrivals": 12,
+    "A": 0.04333374651314357,
+    "S": 1.0,
+    "share_cum": 1.0,
+    "share_b2": 1.0,
+    "hard_success": 0.048828125,
+    "comp_success": null,
+    "hard_tok_mean": 2543.10546875,
+    "hard_trunc_rate": 0.015625,
+    "hard_unboxed_rate": 0.013671875,
+    "clip_rate": 0.03125,
+    "hard_norm_pre": 0.5147144298741052,
+    "comp_norm_pre": null,
+    "skipped": 0,
+    "lik_hard_train": -0.3299453533254564,
+    "lik_hard_heldout": -0.3302382219117135,
+    "lik_easy": -0.22031692101154476,
+    "lik_hardpz": -0.2416988683398813,
+    "dH_hard": -0.0037038087506881968,
+    "dH_comp": 0.0,
+    "dist_base": 0.7610398527583806
+   },
+   {
+    "block": 4,
+    "rounds": [
+     25,
+     32
+    ],
+    "U_hard": 0.5390647398274652,
+    "U_hard_ex_t1": 0.5390647398274652,
+    "U_comp": 0.0,
+    "U_total": 0.5390647398274652,
+    "hard_arrivals": 15,
+    "A": 0.03593764932183101,
+    "S": 1.0,
+    "share_cum": 1.0,
+    "share_b2": 1.0,
+    "hard_success": 0.1015625,
+    "comp_success": null,
+    "hard_tok_mean": 2727.03125,
+    "hard_trunc_rate": 0.015625,
+    "hard_unboxed_rate": 0.015625,
+    "clip_rate": 0.0,
+    "hard_norm_pre": 0.4937135225550196,
+    "comp_norm_pre": null,
+    "skipped": 0,
+    "lik_hard_train": -0.33659434353467077,
+    "lik_hard_heldout": -0.3338894115295261,
+    "lik_easy": -0.22966336063109338,
+    "lik_hardpz": -0.2507875584997237,
+    "dH_hard": -0.001489442310396993,
+    "dH_comp": 0.0,
+    "dist_base": 0.8605727320478885
+   },
+   {
+    "block": 5,
+    "rounds": [
+     33,
+     40
+    ],
+    "U_hard": 0.582138745571016,
+    "U_hard_ex_t1": 0.582138745571016,
+    "U_comp": 0.0,
+    "U_total": 0.582138745571016,
+    "hard_arrivals": 17,
+    "A": 0.034243455621824466,
+    "S": 1.0,
+    "share_cum": 1.0,
+    "share_b2": 1.0,
+    "hard_success": 0.1171875,
+    "comp_success": null,
+    "hard_tok_mean": 3172.03125,
+    "hard_trunc_rate": 0.01953125,
+    "hard_unboxed_rate": 0.01953125,
+    "clip_rate": 0.03125,
+    "hard_norm_pre": 0.5212812513593823,
+    "comp_norm_pre": null,
+    "skipped": 0,
+    "lik_hard_train": -0.3513321450445801,
+    "lik_hard_heldout": -0.34295457950793207,
+    "lik_easy": -0.23643223103135824,
+    "lik_hardpz": -0.26007275795564055,
+    "dH_hard": -0.008467403162478317,
+    "dH_comp": 0.0,
+    "dist_base": 0.978080019147407
+   },
+   {
+    "block": 6,
+    "rounds": [
+     41,
+     48
+    ],
+    "U_hard": 0.5098912957717886,
+    "U_hard_ex_t1": 0.5098912957717886,
+    "U_comp": 0.0,
+    "U_total": 0.5098912957717886,
+    "hard_arrivals": 19,
+    "A": 0.026836383987988873,
+    "S": 1.0,
+    "share_cum": 1.0,
+    "share_b2": 1.0,
+    "hard_success": 0.134765625,
+    "comp_success": null,
+    "hard_tok_mean": 3542.064453125,
+    "hard_trunc_rate": 0.029296875,
+    "hard_unboxed_rate": 0.029296875,
+    "clip_rate": 0.0,
+    "hard_norm_pre": 0.4144727442800913,
+    "comp_norm_pre": null,
+    "skipped": 0,
+    "lik_hard_train": -0.35817747423425317,
+    "lik_hard_heldout": -0.3468312728218734,
+    "lik_easy": -0.24501663795672357,
+    "lik_hardpz": -0.26774652127642184,
+    "dH_hard": -0.00029438594224647625,
+    "dH_comp": 0.0,
+    "dist_base": 1.0536049589471372
+   }
+  ],
   "hb2-s2": [
    {
     "block": 1,
@@ -3835,6 +4029,50 @@
      "hard_heldout": 0.046875,
      "easy_heldout": 0.369140625,
      "hardpz_heldout": 0.044921875
+    }
+   }
+  },
+  "h-s4": {
+   "rounds_done": 48,
+   "success_33_48": 12.59765625,
+   "success_49_64": null,
+   "lik_gain_hard_train_64": null,
+   "success_1_48": 7.845052083333333,
+   "comp_success_33_48": null,
+   "lik_gain_hard_train": -0.04205950419418514,
+   "lik_gain_hard_heldout": -0.02562959725037217,
+   "evals": {
+    "8": {
+     "hard_heldout": 0.0390625,
+     "easy_heldout": 0.435546875,
+     "hardpz_heldout": 0.078125
+    },
+    "16": {
+     "hard_heldout": 0.01953125,
+     "easy_heldout": 0.482421875,
+     "hardpz_heldout": 0.091796875
+    },
+    "24": {
+     "hard_heldout": 0.03515625,
+     "easy_heldout": 0.48828125,
+     "hardpz_heldout": 0.107421875,
+     "math500": 0.78
+    },
+    "32": {
+     "hard_heldout": 0.0546875,
+     "easy_heldout": 0.45703125,
+     "hardpz_heldout": 0.125
+    },
+    "40": {
+     "hard_heldout": 0.04296875,
+     "easy_heldout": 0.48828125,
+     "hardpz_heldout": 0.09765625
+    },
+    "48": {
+     "hard_heldout": 0.05859375,
+     "easy_heldout": 0.419921875,
+     "hardpz_heldout": 0.103515625,
+     "math500": 0.77
     }
    }
   },
