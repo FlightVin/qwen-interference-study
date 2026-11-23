@@ -1,0 +1,8 @@
+[runner] attempt 1 of at most 2; used 0 s of 1800 s
+[2026-11-23 13:54:18] [+0s] ===== MX JOB START =====
+[2026-11-23 13:54:18] [+0s] study=Nov-22-2026-01-vineeth-modal-optimizer-interference exp=s01-wbx-06 sha=93c536a2c5135ec3a670a0ef82b129ee261b34e3 attempt=1 host=modal
+[2026-11-23 13:54:18] [+0s] PHASE export -- running
+7 runs match; export at most 6 per experiment
+[2026-11-23 13:54:20] [+2s] PHASE export -- FAILED (status 1)
+[2026-11-23 13:54:20] [+2s] ===== MX JOB END  status=1  elapsed=2s =====
+[runner] job script ended with status 1

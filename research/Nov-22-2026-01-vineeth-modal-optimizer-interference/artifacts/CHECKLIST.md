@@ -24,7 +24,7 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 - [x] `s01-pools`: hard puzzles (train, held-out), probes; easy held-out → manifests in FINDINGS; read the
       hand-reading sample of hard-puzzle answers
 - [x] `s01-base-eval` (round 0, F11): all four held-out sets + hard training at 16, MATH-500 at 4
-- [~] W&B export: batches 1–5 (30 W&B runs, all finished runs to 06:30 EST 11-23); batch 1 (core s2, s3 rounds 1–48) in `artifacts/wandb/`, matches rounds.jsonl (144 values, 0 difference); more batches as runs end
+- [x] W&B export: batches 1–8 (41 W&B runs, every training run of the study); batch 1 (core s2, s3 rounds 1–48) in `artifacts/wandb/`, matches rounds.jsonl (144 values, 0 difference); more batches as runs end
 
 ## 2. Core (start by end of 2026-11-24)
 - [x] `h`, `u`, `usep` seed 2 (48 rounds; harvested; F14, F18)

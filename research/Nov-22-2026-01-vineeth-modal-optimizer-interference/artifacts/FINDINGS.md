@@ -526,3 +526,7 @@
   21). (7) With five seeds usep-s4 is the one low seed; usep's mean equals h's (F30). No run added: the logs separate
   the candidates, and a counterfactual replay would need a round-28 checkpoint that was not kept. Exploratory (one
   event; rule chosen after seeing the data).
+- 2026-11-23 harvested `s01-wbx-06` job `fc-01M84AZ4KH4R6TAPGMPSB6M436` sha `93c536a` recipe `4654f2e` state FAILED used 0:00:02 (est. $0.000) -> `artifacts/results/s01-wbx-06/` (2 files, 4.0 KB)
+- 2026-11-23 harvested `s01-wbx-06` job `fc-01M84CKPKGFB9N2XBPD3TSAAP0` sha `de977b1` recipe `d687a43` state COMPLETED used 0:00:12 (est. $0.000) -> `artifacts/results/s01-wbx-06/` (22 files, 276.7 KB)
+- 2026-11-23 harvested `s01-wbx-07` job `fc-01M84AZ6M9TA1JPD8QA2YY2QCC` sha `93c536a` recipe `ac3cbe2` state COMPLETED used 0:00:17 (est. $0.001) -> `artifacts/results/s01-wbx-07/` (18 files, 325.2 KB)
+- 2026-11-23 harvested `s01-wbx-08` job `fc-01M84CKTD1TQ107D6N47YW9BDC` sha `de977b1` recipe `5da04ee` state COMPLETED used 0:00:05 (est. $0.000) -> `artifacts/results/s01-wbx-08/` (10 files, 58.3 KB)

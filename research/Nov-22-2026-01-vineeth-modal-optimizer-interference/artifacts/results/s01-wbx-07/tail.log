@@ -1,0 +1,17 @@
+[runner] attempt 1 of at most 2; used 0 s of 1800 s
+[2026-11-23 13:54:28] [+0s] ===== MX JOB START =====
+[2026-11-23 13:54:28] [+0s] study=Nov-22-2026-01-vineeth-modal-optimizer-interference exp=s01-wbx-07 sha=93c536a2c5135ec3a670a0ef82b129ee261b34e3 attempt=1 host=modal
+[2026-11-23 13:54:28] [+0s] PHASE export -- running
+s01-usep-s5-fc149e7-408bfd7: 192 step rows, 48 round rows, state finished
+s01-h-s6-fc149e7-8a42300: 192 step rows, 48 round rows, state finished
+s01-usep-s6-fc149e7-20e6590: 192 step rows, 48 round rows, state finished
+s01-u-s6-fc149e7-0757eea: 192 step rows, 48 round rows, state finished
+[2026-11-23 13:54:42] [+14s] PHASE export -- ok
+[2026-11-23 13:54:42] [+14s] ===== MX JOB END  status=0  elapsed=14s =====
+[2026-11-23 13:54:42] [+14s] all phases complete; distillates in /mx/results/Nov-22-2026-01-vineeth-modal-optimizer-interference/s01-wbx-07/93c536a-ac3cbe2:
+[2026-11-23 13:54:42] [+14s]   drwxr-xr-x 1 root root    0 Nov 23 13:54 .
+[2026-11-23 13:54:42] [+14s]   drwxr-xr-x 1 root root    0 Nov 23 13:54 ..
+[2026-11-23 13:54:42] [+14s]   -rw-r--r-- 1 root root 3528 Nov 23 13:54 job.sh
+[2026-11-23 13:54:42] [+14s]   -rw-r--r-- 1 root root  396 Nov 23 13:54 mx-run.json
+[2026-11-23 13:54:42] [+14s]   drwxr-xr-x 1 root root    0 Nov 23 13:54 wandb
+[runner] job script ended with status 0
