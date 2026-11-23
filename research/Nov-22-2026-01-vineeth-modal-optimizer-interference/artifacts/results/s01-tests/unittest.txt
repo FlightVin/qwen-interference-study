@@ -27,6 +27,6 @@ test_split_sums_to_applied_update (test_trainer.TestSharedState.test_split_sums_
 test_zero_gradient_step_still_moves (test_trainer.TestSharedState.test_zero_gradient_step_still_moves) ... ok
 
 ----------------------------------------------------------------------
-Ran 24 tests in 3.462s
+Ran 24 tests in 3.274s
 
 OK

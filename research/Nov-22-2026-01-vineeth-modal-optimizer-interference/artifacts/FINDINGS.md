@@ -142,3 +142,4 @@
   companion updates 0.094 vs 0.094. Evaluation at round 3 (u): hard held-out pass@1 0.020 (256 attempts), MATH-500
   0.748 (400), easy training puzzles 0.463 (512). Costs and memory: CARD.md, DECISIONS D18.
   `artifacts/results/s01-canary/`.
+- 2026-11-23 harvested `s01-tests` job `fc-01M8365YM5QFSWBZE4ZBB0AQ7P` sha `ee837e9` recipe `23d9f0a` state COMPLETED used 0:06:06 (est. $0.052) -> `artifacts/results/s01-tests/` (8 files, 62.0 KB)
