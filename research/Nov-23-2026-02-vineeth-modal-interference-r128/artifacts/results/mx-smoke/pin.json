@@ -1,0 +1,26 @@
+{
+ "pinned": true,
+ "sha": "d9a8136d3f44cb05e3cfd9e4c206664308490d2b",
+ "attempt": 1,
+ "python": "3.12.16",
+ "cwd": "/code/d9a8136d3f44cb05e3cfd9e4c206664308490d2b",
+ "volumes": {
+  "/mx": true,
+  "/data": true,
+  "/hf": true
+ },
+ "top_level": [
+  ".gitignore",
+  ".gitmodules",
+  ".mx-extracted",
+  "AGENTS.md",
+  "CLAUDE.md",
+  "README.md",
+  "bin",
+  "envs",
+  "harness",
+  "mx.toml",
+  "src",
+  "tests"
+ ]
+}

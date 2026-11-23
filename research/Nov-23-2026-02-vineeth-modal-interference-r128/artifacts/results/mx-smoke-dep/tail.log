@@ -1,0 +1,14 @@
+[runner] attempt 1 of at most 4; used 0 s of 300 s
+[2026-11-23 21:37:53] [+0s] ===== MX JOB START =====
+[2026-11-23 21:37:53] [+0s] study=Nov-23-2026-02-vineeth-modal-interference-r128 exp=mx-smoke-dep sha=d9a8136d3f44cb05e3cfd9e4c206664308490d2b attempt=1 host=modal
+[2026-11-23 21:37:53] [+0s] PHASE chain -- running
+{"ran_after_parent": true, "parent_done": 1795469866, "child_start": 1795469873, "parent_sha": "d9a8136d3f44cb05e3cfd9e4c206664308490d2b", "same_sha": true}
+[2026-11-23 21:37:53] [+0s] PHASE chain -- ok
+[2026-11-23 21:37:53] [+0s] ===== MX JOB END  status=0  elapsed=0s =====
+[2026-11-23 21:37:53] [+0s] all phases complete; distillates in /mx/results/Nov-23-2026-02-vineeth-modal-interference-r128/mx-smoke-dep/d9a8136-4a3cba8:
+[2026-11-23 21:37:53] [+0s]   drwxr-xr-x 1 root root    0 Nov 23 21:37 .
+[2026-11-23 21:37:53] [+0s]   drwxr-xr-x 1 root root    0 Nov 23 21:37 ..
+[2026-11-23 21:37:53] [+0s]   -rw-r--r-- 1 root root  157 Nov 23 21:37 chain.json
+[2026-11-23 21:37:53] [+0s]   -rw-r--r-- 1 root root 4007 Nov 23 21:37 job.sh
+[2026-11-23 21:37:53] [+0s]   -rw-r--r-- 1 root root  392 Nov 23 21:37 mx-run.json
+[runner] job script ended with status 0

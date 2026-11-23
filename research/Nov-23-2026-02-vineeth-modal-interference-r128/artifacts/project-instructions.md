@@ -80,3 +80,7 @@ types, no new Adam variants.
   figure in the text. Figures must be readable: one idea per figure, large fonts, labelled axes,
   no tiny multi-panel grids. Put the new figures in `reports/figures/` with an `appx-` prefix.
 - State plainly when a result is undecided or against the hypothesis.
+
+## §2 — received 2026-11-23 16:47 EST
+
+Please stop all tasks (including uploads) and attach a timer to commence again at 11PM tonight. Pause until then.

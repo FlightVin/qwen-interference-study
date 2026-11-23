@@ -4,3 +4,7 @@
      the claim, the comparison, the numbers with denominators and uncertainty (and what the interval covers:
      evaluation problems or training seeds), the result paths, and how you verified it. Mark each entry
      exploratory or confirmed. Correct an entry by appending a dated CORRECTION; never edit history. -->
+- 2026-11-23 harvested `mx-smoke` job `fc-01M855FRCJW2H683M58BPZ30SZ` sha `d9a8136` recipe `f83dea1` state COMPLETED used 0:00:01 (est. $0.000) -> `artifacts/results/mx-smoke/` (3 files, 5.0 KB)
+- 2026-11-23 harvested `mx-smoke-dep` job `fc-01M855FYTVFE604FC5JD2DZYQ5` sha `d9a8136` recipe `4a3cba8` state COMPLETED used 0:00:01 (est. $0.000) -> `artifacts/results/mx-smoke-dep/` (3 files, 4.5 KB)
+- 2026-11-23 harvested `mx-smoke-resume` job `fc-01M855GMFV67QKHKWW2VHH88EZ` sha `d9a8136` recipe `be3e333` state COMPLETED used 0:00:38 (est. $0.001) -> `artifacts/results/mx-smoke-resume/` (3 files, 4.7 KB)
+- 2026-11-23 harvested `mx-smoke-gpu` job `fc-01M855HRWC774HWQSG06J2BRDA` sha `d9a8136` recipe `6bc4f81` state COMPLETED used 0:00:01 (est. $0.000) -> `artifacts/results/mx-smoke-gpu/` (3 files, 4.4 KB)

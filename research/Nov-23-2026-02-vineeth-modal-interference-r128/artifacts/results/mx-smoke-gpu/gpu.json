@@ -1,0 +1,7 @@
+{
+ "gpu": "Tesla T4",
+ "memory_used": "3 MiB",
+ "memory_total": "15360 MiB",
+ "driver": "620.70.06",
+ "idle": true
+}
