@@ -287,3 +287,25 @@ The owner started the orchestrator with the prompt of `initial_prompt.md`, verba
 > table behind each number; do not overstate novelty or how well the law holds; if a paper or one of our own
 > runs contradicts the law, say so and discuss it. Cross-reference the two sections where a prior paper bears
 > on the law.
+
+## 14. Received 2026-11-23 11:45 EST: local backup, final audit with W&B, complete Modal cleanup
+
+> Go ahead with downloading **everything** under your Download Plan, including all six checkpoints, the complete
+> traceability bundle, and the optional job working directories. Preserve the Volume folder structure and verify every
+> download for completeness and integrity, with a manifest of file paths, sizes, and SHA-256 hashes. Also conduct a
+> thorough, open-ended audit of the study to ensure that **all salient results, diagnostics, evaluations, metrics,
+> plots, configurations, and artifacts are present, reproducible where practical, and properly logged to W&B**.
+> Proactively identify and generate any missing or useful additional diagnostics, analyses, or visualizations, and
+> upload them to W&B wherever feasible within the existing Modal budget. Do not limit this audit to the current
+> checklist; use your judgment to identify gaps that could affect the study's scientific validity, interpretability,
+> or reproducibility. Finally, add an explicit **"Complete Modal Cleanup"** item to CHECKLIST.md: once all
+> evaluations, diagnostics, the final report, the audit, and local download verification are complete, perform a
+> comprehensive wipe of **all study-related and shared Modal resources**, including Volumes, checkpoints, weights,
+> caches, working directories, and any remaining billable resources, so that no ongoing Modal storage charges remain.
+> Treat this as a mandatory final step, but **do not delete anything until all required outputs are safely backed up
+> and verified, and I have explicitly approved the final wipe**.
+
+(Context: the download plan referred to is the one given in this session at 11:40 EST — six full checkpoints of h, u,
+usep seeds 2 and 3 at round 64, 165.1 GB; the traceability bundle — evaluation samples, step records, small run files,
+pools, W&B export, yoke files, job logs and harvested outputs, ~0.5 GB; and the job working directories in
+qis-mx/run, 5.9 GB. The bf16 weights were excluded by the owner at 11:35 EST.)

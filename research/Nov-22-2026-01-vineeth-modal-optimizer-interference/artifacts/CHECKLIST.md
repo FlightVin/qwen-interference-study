@@ -59,3 +59,15 @@ Study cap: 24 active GPU runs (owner 2026-11-23, D22); the $250 guard counts eve
 - [ ] Audit (`artifacts/audits/<date>.md`)
 - [ ] `reports/report.md`, `reports/handover.md`
 - [ ] Delete non-core full checkpoints (record); `mx harvest`; `mx cost --metered`; `research/README.md`; `mx freeze`
+- [~] Local backup (owner 2026-11-23 §14): six full checkpoints (h, u, usep seeds 2–3, round 64) + traceability bundle
+      + job working dirs → `~/qis-checkpoints/s01/` with Volume layout; manifest (path, size, SHA-256) verified against
+      SHA-256 computed on the Volume; manifest committed to `artifacts/`.
+- [ ] Final audit (owner §14): all results, diagnostics, evaluations, metrics, plots, configurations and artifacts present,
+      reproducible where practical, and logged to W&B; missing diagnostics generated and uploaded within budget.
+- [ ] **Complete Modal Cleanup (MANDATORY FINAL STEP, owner 2026-11-23 §14).** Preconditions, all required: every
+      evaluation and diagnostic done; final report, audit and handover pushed; local download verified (manifest
+      hashes match); **the owner has explicitly approved the final wipe in writing**. Then wipe all study-related and
+      shared Modal resources so that no storage charges remain: Volumes `qis-data` (incl. phase2-main-study),
+      `qis-mx` (code, out, results, run), `qis-hf` (model cache), all checkpoints, weights, caches and working
+      directories, and any other billable resource (apps, secrets are not billed but list them). Record each deletion
+      and the final `mx cost --metered`. **Nothing is deleted before the owner's explicit approval.**

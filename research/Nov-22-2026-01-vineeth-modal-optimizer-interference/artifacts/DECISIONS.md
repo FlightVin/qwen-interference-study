@@ -165,3 +165,10 @@
   hard 32), which measures the uh–uhsep gap with far less sampling noise than on-policy training success and adds the
   held-out view. It cannot change the pre-set H5 verdict (seed 2 already fails conditions required in every seed).
   Time limit 3 h because the first F-heldout jobs took up to 66 min per model.
+- **D30 (2026-11-23 11:50 EST) Owner §14: backup, audit with W&B, and the final wipe.** Integrity is checked
+  end to end. A CPU job computes SHA-256 of every file in the download set *on the Volume*; the laptop computes
+  SHA-256 of every local copy; the manifest records path, size and both hashes, and any mismatch is re-downloaded. The
+  checkpoints download now, since they no longer change. The bundle and working directories download after the last
+  GPU jobs end, so they don't change during the transfer. The wipe in CHECKLIST includes data this study did not
+  create (phase2-main-study, qis-hf, shared code snapshots): PROJECT.md §0 requires the owner for that, and the
+  owner has made explicit approval a precondition. No deletion happens before it.
