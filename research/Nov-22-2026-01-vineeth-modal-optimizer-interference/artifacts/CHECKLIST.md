@@ -27,7 +27,9 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 - [ ] `reports/build/wandb_pull.py` + CPU export recipe
 
 ## 2. Core (start by end of 2026-11-24)
-- [~] `h`, `u`, `usep` seed 2 (submitted 11-22 ~23:14 EST) → read first metrics line of each arm → seed 3
+- [~] `h`, `u`, `usep` seed 2 (`d56499d`, submitted ~23:14 EST 11-22); first round lines read 23:35: u = usep in round 1
+      (as required), h differs only through vLLM batch composition
+- [~] `h`, `u`, `usep` seed 3 (`70d5dd1`, submitted ~23:37 EST; training code identical to `d56499d`)
 - [ ] Per run after finish: rounds.jsonl has each round once; harvest; W&B export
 
 ## 3. Second wave
