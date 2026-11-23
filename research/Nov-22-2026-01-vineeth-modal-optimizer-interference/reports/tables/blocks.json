@@ -1235,6 +1235,59 @@
     "R_ex_t1": 0.3048530928497964,
     "A_ref": 0.03587247390753719
    }
+  ],
+  "unoclip-s2": [
+   {
+    "block": 1,
+    "rounds": [
+     1,
+     8
+    ],
+    "U_hard": 0.07671278582195806,
+    "U_hard_ex_t1": 0.07671276862822678,
+    "U_comp": 0.7753646339216679,
+    "U_total": 0.7812389968388099,
+    "hard_arrivals": 10,
+    "A": 0.0076712785821958064,
+    "S": 0.09410821726535949,
+    "share_cum": 0.008856356556864106,
+    "share_b2": 0.008895266241380897,
+    "hard_success": 0.025390625,
+    "comp_success": 0.54296875,
+    "hard_tok_mean": 2149.849609375,
+    "hard_trunc_rate": 0.00390625,
+    "hard_unboxed_rate": 0.00390625,
+    "clip_rate": 0.0,
+    "hard_norm_pre": 0.4697921228570044,
+    "comp_norm_pre": 2.913885872800864,
+    "skipped": 0,
+    "lik_hard_train": -0.3168180080829188,
+    "lik_hard_heldout": -0.3215490276925266,
+    "lik_easy": -0.2708436924731359,
+    "lik_hardpz": -0.29274713853374124,
+    "dH_hard": -4.746786352149797e-05,
+    "dH_comp": -0.0003610568919906183,
+    "dist_base": 0.44816850292036087,
+    "R": 0.11068815814749473,
+    "R_ex_t1": 0.11068813333882135,
+    "A_ref": 0.05775443605549352
+   }
+  ],
+  "unoclip-s2-short": [
+   {
+    "rounds": [
+     1,
+     8
+    ],
+    "R": 0.11068815814749473
+   },
+   {
+    "rounds": [
+     9,
+     12
+    ],
+    "R": 0.22337328116318522
+   }
   ]
  },
  "summary": {
@@ -1491,6 +1544,17 @@
      "math500": 0.7475
     }
    }
+  },
+  "unoclip-s2": {
+   "rounds_done": 12,
+   "success_33_48": null,
+   "success_49_64": null,
+   "lik_gain_hard_train_64": null,
+   "success_1_48": null,
+   "comp_success_33_48": null,
+   "lik_gain_hard_train": null,
+   "lik_gain_hard_heldout": null,
+   "evals": {}
   }
  },
  "noise_floor_N": 4.78515625,

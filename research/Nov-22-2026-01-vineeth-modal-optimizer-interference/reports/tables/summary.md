@@ -69,6 +69,19 @@ Noise floor N = 4.8 points.
 | 5 | 0.1654 | 0.24 | 0.22 | 0.01103 | 0.049 | 0.814 | 0.59 | 2534 | 0.8784 |
 | 6 | 0.1968 | 0.30 | 0.23 | 0.01094 | 0.068 | 0.799 | 0.81 | 2704 | 0.9646 |
 
+## unoclip-s2
+
+| block | U_hard | R | S | A | hard succ | comp succ | clip rate | hard tok | dist |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 0.0767 | 0.11 | 0.09 | 0.00767 | 0.025 | 0.543 | 0.00 | 2150 | 0.4482 |
+
+## unoclip-s2-short
+
+| block | U_hard | R | S | A | hard succ | comp succ | clip rate | hard tok | dist |
+|---|---|---|---|---|---|---|---|---|---|
+| [1, 8] | - | 0.11 | - | - | - | - | - | - | - |
+| [9, 12] | - | 0.22 | - | - | - | - | - | - | - |
+
 ## Summary per run
 
 | run | rounds | success 33-48 | success 1-48 | puzzle 33-48 | lik gain train | lik gain held-out |
@@ -79,3 +92,4 @@ Noise floor N = 4.8 points.
 | phard-s2 | 48 | - | - | 55.1 | -0.0199 | -0.0197 |
 | u-s2 | 48 | 3.6 | 3.2 | 84.5 | -0.0079 | -0.0055 |
 | u-s3 | 48 | 5.9 | 3.8 | 80.7 | -0.0187 | -0.0179 |
+| unoclip-s2 | 12 | - | - | - | - | - |
