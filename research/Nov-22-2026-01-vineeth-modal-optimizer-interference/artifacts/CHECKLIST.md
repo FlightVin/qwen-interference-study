@@ -50,6 +50,7 @@ Study cap: 24 active GPU runs (owner 2026-11-23, D22); the $250 guard counts eve
 - [ ] Figures of PROJECT.md §9
 
 ## 5. Follow-up (2026-11-26/27) — designed from results, predictions in FAMILIES first
+- [~] F-dose (D25): `hlr05`, `hlr2` seed 2 submitted 04:35 EST 11-23 after `s01-tests` passed (26 tests, `1965bcc`)
 
 ## Reporting
 - [ ] Audit (`artifacts/audits/<date>.md`)
