@@ -220,3 +220,4 @@
   shorter (2.1–2.6k tokens) than in `h` (2.1k → 3.9k), as in old Unrelated seed 0 (F6). `h` seed 3: 14.5% in
   rounds 33–48. Likelihood gain on the stored hard solutions, round 0 → 48: h −0.085 (s2), −0.147 (s3); u −0.008;
   it falls with learning (F6, F12), so its sign is opposite to progress here.
+- 2026-11-23 harvested `s01-u-s3` job `fc-01M83A618GGJ3MKPCNN65KQAQ6` sha `70d5dd1` recipe `0924306` state COMPLETED used 1:49:44 (est. $6.202) -> `artifacts/results/s01-u-s3/` (11 files, 1187.2 KB)

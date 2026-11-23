@@ -85,3 +85,8 @@
 {"attempts": 1, "detail": null, "ended": "2026-11-23T06:06:46Z", "event": "final", "seq": 17, "state": "COMPLETED", "status": 0, "used_s": 6612.7}
 {"event": "resolved", "gate": false, "gate_id": "fc-01M83AEFQX4QYC4QSMB4PHCXDK", "jobid": "fc-01M83G64GWH3F3A5YQJ60YDJR6", "seq": 23}
 {"event": "harvested", "harvest_kb": 955.7, "harvested": "2026-11-23T06:07:11Z", "seq": 17}
+{"app": "qis-nov22-01", "cpu": 8.0, "deps": [], "env": "grpo_wb", "expid": "s01-uh-s3", "expsha": "706c25a28e3c80346018266fcddbdb676cef03c2bc35935b8fe269ec0e79513e", "gate": false, "gpu": "A100-80GB", "gpu_count": 1, "jobid": "fc-01M83G9P1VFBWCRMDC7JTQB2FD", "key": "08eff86-706c25a", "max_attempts": 8, "memory_mib": 65536, "rate_usd_h": 3.3904, "seq": 40, "sha": "08eff865b757fc4fe0f393747e767b07c4c005c7", "submitted": "2026-11-23T06:08:07Z", "time_s": 9900}
+{"app": "qis-nov22-01", "cpu": 8.0, "deps": [], "env": "grpo_wb", "expid": "s01-uhsep-s3", "expsha": "b51aa9f6c4dc635b77bbbb4b820bb824758cb39ebc299217ebc75e9d1b74f84c", "gate": false, "gpu": "A100-80GB", "gpu_count": 1, "jobid": "fc-01M83G9WQMSMNBCZ7H7PGCSYXC", "key": "08eff86-b51aa9f", "max_attempts": 8, "memory_mib": 65536, "rate_usd_h": 3.3904, "seq": 41, "sha": "08eff865b757fc4fe0f393747e767b07c4c005c7", "submitted": "2026-11-23T06:08:14Z", "time_s": 9900}
+{"attempts": 1, "detail": null, "ended": "2026-11-23T06:12:53Z", "event": "final", "seq": 21, "state": "COMPLETED", "status": 0, "used_s": 6584.9}
+{"event": "resolved", "gate": false, "gate_id": "fc-01M83AXX8TYF138885FHJ3NQDV", "jobid": "fc-01M83GH40BBSF9E1V3TFY9ZGFW", "seq": 28}
+{"event": "harvested", "harvest_kb": 1187.2, "harvested": "2026-11-23T06:13:17Z", "seq": 21}

@@ -68,10 +68,12 @@ def blocks_of(run):
         hg = [g for k in ks for g in rs[k]["groups"] if g["kind"] == "hard"]
         cg = [g for k in ks for g in rs[k]["groups"] if g["kind"] == "comp"]
         U = sum(rs[k]["U_hard"] for k in ks)
+        # D23 (exploratory): the same without optimizer step t = 1, where the shared-state split is ill-conditioned
+        U_ex1 = U - sum(s["update"]["norm_hard"] for s in steps if s.get("update") and s.get("t") == 1)
         arr = sum(rs[k]["arrivals"]["hard"] for k in ks)
         sh = last["share"]["cum"]
         out.append({
-            "block": b + 1, "rounds": [ks[0], ks[-1]], "U_hard": U, "U_comp": sum(rs[k]["U_comp"] for k in ks),
+            "block": b + 1, "rounds": [ks[0], ks[-1]], "U_hard": U, "U_hard_ex_t1": U_ex1, "U_comp": sum(rs[k]["U_comp"] for k in ks),
             "U_total": sum(rs[k]["U_total"] for k in ks), "hard_arrivals": arr, "A": U / arr if arr else None,
             "S": math.sqrt(sh) if sh is not None else None, "share_cum": sh, "share_b2": last["share"]["b2"],
             "hard_success": (sum(g["correct"] for g in hg) / sum(g["n"] for g in hg)) if hg else None,
@@ -193,6 +195,7 @@ def main():
             for x in B[f"{a}-s{s}"]:
                 y = rb.get(x["block"])
                 x["R"] = x["U_hard"] / y["U_hard"] if y and y["U_hard"] else None
+                x["R_ex_t1"] = x["U_hard_ex_t1"] / y["U_hard_ex_t1"] if y and y["U_hard_ex_t1"] else None
                 x["A_ref"] = y["A"] if y else None
         # 12-round runs: R over rounds 1-8 and 9-12 against h of the same seed
         if r["info"].get("rounds") == 12 and ("h", s) in runs:

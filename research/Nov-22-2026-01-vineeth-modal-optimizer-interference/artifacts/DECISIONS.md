@@ -111,3 +111,12 @@
   $250 budget guard and the rule to read the first metrics line of a new arm before releasing its other seeds are
   unchanged. Consequence: extensions and chained runs can be submitted with `after=` as soon as they are decided;
   the budget guard (every active run at its full `time=`) is now the only limit on how many wait at once.
+- **D23 (2026-11-23) H1 is reported as pre-set, and with optimizer step 1 excluded as an exploratory sensitivity
+  check.** Evidence (`s01-u-s3`, round 1, step 1, the only step where a hard gradient met an empty Adam state):
+  hard part 0.436, puzzle part 0.441, applied update 0.074, cos(hard part, puzzle part) −0.986. At t = 1 the
+  bias-corrected v equals g², so each weight's step is ±lr and the linear split divides it by |g_hard + g_puzzle|:
+  where the two gradients nearly cancel in a weight, both parts become large and opposite. This is a property of the
+  split, not hard progress (old Related seed 1 showed the same at round 1, F6). It lifts block 1 of `u` s3 to
+  R = 0.79; without step 1, R ≈ 0.20 (in band). The pre-set test (all steps) stays the verdict of record; the
+  step-1-excluded R is shown beside it, labelled exploratory (rule chosen after seeing the data), for every joint
+  run. `usep`/`uhsep` are unaffected (each state's own step).
