@@ -361,3 +361,20 @@
 - 2026-11-23 harvested `s01-tests` job `fc-01M83W1JZMJFPBSWSFW79Y3DFS` sha `74d4941` recipe `e1046d2` state FAILED used 0:03:07 (est. $0.026) -> `artifacts/results/s01-tests/` (7 files, 43.0 KB)
 - 2026-11-23 harvested `s01-tests` job `fc-01M83W9XZA82ES061YBQE8DPNC` sha `b088055` recipe `2906ffd` state COMPLETED used 0:05:24 (est. $0.046) -> `artifacts/results/s01-tests/` (8 files, 63.9 KB)
 - 2026-11-23 harvested `s01-usep-s4` job `fc-01M83MBSDX5Y170NQHNB1YNZHM` sha `8d2a500` recipe `c16c368` state COMPLETED used 2:13:31 (est. $7.545) -> `artifacts/results/s01-usep-s4/` (11 files, 1191.5 KB)
+- **F23 (2026-11-23, 3 seeds) — seed 4 qualifies H3: separate states restore the hard step in every seed, but the
+  learning recovery in rounds 33–48 varies widely (2.19, 1.02, 0.33).** Runs `s01-{h,u,usep}-s4` (48 rounds once).
+  | Rounds 33–48 (%) | h | u | usep | (usep − u)/(h − u) | R(usep) blocks 1–6 |
+  |---|---|---|---|---|---|
+  | seed 2 | 9.7 | 3.6 | 16.9 | 2.19 | 0.72–1.34 |
+  | seed 3 | 14.5 | 5.9 | 14.6 | 1.02 | 0.75–1.06 |
+  | seed 4 | 12.6 | 5.2 | 7.6 | 0.33 | 1.00–1.22 (validity check passes, 6/6) |
+  Pre-set verdict unchanged: **supported** (eligible seeds 2, 3, 4; recovered 2 and 3; rule "≥ 2 of 3"). But the
+  account's strongest form — "restoring the step restores learning" — fails in seed 4 within this window: its step is
+  restored best of all three seeds while learning recovers a third. Per block, usep s4 hard success 2.1, 5.5, 5.3,
+  6.4, 6.1, 9.2% (rising), h s4 2.5 → 13.5%, u s4 1.8 → 5.5%; usep s4's answers start to lengthen only in blocks 5–6
+  (3.2–3.5k tokens; seeds 2–3 from block 3). Reading (exploratory): a delayed take-off; in this regime the timing of
+  take-off varies by seed and can outweigh a 4× difference in step size over a 16-round window. The x64 extension
+  (rounds 49–64) tests whether it catches up. **Noise floor:** N = max(3, largest seed difference among h, u, usep)
+  rises to **9.3 points** (usep s2 16.9 vs s4 7.6); every "within N" judgement uses this value from now on.
+  Also: usep's hard answers are truncated more often (s2: 15–21% of hard attempts in blocks 5–8 hit 8,192 tokens,
+  h s2: 3%), which caps its success — a behaviour effect of the larger hard step.
