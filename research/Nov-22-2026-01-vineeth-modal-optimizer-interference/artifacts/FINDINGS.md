@@ -260,3 +260,14 @@
 - 2026-11-23 harvested `s01-u-s3-x64` job `fc-01M83GH40BBSF9E1V3TFY9ZGFW` sha `9b0cfae` recipe `327cd36` state COMPLETED used 0:38:51 (est. $2.196) -> `artifacts/results/s01-u-s3-x64/` (13 files, 1575.4 KB)
 - 2026-11-23 harvested `s01-hb2-s2` job `fc-01M83AZHSPZDSXH0MNETWGGR9V` sha `9b0cfae` recipe `fb0e188` state COMPLETED used 1:33:02 (est. $5.258) -> `artifacts/results/s01-hb2-s2/` (11 files, 957.6 KB)
 - 2026-11-23 harvested `s01-ub2-s2` job `fc-01M83AZC2H9QS10ZRXP59ZG0KW` sha `9b0cfae` recipe `6d52623` state COMPLETED used 1:52:42 (est. $6.369) -> `artifacts/results/s01-ub2-s2/` (11 files, 1190.1 KB)
+- **F17 (2026-11-23, exploratory: one seed) — H4 is undecided by its own rule, and β2 = 0.95 does not lift the cut
+  within 48 rounds, because the easy puzzles keep giving gradients.** Runs `s01-ub2-s2`, `s01-hb2-s2` (rounds 1–48
+  each once). R(ub2) = U_hard(ub2)/U_hard(hb2) per block: 0.15, 0.20, 0.23, 0.25, 0.27, 0.35; R(u) (vs h): 0.15,
+  0.23, 0.25, 0.21, 0.20, 0.32; ratio 0.95, 0.87, 0.91, 1.15, 1.35, 1.09. H4's late blocks need `u` s2's block mean
+  of easy-puzzle success ≥ 85%: it is 0.85 at most in rounds 1–48 (0.848 in block 5) → no late block → undecided.
+  The β2-weighted hard share in ub2 rises 0.017 → 0.103 (cumulative 0.017 → 0.040), yet R stays ≤ 0.35: the puzzle
+  gradient still arrives in most steps (u s2: 32, 30, 27, 28, 22, 23 of 32 steps per block; 16 and 14 in blocks 7–8
+  as success passes 88–95%). Success, rounds 33–48: ub2 6.3%, hb2 12.2% (gap 6.0), against u − h = −6.1:
+  (ub2 − hb2) − (u − h) = +0.1 points — no benefit from the shorter memory. hb2 vs h: hard update per block within
+  ±17%, success 12.2 vs 9.7% (seed noise). Reading: in this setting the cut persists because the companion keeps
+  arriving (mixed puzzle groups stay common until success ≈ 90%), not mainly because v remembers old gradients.
