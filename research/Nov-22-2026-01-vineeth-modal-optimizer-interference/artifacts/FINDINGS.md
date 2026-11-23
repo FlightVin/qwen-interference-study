@@ -61,3 +61,4 @@
   `unrelated-s0`. Gradient norms of each task (`norm_hard`, `norm_comp`, `grad_norm_preclip`) are in every round
   of every run. Consequence: the free check of hypothesis H1 on update sizes has one seed; on gradient shares it
   has two.
+- 2026-11-23 harvested `s01-verify-wandb` job `fc-01M831SP9N1N6XH58ZHRE1R9SM` sha `7fd72aa` recipe `6877383` state COMPLETED used 0:00:01 (est. $0.000) -> `artifacts/results/s01-verify-wandb/` (3 files, 5.0 KB)

@@ -5,11 +5,6 @@
 
 ## Open
 
-- **O3 (2026-11-22) — the W&B secret.** PROJECT.md §9 logs to W&B through a Modal Secret named `wandb`. It does
-  not exist. The owner creates it once: `modal secret create wandb WANDB_API_KEY=<key>`. For the laptop copy
-  through the W&B API, the owner also runs `wandb login` on the laptop (after the package is installed). Until
-  then runs log offline to the Volume and nothing is blocked.
-
 ## Decided
 
 - **D1 (2026-11-21)** Test the account in the main-study setting (hard math + word puzzles, the phase-2 code),
@@ -38,3 +33,6 @@
 - **D9 (2026-11-22)** Fallback for the hard pool (owner: "per your judgement"): any automatically graded task with
   correct answers under about 300 tokens, same screening. One seed is accepted for the free check of update
   sizes on the old logs, labelled exploratory.
+- **D10 (2026-11-22)** The W&B secret exists on Modal and works: run `s01-verify-wandb` found the key in the
+  container and the W&B API accepted it (default entity `RL-experiments`). This closes O3. The laptop has no W&B
+  key, so the local copy of W&B data is exported by a small CPU experiment that uses the secret (PROJECT.md §9).

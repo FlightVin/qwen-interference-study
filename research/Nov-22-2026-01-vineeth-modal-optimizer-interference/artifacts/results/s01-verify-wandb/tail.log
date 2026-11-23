@@ -1,0 +1,14 @@
+[runner] attempt 1 of at most 4; used 0 s of 300 s
+[2026-11-23 01:54:47] [+0s] ===== MX JOB START =====
+[2026-11-23 01:54:47] [+0s] study=Nov-22-2026-01-vineeth-modal-optimizer-interference exp=s01-verify-wandb sha=7fd72aaa50300b190d758704163c58c44f4a638d attempt=1 host=modal
+[2026-11-23 01:54:47] [+0s] PHASE check -- running
+{'key_present': True, 'key_length': 86, 'accepted': True, 'default_entity': 'RL-experiments'}
+[2026-11-23 01:54:47] [+0s] PHASE check -- ok
+[2026-11-23 01:54:47] [+0s] ===== MX JOB END  status=0  elapsed=0s =====
+[2026-11-23 01:54:47] [+0s] all phases complete; distillates in /mx/results/Nov-22-2026-01-vineeth-modal-optimizer-interference/s01-verify-wandb/7fd72aa-6877383:
+[2026-11-23 01:54:47] [+0s]   drwxr-xr-x 1 root root    0 Nov 23 01:54 .
+[2026-11-23 01:54:47] [+0s]   drwxr-xr-x 1 root root    0 Nov 23 01:54 ..
+[2026-11-23 01:54:47] [+0s]   -rw-r--r-- 1 root root 4459 Nov 23 01:54 job.sh
+[2026-11-23 01:54:47] [+0s]   -rw-r--r-- 1 root root  402 Nov 23 01:54 mx-run.json
+[2026-11-23 01:54:47] [+0s]   -rw-r--r-- 1 root root  175 Nov 23 01:54 wandb.json
+[runner] job script ended with status 0

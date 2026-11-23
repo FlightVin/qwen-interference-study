@@ -7,6 +7,22 @@ This file is always the current mandate. The owner's changes are written into it
 list. The owner's words are kept verbatim, with dates, in `project-instructions.md`; where the two differ, that
 file wins. `reports/00-initial-hypothesis.md` explains the reasoning behind the hypotheses below.
 
+## Start here
+
+State on 2026-11-22: no training run has been made. Done so far: the phase-2 data is on Modal and verified
+(FINDINGS F2, F3); the W&B secret works (run `s01-verify-wandb`); the study's Modal app `qis-nov22-01` is
+deployed with the `base` image; a simulation backs the hypotheses (FINDINGS F1). `STATE.md`, `CHECKLIST.md` and
+`FAMILIES.md` are still empty templates, and the repository has no training code (`src/` does not exist).
+
+Your first session, in this order:
+1. Read this file once in full, then `reports/00-initial-hypothesis.md`, `FINDINGS.md`, `DECISIONS.md`,
+   `harness/modal/CARD.md`, and the phase-2 code named in section 4.
+2. Run the four harness self-tests under this study (`harness/agent.md`, "First session", step 3).
+3. Write `STATE.md` and `CHECKLIST.md` from sections 7 and 8, and one `FAMILIES.md` entry per row of the table
+   in section 6, with the predictions of section 2.
+4. Start section 7, step 1 (port the code) and step 4 (free analysis of the old logs) at once. Do not wait for
+   the owner at any point.
+
 ## 0. How to work on this study
 
 You are an independent, competent researcher. The owner will not watch the runs. Proceed without asking.
@@ -50,13 +66,18 @@ gradients takes most of it.
 
 | # | Claim | Prediction | Refuted if |
 |---|---|---|---|
-| H1 | **Shared divisor.** The hard task's step in a joint run equals its solo step times √(hard share) (share: section 3) | In the old logs and in the U runs: (hard update norm in U) / (update norm in H), same seed and round, follows √(hard share); about 0.2–0.4 in rounds 1–16 | the ratio does not follow the share |
-| H2 | **Sufficiency.** The slowdown is this step cut and nothing else | H-yoked reproduces the hard curve of U with no companion | H-yoked learns clearly faster than U |
-| H3 | **Fix.** Separate optimizer states remove the slowdown | U-sep recovers at least 80% of the gap between U and H on the primary metric, in both seeds; easy-puzzle success of U-sep within 5 points of `peasy` (seed 0) on the two puzzle metrics of section 8, for both seeds | U-sep stays near U |
-| H4 | **Memory.** With β2 = 0.999 and 192 steps, the divisor is close to a whole-run average | U-β2 lags like U in rounds 1–16 and closes more of the gap to H than U does in rounds 25–48 | U-β2 tracks U throughout |
-| H5 | **A companion that is never solved suppresses for the whole run; the task with the smaller gradients pays** | Uh: hard math stays below H through round 48 while hard puzzles learn within 5 points of P-hard. Uh-sep: hard math recovers at least 80% of the gap | hard math in Uh recovers as in U |
-| H6 | **Alone, Adam boosts a task that rarely gets a gradient** | H-event is below H on the primary metric over rounds 1–32 | H-event matches or beats H |
-| H7 | **Clipping and step sharing are not the cause** | U-noclip and U-alt keep the hard update norm within 20% of U over rounds 1–12 | either restores the solo hard update norm |
+| H1 | **Shared divisor.** The hard task's step in a joint run equals its solo step times √(hard share) (share: section 3) | In the old logs and in the `u` runs: (hard update norm in `u`) / (update norm in `h`), same seed and round, follows √(hard share); about 0.2–0.4 in rounds 1–16 | the ratio does not follow the share |
+| H2 | **Sufficiency.** The slowdown is this step cut and nothing else | `hyoked` reproduces the hard curve of `u` with no companion: its primary metric is within 2 points of `u`, same seed | `hyoked` is more than 2 points above `u` in both seeds |
+| H3 | **Fix.** Separate optimizer states remove the slowdown | (`usep` − `u`) / (`h` − `u`) ≥ 0.8 on the primary metric, in both seeds; easy-puzzle success of `usep` within 5 points of `peasy` (seed 0) on the two puzzle metrics of section 8, for both seeds | the ratio is under 0.5 in both seeds |
+| H4 | **Memory.** With β2 = 0.999 and 192 steps, the divisor is close to a whole-run average | `ub2` is within 2 points of `u` over rounds 1–16 and above `u` over rounds 25–48 (hard training success, seed 0) | `ub2` tracks `u` throughout |
+| H5 | **A companion that is never solved suppresses for the whole run; the task with the smaller gradients pays** | `uh`: hard training success stays below `h` in each 8-round block through round 48, while hard-puzzle success is within 5 points of `phard`. `uhsep`: (`uhsep` − `uh`) / (`h` − `uh`) ≥ 0.8 | hard math in `uh` catches up with `h` by rounds 41–48 |
+| H6 | **Alone, Adam boosts a task that rarely gets a gradient** | `hevent` is below `h` (seed 0) on hard training success over rounds 1–32 | `hevent` matches or beats `h` |
+| H7 | **Clipping and step sharing are not the cause** | `unoclip` and `ualt` keep the hard update norm within 20% of `u` over rounds 1–12 (section 6, "Judging H7") | either restores the solo hard update norm |
+
+Arm names (`h`, `u`, `usep`, …) are defined in section 6; "points" are percentage points of success. **If the
+slowdown does not reproduce** (`h` − `u` under 2 points on the primary metric in a seed), H2, H3 and H4 cannot
+be judged from that seed: say so, and report what `u` did instead. That outcome is itself a finding about the
+main study.
 
 Explanations that compete with the account, to be checked in every joint run:
 - **Behaviour.** Puzzle training makes hard answers shorter, truncated or unboxed. Compare answer length,
@@ -116,6 +137,10 @@ never write to it. Dataset files are in `data/final/`; check these hashes at the
 | `hard_heldout.json` | 32 | `f42c448591e3` |
 | `companion_unrelated.json` | 64 | `4d1216f3822e` |
 | `math500_check.json` | 100 | `6ad274fd7956` |
+
+Paths: datasets from `/data/phase2-main-study/data/final/`; this study's pools from `/data/<study ID>/pools/`;
+run outputs to `/data/<study ID>/runs/<run>/`; the model cache on the `/hf` Volume (the model is public; the
+canary downloads it once).
 
 The related, conflicting and guided files are there too; this study does not train on them. Remove the phase-2
 check that refuses to start without them. The same folder holds the logs and all sampled answers of the ten
@@ -193,13 +218,15 @@ sum in `u` seed 0, rounds 1–12. These two runs have no evaluations and no kept
 1. **Port and test** the code on the laptop: unit tests and the CPU test with the fake sampler pass; new options
    each have a test; the separate-state equivalence test passes.
 2. **Image.** Add a new image name in `envs/images.py` with the `grpo` pins plus `wandb==0.31.0`; do not edit
-   `grpo`. Save its `pip freeze`.
+   `grpo`. Save its `pip freeze` under `envs/`. Every run of this study, the base evaluation and the pool
+   screening use this one image.
 3. **Canary** (`s01-canary`): `train_grpo.py --smoke` equivalent on the chosen GPU: 3 joint rounds, weight-sync
    check between trainer and sampler, a checkpoint, a resume in a second process, W&B logging, and one
    evaluation of each cost class (hard held-out at 8 attempts; MATH-500 at 4; the 64 easy training puzzles at 8,
-   as a stand-in for the puzzle sets that do not exist yet). Then the same with separate states, to measure peak memory. Record seconds and dollars per
-   round, per evaluation kind, and peak GPU memory in `harness/modal/CARD.md`. Recompute the budget table of
-   section 10 from these numbers before submitting anything else.
+   as a stand-in for the puzzle sets that do not exist yet). Then the same with separate states, to measure
+   peak memory. Record seconds and dollars per round, per evaluation kind, and peak GPU memory in
+   `harness/modal/CARD.md`. Recompute the budget table of section 10 from these numbers, write it to
+   `DECISIONS.md`, and only then submit anything else.
 4. **Free analysis** of the old logs (section 8, "old runs"). It needs no GPU and runs beside steps 1–3.
 5. **Pools** of section 5, and the **base evaluation** `s01-base-eval` (round 0): all evaluation sets of
    section 8 on the base model, hard sets at 16 attempts. One run serves all arms.
@@ -259,7 +286,7 @@ is measured; they have no hard update to project.
 | MATH-500 check | 100 | 4 | after rounds 24 and 48 | every 48-round run |
 | base model (`s01-base-eval`) | all four sets and hard training | 16 for hard math, 8 for puzzles, 4 for MATH-500 | round 0 | once |
 
-Per set and round: pass@1, pass@k, mean tokens, truncation rate, success within 1k, 2k, 4k and 8k tokens, and
+Per set and round: pass@1, pass@k for k = 2, 4, 8, mean tokens, truncation rate, success within 1k, 2k, 4k and 8k tokens, and
 the per-problem counts. Hard training problems need no evaluation: rounds 1–8, 9–16, … each visit all 32 once
 with 16 attempts, which gives per-problem curves in 8-round blocks.
 
@@ -299,17 +326,20 @@ newest only, written to a temporary name and renamed. After round 48: keep the 1
 run as `weights_r048.safetensors`; keep the full checkpoint only for the six core runs (`h`, `u`, `usep`, both
 seeds); delete every other full checkpoint. Delete the six after the final report is pushed, and record it.
 
-**W&B (Weights & Biases).** Project `qis-optimizer-interference`; run name = experiment ID; group = arm; tags = study ID, seed, GPU
-type; config = `run.json`. Log online from the container through the Modal Secret named `wandb`
-(`WANDB_API_KEY`). The owner creates this secret; it does not exist on 2026-11-22. If it is missing or W&B is
-unreachable, set `WANDB_MODE=offline`, write to `/data/<study ID>/wandb/`, and continue: W&B never blocks a
-run. Sync offline runs when the secret exists. Do not log sampled answers or anything beyond metrics and
-configuration to W&B.
+**W&B (Weights & Biases).** Entity `RL-experiments`, project `qis-optimizer-interference`; run name =
+experiment ID; group = arm; tags = study ID, seed, GPU type; config = `run.json`. A run that restarts resumes
+the same W&B run (fixed run ID = experiment ID). Log online from the container through the Modal Secret
+`wandb` (`WANDB_API_KEY`): put `secrets=wandb` in the header of every recipe. The secret exists and W&B accepts
+it (run `s01-verify-wandb`, 2026-11-22). If W&B is unreachable, set `WANDB_MODE=offline`, write to
+`/data/<study ID>/wandb/`, continue, and sync later: W&B never blocks a run. Log metrics and configuration only,
+never sampled answers.
 
-**Local copy of W&B.** After every `mx harvest`, and at least once per working session, run
-`reports/build/wandb_pull.py`: for every run of the project it writes `history.csv`, `summary.json` and
-`config.json` to `artifacts/wandb/<run>/` (from the W&B API when a key is available on the laptop, otherwise
-from the offline folders on the Volume). Commit and push the result. If W&B and `rounds.jsonl` disagree,
+**Local copy of W&B.** After every `mx harvest`, and at least once per working session, bring the W&B data to
+the laptop: for every run of the project, `history.csv` (all logged scalars), `summary.json` and `config.json`
+under `artifacts/wandb/<run>/`. The laptop has no W&B key, so do the export in a small CPU experiment with
+`secrets=wandb` that writes these files to `$MX_RESULTS` (compress them if they approach the harvest cap), then
+harvest and copy them into place. Write the export script once (`reports/build/wandb_pull.py`) and reuse it.
+Commit and push the result. If W&B and `rounds.jsonl` disagree,
 `rounds.jsonl` wins; record the disagreement.
 
 **Deliverables**
