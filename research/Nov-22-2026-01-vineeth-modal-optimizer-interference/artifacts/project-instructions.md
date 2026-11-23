@@ -175,3 +175,9 @@ The owner started the orchestrator with the prompt of `initial_prompt.md`, verba
 >
 > Record this verbatim in project-instructions.md, write it into PROJECT.md in place, and note it in
 > DECISIONS.md.
+
+## 11. Received 2026-11-23 (just after midnight EST): run cap
+
+> Owner instruction: set max_active_gpu_runs = 24 in study.toml. The $250 budget guard and the rule to read
+> the first metrics of a new arm before releasing its other seeds stay as they are. Record this in
+> project-instructions.md and DECISIONS.md.

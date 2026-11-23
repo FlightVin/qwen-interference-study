@@ -107,3 +107,7 @@
   and cutting it now would save about $3.4. **Trigger:** at every review, if the worst-case forecast of the remaining
   plan (all active runs at their full `time=`, plus the rest at worst-case cost) passes $250, cut in that order until
   it fits, and record each cut here. The owner can override this reading.
+- **D22 (owner, 2026-11-23) `max_active_gpu_runs = 24`** in `study.toml` (was 8; project-instructions §11). The
+  $250 budget guard and the rule to read the first metrics line of a new arm before releasing its other seeds are
+  unchanged. Consequence: extensions and chained runs can be submitted with `after=` as soon as they are decided;
+  the budget guard (every active run at its full `time=`) is now the only limit on how many wait at once.

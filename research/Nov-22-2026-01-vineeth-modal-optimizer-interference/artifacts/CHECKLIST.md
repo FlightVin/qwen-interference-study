@@ -33,7 +33,7 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 - [ ] Per run after finish: rounds.jsonl has each round once; harvest; W&B export
 
 ## 2b. Extension to round 64 (owner 2026-11-22, D19) and submission queue
-Study cap: 8 active GPU runs (waiting `after=` runs count). Submit each item when a slot frees, in this order:
+Study cap: 24 active GPU runs (owner 2026-11-23, D22); the $250 guard counts every active run at full `time=`.
 - [~] `s01-h-s2-x64`, `s01-u-s2-x64` (submitted, waiting on parents)
 - [ ] `s01-usep-s2-x64`, `s01-h-s3-x64`, `s01-u-s3-x64`, `s01-usep-s3-x64` (submit when the parent finishes)
 - [ ] `s01-hyoked-s2` (64 rounds, after h/u-s2-x64; D20) → read its first round → `s01-hyoked-s3`
