@@ -39,7 +39,7 @@ itself was not measurable on unseen problems in this horizon.
 
 ### 2.1 The mechanism
 
-<img src="figures/paper/fig01_mechanism.png" alt="Figure 1" width="59%">
+<img src="figures/paper/fig01_mechanism.png" alt="Figure 1" width="85%">
 
 *Figure 1. The mechanism, schematically (no data). Left: with one shared Adam state, the running average of squared
 gradients is filled mostly by the puzzle task, whose gradients are larger and arrive more often; dividing the hard-math
@@ -68,7 +68,7 @@ and arrive on every step until step 64 and on 30% of steps after it. The two tas
 is no feedback from success to data. The measure is how far the weights move along the hard task's true direction,
 relative to the hard task trained alone.
 
-<img src="figures/paper/fig02_simulation.png" alt="Figure 2" width="59%">
+<img src="figures/paper/fig02_simulation.png" alt="Figure 2" width="85%">
 
 *Figure 2. Simulation of two perpendicular gradient streams (12 seeds; error bars are standard deviations over seeds).
 With one shared Adam state the hard task progresses at a quarter of its solo rate; without gradient clipping the cut is
@@ -308,7 +308,7 @@ run's hard-math update divided by hard math alone's, averaged over a window of �
 shared-state run's in every block; H2 is supported if its success is within the noise floor of the shared-state run,
 and refuted if it is above or below the shared-state run by more than the floor in every seed.
 
-<img src="figures/paper/fig10_lr_cut.png" alt="Figure 10" width="59%">
+<img src="figures/paper/fig10_lr_cut.png" alt="Figure 10" width="85%">
 
 *Figure 10. Hard-math training success for hard math alone, joint training with a shared Adam state, and hard math
 alone with its learning rate cut to the shared-state step size (left: seed 2, with the corrected rerun; right: seed 3,
@@ -370,7 +370,7 @@ and 4.6% with one shared state. As a fraction of the gap between hard math alone
 recovered 2.19, 1.02, 0.33, 1.33 and 1.13 in seeds 2–6. In rounds 33–48 every shared-state run lies below every run of
 the other two setups.
 
-<img src="figures/paper/fig13_puzzle_success.png" alt="Figure 13" width="59%">
+<img src="figures/paper/fig13_puzzle_success.png" alt="Figure 13" width="85%">
 
 *Figure 13. Puzzle training success when puzzles are trained together with hard math (one shared state or separate
 states) and when they are trained alone (left: easy puzzles, 5 seeds joint and 1 seed alone; right: hard puzzles, 2
@@ -397,7 +397,7 @@ In seed 2 separate states even exceeded hard math alone by 7.2 points; a doubled
 **undecided** in the pre-set window. In the second window it is also **undecided**: recovery was 1.32,
 0.67 and −0.16 in seeds 2–4. We report the rule's verdict and do not override it.
 
-<img src="figures/paper/fig14_length_truncation.png" alt="Figure 14" width="59%">
+<img src="figures/paper/fig14_length_truncation.png" alt="Figure 14" width="85%">
 
 *Figure 14. Hard-math answers in rounds 33–48 for the three core setups (bars: mean of seeds 2–6; points: seeds).
 Left: mean answer length. Right: share of answers cut off at the 8,192-token limit. Shared-state answers are short and
@@ -423,7 +423,7 @@ Two competing explanations were checked:
 In seed 4, separate states restored the hard-math step but recovered only a third of the gap (0.33). We asked from
 the logs alone whether something specific to separate states held hard math back.
 
-<img src="figures/paper/fig15_per_problem.png" alt="Figure 15" width="59%">
+<img src="figures/paper/fig15_per_problem.png" alt="Figure 15" width="85%">
 
 *Figure 15. Correct answers out of 16 at each visit, for the six hard-math problems learned most in seed 3, under hard
 math alone, separate states and one shared state. Learning is carried by a few problems that "take off", and which
@@ -435,7 +435,7 @@ supply 40–47% of its correct answers in rounds 33–48. Which problems take of
 alone's, and in rounds 17–32, before its success fell behind, as many mixed (informative) hard-math groups per round
 (2.00 against 1.69).
 
-<img src="figures/paper/fig16_seed4.png" alt="Figure 16" width="59%">
+<img src="figures/paper/fig16_seed4.png" alt="Figure 16" width="85%">
 
 *Figure 16. Seed 4. Left: correct answers out of 16 on the problem the separate-state run was starting to learn,
 under three setups; dotted lines mark two gradient spikes. Right: the separate-state run's hard-math gradient norm
@@ -504,7 +504,7 @@ of the 32 steps of blocks 1–6. **H4 is undecided**: its pre-set test needs blo
 
 *Planned (one seed).*
 
-<img src="figures/paper/fig19_skip_zero_gradient.png" alt="Figure 19" width="59%">
+<img src="figures/paper/fig19_skip_zero_gradient.png" alt="Figure 19" width="85%">
 
 *Figure 19. Hard math alone with the standard optimizer and with no optimizer step on steps that have no hard-math
 gradient (seed 2). Left: distance of the weights from the base model. Right: hard-math training success (8-round moving
@@ -658,7 +658,7 @@ mechanism. A separate analysis rule, written before the re-evaluation ran, class
 *gain* (mean ≥ 1.5 points, interval over problems excluding zero, ≥ 4 of 5 seeds positive), *no measurable difference*
 (interval including zero) or *unresolved* (anything else).
 
-<img src="figures/paper/fig22_final_weights.png" alt="Figure 22" width="59%">
+<img src="figures/paper/fig22_final_weights.png" alt="Figure 22" width="85%">
 
 *Figure 22. Final weights of the three core setups re-evaluated with many attempts (seeds 2–6; final round 64 for seeds
 2–4 and 48 for seeds 5–6). Left: on the 32 problems trained on (32 attempts each). Right: on the 32 held-out problems
@@ -698,7 +698,7 @@ clearly; effects of 1–2 points, the size observed, cannot be told apart from n
 standard error of 0.28–0.30 of the total 0.39–0.40. More attempts would therefore help little, and more problems and
 more seeds would help more.
 
-<img src="figures/paper/fig24_hard_puzzles_final_weights.png" alt="Figure 24" width="59%">
+<img src="figures/paper/fig24_hard_puzzles_final_weights.png" alt="Figure 24" width="85%">
 
 *Figure 24. The same re-evaluation for the hard-puzzle companion (round-48 weights, seeds 2–3): separate states minus
 one shared state. Faint points: seeds; large point: mean with a 95% interval over problems. On the training problems
