@@ -940,6 +940,288 @@
     "A_ref": 0.03572085058406397
    }
   ],
+  "hyoked-s2": [
+   {
+    "block": 1,
+    "rounds": [
+     1,
+     8
+    ],
+    "U_hard": 0.11613525547591795,
+    "U_hard_ex_t1": 0.11613525547591795,
+    "U_comp": 0.0,
+    "U_total": 0.11613525547591795,
+    "hard_arrivals": 12,
+    "A": 0.009677937956326496,
+    "S": 1.0,
+    "share_cum": 1.0,
+    "share_b2": 1.0,
+    "hard_success": 0.02734375,
+    "comp_success": null,
+    "hard_tok_mean": 2172.361328125,
+    "hard_trunc_rate": 0.001953125,
+    "hard_unboxed_rate": 0.001953125,
+    "clip_rate": 0.0,
+    "hard_norm_pre": 0.5457532495012659,
+    "comp_norm_pre": null,
+    "skipped": 0,
+    "lik_hard_train": -0.3161620460450649,
+    "lik_hard_heldout": -0.32119955169036984,
+    "lik_easy": -0.19993285881355405,
+    "lik_hardpz": -0.22678357356926426,
+    "dH_hard": -0.0001291717504014307,
+    "dH_comp": 0.0,
+    "dist_base": 0.07307754477327479,
+    "R": 0.16757046934070002,
+    "R_ex_t1": 0.16757046934070002,
+    "A_ref": 0.05775443605549352
+   },
+   {
+    "block": 2,
+    "rounds": [
+     9,
+     16
+    ],
+    "U_hard": 0.10180317978591405,
+    "U_hard_ex_t1": 0.10180317978591405,
+    "U_comp": 0.0,
+    "U_total": 0.10180317978591405,
+    "hard_arrivals": 9,
+    "A": 0.011311464420657117,
+    "S": 1.0,
+    "share_cum": 1.0,
+    "share_b2": 1.0,
+    "hard_success": 0.029296875,
+    "comp_success": null,
+    "hard_tok_mean": 2170.74609375,
+    "hard_trunc_rate": 0.00390625,
+    "hard_unboxed_rate": 0.00390625,
+    "clip_rate": 0.0,
+    "hard_norm_pre": 0.447757496096325,
+    "comp_norm_pre": null,
+    "skipped": 0,
+    "lik_hard_train": -0.3162275910144672,
+    "lik_hard_heldout": -0.32110004173591733,
+    "lik_easy": -0.19930574018508196,
+    "lik_hardpz": -0.22690903063630685,
+    "dH_hard": -5.6836987402790956e-05,
+    "dH_comp": 0.0,
+    "dist_base": 0.11376398139128728,
+    "R": 0.20320527829668333,
+    "R_ex_t1": 0.20320527829668333,
+    "A_ref": 0.05009868869512316
+   },
+   {
+    "block": 3,
+    "rounds": [
+     17,
+     24
+    ],
+    "U_hard": 0.11958432146882807,
+    "U_hard_ex_t1": 0.11958432146882807,
+    "U_comp": 0.0,
+    "U_total": 0.11958432146882807,
+    "hard_arrivals": 11,
+    "A": 0.010871301951711642,
+    "S": 1.0,
+    "share_cum": 1.0,
+    "share_b2": 1.0,
+    "hard_success": 0.0234375,
+    "comp_success": null,
+    "hard_tok_mean": 2124.19921875,
+    "hard_trunc_rate": 0.001953125,
+    "hard_unboxed_rate": 0.001953125,
+    "clip_rate": 0.0,
+    "hard_norm_pre": 0.42027723170132414,
+    "comp_norm_pre": null,
+    "skipped": 0,
+    "lik_hard_train": -0.316412880201824,
+    "lik_hard_heldout": -0.3211809273343533,
+    "lik_easy": -0.19948275154456496,
+    "lik_hardpz": -0.227293977572117,
+    "dH_hard": -0.0001875131455686984,
+    "dH_comp": 0.0,
+    "dist_base": 0.14684464350527607,
+    "R": 0.24477493609594325,
+    "R_ex_t1": 0.24477493609594325,
+    "A_ref": 0.054283118369037944
+   },
+   {
+    "block": 4,
+    "rounds": [
+     25,
+     32
+    ],
+    "U_hard": 0.11817211005786003,
+    "U_hard_ex_t1": 0.11817211005786003,
+    "U_comp": 0.0,
+    "U_total": 0.11817211005786003,
+    "hard_arrivals": 9,
+    "A": 0.013130234450873336,
+    "S": 1.0,
+    "share_cum": 1.0,
+    "share_b2": 1.0,
+    "hard_success": 0.025390625,
+    "comp_success": null,
+    "hard_tok_mean": 2122.201171875,
+    "hard_trunc_rate": 0.001953125,
+    "hard_unboxed_rate": 0.001953125,
+    "clip_rate": 0.0,
+    "hard_norm_pre": 0.5649334200952765,
+    "comp_norm_pre": null,
+    "skipped": 0,
+    "lik_hard_train": -0.31639590323902667,
+    "lik_hard_heldout": -0.32126024062745273,
+    "lik_easy": -0.1998924424406141,
+    "lik_hardpz": -0.22693292499752715,
+    "dH_hard": -0.00015424950096937207,
+    "dH_comp": 0.0,
+    "dist_base": 0.1751790284774178,
+    "R": 0.2014364284142806,
+    "R_ex_t1": 0.2014364284142806,
+    "A_ref": 0.03910981113267937
+   },
+   {
+    "block": 5,
+    "rounds": [
+     33,
+     40
+    ],
+    "U_hard": 0.08308861511471073,
+    "U_hard_ex_t1": 0.08308861511471073,
+    "U_comp": 0.0,
+    "U_total": 0.08308861511471073,
+    "hard_arrivals": 7,
+    "A": 0.01186980215924439,
+    "S": 1.0,
+    "share_cum": 1.0,
+    "share_b2": 1.0,
+    "hard_success": 0.025390625,
+    "comp_success": null,
+    "hard_tok_mean": 2106.4921875,
+    "hard_trunc_rate": 0.00390625,
+    "hard_unboxed_rate": 0.00390625,
+    "clip_rate": 0.0,
+    "hard_norm_pre": 0.5117784135716067,
+    "comp_norm_pre": null,
+    "skipped": 0,
+    "lik_hard_train": -0.31645617890171707,
+    "lik_hard_heldout": -0.32131292554549873,
+    "lik_easy": -0.19982826127670705,
+    "lik_hardpz": -0.2271134839975275,
+    "dH_hard": -5.106356127294554e-05,
+    "dH_comp": 0.0,
+    "dist_base": 0.19106530312305797,
+    "R": 0.14437844984196538,
+    "R_ex_t1": 0.14437844984196538,
+    "A_ref": 0.03385245928552942
+   },
+   {
+    "block": 6,
+    "rounds": [
+     41,
+     48
+    ],
+    "U_hard": 0.19310938337252148,
+    "U_hard_ex_t1": 0.19310938337252148,
+    "U_comp": 0.0,
+    "U_total": 0.19310938337252148,
+    "hard_arrivals": 12,
+    "A": 0.01609244861437679,
+    "S": 1.0,
+    "share_cum": 1.0,
+    "share_b2": 1.0,
+    "hard_success": 0.029296875,
+    "comp_success": null,
+    "hard_tok_mean": 2218.837890625,
+    "hard_trunc_rate": 0.009765625,
+    "hard_unboxed_rate": 0.009765625,
+    "clip_rate": 0.0,
+    "hard_norm_pre": 0.5299584562417209,
+    "comp_norm_pre": null,
+    "skipped": 0,
+    "lik_hard_train": -0.31683853548020124,
+    "lik_hard_heldout": -0.32165069389156997,
+    "lik_easy": -0.20031348650809377,
+    "lik_hardpz": -0.22742971003754064,
+    "dH_hard": -0.0006959817066396754,
+    "dH_comp": 0.0,
+    "dist_base": 0.2440547996092353,
+    "R": 0.31800405944333776,
+    "R_ex_t1": 0.31800405944333776,
+    "A_ref": 0.03572085058406397
+   },
+   {
+    "block": 7,
+    "rounds": [
+     49,
+     56
+    ],
+    "U_hard": 0.145193627883712,
+    "U_hard_ex_t1": 0.145193627883712,
+    "U_comp": 0.0,
+    "U_total": 0.145193627883712,
+    "hard_arrivals": 14,
+    "A": 0.010370973420265144,
+    "S": 1.0,
+    "share_cum": 1.0,
+    "share_b2": 1.0,
+    "hard_success": 0.0390625,
+    "comp_success": null,
+    "hard_tok_mean": 2333.59765625,
+    "hard_trunc_rate": 0.009765625,
+    "hard_unboxed_rate": 0.009765625,
+    "clip_rate": 0.03125,
+    "hard_norm_pre": 0.5944244085028613,
+    "comp_norm_pre": null,
+    "skipped": 0,
+    "lik_hard_train": -0.3172591057373211,
+    "lik_hard_heldout": -0.3218025239184499,
+    "lik_easy": -0.20045228628441691,
+    "lik_hardpz": -0.22817073250189424,
+    "dH_hard": -0.0011332430185375128,
+    "dH_comp": 0.0,
+    "dist_base": 0.2707168293368067,
+    "R": 0.20192281929924175,
+    "R_ex_t1": 0.20192281929924175,
+    "A_ref": 0.029960628106074513
+   },
+   {
+    "block": 8,
+    "rounds": [
+     57,
+     64
+    ],
+    "U_hard": 0.2091481300713544,
+    "U_hard_ex_t1": 0.2091481300713544,
+    "U_comp": 0.0,
+    "U_total": 0.2091481300713544,
+    "hard_arrivals": 16,
+    "A": 0.01307175812945965,
+    "S": 1.0,
+    "share_cum": 1.0,
+    "share_b2": 1.0,
+    "hard_success": 0.04296875,
+    "comp_success": null,
+    "hard_tok_mean": 2404.755859375,
+    "hard_trunc_rate": 0.0078125,
+    "hard_unboxed_rate": 0.0078125,
+    "clip_rate": 0.0,
+    "hard_norm_pre": 0.470735101604696,
+    "comp_norm_pre": null,
+    "skipped": 0,
+    "lik_hard_train": -0.3188384361565113,
+    "lik_hard_heldout": -0.32294000568799675,
+    "lik_easy": -0.20186351891607046,
+    "lik_hardpz": -0.23141891381237656,
+    "dH_hard": -0.0027801232420210397,
+    "dH_comp": 0.0,
+    "dist_base": 0.3182369292095118,
+    "R": 0.3158558962029095,
+    "R_ex_t1": 0.3158558962029095,
+    "A_ref": 0.03485069125470253
+   }
+  ],
   "peasy-s2": [
    {
     "block": 1,
@@ -3644,6 +3926,60 @@
     }
    }
   },
+  "hyoked-s2": {
+   "rounds_done": 64,
+   "success_33_48": 2.734375,
+   "success_49_64": 4.1015625,
+   "lik_gain_hard_train_64": -0.0027204661164432764,
+   "success_1_48": 2.6692708333333335,
+   "comp_success_33_48": null,
+   "lik_gain_hard_train": -0.000720565440133214,
+   "lik_gain_hard_heldout": -0.000449018320068717,
+   "evals": {
+    "8": {
+     "hard_heldout": 0.02734375,
+     "easy_heldout": 0.431640625,
+     "hardpz_heldout": 0.06640625
+    },
+    "16": {
+     "hard_heldout": 0.0078125,
+     "easy_heldout": 0.41796875,
+     "hardpz_heldout": 0.056640625
+    },
+    "24": {
+     "hard_heldout": 0.0234375,
+     "easy_heldout": 0.431640625,
+     "hardpz_heldout": 0.06640625,
+     "math500": 0.735
+    },
+    "32": {
+     "hard_heldout": 0.03125,
+     "easy_heldout": 0.421875,
+     "hardpz_heldout": 0.05859375
+    },
+    "40": {
+     "hard_heldout": 0.02734375,
+     "easy_heldout": 0.43359375,
+     "hardpz_heldout": 0.05859375
+    },
+    "48": {
+     "hard_heldout": 0.03125,
+     "easy_heldout": 0.4296875,
+     "hardpz_heldout": 0.072265625,
+     "math500": 0.7375
+    },
+    "56": {
+     "hard_heldout": 0.0390625,
+     "easy_heldout": 0.439453125,
+     "hardpz_heldout": 0.05078125
+    },
+    "64": {
+     "hard_heldout": 0.0390625,
+     "easy_heldout": 0.439453125,
+     "hardpz_heldout": 0.068359375
+    }
+   }
+  },
   "peasy-s2": {
    "rounds_done": 48,
    "success_33_48": null,
@@ -4183,7 +4519,24 @@
     "success_u_minus_h": -8.59375
    }
   },
-  "H2_33-48": {},
+  "H2_33-48": {
+   "2": {
+    "arm": "hyoked",
+    "U_ratio_to_u": [
+     1.096613513581911,
+     0.8849507501055,
+     0.9829020758642999,
+     0.9438339786658496,
+     0.7169034005499765,
+     0.99336754369602
+    ],
+    "valid": false,
+    "success_minus_u": -0.87890625,
+    "h_minus_u": 6.0546875,
+    "lik_gain_minus_u": 0.0071881088661029935,
+    "verdict": "invalid (validity check failed)"
+   }
+  },
   "H3_33-48_puzzle_condition": {
    "2": {
     "train_success_33_48_minus_peasy": -8.203125,
@@ -4237,7 +4590,26 @@
    ],
    "verdict": "supported"
   },
-  "H2_49-64": {},
+  "H2_49-64": {
+   "2": {
+    "arm": "hyoked",
+    "U_ratio_to_u": [
+     1.096613513581911,
+     0.8849507501055,
+     0.9829020758642999,
+     0.9438339786658496,
+     0.7169034005499765,
+     0.99336754369602,
+     1.013507420728667,
+     0.9637965581894402
+    ],
+    "valid": false,
+    "success_minus_u": -0.09765625,
+    "h_minus_u": 10.83984375,
+    "lik_gain_minus_u": 0.013393013388849795,
+    "verdict": "invalid (validity check failed)"
+   }
+  },
   "H3_49-64_puzzle_condition": {
    "2": {
     "train_success_33_48_minus_peasy": -8.203125,
