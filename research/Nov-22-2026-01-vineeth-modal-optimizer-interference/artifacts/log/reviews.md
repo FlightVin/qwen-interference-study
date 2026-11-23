@@ -161,3 +161,29 @@ ranges, and state plainly that the step is restored in all seeds while learning 
 
 **g. Next 2 hours.** Submit seeds 5–6 (h, u, usep); write the report's results sections and figures from the 30+
 harvested runs; start the audit checklist. Stop: no further new arms.
+
+## Review 6 — 2026-11-23 08:17 EST
+
+**a. Progress.** Since 06:18: hlr2 harvested (F28, dose response complete); report draft; independent review
+(audits/2026-11-23-independent-review.md, F29); seeds 5–6 submitted, u-s5, h-s6, u-s6 harvested (rounds 1–48 once).
+Running: h-s5, usep-s5, usep-s6 (~2 h of ~2.5–3 h). PROJECT §7: planned runs done 2.7 days early; still ahead.
+
+**b. Money.** Metered $220.72 (Modal); estimate $220.42; committed with active runs at full limit $231.67. Remaining
+runs need ~$1–3 more; storage ~$6. End ≈ $230–238 < $250. No room for another GPU arm of any size; none planned.
+
+**c. Evidence.** H1 supported s2, s4; s3 undecided only via the step-1 artifact — confident. H2 supported in the
+valid seed s3; s2 agrees but invalid by rule — fairly confident. H3 33–48 supported (2 of 3), 49–64 undecided —
+not sure; seeds 5–6 decide how it is worded. Slowdown in new seeds: h−u = 6.8 (s6); s5 pending (u-s5 4.4%). H4, H5
+undecided by rule; H6, H7 supported (one seed). Scope: all effects are training fit; held-out unresolved (F29).
+
+**d. Direction.** No change of course. The seeds 5–6 runs are the most informative work left and should finish.
+Starting now I would not add runs: money is spent. The remaining value is in analysis and honest wording.
+
+**e. Risk.** Reporting "restores learning" from training fit when held-out pass@1 does not resolve it (F29), or
+pooling seeds 5–6 into the pre-set H3 test. Response: the report's scope note leads; seeds 5–6 reported per the
+F-core-more rule beside, not inside, the pre-set verdict.
+
+**f. Waste.** None measurable. Watchers are tracked tasks; each harvest is checked once.
+
+**g. Next 2 hours.** Harvest h-s5, usep-s5, usep-s6; rerun analysis/competing/figures; F30; W&B batch for the
+remaining runs; final report wording; start the audit. Stop: no new GPU runs; no new arms.
