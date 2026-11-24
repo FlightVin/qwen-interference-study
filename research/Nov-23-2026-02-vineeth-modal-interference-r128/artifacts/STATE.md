@@ -1,5 +1,5 @@
 # STATE — study `Nov-23-2026-02-vineeth-modal-interference-r128` — keep under ~60 lines; rewrite in place
-Updated: 2026-11-24 15:50 EST
+Updated: 2026-11-24 15:40 EST
 
 ## Objective
 Follow-up of study 01 (PROJECT.md):
@@ -38,12 +38,13 @@ Budget $185 (raised from $140 by the owner for step 3, D9). Spent about $114 at 
 - 02:27 EST: `s02-hx-screen` hung 2.5 h in the grader (SymPy simplify without a time limit; about $8.5 lost).
   Fixed in dc095fd with a 10 s limit (IMPLEMENTATION-LOG).
 
-## Now (15:50 EST)
+## Now (15:40 EST)
 - Step 2: all six runs reached round 128 and completed (h-s2 finished by a short job after a fix, 89842f5).
   `s02-hx128-s{2,3}` (large set at rounds 96 and 128) are running.
-- Step 3: owner chose (b) (D9). `s02-rescue-s2`, `s02-rescue-s3` submitted at 15:45 (4:30 limit, worst case
+- Step 3: owner chose (b) (D9). `s02-rescue-s2`, `s02-rescue-s3` submitted at 15:35 (4:30 limit, worst case
   $15.26 each); `s02-hx-rescue` waits for both.
 - Concurrency: at least 6 A100 runs ran at once.
+- Rescue s2 start (15:39): both Adam states copied from the shared u-s2 round-64 state; resume check passes (start 65, likelihood difference 0.0, optimizer step 256).
 
 ## Next actions
 1. Harvest step-2 runs; check each resume check (h-s2 129, usep-s2 113, usep-s3 105); check the rescue start.

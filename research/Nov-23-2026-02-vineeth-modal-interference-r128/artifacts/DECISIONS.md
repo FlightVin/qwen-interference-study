@@ -147,7 +147,7 @@ Routine evaluations inside training runs stay: the protocol must be identical to
 **D8 (2026-11-24 07:20 EST) Owner's choice on step 3.** The owner chose option 3: wait for the measured
 cost of all six step-2 runs, then apply D7 with those numbers before any rescue run is submitted.
 
-**D9 (2026-11-24 15:45 EST) Owner raises the budget for step 3.** D7 with the measured step-2 cost: spent about
+**D9 (2026-11-24 15:35 EST) Owner raises the budget for step 3.** D7 with the measured step-2 cost: spent about
 $114 (15:30 EST), and step 2 ends near $122 when `s02-hx128-s{2,3}` finish. Both rescue runs and their large-set
 evaluation (about $28 expected) plus the $20 reserve exceed $140, so D7 rule 3 applied and the owner was asked.
 The owner chose option (b): raise the budget by about $35–45 and run both seeds. Budget is now **$185**
