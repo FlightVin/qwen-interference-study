@@ -1,0 +1,36 @@
+[runner] attempt 1 of at most 4; used 0 s of 2700 s
+[2026-11-24 04:17:46] [+0s] ===== MX JOB START =====
+[2026-11-24 04:17:46] [+0s] study=Nov-23-2026-02-vineeth-modal-interference-r128 exp=s02-tests sha=0f84bd7cf95379831b9a6fafbf8e9ceb447e6bc3 attempt=1 host=modal
+[2026-11-24 04:17:46] [+0s] PHASE unit -- running
+
+----------------------------------------------------------------------
+Ran 30 tests in 2.696s
+
+OK
+[2026-11-24 04:17:58] [+12s] PHASE unit -- ok
+[2026-11-24 04:17:58] [+12s] PHASE e2e -- running
+== resume check: {"start": 3, "recorded_rounds": 2, "schedule_matches_record": true, "likelihood_values": 20, "likelihood_max_rel_diff": 0.0, "init_from": null, "optimizer_step": 8.0, "pass": true}
+r003 hard 0.109 comp 0.406 | U_hard 3.96e-03 U_comp 4.12e-03 | share 0.407 | arrivals {'hard': 3, 'comp': 4} skipped 0 | lik -11.946 | dist 1.758e-02 | gen 0s train 5s sync 0s round 4s | peak None GiB
+r004 hard 0.141 comp 0.312 | U_hard 4.11e-03 U_comp 3.65e-03 | share 0.425 | arrivals {'hard': 4, 'comp': 4} skipped 0 | lik -11.946 | dist 1.973e-02 | gen 0s train 4s sync 0s round 4s | peak None GiB
+== eval r4: hard_heldout_large pass@1 0.188 (0 s)
+== RUN x-u DONE rounds 3-4 in 0.3 min
+== initialised from /mx/run/Nov-23-2026-02-vineeth-modal-interference-r128/s02-tests/0f84bd7-62dd096/fake/runs/src/ckpt.pt: {'round': 2, 'arm': 'u', 'seed': 2, 'time': 1795493898.5505228, 'init_from': '/mx/run/Nov-23-2026-02-vineeth-modal-interference-r128/s02-tests/0f84bd7-62dd096/fake/runs/src/ckpt.pt'}; both Adam states copy the shared state
+== resume check: {"start": 3, "recorded_rounds": 2, "schedule_matches_record": true, "likelihood_values": 20, "likelihood_max_rel_diff": 0.0, "init_from": "/mx/run/Nov-23-2026-02-vineeth-modal-interference-r128/s02-tests/0f84bd7-62dd096/fake/runs/src/ckpt.pt", "optimizer_step": 8.0, "pass": true}
+r003 hard 0.109 comp 0.406 | U_hard 5.42e-03 U_comp 5.38e-03 | share 0.407 | arrivals {'hard': 3, 'comp': 4} skipped 0 | lik -11.946 | dist 2.158e-02 | gen 0s train 4s sync 0s round 4s | peak None GiB
+r004 hard 0.141 comp 0.312 | U_hard 5.53e-03 U_comp 4.48e-03 | share 0.425 | arrivals {'hard': 4, 'comp': 4} skipped 0 | lik -11.946 | dist 2.645e-02 | gen 0s train 4s sync 0s round 4s | peak None GiB
+== RUN x-rescue DONE rounds 3-4 in 0.4 min
+{"x-u": {"rounds": [1, 2, 3, 4], "pass": true, "U_hard_r3": 0.003958167278338479}, "x-rescue": {"rounds": [1, 2, 3, 4], "pass": true, "U_hard_r3": 0.00542093362047805}}
+[2026-11-24 04:19:05] [+79s] PHASE e2e -- ok
+[2026-11-24 04:19:05] [+79s] ===== MX JOB END  status=0  elapsed=79s =====
+[2026-11-24 04:19:05] [+79s] all phases complete; distillates in /mx/results/Nov-23-2026-02-vineeth-modal-interference-r128/s02-tests/0f84bd7-62dd096:
+[2026-11-24 04:19:05] [+79s]   drwxr-xr-x 1 root root     0 Nov 24 04:19 .
+[2026-11-24 04:19:05] [+79s]   drwxr-xr-x 1 root root     0 Nov 24 04:17 ..
+[2026-11-24 04:19:05] [+79s]   -rw-r--r-- 1 root root  2085 Nov 24 04:19 e2e.json
+[2026-11-24 04:19:05] [+79s]   -rw-r--r-- 1 root root   541 Nov 24 04:18 eval_r004.json
+[2026-11-24 04:19:05] [+79s]   -rw-r--r-- 1 root root  5815 Nov 24 04:17 job.sh
+[2026-11-24 04:19:05] [+79s]   -rw-r--r-- 1 root root   391 Nov 24 04:18 mx-run.json
+[2026-11-24 04:19:05] [+79s]   -rw-r--r-- 1 root root   704 Nov 24 04:18 resume_check_r003.json
+[2026-11-24 04:19:05] [+79s]   -rw-r--r-- 1 root root 47439 Nov 24 04:19 rounds.jsonl
+[2026-11-24 04:19:05] [+79s]   -rw-r--r-- 1 root root  3879 Nov 24 04:18 run.json
+[2026-11-24 04:19:05] [+79s]   -rw-r--r-- 1 root root  3476 Nov 24 04:17 unittest.txt
+[runner] job script ended with status 0

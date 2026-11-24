@@ -12,6 +12,7 @@ test_rescue_needs_shared_source (test_trainer.TestArmOptions.test_rescue_needs_s
 test_skip_on_zero (test_trainer.TestArmOptions.test_skip_on_zero) ... ok
 test_weight_stats (test_trainer.TestArmOptions.test_weight_stats) ... ok
 test_math_and_boxed (test_trainer.TestGrading.test_math_and_boxed) ... ok
+test_strict_check_time_limit (test_trainer.TestGrading.test_strict_check_time_limit) ... ok
 test_word_task (test_trainer.TestGrading.test_word_task) ... ok
 test_chunked_logps (test_trainer.TestLoss.test_chunked_logps) ... ok
 test_on_policy_gradient (test_trainer.TestLoss.test_on_policy_gradient) ... ok
@@ -38,6 +39,6 @@ test_split_sums_to_applied_update (test_trainer.TestSharedState.test_split_sums_
 test_zero_gradient_step_still_moves (test_trainer.TestSharedState.test_zero_gradient_step_still_moves) ... ok
 
 ----------------------------------------------------------------------
-Ran 30 tests in 2.696s
+Ran 31 tests in 2.382s
 
 OK

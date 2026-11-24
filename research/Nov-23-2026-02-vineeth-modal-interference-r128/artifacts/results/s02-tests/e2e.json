@@ -49,8 +49,8 @@
    "weights_r003.safetensors"
   ],
   "arm": "u",
-  "U_hard_r3": 0.003958167278338479,
-  "U_comp_r3": 0.004124275325151059
+  "U_hard_r3": 0.00395817632721755,
+  "U_comp_r3": 0.004124283719875199
  },
  "x-rescue": {
   "rounds": [
@@ -86,7 +86,7 @@
    },
    "likelihood_values": 20,
    "likelihood_max_rel_diff": 0.0,
-   "init_from": "/mx/run/Nov-23-2026-02-vineeth-modal-interference-r128/s02-tests/0f84bd7-62dd096/fake/runs/src/ckpt.pt",
+   "init_from": "/mx/run/Nov-23-2026-02-vineeth-modal-interference-r128/s02-tests/dc095fd-62dd096/fake/runs/src/ckpt.pt",
    "optimizer_step": 8.0,
    "pass": true
   },
@@ -100,7 +100,7 @@
    "steps"
   ],
   "arm": "rescue",
-  "U_hard_r3": 0.00542093362047805,
-  "U_comp_r3": 0.005376422609205667
+  "U_hard_r3": 0.005420939024311907,
+  "U_comp_r3": 0.00537642829894061
  }
 }
