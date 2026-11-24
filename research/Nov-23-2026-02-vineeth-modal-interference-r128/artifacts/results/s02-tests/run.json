@@ -26,10 +26,10 @@
  "max_tokens": 8192,
  "max_model_len": 12288,
  "gpu_mem": 0.35,
- "commit": "dc095fd2091ae14533a2b8c47362d26b6158b605",
+ "commit": "89842f52faceb642c0cdc5045f190b1af4022e98",
  "expid": "s02-tests",
  "recipe_sha": null,
- "rundir_key": "dc095fd-62dd096",
+ "rundir_key": "89842f5-f5c76ee",
  "dataset_sha256": {
   "hard_train": "bdc13de7fc30fa47a853e50ebd311f6ca25c4238e39ba15c5248a6cfbb151884",
   "hard_heldout": "f42c448591e3c13998e8ffb9983302a6f9d3ad6e440cd190e3836cd3d01ead71",
@@ -123,24 +123,24 @@
  "starts": [
   {
    "round": 1,
-   "time": 1795505090.3211386,
+   "time": 1795544639.0181465,
    "attempt": "1"
   },
   {
    "round": 3,
-   "time": 1795505120.143439,
+   "time": 1795544688.7182245,
    "attempt": "1"
   }
  ],
  "likelihood_r0": {
   "hard_train_all": {
-   "omni-0793": -11.953459739685059,
+   "omni-0793": -11.953460693359375,
    "omni-1735": -11.940486431121826,
    "omni-1814": -11.937625885009766,
    "omni-2140": -11.952438831329346
   },
   "hard_train": {
-   "omni-0793": -11.953459739685059,
+   "omni-0793": -11.953460693359375,
    "omni-1735": -11.940486431121826,
    "omni-1814": -11.937625885009766,
    "omni-2140": -11.952438831329346
@@ -152,13 +152,13 @@
    "omni-3380": -11.914315700531006
   },
   "easy": {
-   "rgv2-word_sorting-L1-s1001-033": -11.995917320251465,
+   "rgv2-word_sorting-L1-s1001-033": -11.995918273925781,
    "rgv2-word_sorting-L2-s1002-016": -11.89294719696045,
    "rgv2-word_sorting-L1-s2001-030": -11.921036720275879,
    "rgv2-word_sorting-L2-s1002-039": -11.944868087768555
   },
   "hardpz": {
-   "rgv2-word_sorting-L1-s1001-033": -11.995917320251465,
+   "rgv2-word_sorting-L1-s1001-033": -11.995918273925781,
    "rgv2-word_sorting-L2-s1002-016": -11.89294719696045,
    "rgv2-word_sorting-L1-s2001-030": -11.921036720275879,
    "rgv2-word_sorting-L2-s1002-039": -11.944868087768555

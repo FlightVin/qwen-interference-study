@@ -1,36 +1,15 @@
 [runner] attempt 1 of at most 4; used 0 s of 2700 s
-[2026-11-24 07:24:29] [+0s] ===== MX JOB START =====
-[2026-11-24 07:24:29] [+0s] study=Nov-23-2026-02-vineeth-modal-interference-r128 exp=s02-tests sha=dc095fd2091ae14533a2b8c47362d26b6158b605 attempt=1 host=modal
-[2026-11-24 07:24:29] [+0s] PHASE unit -- running
+[2026-11-24 18:23:22] [+0s] ===== MX JOB START =====
+[2026-11-24 18:23:22] [+0s] study=Nov-23-2026-02-vineeth-modal-interference-r128 exp=s02-tests sha=89842f52faceb642c0cdc5045f190b1af4022e98 attempt=1 host=modal
+[2026-11-24 18:23:22] [+0s] PHASE unit -- running
 
 ----------------------------------------------------------------------
-Ran 31 tests in 2.382s
+Ran 31 tests in 4.380s
 
 OK
-[2026-11-24 07:24:40] [+11s] PHASE unit -- ok
-[2026-11-24 07:24:40] [+11s] PHASE e2e -- running
-== resume check: {"start": 3, "recorded_rounds": 2, "schedule_matches_record": true, "likelihood_values": 20, "likelihood_max_rel_diff": 0.0, "init_from": null, "optimizer_step": 8.0, "pass": true}
-r003 hard 0.109 comp 0.406 | U_hard 3.96e-03 U_comp 4.12e-03 | share 0.407 | arrivals {'hard': 3, 'comp': 4} skipped 0 | lik -11.946 | dist 1.758e-02 | gen 0s train 2s sync 0s round 2s | peak None GiB
-r004 hard 0.141 comp 0.312 | U_hard 4.11e-03 U_comp 3.65e-03 | share 0.425 | arrivals {'hard': 4, 'comp': 4} skipped 0 | lik -11.946 | dist 1.973e-02 | gen 0s train 2s sync 0s round 2s | peak None GiB
-== eval r4: hard_heldout_large pass@1 0.188 (0 s)
-== RUN x-u DONE rounds 3-4 in 0.2 min
-== initialised from /mx/run/Nov-23-2026-02-vineeth-modal-interference-r128/s02-tests/dc095fd-62dd096/fake/runs/src/ckpt.pt: {'round': 2, 'arm': 'u', 'seed': 2, 'time': 1795505094.3447523, 'init_from': '/mx/run/Nov-23-2026-02-vineeth-modal-interference-r128/s02-tests/dc095fd-62dd096/fake/runs/src/ckpt.pt'}; both Adam states copy the shared state
-== resume check: {"start": 3, "recorded_rounds": 2, "schedule_matches_record": true, "likelihood_values": 20, "likelihood_max_rel_diff": 0.0, "init_from": "/mx/run/Nov-23-2026-02-vineeth-modal-interference-r128/s02-tests/dc095fd-62dd096/fake/runs/src/ckpt.pt", "optimizer_step": 8.0, "pass": true}
-r003 hard 0.109 comp 0.406 | U_hard 5.42e-03 U_comp 5.38e-03 | share 0.407 | arrivals {'hard': 3, 'comp': 4} skipped 0 | lik -11.946 | dist 2.158e-02 | gen 0s train 2s sync 0s round 2s | peak None GiB
-r004 hard 0.141 comp 0.312 | U_hard 5.53e-03 U_comp 4.48e-03 | share 0.425 | arrivals {'hard': 4, 'comp': 4} skipped 0 | lik -11.946 | dist 2.645e-02 | gen 0s train 2s sync 0s round 2s | peak None GiB
-== RUN x-rescue DONE rounds 3-4 in 0.2 min
-{"x-u": {"rounds": [1, 2, 3, 4], "pass": true, "U_hard_r3": 0.00395817632721755}, "x-rescue": {"rounds": [1, 2, 3, 4], "pass": true, "U_hard_r3": 0.005420939024311907}}
-[2026-11-24 07:25:27] [+58s] PHASE e2e -- ok
-[2026-11-24 07:25:27] [+58s] ===== MX JOB END  status=0  elapsed=58s =====
-[2026-11-24 07:25:27] [+58s] all phases complete; distillates in /mx/results/Nov-23-2026-02-vineeth-modal-interference-r128/s02-tests/dc095fd-62dd096:
-[2026-11-24 07:25:27] [+58s]   drwxr-xr-x 1 root root     0 Nov 24 07:25 .
-[2026-11-24 07:25:27] [+58s]   drwxr-xr-x 1 root root     0 Nov 24 07:24 ..
-[2026-11-24 07:25:27] [+58s]   -rw-r--r-- 1 root root  2084 Nov 24 07:25 e2e.json
-[2026-11-24 07:25:27] [+58s]   -rw-r--r-- 1 root root   541 Nov 24 07:25 eval_r004.json
-[2026-11-24 07:25:27] [+58s]   -rw-r--r-- 1 root root  5815 Nov 24 07:24 job.sh
-[2026-11-24 07:25:27] [+58s]   -rw-r--r-- 1 root root   391 Nov 24 07:25 mx-run.json
-[2026-11-24 07:25:27] [+58s]   -rw-r--r-- 1 root root   704 Nov 24 07:25 resume_check_r003.json
-[2026-11-24 07:25:27] [+58s]   -rw-r--r-- 1 root root 47438 Nov 24 07:25 rounds.jsonl
-[2026-11-24 07:25:27] [+58s]   -rw-r--r-- 1 root root  3880 Nov 24 07:25 run.json
-[2026-11-24 07:25:27] [+58s]   -rw-r--r-- 1 root root  3568 Nov 24 07:24 unittest.txt
-[runner] job script ended with status 0
+[2026-11-24 18:23:42] [+20s] PHASE unit -- ok
+[2026-11-24 18:23:42] [+20s] PHASE e2e -- running
+no resume check after the last round
+[2026-11-24 18:25:01] [+99s] PHASE e2e -- FAILED (status 1)
+[2026-11-24 18:25:01] [+99s] ===== MX JOB END  status=1  elapsed=99s =====
+[runner] job script ended with status 1

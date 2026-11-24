@@ -89,7 +89,10 @@ phase e2e 'test -f $MX_RESULTS/e2e.json' '
     cp $F/x-u/rounds.jsonl $F/x-u/run.json $F/x-rescue/
     $T --arm u --run x-u --rounds 4 --resume-check --save-weights-at 3 --eval-plan "4:hard_heldout_large" > $MX_RUNDIR/u2.log 2>&1 || { tail -30 $MX_RUNDIR/u2.log; exit 1; }
     $T --arm rescue --run x-rescue --rounds 4 --resume-check --init-from $F/src/ckpt.pt > $MX_RUNDIR/r1.log 2>&1 || { tail -30 $MX_RUNDIR/r1.log; exit 1; }
-    grep -hE "resume check|initialised|^r00|DONE|== eval" $MX_RUNDIR/u2.log $MX_RUNDIR/r1.log
+    # resumed after its last round (a job stopped right after the final checkpoint): check passes, exits cleanly
+    $T --arm u --run x-u --rounds 4 --resume-check > $MX_RUNDIR/u3.log 2>&1 || { tail -30 $MX_RUNDIR/u3.log; exit 1; }
+    test -f $F/x-u/resume_check_r005.json || { echo "no resume check after the last round"; exit 1; }
+    grep -hE "resume check|initialised|^r00|DONE|== eval" $MX_RUNDIR/u2.log $MX_RUNDIR/r1.log $MX_RUNDIR/u3.log
     python - <<PY
 import json, os
 from pathlib import Path
