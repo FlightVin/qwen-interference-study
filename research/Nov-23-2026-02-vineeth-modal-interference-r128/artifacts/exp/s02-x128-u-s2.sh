@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Step 2 (owner §1): study 01's s01-u-s2 continued from its round-64 checkpoint to round 128 (FAMILIES F-X128).
-#EXP gpu=A100-80GB cpu=8 mem=64G time=03:30:00 env=grpo_wb secrets=wandb attempts=8
+#EXP gpu=A100-80GB cpu=8 mem=64G time=01:45:00 env=grpo_wb secrets=wandb attempts=8
 
 # HYPOTHESIS: the same run continued unchanged. The first resumed round must pass the exact-resume check
 # (schedule = record for rounds 1-64; likelihood probes = the round-64 record). bf16 weights at rounds 96 and 128

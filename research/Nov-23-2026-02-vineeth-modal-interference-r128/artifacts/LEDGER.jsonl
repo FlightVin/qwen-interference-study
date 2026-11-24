@@ -73,3 +73,5 @@
 {"attempts": null, "detail": "reopened 2026-11-24T14:04:44Z: the FAILED was a laptop connection error, not a run end (harness fix)", "ended": null, "event": "reopen", "seq": 22, "state": null, "status": null, "used_s": null}
 {"attempts": null, "detail": "reopened 2026-11-24T14:04:44Z: the FAILED was a laptop connection error, not a run end (harness fix)", "ended": null, "event": "reopen", "seq": 23, "state": null, "status": null, "used_s": null}
 {"attempts": null, "detail": "reopened 2026-11-24T14:04:44Z: the FAILED was a laptop connection error, not a run end (harness fix)", "ended": null, "event": "reopen", "seq": 24, "state": null, "status": null, "used_s": null}
+{"attempts": 1, "detail": null, "ended": "2026-11-24T14:56:10Z", "event": "final", "seq": 17, "state": "TIMEOUT", "status": 124, "used_s": 12625.3}
+{"attempts": null, "detail": "RemoteError: Function call was cancelled by user or a failure.", "ended": "2026-11-24T14:57:26Z", "event": "final", "seq": 23, "state": "CANCELLED", "status": null, "used_s": 0.0}
