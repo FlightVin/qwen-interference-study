@@ -4,11 +4,12 @@ Purpose: the prices, limits and traps of Modal that decide how an experiment is 
 costs. Read it at every session start. Every line has a source and a date. Add a dated line when you
 measure something new; correct a line by replacing it and noting the date.
 
-Account: Modal profile `vineeth-bhat`, environment `main`, client 1.6.4 (2026-11-21).
+Account: Modal workspace `kushal-for-vineethb`, profile `new`, environment `main` (from study 02, 2026-11-23;
+workspace spending limit $251). Earlier: profile `vineeth-bhat` (studies 00–01; wiped 2026-11-23). Client 1.6.4.
 
 ## Prices (list price, USD)
 
-Source: `modal billing rates`, 2026-11-21. `mx submit` reads the current rates at every submission, so
+Source: `modal billing rates`, 2026-11-21; unchanged on workspace `kushal-for-vineethb`, 2026-11-23. `mx submit` reads the current rates at every submission, so
 this table is for planning only.
 
 | Resource | Price | Note |
@@ -20,10 +21,13 @@ this table is for planning only.
 | A100 40 GB / 80 GB | 2.10 / 2.50 / h | 80 GB: the phase-2 dataset screening ran here |
 | H100 (80 GB) | 3.95 / h | |
 | H200 (141 GB) | 4.54 / h | |
+| RTX PRO 6000 | 3.03 / h | listed 2026-11-23 |
+| B300 | 7.10 / h | listed 2026-11-23 |
 | B200 | 6.25 / h | |
 | CPU | 0.0473 / core / h | |
 | Memory | 0.008 / GiB / h | |
 | Volume storage | 0.09 / GiB / month | a 21 GB checkpoint kept for a month costs 1.89 |
+| Network egress | 0.04 / GiB | listed 2026-11-23; downloads from a Volume to the laptop |
 
 One L40S run with 8 cores and 64 GiB costs 2.84 / h. Reference from the midway report: one 128-round
 run took 7–17 h on a Babel L40S, so 20–48 USD per run at that speed. Measure the speed on Modal with a
@@ -60,7 +64,10 @@ canary before you forecast a fleet.
 | 2026-11-23 | vLLM model load + CUDA graphs, per process | about 60–80 s |
 | 2026-11-23 | **Trap:** `torch.cuda.max_memory_allocated` counts vLLM's sleeping pool (KV cache + weights, about 27 GiB at 0.35) as allocated | it read 83.8 GiB on a 79.3 GiB A100; use `torch.cuda.mem_get_info` for physical memory |
 | 2026-11-23 | Physical free memory with vLLM awake, round 3 | shared state 21.8 GiB; two Adam states 15.2 GiB |
-| 2026-11-23 | Concurrent A100-80GB containers for this account (study s01, ~01:00 EST) | about 10 ran at once; further runs stayed PENDING (unbilled) until one ended |
+| 2026-11-23 | Concurrent A100-80GB containers, old workspace `vineeth-bhat` (study s01, ~01:00 EST) | about 10 ran at once; further runs stayed PENDING (unbilled) until one ended |
+| 2026-11-23 | Workspace `kushal-for-vineethb`: concurrent-GPU limit | not yet measured (study 02 measures it at its first fleet) |
+| 2026-11-23 | Upload to a Volume from the laptop (`modal volume put`), workspace `kushal-for-vineethb` | 446 MB in 52 s (about 8.6 MB/s) |
+| 2026-11-23 | Evaluation throughput, vLLM at 0.85 of memory, 512 sequences, hard math (study 01 `s01-hx-*`) | 3,900–5,800 output tokens/s, about $0.19 per million tokens |
 
 ## What the cost estimate leaves out
 
