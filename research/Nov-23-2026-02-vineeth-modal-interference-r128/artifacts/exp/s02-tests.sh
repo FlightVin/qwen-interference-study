@@ -8,7 +8,7 @@
 
 export RI_STUDY_DATA="$MX_RUNDIR/fake"
 export PYTHONPATH="$PWD/src"
-F="$RI_STUDY_DATA/runs"
+export F="$RI_STUDY_DATA/runs"
 
 phase unit 'test -f $MX_RUNDIR/unit.ok' '
     python -m unittest discover -s tests -v 2>&1 | tee $MX_RESULTS/unittest.txt | tail -5
