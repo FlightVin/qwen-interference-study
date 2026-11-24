@@ -17,7 +17,8 @@ from ri import config
 from ri.prompts import math_prompt, word_task_prompt
 from ri.store import load_json
 
-POOL_FILES = ("hardpz_train", "hardpz_heldout", "easy_heldout", "probes_easy", "probes_hardpz")
+POOL_FILES = ("hardpz_train", "hardpz_heldout", "easy_heldout", "probes_easy", "probes_hardpz",
+              "hard_heldout_large")   # the last: study 02 (src/scripts/build_heldout.py)
 
 
 def sha256(path: Path) -> str:
@@ -54,6 +55,8 @@ def load_pools(fake: bool = False, d: dict | None = None) -> tuple[dict, dict]:
         for k in ("hardpz_train", "hardpz_heldout", "easy_heldout"):
             if pools[k] is None:
                 pools[k] = easy
+        if pools["hard_heldout_large"] is None:
+            pools["hard_heldout_large"] = d["hard_heldout"]
         for k in ("probes_easy", "probes_hardpz"):
             if pools[k] is None:
                 pools[k] = {"items": [{"id": it["id"], "task": it["task"], "question": it["question"],
@@ -72,6 +75,9 @@ def item_specs(d: dict, pools: dict) -> dict:
     for k in ("hard_train", "hard_heldout", "math500_check"):
         for it in d[k]["items"]:
             spec[it["id"]] = {"prompt": math_prompt(it["problem"]), "grader": {"type": "math", "gold": it["answer"]}}
+    if pools.get("hard_heldout_large"):
+        for it in pools["hard_heldout_large"]["items"]:
+            spec[it["id"]] = {"prompt": math_prompt(it["problem"]), "grader": {"type": "math", "gold": it["answer"]}}
     for it in d["companion_unrelated"]["items"]:
         spec[it["id"]] = puzzle_spec(it)
     for k in ("hardpz_train", "hardpz_heldout", "easy_heldout"):
@@ -86,7 +92,8 @@ def eval_sets(d: dict, pools: dict) -> dict:
     g = lambda k: pools[k]["items"] if pools.get(k) else None
     return {"hard_heldout": d["hard_heldout"]["items"], "hard_train": d["hard_train"]["items"],
             "math500": d["math500_check"]["items"], "easy_heldout": g("easy_heldout"),
-            "hardpz_heldout": g("hardpz_heldout"), "easy_train": d["companion_unrelated"]["items"]}
+            "hardpz_heldout": g("hardpz_heldout"), "easy_train": d["companion_unrelated"]["items"],
+            "hard_heldout_large": g("hard_heldout_large")}
 
 
 def _answer_ids(tok, text: str) -> list[int]:

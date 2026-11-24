@@ -616,6 +616,35 @@ class Trainer:
         del ck
         return meta
 
+    def load_from_shared(self, path: str) -> dict:
+        """Rescue start (study 02): load a shared-state checkpoint into a separate-state trainer. Weights, step
+        counter, hard-share accumulators and RNG as saved; the hard state AND the companion state both start as
+        copies of the shared Adam state (first and second moments); the shared-state companion momentum is not
+        used by separate states and is dropped."""
+        import copy
+
+        torch = self.torch
+        assert self.opt_c is not None, "load_from_shared needs separate states"
+        ck = torch.load(path, map_location="cpu", weights_only=False, mmap=True)
+        assert ck.get("opt_c") is None, "source checkpoint already has separate states"
+        self.model.load_state_dict(ck["model"])
+        # on a GPU, load_state_dict copies each state tensor to the device, so the two states never share
+        # storage; on the CPU (tests) it may keep the given tensors, so each state gets its own deep copy
+        own = (lambda x: copy.deepcopy(x)) if self.device == "cpu" else (lambda x: x)
+        self.opt.load_state_dict(own(ck["opt"]))
+        self.opt_c.load_state_dict(own(ck["opt"]))
+        self.comp_m = None
+        self.acc = ck["acc"]
+        try:
+            torch.set_rng_state(ck["rng"]["torch"])
+            if ck["rng"].get("cuda") is not None and torch.cuda.is_available():
+                torch.cuda.set_rng_state_all(ck["rng"]["cuda"])
+        except Exception:
+            pass
+        meta = dict(ck["meta"], init_from=path)
+        del ck
+        return meta
+
     def save_bf16(self, path: str):
         from safetensors.torch import save_file
 

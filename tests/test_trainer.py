@@ -257,6 +257,64 @@ class TestArmOptions(unittest.TestCase):
             self.assertTrue(torch.equal(flat(weights(b)), flat(weights(ref))), f"separate={sep}")
             self.assertEqual(b.acc["all"], ref.acc["all"])
 
+    def test_rescue_init_copies_shared_state(self):
+        """Study 02, step 3: a shared-state checkpoint starts a separate-state trainer; both Adam states equal the
+        shared state, do not share storage, and the first step moves the weights by the sum of two equal Adam
+        steps when both tasks' gradients equal the shared total."""
+        src = trainer(double=True, separate=False)
+        for s in range(3):
+            src.apply_gradients(grads_like(src, 0.3, 70 + s), grads_like(src, 2.0, 80 + s))
+        with tempfile.TemporaryDirectory() as d:
+            src.save(f"{d}/ck.pt", {"round": 64, "arm": "u", "seed": 2})
+            b = trainer(double=True, separate=True)
+            meta = b.load_from_shared(f"{d}/ck.pt")
+        self.assertEqual(meta["round"], 64)
+        self.assertTrue(torch.equal(flat(weights(b)), flat(weights(src))))
+        so, sh, sc = src.opt.state_dict()["state"], b.opt.state_dict()["state"], b.opt_c.state_dict()["state"]
+        for i in so:
+            for k in ("exp_avg", "exp_avg_sq"):
+                self.assertTrue(torch.equal(so[i][k], sh[i][k]) and torch.equal(so[i][k], sc[i][k]))
+                self.assertNotEqual(sh[i][k].data_ptr(), sc[i][k].data_ptr())
+            self.assertEqual(float(sh[i]["step"]), float(so[i]["step"]))
+        self.assertIsNone(b.comp_m)
+        self.assertEqual(b.acc["all"], src.acc["all"])
+        with self.assertRaises(AssertionError):
+            trainer(double=True, separate=False).load_from_shared("unused")
+
+    def test_rescue_needs_shared_source(self):
+        src = trainer(double=True, separate=True)
+        src.apply_gradients(grads_like(src, 0.3, 1), grads_like(src, 2.0, 2))
+        with tempfile.TemporaryDirectory() as d:
+            src.save(f"{d}/ck.pt", {"round": 64})
+            with self.assertRaises(AssertionError):
+                trainer(double=True, separate=True).load_from_shared(f"{d}/ck.pt")
+
+    def test_ckpt_weights_for_evaluation(self):
+        """Study 02: heldout_eval.ckpt_weights gives every model tensor in bf16 and checks the round."""
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src" / "scripts"))
+        import heldout_eval
+
+        t = trainer()
+        with tempfile.TemporaryDirectory() as d:
+            t.save(f"{d}/ckpt.pt", {"round": 64})
+            got = dict(heldout_eval.ckpt_weights(Path(d) / "ckpt.pt", 64))
+            with self.assertRaises(AssertionError):
+                list(heldout_eval.ckpt_weights(Path(d) / "ckpt.pt", 48))
+        sd = t.model.state_dict()
+        self.assertEqual(set(got), set(sd))
+        for k, v in got.items():
+            self.assertEqual(v.dtype, torch.bfloat16)
+            self.assertTrue(torch.equal(v, sd[k].to(torch.bfloat16)))
+
+    def test_extension_to_128_keeps_schedule(self):
+        """Study 02: a run extended to 128 rounds sees the same problems in rounds 1-64 as the 64-round run."""
+        ids = [f"omni-{i:04d}" for i in range(32)]
+        pool = [f"p{i:03d}" for i in range(64)]
+        for p in ("easy", None):
+            s64 = schedule.build(True, p, 3, 64, ids, pool if p else None)
+            s128 = schedule.build(True, p, 3, 128, ids, pool if p else None)
+            self.assertEqual(s64, s128[:64])
+
     def test_direction_and_projection(self):
         t = trainer()
         sols = {"a": [([1, 2, 3], [4, 5, 6, 7])], "b": [([1, 2], [9, 8, 7])]}

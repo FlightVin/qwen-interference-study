@@ -29,6 +29,8 @@ ARMS = {
     # follow-up F-dose (DECISIONS D25): hard math alone at a constant learning rate x0.5 and x2
     "hlr05": dict(lr=1e-6),
     "hlr2": dict(lr=4e-6),
+    # study 02, step 3: `u` at round 64 continued with separate states (train.py --init-from)
+    "rescue": dict(pool="easy", separate=True, keep_ckpt=True),
     # canary: the joint arm at 3 rounds
     "canary-u": dict(pool="easy", rounds=3),
     "canary-usep": dict(pool="easy", separate=True, rounds=3),

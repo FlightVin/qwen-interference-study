@@ -105,6 +105,14 @@ def main():
     ap.add_argument("--canary", action="store_true", help="weight-sync and log-prob checks every round")
     ap.add_argument("--hardpz-probes-from-easy", action="store_true", help="canary: easy probes stand in")
     ap.add_argument("--fake", action="store_true", help="CPU test: tiny random model, fake sampler")
+    # study 02 (follow-up): resume from round 64, bf16 weights at chosen rounds, rescue start
+    ap.add_argument("--save-weights-at", default="", help="comma-separated rounds at which to save bf16 weights")
+    ap.add_argument("--resume-check", action="store_true",
+                    help="at a resume: check schedule (against the recorded rounds) and probe likelihoods "
+                         "(against the last record); write resume_check.json; exit if a check fails")
+    ap.add_argument("--init-from", default=None,
+                    help="rescue: start from this shared-state checkpoint when the run has none; both Adam states "
+                         "of a separate-state arm start as copies of the shared state")
     ap.add_argument("--no-wandb", action="store_true")
     ap.add_argument("--gpu-mem", type=float, default=0.35)
     ap.add_argument("--grade-workers", type=int, default=6)
@@ -120,6 +128,7 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     plan = parse_plan(a.eval_plan) if a.eval_plan is not None else arms.eval_plan(dict(A, rounds=rounds))
     ckpt = run_dir / "ckpt.pt"
+    save_at = {int(x) for x in a.save_weights_at.split(",") if x.strip()}
     rounds_path = run_dir / "rounds.jsonl"
     meta_path = run_dir / "run.json"
 
@@ -130,7 +139,7 @@ def main():
     if done and max(done) >= rounds and evals_done(rounds):
         print(f"== {run} is already complete ({max(done)} rounds); nothing to do", flush=True)
         return
-    if done and not ckpt.exists():
+    if done and not ckpt.exists() and not a.init_from:
         if (run_dir / "ckpt_log.jsonl").exists():
             # a checkpoint was written and is now missing: never silently start over
             sys.exit(f"!! {run} has {len(done)} recorded rounds and a lost checkpoint; refusing to restart from round 1")
@@ -212,8 +221,12 @@ def main():
 
     start = 1
     Path(str(ckpt) + ".tmp").unlink(missing_ok=True)   # half-written by a preempted container
-    if ckpt.exists():
-        meta = trainer.load(str(ckpt))
+    if ckpt.exists() or a.init_from:
+        if ckpt.exists():
+            meta = trainer.load(str(ckpt))
+        else:
+            meta = trainer.load_from_shared(a.init_from)
+            print(f"== initialised from {a.init_from}: {meta}; both Adam states copy the shared state", flush=True)
         start = meta["round"] + 1
         print(f"== resumed from round {meta['round']} (attempt {os.environ.get('MX_ATTEMPT')})", flush=True)
         if not a.fake:
@@ -277,7 +290,33 @@ def main():
         shutil.copy2(meta_path, out_dir / "run.json")
     if start > 1:
         last = json.loads(rounds_path.read_text().splitlines()[-1])
+        assert last["round"] == start - 1, (last["round"], start)
         prev_lik = last["likelihood"]
+        chk_path = run_dir / f"resume_check_r{start:03d}.json"
+        if a.resume_check and not chk_path.exists():
+            rec_rounds = [json.loads(l) for l in rounds_path.read_text().splitlines() if l]
+            sched_ok = all(sched[x["round"] - 1]["hard"] == x["hard_ids"]
+                           and sched[x["round"] - 1]["companions"] == x["companion_ids"] for x in rec_rounds)
+            if not a.fake:
+                sampler.sleep()        # the probes run with vLLM asleep, as in every round
+            now = likelihoods()
+            if not a.fake:
+                sampler.update_and_wake(trainer.weights_for_vllm())
+            diffs = [abs(now[k][i] - prev_lik[k][i]) / max(1.0, abs(prev_lik[k][i]))
+                     for k in prev_lik if k in now for i in prev_lik[k]]
+            nxt = sched[start - 1]
+            chk = {"start": start, "recorded_rounds": len(rec_rounds), "schedule_matches_record": sched_ok,
+                   "next_round": nxt, "next_seeds": {h: seed_for(h, f"train/s{a.seed}/r{start}") for h in nxt["hard"]},
+                   "likelihood_values": len(diffs), "likelihood_max_rel_diff": max(diffs) if diffs else None,
+                   "init_from": a.init_from, "optimizer_step": trainer.opt.state_dict()["state"][0]["step"].item()
+                   if trainer.opt.state_dict()["state"] else None}
+            chk["pass"] = bool(sched_ok and diffs and max(diffs) < 1e-3)
+            save_json(chk_path, chk)
+            shutil.copy2(chk_path, out_dir / chk_path.name)
+            print(f"== resume check: {json.dumps({k: v for k, v in chk.items() if k not in ('next_round', 'next_seeds')})}",
+                  flush=True)
+            if not chk["pass"]:
+                sys.exit("!! resume check FAILED")
     else:
         prev_lik = info["likelihood_r0"]
 
@@ -458,7 +497,7 @@ def main():
             with open(run_dir / "ckpt_log.jsonl", "a") as f:
                 f.write(json.dumps({"round": r, "seconds": round(time.time() - tc, 1),
                                     "bytes": ckpt.stat().st_size}) + "\n")
-        if r == rounds and rounds >= 48:
+        if (r == rounds and rounds >= 48) or r in save_at:
             trainer.save_bf16(str(run_dir / f"weights_r{r:03d}.safetensors"))
         ts = time.time()
         sampler.update_and_wake(trainer.weights_for_vllm())
