@@ -67,5 +67,5 @@
   against about 23–30 min per model at round 64 (`s02-hx64-*`: 3 models in 1:09–1:30). Six models do not fit in 3:00.
 - Done before the stop: h, u, usep at round 96 and h at round 128. `heldout_eval.py` skips a model whose output
   exists, so a rerun evaluates only u and usep at round 128.
-- Fix: `s02-hx128-s{2,3}` rerun with a 2:30 limit (two models left at most). `s02-hx-rescue` (4 models) raised
-  from 3:00 to 4:30, cancelled and resubmitted while it still waited (no GPU time used).
+- Fix: `s02-hx128-s{2,3}` rerun with a 2:30 limit (two models left at most). `s02-hx-rescue` cancelled while it
+  still waited (no GPU time used); resubmitted with round 128 only and a 2:30 limit (D10).

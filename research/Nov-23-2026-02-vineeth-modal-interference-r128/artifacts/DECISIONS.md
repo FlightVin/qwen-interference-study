@@ -156,3 +156,11 @@ on the large set; secondary). D5 is unchanged.
 Time limit of each rescue run: 4:30 (was 3:30). Reason: separate-state rounds took about 194 s in step 2, so 64
 rounds take about 3.5 h before routine evaluations, and a time-limit stop is not retried. Worst case of step 3:
 2 × 4.5 h + 3 h at $3.39/h = $40.7; committed worst case after submission about $172 of $185.
+
+**D10 (2026-11-24 17:50 EST) Rescue large-set evaluation at round 128 only.** Measured at 17:45 EST: spent about
+$135; large-set evaluations take 35–45 min per model at rounds 96–128 (IMPLEMENTATION-LOG). Expected end with the
+rescue evaluated at rounds 96 and 128: about $171, which leaves about $14 of the $185, under the $20 reserve.
+D7 projected the rescue evaluation at round 128 only, and D3 judges the rescue there only as secondary; D5 uses
+training success only. So `s02-hx-rescue` evaluates the two rescue runs at round 128 only (limit 2:30). Expected
+end about $165. The rescue's round-96 weights stay on the Volume until closure, so round 96 can still be evaluated
+if the owner adds budget.
