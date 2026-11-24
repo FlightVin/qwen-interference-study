@@ -45,9 +45,8 @@ until the owner confirms. Submitted jobs keep running on Modal.
   matches, likelihood difference 0.0, optimizer step 256, round-65 seeds = `seed_for`); `s02-hx128-s{2,3}` wait
   for their seed's three runs.
 - Not submitted: the rescue runs (step 3). D7: the projected total is $124–147, so the $20 reserve may not fit.
-  **Question for the owner:** run step 3 as planned (about $19–22, plus $4–6 for its secondary large-set
-  evaluation), run it without the secondary evaluation, or wait for the measured step-2 cost?
-- Concurrency: with 6 GPU runs submitted at 06:53, Modal started 2–3 at once; the rest stayed PENDING.
+  Owner's answer (D8): wait for the measured step-2 cost, then apply D7.
+- Concurrency: with 6 GPU runs submitted at 06:53, 4 ran at once by 06:57; 2 stayed PENDING.
 
 ## Next actions
 1. After the owner confirms: harvest step-2 runs; check each resume check; D7 decision for step 3.

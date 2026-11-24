@@ -143,3 +143,6 @@ submitted, with the measured cost of all six step-2 runs:
    the rescue rule, uses training success only), and test rule 1 again.
 3. Else ask the owner before step 3, with the numbers.
 Routine evaluations inside training runs stay: the protocol must be identical to study 01.
+
+**D8 (2026-11-24 07:20 EST) Owner's choice on step 3.** The owner chose option 3: wait for the measured
+cost of all six step-2 runs, then apply D7 with those numbers before any rescue run is submitted.
