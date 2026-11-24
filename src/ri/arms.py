@@ -60,4 +60,4 @@ def eval_plan(a: dict) -> dict:
 
 
 EVAL_N = {"hard_heldout": 8, "easy_heldout": 8, "hardpz_heldout": 8, "math500": 4, "hard_train": 16,
-          "easy_train": 8}
+          "easy_train": 8, "hard_heldout_large": 8}   # the last: study 02, DECISIONS D3
