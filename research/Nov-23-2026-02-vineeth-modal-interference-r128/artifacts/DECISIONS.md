@@ -120,3 +120,26 @@ cores, 64 GiB about $3.39/h).
 
 The expected total leaves about $40 in reserve. Each step's worst case is checked against the remaining budget
 before it is submitted.
+
+**D7 (2026-11-24 12:00 EST) Forecast update and budget rule for step 3.** Measured on the canary `s02-x128-u-s2`
+(rounds 65–74): a round takes 98–160 s, and every 8 rounds a checkpoint write (88 s) and the routine evaluation
+(244 s) follow. A u run to round 128 takes about 2.8 h, about $9.5. D6 assumed $0.085 per round. Together with the
+$11.1 lost to the screening hang (IMPLEMENTATION-LOG), the projection is now:
+
+| Item | Projection |
+|---|---|
+| Spent to 12:00 EST (setup, screening, step-1 evaluation) | $25.4 |
+| Step 2: six runs (h and usep possibly slower than u) | $57–66 |
+| Step 2: large-set evaluations at rounds 96 and 128 | $15–20 |
+| Step 3: two rescue runs | $19–22 |
+| Step 3: rescue large-set evaluation at round 128 (secondary in D3) | $4–6 |
+| Storage | $4–8 |
+| **Total** | **$124–147** |
+
+The owner's reserve of $20–30 does not fit in the upper half of this range. Rule, applied before step 3 is
+submitted, with the measured cost of all six step-2 runs:
+1. If spent + committed + the step-3 projection + $20 ≤ $140: run step 3 as planned.
+2. Else drop the secondary rescue evaluation on the large set (D3 judges the rescue there only as secondary; D5,
+   the rescue rule, uses training success only), and test rule 1 again.
+3. Else ask the owner before step 3, with the numbers.
+Routine evaluations inside training runs stay: the protocol must be identical to study 01.
