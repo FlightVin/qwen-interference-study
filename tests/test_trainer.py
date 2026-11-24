@@ -414,5 +414,21 @@ class TestGrading(unittest.TestCase):
         self.assertFalse(grade(g, "\\boxed{zzzz}", False)[0])
 
 
+    def test_strict_check_time_limit(self):
+        import time
+
+        from ri.grading import _with_time_limit, math_correct
+
+        def slow():
+            while True:
+                time.sleep(0.01)
+
+        t0 = time.time()
+        self.assertIsNone(_with_time_limit(slow, 0.3))
+        self.assertLess(time.time() - t0, 5)
+        self.assertEqual(_with_time_limit(lambda x: x + 1, 1, 2), 3)
+        self.assertTrue(math_correct("\\frac{1}{2}", "0.5"))
+        self.assertFalse(math_correct("2", "3"))
+
 if __name__ == "__main__":
     unittest.main()

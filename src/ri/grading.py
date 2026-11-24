@@ -67,6 +67,39 @@ def _strict_numeric_equal(gold_str: str, g_parsed, p_parsed):
         return None
 
 
+STRICT_SECONDS = 10
+
+
+class _OutOfTime(Exception):
+    pass
+
+
+def _with_time_limit(fn, seconds, *args):
+    """fn(*args), or None after `seconds` (SIGALRM; main thread only, else no limit).
+
+    SymPy's simplify has no timeout and hung one grading worker for 2 hours on a screening answer
+    (2026-11-24). None means "cannot decide", so Math-Verify's verdict stands.
+    """
+    import signal
+    import threading
+
+    if threading.current_thread() is not threading.main_thread():
+        return fn(*args)
+
+    def _raise(signum, frame):
+        raise _OutOfTime
+
+    old = signal.signal(signal.SIGALRM, _raise)
+    signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        return fn(*args)
+    except _OutOfTime:
+        return None
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, old)
+
+
 @lru_cache(maxsize=500_000)
 def math_correct(gold: str, predicted: str | None) -> bool:
     """True if predicted (the boxed content) matches gold: Math-Verify, then the exact numeric check."""
@@ -81,7 +114,7 @@ def math_correct(gold: str, predicted: str | None) -> bool:
             return False
         if not verify(g, p):
             return False
-        strict = _strict_numeric_equal(gold, g, p)
+        strict = _with_time_limit(_strict_numeric_equal, STRICT_SECONDS, gold, g, p)
         return True if strict is None else strict
     except Exception:
         return False
