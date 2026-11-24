@@ -8,3 +8,5 @@
 - 2026-11-23 harvested `mx-smoke-dep` job `fc-01M855FYTVFE604FC5JD2DZYQ5` sha `d9a8136` recipe `4a3cba8` state COMPLETED used 0:00:01 (est. $0.000) -> `artifacts/results/mx-smoke-dep/` (3 files, 4.5 KB)
 - 2026-11-23 harvested `mx-smoke-resume` job `fc-01M855GMFV67QKHKWW2VHH88EZ` sha `d9a8136` recipe `be3e333` state COMPLETED used 0:00:38 (est. $0.001) -> `artifacts/results/mx-smoke-resume/` (3 files, 4.7 KB)
 - 2026-11-23 harvested `mx-smoke-gpu` job `fc-01M855HRWC774HWQSG06J2BRDA` sha `d9a8136` recipe `6bc4f81` state COMPLETED used 0:00:01 (est. $0.000) -> `artifacts/results/mx-smoke-gpu/` (3 files, 4.4 KB)
+- 2026-11-24 harvested `s01-verify-data` job `fc-01M855K3RVP54YABDSZZSY4D99` sha `d9a8136` recipe `5465e84` state COMPLETED used 0:00:28 (est. $0.001) -> `artifacts/results/s01-verify-data/` (3 files, 16.8 KB)
+- 2026-11-24 harvested `s01-verify-wandb` job `fc-01M855MCJXTSDKEEKDWD275483` sha `d9a8136` recipe `6877383` state COMPLETED used 0:00:00 (est. $0.000) -> `artifacts/results/s01-verify-wandb/` (3 files, 5.0 KB)

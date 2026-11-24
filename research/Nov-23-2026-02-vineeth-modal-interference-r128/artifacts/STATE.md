@@ -1,17 +1,34 @@
 # STATE — study `Nov-23-2026-02-vineeth-modal-interference-r128` — keep under ~60 lines; rewrite in place
-
-<!-- The compact current scientific state, written so that a fresh orchestrator can continue. Verified facts
-     only. Do NOT store what a command can answer (run states, costs: `mx status`, `mx cost`). Before you
-     remove a line, make sure it is in FINDINGS.md, log/ or IMPLEMENTATION-LOG.md. -->
-Updated: 2026-11-23
+Updated: 2026-11-24 00:35 EST
 
 ## Objective
+Follow-up of study 01 (PROJECT.md):
+- the held-out slowdown and repair on about 300 unseen problems (HX);
+- the training gap from round 64 to round 128 (HG);
+- whether a shared-state run recovers when it switches to separate states (HR).
+
+Budget $140.
+
 ## Established
-<!-- What is known, each with its evidence pointer (FINDINGS entry F<n>, result path). -->
+- The workspace is ready: the self-tests pass, phase-2 data is verified (n_bad 0) and the W&B key is accepted.
+- Phase 2's screening record already places 206 eligible Omni-MATH problems in the band 1–8 of 128 (D1, D2),
+  including the 32 old held-out problems. Their mean screening success is 2.26%.
+
 ## Uncertain
-<!-- Open questions and what would resolve each. -->
-## Recent evidence
+- How many P1 and P2 problems reach the band (expected about 100). Screening run `s02-hx-screen` is running.
+
 ## Decisions (and why)
+- D1–D2: eligible problems and the band. The literal reading would cost about $0.50 per problem from a new source.
+- D3: held-out rule. σ_seed = 1.75 points, fixed from study 01; detectable gap about 3.7 points with two seeds.
+- D4: step 1 stops the study only if both the slowdown and the repair are "present" at round 64.
+- D5: rescue "match" rule, R ≥ 0.7 and G_r ≥ G_h − 4 (written before the rescue run).
+- D6: forecast $99 expected, $142 worst case; the worst case is checked before each step.
+
 ## Blockers
+- None. The checkpoint upload (154 GB) takes several hours; step 2 waits for it and for its hash check.
+
 ## Next actions
-<!-- Concrete enough to act on at once. -->
+1. When the screening ends: harvest, record the set's size and SHA-256 in FINDINGS, and do the reading check.
+2. Extend `heldout_eval.py`: load weights from `ckpt.pt` and add the large set. Add a CPU test. Then evaluate the
+   base model and the six checkpoints once their upload is verified.
+3. Add the exact-resume check, bf16 weights at rounds 96 and 128, and `--init-from` for the rescue to `train.py`.

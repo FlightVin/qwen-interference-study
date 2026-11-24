@@ -1,24 +1,48 @@
 # CHECKLIST — study `Nov-23-2026-02-vineeth-modal-interference-r128` — the live execution plan
 
-<!-- The best current plan to the success criteria of PROJECT.md; not a history.
-     Marks: [x] done  [~] active  [!] blocked  [ ] pending.
-     Decompose active stages into concrete, testable subtasks with the command or check that proves each.
-     Later stages may stay abstract until you reach them. Include controls, ablations, audits and reporting. -->
+Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 
-## 0. Owner instructions (NON-NEGOTIABLE items first)
-- [ ] <instruction> (source: PROJECT.md amendment <id>)
+## 0. Owner instructions (NON-NEGOTIABLE; project-instructions.md §1)
+- [x] Profile `new`; no paid work on the old workspace (checked at 22:59 EST)
+- [ ] Budget $140, hard limit; keep $20–30 in reserve
+- [ ] Every decision rule in DECISIONS before the run it judges (D3–D5 written before any judged run)
+- [ ] Commit and push after every change; never print or store the W&B key
+- [ ] Protocol identical to study 01 (A100-80GB, fp32 state, same hyperparameters, per-round and W&B logging)
+- [ ] Delete checkpoints from the Volume after the runs end and the laptop copies are hash-verified
+- [ ] Report as Appendices A–D of study 01's report.md; body unchanged except one intro paragraph and dated notes
 
 ## 1. Setup
-- [ ] `mx setup` passes; `mx doctor` shows no BAD line
-- [ ] Self-tests pass (`harness/selftest/`): pinning, chaining, GPU
-- [ ] Code for this study is in `src/` with unit tests that pass on the laptop (CPU)
-- [ ] Data is on the `/data` Volume; its identity (SHA-256) is recorded in FINDINGS.md
-- [ ] Canary of the first run family: one short real run; first metrics line read; cost per round measured
+- [x] `mx setup`; `mx doctor` clean
+- [x] Self-tests pass: pin, chain, resume (attempt 2), GPU idle
+- [x] `s01-verify-data` n_bad 0 (5,358 files); `s01-verify-wandb` accepted (entity RL-experiments)
+- [x] Phase-2 data → `/phase2-main-study`; pools → `/<study>/pools`
+- [~] Six round-64 run folders → `/<study>/ckpt64/` (upload attempt 2 started 22:59 EST)
+- [ ] SHA-256 of each `ckpt.pt` on the Volume equals `~/qis-checkpoints/s01/manifest-ckpt.jsonl`
+- [ ] CARD.md: account line, prices, measured concurrent-GPU limit
 
-## 2. <stage>
-- [ ] <task>
+## 2. Step 1 — larger held-out set (F-HX)
+- [x] Eligibility, band and screening rules (D1, D2); held-out rule and stop rule (D3, D4)
+- [~] `s02-hx-screen`: screening P1 + P2, then selection; record n, SHA-256, groups in FINDINGS
+- [ ] Reading check: hand-read about 20 graded base answers of new problems (grader faults)
+- [ ] `heldout_eval.py`: load weights from `ckpt.pt` (no bf16 file was kept); add the large set; CPU test
+- [ ] `s02-hx64-s2`, `s02-hx64-s3`, base: evaluate on the large set (8 attempts)
+- [ ] Analysis under D3; fresh base pass@1 of the old 32 against the new problems; STATE decision point (D4)
 
-## Reporting
-- [ ] Audit before the final report (`artifacts/audits/`)
-- [ ] `reports/report.md`, `reports/handover.md`
-- [ ] `mx harvest` complete; `mx cost --metered` recorded; `mx freeze`
+## 3. Step 2 — extension to round 128 (F-X128)
+- [ ] Run folders: copy `ckpt64/<run>` → `runs/<run>` on the Volume
+- [ ] `train.py`: resume check (F-X128) and bf16 weights saved at rounds 96 and 128; CPU test
+- [ ] Canary: one run's first resumed round passes the check; cost per round measured
+- [ ] Six runs to round 128; routine evaluations as study 01
+- [ ] Large-set evaluations at rounds 96 and 128; D3 verdicts; training gap by block (HG)
+
+## 4. Step 3 — rescue (F-RESCUE)
+- [ ] Rescue rule D5 (written)
+- [ ] `train.py --init-from` a shared checkpoint into separate states (both copies); CPU test of the copy
+- [ ] Two rescue runs to round 128; rounds 65–72 reported on their own
+- [ ] D5 verdicts per seed; round-128 large-set evaluation
+
+## Reporting and closure
+- [ ] W&B download to the laptop
+- [ ] Laptop backup of the new checkpoints, hash-verified; Volume checkpoints deleted
+- [ ] Appendices A–D and figures (`appx-`); intro pointer; dated notes
+- [ ] Audit; `mx harvest`; `mx cost --metered`; handover; `mx freeze`
