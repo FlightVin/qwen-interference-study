@@ -50,3 +50,14 @@
   log, so most likely preemption). Both resumed from round 96, and both resume checks at round 97 pass (schedule
   matches 96 recorded rounds, likelihood difference 0.0, optimizer step 384).
 - **Rule.** A network error on the laptop says nothing about a run. Only an answer from Modal sets a terminal state.
+
+## 2026-11-24 13:40 EST — job time limits and the resume after the last round (commits c759a46 … 55ab686)
+- **Fault 1.** The step-2 jobs had a 3:30 limit, set from the canary's first rounds (about 115 s). Later rounds took
+  140–200 s (longer answers), so five of six jobs hit the limit. `mx` stops a job at its limit and does not retry.
+  u-s3 and h-s3 finished; u-s2 (r112), usep-s2 (r112), usep-s3 (r104) were continued from their checkpoints with
+  limits of 1:45–2:15. h-s2 stopped 20 s after its round-128 checkpoint, before its round-128 routine evaluation.
+- **Fault 2.** The job that finishes h-s2 crashed in the resume check: `sched[start - 1]` with start = 129 (no next
+  round). Fix: `next_round` is None after the last round. `s02-tests` now resumes a fake run after its last round
+  with its final evaluation missing: the check passes (start 5) and the evaluation runs (sha 55ab686).
+- **Rule.** Set a job's time limit from the slowest recent rounds, with margin, not from the first rounds. Test the
+  resume path at every boundary: first round, middle, after the last round.

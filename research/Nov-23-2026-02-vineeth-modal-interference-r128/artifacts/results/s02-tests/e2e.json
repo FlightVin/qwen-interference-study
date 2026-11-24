@@ -1,0 +1,107 @@
+{
+ "x-u": {
+  "rounds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "check": {
+   "start": 3,
+   "recorded_rounds": 2,
+   "schedule_matches_record": true,
+   "next_round": {
+    "round": 3,
+    "hard": [
+     "omni-0793",
+     "omni-2584",
+     "omni-1814",
+     "omni-0528"
+    ],
+    "companions": [
+     "rgv2-letter_jumble-L1-s2001-004",
+     "rgv2-word_sorting-L1-s2001-033",
+     "rgv2-spell_backward-L2-s1002-025",
+     "rgv2-word_sorting-L1-s1001-017"
+    ]
+   },
+   "next_seeds": {
+    "omni-0793": 3772708278,
+    "omni-2584": 901764921,
+    "omni-1814": 3091234557,
+    "omni-0528": 2968666351
+   },
+   "likelihood_values": 20,
+   "likelihood_max_rel_diff": 0.0,
+   "init_from": null,
+   "optimizer_step": 8.0,
+   "pass": true
+  },
+  "files": [
+   "ckpt.pt",
+   "ckpt_log.jsonl",
+   "eval_r004.json",
+   "resume_check_r003.json",
+   "resume_check_r005.json",
+   "rounds.jsonl",
+   "run.json",
+   "samples",
+   "steps",
+   "weights_r003.safetensors"
+  ],
+  "arm": "u",
+  "U_hard_r3": 0.003958169331372158,
+  "U_comp_r3": 0.004124277011282044
+ },
+ "x-rescue": {
+  "rounds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "check": {
+   "start": 3,
+   "recorded_rounds": 2,
+   "schedule_matches_record": true,
+   "next_round": {
+    "round": 3,
+    "hard": [
+     "omni-0793",
+     "omni-2584",
+     "omni-1814",
+     "omni-0528"
+    ],
+    "companions": [
+     "rgv2-letter_jumble-L1-s2001-004",
+     "rgv2-word_sorting-L1-s2001-033",
+     "rgv2-spell_backward-L2-s1002-025",
+     "rgv2-word_sorting-L1-s1001-017"
+    ]
+   },
+   "next_seeds": {
+    "omni-0793": 3772708278,
+    "omni-2584": 901764921,
+    "omni-1814": 3091234557,
+    "omni-0528": 2968666351
+   },
+   "likelihood_values": 20,
+   "likelihood_max_rel_diff": 0.0,
+   "init_from": "/mx/run/Nov-23-2026-02-vineeth-modal-interference-r128/s02-tests/55ab686-4376059/fake/runs/src/ckpt.pt",
+   "optimizer_step": 8.0,
+   "pass": true
+  },
+  "files": [
+   "ckpt.pt",
+   "ckpt_log.jsonl",
+   "resume_check_r003.json",
+   "rounds.jsonl",
+   "run.json",
+   "samples",
+   "steps"
+  ],
+  "arm": "rescue",
+  "U_hard_r3": 0.005420932759697522,
+  "U_comp_r3": 0.005376422054126936
+ }
+}

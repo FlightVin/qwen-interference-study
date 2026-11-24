@@ -56,3 +56,4 @@
 - **Paths.** `reports/tables/d3_r064.{json,md}` (built by `reports/build/d3.py 64`); `results/s02-hx64-s{2,3}/`.
 - **Cost.** $5.12 + $3.91 = $9.03 (D6 estimate $10).
 - 2026-11-24 harvested `s02-tests` job `fc-01M87CQXNW8E8DX5MBYBYCTJ15` sha `89842f5` recipe `f5c76ee` state FAILED used 0:01:39 (est. $0.014) -> `artifacts/results/s02-tests/` (7 files, 61.3 KB)
+- 2026-11-24 harvested `s02-tests` job `fc-01M87CXBW82H1YHMZ40QWGCZ0A` sha `55ab686` recipe `4376059` state COMPLETED used 0:01:36 (est. $0.014) -> `artifacts/results/s02-tests/` (9 files, 63.9 KB)

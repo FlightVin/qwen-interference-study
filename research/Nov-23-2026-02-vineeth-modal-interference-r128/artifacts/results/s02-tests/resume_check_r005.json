@@ -1,0 +1,12 @@
+{
+ "start": 5,
+ "recorded_rounds": 4,
+ "schedule_matches_record": true,
+ "next_round": null,
+ "next_seeds": null,
+ "likelihood_values": 20,
+ "likelihood_max_rel_diff": 0.0,
+ "init_from": null,
+ "optimizer_step": 16.0,
+ "pass": true
+}

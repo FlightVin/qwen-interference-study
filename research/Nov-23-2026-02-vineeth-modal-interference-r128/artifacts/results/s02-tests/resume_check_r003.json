@@ -25,7 +25,7 @@
  },
  "likelihood_values": 20,
  "likelihood_max_rel_diff": 0.0,
- "init_from": "/mx/run/Nov-23-2026-02-vineeth-modal-interference-r128/s02-tests/89842f5-f5c76ee/fake/runs/src/ckpt.pt",
+ "init_from": "/mx/run/Nov-23-2026-02-vineeth-modal-interference-r128/s02-tests/55ab686-4376059/fake/runs/src/ckpt.pt",
  "optimizer_step": 8.0,
  "pass": true
 }

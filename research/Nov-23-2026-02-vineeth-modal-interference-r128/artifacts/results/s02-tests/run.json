@@ -1,10 +1,10 @@
 {
- "run": "x-rescue",
- "arm": "rescue",
+ "run": "x-u",
+ "arm": "u",
  "arm_settings": {
   "hard": true,
   "pool": "easy",
-  "separate": true,
+  "separate": false,
   "beta2": 0.999,
   "max_norm": 1.0,
   "lr": 2e-06,
@@ -13,11 +13,15 @@
   "alternate": false,
   "lr_mult": false,
   "keep_ckpt": true,
-  "name": "rescue"
+  "name": "u"
  },
  "seed": 2,
  "rounds": 4,
- "eval_plan": {},
+ "eval_plan": {
+  "4": [
+   "hard_heldout_large"
+  ]
+ },
  "model": "Qwen/Qwen3-1.7B",
  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
  "attempts": 16,
@@ -26,10 +30,10 @@
  "max_tokens": 8192,
  "max_model_len": 12288,
  "gpu_mem": 0.35,
- "commit": "89842f52faceb642c0cdc5045f190b1af4022e98",
+ "commit": "55ab68679e988070d6c3df051de84a2202e4290a",
  "expid": "s02-tests",
  "recipe_sha": null,
- "rundir_key": "89842f5-f5c76ee",
+ "rundir_key": "55ab686-4376059",
  "dataset_sha256": {
   "hard_train": "bdc13de7fc30fa47a853e50ebd311f6ca25c4238e39ba15c5248a6cfbb151884",
   "hard_heldout": "f42c448591e3c13998e8ffb9983302a6f9d3ad6e440cd190e3836cd3d01ead71",
@@ -123,24 +127,29 @@
  "starts": [
   {
    "round": 1,
-   "time": 1795544639.0181465,
+   "time": 1795544809.3677502,
    "attempt": "1"
   },
   {
    "round": 3,
-   "time": 1795544688.7182245,
+   "time": 1795544831.4933705,
+   "attempt": "1"
+  },
+  {
+   "round": 5,
+   "time": 1795544879.44636,
    "attempt": "1"
   }
  ],
  "likelihood_r0": {
   "hard_train_all": {
-   "omni-0793": -11.953460693359375,
+   "omni-0793": -11.953459739685059,
    "omni-1735": -11.940486431121826,
    "omni-1814": -11.937625885009766,
    "omni-2140": -11.952438831329346
   },
   "hard_train": {
-   "omni-0793": -11.953460693359375,
+   "omni-0793": -11.953459739685059,
    "omni-1735": -11.940486431121826,
    "omni-1814": -11.937625885009766,
    "omni-2140": -11.952438831329346
