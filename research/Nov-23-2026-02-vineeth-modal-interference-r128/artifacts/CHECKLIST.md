@@ -16,28 +16,28 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 - [x] Self-tests pass: pin, chain, resume (attempt 2), GPU idle
 - [x] `s01-verify-data` n_bad 0 (5,358 files); `s01-verify-wandb` accepted (entity RL-experiments)
 - [x] Phase-2 data → `/phase2-main-study`; pools → `/<study>/pools`
-- [~] Six round-64 run folders → `/<study>/ckpt64/` (upload attempt 2 started 22:59 EST)
-- [ ] SHA-256 of each `ckpt.pt` on the Volume equals `~/qis-checkpoints/s01/manifest-ckpt.jsonl`
+- [x] Six round-64 run folders → `/<study>/ckpt64/` (upload done 02:22 EST)
+- [x] SHA-256 of each `ckpt.pt` on the Volume equals `~/qis-checkpoints/s01/manifest-ckpt.jsonl` (30 of 30 files match; `results/s02-ckpt64-hashes/compare.json`)
 - [ ] CARD.md: account line, prices, measured concurrent-GPU limit
 
 ## 2. Step 1 — larger held-out set (F-HX)
 - [x] Eligibility, band and screening rules (D1, D2); held-out rule and stop rule (D3, D4)
-- [~] `s02-hx-screen`: screening P1 + P2, then selection; record n, SHA-256, groups in FINDINGS
+- [~] `s02-hx-screen`: hung on a grading call (cancelled 02:27, fix dc095fd), resubmit; screening P1 + P2, then selection; record n, SHA-256, groups in FINDINGS
 - [ ] Reading check: hand-read about 20 graded base answers of new problems (grader faults)
-- [ ] `heldout_eval.py`: load weights from `ckpt.pt` (no bf16 file was kept); add the large set; CPU test
+- [x] `heldout_eval.py`: load weights from `ckpt.pt` (no bf16 file was kept); add the large set; CPU test
 - [ ] `s02-hx64-s2`, `s02-hx64-s3`, base: evaluate on the large set (8 attempts)
 - [ ] Analysis under D3; fresh base pass@1 of the old 32 against the new problems; STATE decision point (D4)
 
 ## 3. Step 2 — extension to round 128 (F-X128)
 - [ ] Run folders: copy `ckpt64/<run>` → `runs/<run>` on the Volume
-- [ ] `train.py`: resume check (F-X128) and bf16 weights saved at rounds 96 and 128; CPU test
+- [x] `train.py`: resume check (F-X128) and bf16 weights saved at rounds 96 and 128; CPU test
 - [ ] Canary: one run's first resumed round passes the check; cost per round measured
 - [ ] Six runs to round 128; routine evaluations as study 01
 - [ ] Large-set evaluations at rounds 96 and 128; D3 verdicts; training gap by block (HG)
 
 ## 4. Step 3 — rescue (F-RESCUE)
-- [ ] Rescue rule D5 (written)
-- [ ] `train.py --init-from` a shared checkpoint into separate states (both copies); CPU test of the copy
+- [x] Rescue rule D5 (written)
+- [x] `train.py --init-from` a shared checkpoint into separate states (both copies); CPU test of the copy
 - [ ] Two rescue runs to round 128; rounds 65–72 reported on their own
 - [ ] D5 verdicts per seed; round-128 large-set evaluation
 

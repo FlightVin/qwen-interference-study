@@ -30,3 +30,8 @@
 {"event": "harvested", "harvest_kb": 9.5, "harvested": "2026-11-24T04:20:13Z", "seq": 9}
 {"event": "harvested", "harvest_kb": 60.0, "harvested": "2026-11-24T04:20:16Z", "seq": 10}
 {"event": "harvested", "harvest_kb": 62.9, "harvested": "2026-11-24T04:20:21Z", "seq": 11}
+{"app": "qis-nov23-02", "cpu": 8.0, "deps": [], "env": "base", "expid": "s02-ckpt64-hashes", "expsha": "7a1dbd2e6b169179560de7977fc64ddc681374ed103675470cab86d09f09ebcd", "gate": false, "gpu": null, "gpu_count": 0, "jobid": "fc-01M866Z4YW15RMSE4BKASQVSNM", "key": "71430c6-7a1dbd2", "max_attempts": 2, "memory_mib": 8192, "rate_usd_h": 0.4424, "seq": 12, "sha": "71430c6e38c9b8d3a682be192e2b341e44901560", "submitted": "2026-11-24T07:22:48Z", "time_s": 3600}
+{"attempts": 1, "detail": null, "ended": "2026-11-24T07:23:45Z", "event": "final", "seq": 12, "state": "COMPLETED", "status": 0, "used_s": 50.0}
+{"attempts": 1, "detail": "RemoteError: Function call was cancelled by user or a failure.", "ended": "2026-11-24T07:24:19Z", "event": "final", "seq": 7, "state": "CANCELLED", "status": null, "used_s": 11809.4}
+{"app": "qis-nov23-02", "cpu": 8.0, "deps": [], "env": "grpo_wb", "expid": "s02-tests", "expsha": "62dd0964c4fa8d87fc24818b9e9ade59668ddf0c5db47c5eb3c6aeee0d996f70", "gate": false, "gpu": null, "gpu_count": 0, "jobid": "fc-01M8671ZR3SQTPD6XWJPSYNHGK", "key": "dc095fd-62dd096", "max_attempts": 4, "memory_mib": 16384, "rate_usd_h": 0.5064, "seq": 13, "sha": "dc095fd2091ae14533a2b8c47362d26b6158b605", "submitted": "2026-11-24T07:24:21Z", "time_s": 2700}
+{"event": "harvested", "harvest_kb": 8.4, "harvested": "2026-11-24T07:24:24Z", "seq": 12}

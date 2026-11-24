@@ -24,3 +24,16 @@
 - **Failures on the way.** The arm-count test missed the new arm; the recipe did not export a variable; the large
   set had no attempt count. All three are fixed.
 - **Rule.** Add every new evaluation set to `arms.EVAL_N`. A recipe variable that a phase uses must be exported.
+
+## 2026-11-24 02:40 EST — grading hang in `s02-hx-screen` (commit dc095fd)
+- **Fault.** The screening run stopped making progress at 23:57 EST, in stage B's second chunk. At 02:25 the GPU was
+  at 0% and one grading worker had used 126 CPU minutes. `_strict_numeric_equal` calls `sympy.simplify`, which has
+  no timeout; Math-Verify's own timeouts do not cover it. The pool waits for every answer, so the run hung.
+  Cost: about 2.5 h of A100 time, about $8.5, lost.
+- **Action.** Cancelled at 02:27. Stage A (181 problems) and the first 150 problems of stage B are saved and are
+  not sampled again.
+- **Change.** `grading._with_time_limit`: the exact numeric check gets 10 s (SIGALRM, main thread of the worker).
+  When time runs out the check returns "cannot decide", so Math-Verify's verdict stands, as for any other answer
+  the check cannot decide. Study 01 never hung, so no study-01 grade changes. Test `test_strict_check_time_limit`.
+- **Rule.** Every external call in a grading worker needs a time limit. A run with an idle GPU and no new output for
+  more than 30 min is a hang: check `nvidia-smi` and `ps` in the container (`modal container exec <id> -- ...`).
