@@ -1,5 +1,5 @@
 # STATE — study `Nov-23-2026-02-vineeth-modal-interference-r128` — keep under ~60 lines; rewrite in place
-Updated: 2026-11-24 05:15 EST
+Updated: 2026-11-24 07:05 EST
 
 ## Objective
 Follow-up of study 01 (PROJECT.md):
@@ -38,7 +38,18 @@ Budget $140. Spent about $23.5 (estimate; $11.1 of it is the hung screening run)
 - 02:27 EST: `s02-hx-screen` hung 2.5 h in the grader (SymPy simplify without a time limit; about $8.5 lost).
   Fixed in dc095fd with a 10 s limit (IMPLEMENTATION-LOG).
 
+## Paused (owner, 2026-11-24 ~06:55 EST)
+"Submit experiments until 7:15 and then wait for my confirmation to use any tokens." No agent work after 07:15
+until the owner confirms. Submitted jobs keep running on Modal.
+- Running or queued: six `s02-x128-*` runs (canary u-s2 passed the exact-resume check at round 65: schedule
+  matches, likelihood difference 0.0, optimizer step 256, round-65 seeds = `seed_for`); `s02-hx128-s{2,3}` wait
+  for their seed's three runs.
+- Not submitted: the rescue runs (step 3). D7: the projected total is $124–147, so the $20 reserve may not fit.
+  **Question for the owner:** run step 3 as planned (about $19–22, plus $4–6 for its secondary large-set
+  evaluation), run it without the secondary evaluation, or wait for the measured step-2 cost?
+- Concurrency: with 6 GPU runs submitted at 06:53, Modal started 2–3 at once; the rest stayed PENDING.
+
 ## Next actions
-1. Step 2: copy `ckpt64/<run>` to `runs/<run>`; canary `s02-x128-u-s2` and read its resume check at round 65.
-2. Submit the other five runs and the evaluations at rounds 96 and 128; measure the concurrent-GPU limit.
-3. Step 3: rescue runs once the step-2 runs are under way.
+1. After the owner confirms: harvest step-2 runs; check each resume check; D7 decision for step 3.
+2. D3 at rounds 96 and 128; training gap by block (HG).
+3. Step 3: rescue runs (D5); then reporting (Appendices A–D).

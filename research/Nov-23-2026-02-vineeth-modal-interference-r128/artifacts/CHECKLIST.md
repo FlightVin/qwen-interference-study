@@ -29,10 +29,10 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 - [x] Analysis under D3 (F2: both not detected; D4: continue); fresh base pass@1 of the old 32 against the new problems; STATE decision point (D4)
 
 ## 3. Step 2 — extension to round 128 (F-X128)
-- [~] Run folders: copy `ckpt64/<run>` → `runs/<run>` on the Volume
+- [x] Run folders: copy `ckpt64/<run>` → `runs/<run>` on the Volume
 - [x] `train.py`: resume check (F-X128) and bf16 weights saved at rounds 96 and 128; CPU test
-- [ ] Canary: one run's first resumed round passes the check; cost per round measured
-- [ ] Six runs to round 128; routine evaluations as study 01
+- [x] Canary: one run's first resumed round passes the check; cost per round measured (D7)
+- [~] Six runs to round 128; routine evaluations as study 01
 - [ ] Large-set evaluations at rounds 96 and 128; D3 verdicts; training gap by block (HG)
 
 ## 4. Step 3 — rescue (F-RESCUE)
