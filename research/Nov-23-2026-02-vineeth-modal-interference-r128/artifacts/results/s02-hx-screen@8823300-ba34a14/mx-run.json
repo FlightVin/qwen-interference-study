@@ -1,0 +1,18 @@
+{
+ "study": "Nov-23-2026-02-vineeth-modal-interference-r128",
+ "expid": "s02-hx-screen",
+ "sha": "8823300d90318a538e80233e0cca9cbf4b1d6d47",
+ "expsha": "ba34a149a8136a266363ad5e2f1c72f2bcff527c4918705eb19ed3bf6003bdb2",
+ "attempts": [
+  {
+   "n": 1,
+   "start": 1795493238.181675,
+   "seconds": 11809.4,
+   "state": "INTERRUPTED",
+   "gpu": "NVIDIA A100 80GB PCIe, 81920 MiB",
+   "call_id": "fc-01M85VS19J5FHD5MTAHAW0V581",
+   "end": 1795505047.6264794
+  }
+ ],
+ "used_s": 11809.4
+}

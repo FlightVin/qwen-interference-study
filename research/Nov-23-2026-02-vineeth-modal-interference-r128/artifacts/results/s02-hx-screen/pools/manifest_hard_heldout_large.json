@@ -1,0 +1,31 @@
+{
+ "file": "hard_heldout_large.json",
+ "sha256": "dce8620f3af1e49a21ee411fbf87b6580dd90e07e72dd7d01613258996beeb4b",
+ "n_items": 301,
+ "counts": {
+  "P0/in": 174,
+  "P2/in": 60,
+  "P1/out": 146,
+  "P2/out": 47,
+  "P0-old-heldout/in": 32,
+  "P1/in": 35,
+  "P0/out": 15
+ },
+ "by_group": {
+  "P0-old-heldout": 32,
+  "P0": 174,
+  "P1": 35,
+  "P2": 60
+ },
+ "by_correct": {
+  "1": 76,
+  "2": 60,
+  "3": 34,
+  "4": 41,
+  "5": 37,
+  "6": 23,
+  "7": 18,
+  "8": 12
+ },
+ "mean_screen_rate": 0.026136835548172758
+}

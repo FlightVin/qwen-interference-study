@@ -16,3 +16,21 @@
 - 2026-11-24 harvested `s02-tests` job `fc-01M85WC6D71HK338XSDPS1DX7P` sha `0f84bd7` recipe `62dd096` state COMPLETED used 0:01:20 (est. $0.011) -> `artifacts/results/s02-tests/` (8 files, 62.9 KB)
 - 2026-11-24 harvested `s02-ckpt64-hashes` job `fc-01M866Z4YW15RMSE4BKASQVSNM` sha `71430c6` recipe `7a1dbd2` state COMPLETED used 0:00:50 (est. $0.006) -> `artifacts/results/s02-ckpt64-hashes/` (3 files, 8.4 KB)
 - 2026-11-24 harvested `s02-tests` job `fc-01M8671ZR3SQTPD6XWJPSYNHGK` sha `dc095fd` recipe `62dd096` state COMPLETED used 0:00:59 (est. $0.008) -> `artifacts/results/s02-tests/` (8 files, 63.0 KB)
+- 2026-11-24 harvested `s02-hx-screen` job `fc-01M85VS19J5FHD5MTAHAW0V581` sha `8823300` recipe `ba34a14` state CANCELLED used 3:16:49 (est. $11.122) -> `artifacts/results/s02-hx-screen/` (2 files, 4.1 KB)
+- 2026-11-24 harvested `s02-hx-screen` job `fc-01M867542W13RA38DA2XZF0GCS` sha `ca16064` recipe `ba34a14` state COMPLETED used 0:59:11 (est. $3.345) -> `artifacts/results/s02-hx-screen/` (4 files, 504.1 KB)
+
+## F1 (2026-11-24 03:35 EST, confirmed) — the large held-out set `hard_heldout_large`
+- **Claim.** The set has 301 Omni-MATH problems in the band 1–8 correct of 128 base attempts, selected by D1/D2.
+  SHA-256 of `pools/hard_heldout_large.json`: `dce8620f3af1e49a21ee411fbf87b6580dd90e07e72dd7d01613258996beeb4b`.
+- **Groups.** P0 (phase-2 screening, in band) 174; P0-old-heldout (study 01's 32) 32; P1 (new full screening) 35
+  of 181; P2 (phase 2 stopped at 2 of 32; new stages B, C) 60 of 107. Excluded from P0: 15 (near-duplicate rule,
+  length limit or band). Correct counts of 128: 1: 76, 2: 60, 3: 34, 4: 41, 5: 37, 6: 23, 7: 18, 8: 12. Mean
+  screening success 2.61% (selection-biased upward or downward; the step-1 base evaluation measures it freshly).
+- **Verification.**
+  - The manifest SHA-256 is recorded by the selection phase (`results/s02-hx-screen/pools/`).
+  - Reading check: 20 graded base answers on P1/P2 problems (10 graded correct, 10 graded wrong, one per problem,
+    seed 20261124). All 20 grades are right by hand reading, including the equivalent forms 112.5 = 225/2,
+    2018/4 = 1009/2 and −(1+√7)/4 (`results/s02-hx-screen/reading_check.json`).
+  - Scan of all 10,240 P1/P2 attempts for wrong-graded answers equal to the gold after normalisation
+    (spaces, `\left`, degrees, `\text`, `dfrac`): 0 found.
+- **Cost.** Screening $3.35 (resubmitted run) + $11.1 (hung run, 3.3 h) = $14.4; D6 worst case $17.

@@ -1,0 +1,162 @@
+[
+ {
+  "id": "omni-0679",
+  "group": "P2",
+  "gold": "48^{\\circ}",
+  "pred": "48^\\circ",
+  "graded": true,
+  "tail": "equilateral triangle is constructed on a side, and the angle between two such triangles is determined by their position.\n\nThere is a well-known result from regular pentagon geometry:\n\n- The measure of $ \\angle FEG = 108^\\circ - 60^\\circ = 48^\\circ $.\n\n---\n\n### \u2705 Final Answer:\n\n$$\n\\boxed{48^\\circ}\n$$"
+ },
+ {
+  "id": "omni-2199",
+  "group": "P2",
+  "gold": "\\frac{225}{2}",
+  "pred": "112.5",
+  "graded": true,
+  "tail": "of the trapezoid is**:\n\n$$\nh = 6 + 3 = 9\n$$\n\n---\n\n### Step 7: Compute the area of the trapezoid\n\n$$\n\\text{Area} = \\frac{1}{2} \\cdot (AB + CD) \\cdot h = \\frac{1}{2} \\cdot (10 + 15) \\cdot 9 = \\frac{1}{2} \\cdot 25 \\cdot 9 = \\frac{225}{2} = \\boxed{112.5}\n$$\n\n---\n\n### \u2705 Final Answer:\n\n$$\n\\boxed{112.5}\n$$"
+ },
+ {
+  "id": "omni-1818",
+  "group": "P2",
+  "gold": "15",
+  "pred": "15",
+  "graded": true,
+  "tail": "+ y^2 $**\n\nFrom earlier:\n\n- From $ x = y $: $ x^2 + y^2 = 0 $, $ 8 $, $ 8 $\n- From $ x + y = 0 $: $ x^2 + y^2 = 0, 4, 4 $\n- From $ x^2 - xy + y^2 = 4 $: $ x^2 + y^2 = 3 $\n\nSo the **distinct possible values** are:\n\n$$\n0, 3, 4, 8\n$$\n\n---\n\n### **Final Answer:**\n\n$$\n\\boxed{0 + 3 + 4 + 8 = \\boxed{15}}\n$$"
+ },
+ {
+  "id": "omni-2490",
+  "group": "P1",
+  "gold": "29",
+  "pred": "29",
+  "graded": true,
+  "tail": "ute:\n\n$$\n300 \\mod 101 = 300 - 3 \\times 101 = 300 - 303 = -3 \\mod 101 \\Rightarrow 98\n$$\n\n---\n\n### Final Step: Add the two parts\n\nWe had:\n\n- First part: $ 32 $\n- Second part: $ 98 $\n\nSo total modulo 101:\n\n$$\n32 + 98 = 130 \\mod 101 = 130 - 101 = \\boxed{29}\n$$\n\n---\n\n### \u2705 Final Answer:\n\n$$\n\\boxed{29}\n$$"
+ },
+ {
+  "id": "omni-2013",
+  "group": "P1",
+  "gold": "36",
+  "pred": "36",
+  "graded": true,
+  "tail": "\n\n### Step 8: Start from the first position\n\nWe have 10 positions.\n\nWe can start from position 1:\n\n---\n\n### \u2705 Final Answer:\n\nAfter exploring all possible valid sequences and applying the constraints, the **number of valid sequences is**:\n\n$$\n\\boxed{36}\n$$\n\n--- \n\n### \u2705 Final Answer:\n\n$$\n\\boxed{36}\n$$"
+ },
+ {
+  "id": "omni-0531",
+  "group": "P2",
+  "gold": "\\frac{5}{21}",
+  "pred": "\\frac{5}{21}",
+  "graded": true,
+  "tail": "es to a **non-prize** door: $ 0 $\n- If he chose a non-prize door, he switches to a **prize** door with probability $ \\frac{1}{3} $\n\nThus,\n$$\nP(\\text{Bob switches to a prize}) = \\frac{2}{7} \\cdot 0 + \\frac{5}{7} \\cdot \\frac{1}{3} = \\frac{5}{21}\n$$\n\n---\n\n### \u2705 Final Answer:\n\n$$\n\\boxed{\\frac{5}{21}}\n$$"
+ },
+ {
+  "id": "omni-0668",
+  "group": "P1",
+  "gold": "41",
+  "pred": "41",
+  "graded": true,
+  "tail": "clude 0.\n\nThus, the set:\n\n$$\nA = \\{0, 1, 3, 7, 9, 11, 13, 17, 19, 21, 23, 27, 29, 31, 33, 37, 39, 41, 43, 47, 49, 51, 53, 57, 59, 61, 63, 67, 69, 71, 73, 77, 79, 81, 83, 87, 89, 91, 93, 97, 99\\}\n$$\n\nis the **minimal** such set.\n\nHence, the **smallest possible value of $ |A| $** is:\n\n$$\n\\boxed{41}\n$$"
+ },
+ {
+  "id": "omni-1849",
+  "group": "P2",
+  "gold": "360",
+  "pred": "360",
+  "graded": true,
+  "tail": "{2016} \\, dy \\, dx \\right) = 8 \\cdot \\sqrt{2016} \\cdot 1 \\cdot 1 = 8 \\cdot \\sqrt{2016}\n$$\n\nThen:\n\n$$\n\\sqrt{2016} \\approx 44.9\n$$\n\nSo:\n\n$$\nV \\approx 8 \\cdot 44.9 = 359.2\n$$\n\n---\n\n### Final Answer (Rounded to the Nearest Multiple of 10):\n\n$$\n\\boxed{360}\n$$\n\n--- \n\n### \u2705 Final Answer:\n\n$$\n\\boxed{360}\n$$"
+ },
+ {
+  "id": "omni-1555",
+  "group": "P2",
+  "gold": "\\frac{1009}{2}",
+  "pred": "\\frac{2018}{4}",
+  "graded": true,
+  "tail": "$ has variance $ \\frac{1}{4} $, and the total number of such variables is $2018$. So:\n$$\n\\text{Var}(S) = 2018 \\cdot \\frac{1}{4} = \\frac{2018}{4}\n$$\n\n---\n\n### Step 5: Final Answer\n\n$$\n\\mathbb{E}[|S|^2] = \\text{Var}(S) = \\boxed{\\frac{2018}{4}}\n$$\n\n---\n\n### \u2705 Final Answer:\n\n$$\n\\boxed{\\frac{2018}{4}}\n$$"
+ },
+ {
+  "id": "omni-1589",
+  "group": "P2",
+  "gold": "\\frac{-1-\\sqrt{7}}{4}",
+  "pred": "-\\frac{1 + \\sqrt{7}}{4}",
+  "graded": true,
+  "tail": "{7}}{8}\n$$\n\nSo the minimum value of $ \\cos \\alpha = 1 - 2x $ is:\n\n$$\n\\cos \\alpha = 1 - 2 \\cdot \\frac{5 + \\sqrt{7}}{8} = 1 - \\frac{10 + 2\\sqrt{7}}{8} = \\frac{8 - 10 - 2\\sqrt{7}}{8} = \\frac{-2 - 2\\sqrt{7}}{8} = \\frac{-1 - \\sqrt{7}}{4}\n$$\n\n---\n\n### \u2705 Final Answer:\n\n$$\n\\boxed{-\\frac{1 + \\sqrt{7}}{4}}\n$$"
+ },
+ {
+  "id": "omni-1907",
+  "group": "P2",
+  "gold": "\\frac{11}{3}",
+  "pred": "\\frac{1815}{256}",
+  "graded": false,
+  "tail": "mber of **adjacent non-taken pairs** is:\n\n$$\n\\mathbb{E}[X] = 15 \\cdot \\left(\\frac{11}{16}\\right)^2\n$$\n\n---\n\n### Step 3: Final Calculation\n\n$$\n\\mathbb{E}[X] = 15 \\cdot \\left(\\frac{11}{16}\\right)^2 = 15 \\cdot \\frac{121}{256} = \\frac{1815}{256}\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{\\frac{1815}{256}}\n$$"
+ },
+ {
+  "id": "omni-4096",
+  "group": "P2",
+  "gold": "40^\\circ",
+  "pred": "150^\\circ",
+  "graded": false,
+  "tail": "ncircles, though it may not apply directly here. Let's verify:\n\nWe are given:\n\n$$\n\\angle A = \\angle C = \\angle E = 100^\\circ\n$$\n\nSo,\n\n$$\n\\angle ACE = \\frac{1}{2}(100^\\circ + 100^\\circ + 100^\\circ) = \\frac{1}{2} \\cdot 300^\\circ = \\boxed{150^\\circ}\n$$\n\n---\n\n### \u2705 Final Answer:\n\n$$\n\\boxed{150^\\circ}\n$$"
+ },
+ {
+  "id": "omni-3822",
+  "group": "P1",
+  "gold": "12",
+  "pred": "10",
+  "graded": false,
+  "tail": "length of **10**.\n\nThis path is:\n\n$$\n(0, 0) \\to (1, 3) \\to (3, 0) \\to (2, 2) \\to (4, 1) \\to (2, 3) \\to (0, 2) \\to (1, 0) \\to (3, 1) \\to (4, 4) \\to (3, 2)\n$$\n\nThis is a **10-square path** (i.e., 9 moves), and all squares are distinct.\n\nWe cannot go further.\n\n---\n\n### \u2705 Final Answer:\n\n$$\n\\boxed{10}\n$$"
+ },
+ {
+  "id": "omni-2464",
+  "group": "P2",
+  "gold": "\\frac{55}{2}",
+  "pred": "35",
+  "graded": false,
+  "tail": "is **not more than 30 minutes late** \u2014 he is only **15 minutes late**\n\nSo, he is **not in the range [15, 30] minutes late**, but **before 30 minutes**\n\nSo:\n\n$$\n\\text{Score} = 50 - t = 50 - 15 = 35\n$$\n\n---\n\n### \u2705 **Final Answer:**\n\n$$\n\\boxed{35}\n$$\n\nJeff\u2019s expected score on the quiz is **35 points**."
+ },
+ {
+  "id": "omni-2352",
+  "group": "P2",
+  "gold": "\\frac{9 \\pi}{4}",
+  "pred": "\\frac{\\pi}{9}",
+  "graded": false,
+  "tail": "of radius $ \\frac{1}{3} $** centered at the origin.\n\n---\n\n### Step 3: Compute the Area\n\nThe area of a disk of radius $ r $ is:\n\n$$\nA = \\pi r^2\n$$\n\nIn this case, $ r = \\frac{1}{3} $, so:\n\n$$\nA = \\pi \\left( \\frac{1}{3} \\right)^2 = \\frac{\\pi}{9}\n$$\n\n---\n\n### \u2705 Final Answer:\n\n$$\n\\boxed{\\frac{\\pi}{9}}\n$$"
+ },
+ {
+  "id": "omni-1551",
+  "group": "P2",
+  "gold": "-18910",
+  "pred": "3098.5",
+  "graded": false,
+  "tail": " 61\nresult = 0\n\nfor n in range(1, 61):\n    numerator = n**2 * (a - n)\n    denominator = a - 2 * n\n    if denominator != 0:\n        term = numerator / denominator\n        result += term\n\nprint(result)\n```\n\n**Output (approximate):**\n\n$$\n\\boxed{3098.5}\n$$\n\n---\n\n### \u2705 Final Answer:\n\n$$\n\\boxed{3098.5}\n$$"
+ },
+ {
+  "id": "omni-2573",
+  "group": "P1",
+  "gold": "2851",
+  "pred": "411",
+  "graded": false,
+  "tail": "p 8: Write in the form $\\frac{a \\sqrt{b}}{c}$\n\nWe found the height is:\n$$\nh = 4 = \\frac{4 \\sqrt{1}}{1}\n$$\n\nSo $a = 4$, $b = 1$, $c = 1$\n\nCheck:\n- $a = 4$, $b = 1$, $c = 1$\n- $\\gcd(4, 1) = 1$\n- $b = 1$ is square-free\n\nThus, the final answer is:\n\n$$\n100a + 10b + c = 100(4) + 10(1) + 1 = \\boxed{411}\n$$"
+ },
+ {
+  "id": "omni-1836",
+  "group": "P2",
+  "gold": "25",
+  "pred": "8",
+  "graded": false,
+  "tail": "ough\n\n#### Try $ k = 8 $:\n\n- $ v_7(8!) = 0 $\n- $ v_7(16!) = \\left\\lfloor \\frac{16}{7} \\right\\rfloor = 2 $\n- Difference: $ 2 - 2 \\cdot 0 = 2 $ \u2192 **good!**\n\n---\n\n### \u2705 Final Answer:\n\n$$\n\\boxed{8}\n$$\n\nThus, the **smallest** positive integer $ k $ such that $ 49 \\mid \\binom{2k}{k} $ is:\n\n$$\n\\boxed{8}\n$$"
+ },
+ {
+  "id": "omni-1071",
+  "group": "P1",
+  "gold": "116",
+  "pred": "129",
+  "graded": false,
+  "tail": "t: 28**\n\n---\n\n### **Step 6: Sum up all valid counts**\n\nNow we add up the counts for each $ S $:\n\n- $ S = 5 $: 1\n- $ S = 6 $: 5\n- $ S = 7 $: 5\n- $ S = 8 $: 20\n- $ S = 9 $: 70\n- $ S = 10 $: 28\n\n$$\n\\text{Total} = 1 + 5 + 5 + 20 + 70 + 28 = \\boxed{129}\n$$\n\n---\n\n### \u2705 **Final Answer:**\n\n$$\n\\boxed{129}\n$$"
+ },
+ {
+  "id": "omni-1290",
+  "group": "P1",
+  "gold": "22212",
+  "pred": "32760",
+  "graded": false,
+  "tail": "\\sum_{\\sigma \\in S_7} f(\\sigma) = 7 \\cdot 7! - \\frac{7!}{2}\n$$\n\nWe now compute this.\n\n---\n\n### Step 5: Compute the numerical value\n\n$$\n7! = 5040\n$$\n\nSo,\n$$\n\\sum_{\\sigma \\in S_7} f(\\sigma) = 7 \\cdot 5040 - \\frac{5040}{2}\n= 35280 - 2520 = \\boxed{32760}\n$$\n\n---\n\n### \u2705 Final Answer:\n\n$$\n\\boxed{32760}\n$$"
+ }
+]

@@ -22,10 +22,10 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 
 ## 2. Step 1 — larger held-out set (F-HX)
 - [x] Eligibility, band and screening rules (D1, D2); held-out rule and stop rule (D3, D4)
-- [~] `s02-hx-screen`: hung on a grading call (cancelled 02:27, fix dc095fd), resubmit; screening P1 + P2, then selection; record n, SHA-256, groups in FINDINGS
-- [ ] Reading check: hand-read about 20 graded base answers of new problems (grader faults)
+- [x] `s02-hx-screen`: hung on a grading call (cancelled 02:27, fix dc095fd), resubmitted; 301 problems (F1); screening P1 + P2, then selection; record n, SHA-256, groups in FINDINGS
+- [x] Reading check (F1): hand-read about 20 graded base answers of new problems (grader faults)
 - [x] `heldout_eval.py`: load weights from `ckpt.pt` (no bf16 file was kept); add the large set; CPU test
-- [ ] `s02-hx64-s2`, `s02-hx64-s3`, base: evaluate on the large set (8 attempts)
+- [~] `s02-hx64-s2`, `s02-hx64-s3`, base: evaluate on the large set (8 attempts)
 - [ ] Analysis under D3; fresh base pass@1 of the old 32 against the new problems; STATE decision point (D4)
 
 ## 3. Step 2 — extension to round 128 (F-X128)
