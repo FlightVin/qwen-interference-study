@@ -10,3 +10,7 @@
 - 2026-11-23 harvested `mx-smoke-gpu` job `fc-01M855HRWC774HWQSG06J2BRDA` sha `d9a8136` recipe `6bc4f81` state COMPLETED used 0:00:01 (est. $0.000) -> `artifacts/results/mx-smoke-gpu/` (3 files, 4.4 KB)
 - 2026-11-24 harvested `s01-verify-data` job `fc-01M855K3RVP54YABDSZZSY4D99` sha `d9a8136` recipe `5465e84` state COMPLETED used 0:00:28 (est. $0.001) -> `artifacts/results/s01-verify-data/` (3 files, 16.8 KB)
 - 2026-11-24 harvested `s01-verify-wandb` job `fc-01M855MCJXTSDKEEKDWD275483` sha `d9a8136` recipe `6877383` state COMPLETED used 0:00:00 (est. $0.000) -> `artifacts/results/s01-verify-wandb/` (3 files, 5.0 KB)
+- 2026-11-24 harvested `s02-tests` job `fc-01M85W3B80DM0SYVK2CTFMX1PV` sha `46319f4` recipe `0028190` state FAILED used 0:00:22 (est. $0.003) -> `artifacts/results/s02-tests/` (3 files, 10.0 KB)
+- 2026-11-24 harvested `s02-tests` job `fc-01M85W59BCYPA2SZM6C3C7GBPP` sha `afb9ac4` recipe `0028190` state FAILED used 0:00:17 (est. $0.002) -> `artifacts/results/s02-tests/` (3 files, 9.5 KB)
+- 2026-11-24 harvested `s02-tests` job `fc-01M85W7V52DCH0KDE78EQRATSC` sha `5854626` recipe `62dd096` state FAILED used 0:01:41 (est. $0.014) -> `artifacts/results/s02-tests/` (6 files, 60.0 KB)
+- 2026-11-24 harvested `s02-tests` job `fc-01M85WC6D71HK338XSDPS1DX7P` sha `0f84bd7` recipe `62dd096` state COMPLETED used 0:01:20 (est. $0.011) -> `artifacts/results/s02-tests/` (8 files, 62.9 KB)

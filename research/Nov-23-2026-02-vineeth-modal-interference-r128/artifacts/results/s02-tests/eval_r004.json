@@ -1,0 +1,32 @@
+{
+ "round": 4,
+ "sets": {
+  "hard_heldout_large": {
+   "n_items": 4,
+   "attempts": 8,
+   "pass@k": {
+    "1": 0.1875,
+    "2": 0.3214285,
+    "4": 0.4964285,
+    "8": 0.75
+   },
+   "mean_tokens": 11.325000000000001,
+   "truncation_rate": 0.0,
+   "unboxed_rate": 1.0,
+   "success_within_tokens": {
+    "1024": 0.1875,
+    "2048": 0.1875,
+    "4096": 0.1875,
+    "8192": 0.1875
+   },
+   "per_problem_correct": {
+    "omni-1321": 1,
+    "omni-1510": 4,
+    "omni-2617": 0,
+    "omni-3380": 1
+   }
+  }
+ },
+ "missing_sets": [],
+ "seconds": 0.0
+}

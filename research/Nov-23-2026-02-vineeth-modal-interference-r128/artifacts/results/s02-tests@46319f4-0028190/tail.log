@@ -1,0 +1,12 @@
+[runner] attempt 1 of at most 4; used 0 s of 2700 s
+[2026-11-24 04:12:58] [+0s] ===== MX JOB START =====
+[2026-11-24 04:12:58] [+0s] study=Nov-23-2026-02-vineeth-modal-interference-r128 exp=s02-tests sha=46319f4b89ecc7fa9b9853bdd002fe74bba7d514 attempt=1 host=modal
+[2026-11-24 04:12:58] [+0s] PHASE unit -- running
+
+----------------------------------------------------------------------
+Ran 30 tests in 4.624s
+
+FAILED (failures=1)
+[2026-11-24 04:13:20] [+22s] PHASE unit -- FAILED (status 1)
+[2026-11-24 04:13:20] [+22s] ===== MX JOB END  status=1  elapsed=22s =====
+[runner] job script ended with status 1

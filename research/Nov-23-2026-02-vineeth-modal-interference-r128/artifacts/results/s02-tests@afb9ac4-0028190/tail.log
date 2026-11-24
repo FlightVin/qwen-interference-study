@@ -1,0 +1,15 @@
+[runner] attempt 1 of at most 4; used 0 s of 2700 s
+[2026-11-24 04:14:01] [+0s] ===== MX JOB START =====
+[2026-11-24 04:14:01] [+0s] study=Nov-23-2026-02-vineeth-modal-interference-r128 exp=s02-tests sha=afb9ac4138e976547063df38076b67068d6a22b9 attempt=1 host=modal
+[2026-11-24 04:14:01] [+0s] PHASE unit -- running
+
+----------------------------------------------------------------------
+Ran 30 tests in 3.315s
+
+OK
+[2026-11-24 04:14:17] [+16s] PHASE unit -- ok
+[2026-11-24 04:14:17] [+16s] PHASE e2e -- running
+bash: line 2: F: unbound variable
+[2026-11-24 04:14:17] [+16s] PHASE e2e -- FAILED (status 1)
+[2026-11-24 04:14:17] [+16s] ===== MX JOB END  status=1  elapsed=16s =====
+[runner] job script ended with status 1

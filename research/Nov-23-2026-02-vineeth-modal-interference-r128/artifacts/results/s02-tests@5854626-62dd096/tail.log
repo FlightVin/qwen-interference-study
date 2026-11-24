@@ -1,0 +1,31 @@
+[runner] attempt 1 of at most 4; used 0 s of 2700 s
+[2026-11-24 04:15:26] [+0s] ===== MX JOB START =====
+[2026-11-24 04:15:26] [+0s] study=Nov-23-2026-02-vineeth-modal-interference-r128 exp=s02-tests sha=5854626cd0572174a3864774baafe2f96fa3f088 attempt=1 host=modal
+[2026-11-24 04:15:26] [+0s] PHASE unit -- running
+
+----------------------------------------------------------------------
+Ran 30 tests in 4.517s
+
+OK
+[2026-11-24 04:15:45] [+19s] PHASE unit -- ok
+[2026-11-24 04:15:45] [+19s] PHASE e2e -- running
+== resumed from round 2 (attempt 1)
+== resume check: {"start": 3, "recorded_rounds": 2, "schedule_matches_record": true, "likelihood_values": 20, "likelihood_max_rel_diff": 0.0, "init_from": null, "optimizer_step": 8.0, "pass": true}
+r003 hard 0.109 comp 0.406 | U_hard 3.96e-03 U_comp 4.12e-03 | share 0.407 | arrivals {'hard': 3, 'comp': 4} skipped 0 | lik -11.946 | dist 1.758e-02 | gen 0s train 10s sync 0s round 10s | peak None GiB
+== checkpoint round 4 written in 0 s
+r004 hard 0.141 comp 0.312 | U_hard 4.11e-03 U_comp 3.65e-03 | share 0.425 | arrivals {'hard': 4, 'comp': 4} skipped 0 | lik -11.946 | dist 1.973e-02 | gen 0s train 10s sync 0s round 10s | peak None GiB
+Traceback (most recent call last):
+  File "/code/5854626cd0572174a3864774baafe2f96fa3f088/src/scripts/train.py", line 522, in <module>
+    main()
+  File "/code/5854626cd0572174a3864774baafe2f96fa3f088/src/scripts/train.py", line 514, in main
+    run_eval(r)
+  File "/code/5854626cd0572174a3864774baafe2f96fa3f088/src/scripts/train.py", line 328, in run_eval
+    ev = evaluate(sampler, eval_sets, spec, plan[r], names_n, r, run_dir, out_dir,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/code/5854626cd0572174a3864774baafe2f96fa3f088/src/ri/evaluation.py", line 31, in evaluate
+    "n": n_per_set[name], "seed": seed_for(it["id"], "eval")})
+         ~~~~~~~~~^^^^^^
+KeyError: 'hard_heldout_large'
+[2026-11-24 04:17:06] [+100s] PHASE e2e -- FAILED (status 1)
+[2026-11-24 04:17:06] [+100s] ===== MX JOB END  status=1  elapsed=100s =====
+[runner] job script ended with status 1
