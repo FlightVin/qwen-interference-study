@@ -1,5 +1,5 @@
 # STATE — study `Nov-23-2026-02-vineeth-modal-interference-r128` — keep under ~60 lines; rewrite in place
-Updated: 2026-11-24 07:05 EST
+Updated: 2026-11-24 15:50 EST
 
 ## Objective
 Follow-up of study 01 (PROJECT.md):
@@ -7,7 +7,7 @@ Follow-up of study 01 (PROJECT.md):
 - the training gap from round 64 to round 128 (HG);
 - whether a shared-state run recovers when it switches to separate states (HR).
 
-Budget $140. Spent about $23.5 (estimate; $11.1 of it is the hung screening run).
+Budget $185 (raised from $140 by the owner for step 3, D9). Spent about $114 at 15:30 EST (estimate).
 
 ## Step-1 report to the owner (2026-11-24 05:15 EST)
 - **Large held-out set:** 301 problems, SHA-256 `dce8620f…beeb4b` (F1). Reading check clean.
@@ -38,17 +38,14 @@ Budget $140. Spent about $23.5 (estimate; $11.1 of it is the hung screening run)
 - 02:27 EST: `s02-hx-screen` hung 2.5 h in the grader (SymPy simplify without a time limit; about $8.5 lost).
   Fixed in dc095fd with a 10 s limit (IMPLEMENTATION-LOG).
 
-## Paused (owner, 2026-11-24 ~06:55 EST)
-"Submit experiments until 7:15 and then wait for my confirmation to use any tokens." No agent work after 07:15
-until the owner confirms. Submitted jobs keep running on Modal.
-- Running or queued: six `s02-x128-*` runs (canary u-s2 passed the exact-resume check at round 65: schedule
-  matches, likelihood difference 0.0, optimizer step 256, round-65 seeds = `seed_for`); `s02-hx128-s{2,3}` wait
-  for their seed's three runs.
-- Not submitted: the rescue runs (step 3). D7: the projected total is $124–147, so the $20 reserve may not fit.
-  Owner's answer (D8): wait for the measured step-2 cost, then apply D7.
-- Concurrency: with 6 GPU runs submitted at 06:53, 4 ran at once by 06:57; 2 stayed PENDING.
+## Now (15:50 EST)
+- Step 2: all six runs reached round 128 and completed (h-s2 finished by a short job after a fix, 89842f5).
+  `s02-hx128-s{2,3}` (large set at rounds 96 and 128) are running.
+- Step 3: owner chose (b) (D9). `s02-rescue-s2`, `s02-rescue-s3` submitted at 15:45 (4:30 limit, worst case
+  $15.26 each); `s02-hx-rescue` waits for both.
+- Concurrency: at least 6 A100 runs ran at once.
 
 ## Next actions
-1. After the owner confirms: harvest step-2 runs; check each resume check; D7 decision for step 3.
+1. Harvest step-2 runs; check each resume check (h-s2 129, usep-s2 113, usep-s3 105); check the rescue start.
 2. D3 at rounds 96 and 128; training gap by block (HG).
 3. Step 3: rescue runs (D5); then reporting (Appendices A–D).
