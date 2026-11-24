@@ -61,3 +61,11 @@
   with its final evaluation missing: the check passes (start 5) and the evaluation runs (sha 55ab686).
 - **Rule.** Set a job's time limit from the slowest recent rounds, with margin, not from the first rounds. Test the
   resume path at every boundary: first round, middle, after the last round.
+
+## 2026-11-24 17:45 EST — `s02-hx128-s2` stopped by its 3:00 time limit
+- Large-set evaluations at rounds 96 and 128 take 35–45 min per model (h-s2 r128 2,091 s; usep-s2 r96 2,714 s),
+  against about 23–30 min per model at round 64 (`s02-hx64-*`: 3 models in 1:09–1:30). Six models do not fit in 3:00.
+- Done before the stop: h, u, usep at round 96 and h at round 128. `heldout_eval.py` skips a model whose output
+  exists, so a rerun evaluates only u and usep at round 128.
+- Fix: `s02-hx128-s{2,3}` rerun with a 2:30 limit (two models left at most). `s02-hx-rescue` (4 models) raised
+  from 3:00 to 4:30, cancelled and resubmitted while it still waited (no GPU time used).

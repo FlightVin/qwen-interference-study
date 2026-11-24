@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Step 3 (owner §1): the rescue runs at rounds 96 and 128 on the large held-out set (secondary, DECISIONS D3/D5).
-#EXP gpu=A100-80GB cpu=8 mem=64G time=03:00:00 env=grpo_wb attempts=4 after=s02-rescue-s2,s02-rescue-s3
+#EXP gpu=A100-80GB cpu=8 mem=64G time=04:30:00 env=grpo_wb attempts=4 after=s02-rescue-s2,s02-rescue-s3
 
 # HYPOTHESIS: see FAMILIES F-RESCUE.
 
