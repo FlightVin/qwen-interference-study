@@ -80,11 +80,11 @@ def main(r):
         se_prob = boot.std(ddof=1)
         row = {"per_seed": {f"s{s}": round(x, 3) for s, x in zip(SEEDS, per_seed)}, "delta": round(delta, 3),
                "se_prob": round(se_prob, 3),
-               "problems_only_95": [round(x, 3) for x in np.percentile(boot, [2.5, 97.5])]}
+               "problems_only_95": [round(float(x), 3) for x in np.percentile(boot, [2.5, 97.5])]}
         for tag, sig in (("rule", SIGMA_SEED), ("sensitivity", SIGMA_SENS)):
             se = (sig ** 2 / len(SEEDS) + se_prob ** 2) ** 0.5
             lo, hi = delta - 1.96 * se, delta + 1.96 * se
-            row[tag] = {"sigma_seed": sig, "se": round(se, 3), "ci95": [round(lo, 3), round(hi, 3)],
+            row[tag] = {"sigma_seed": sig, "se": round(se, 3), "ci95": [round(float(lo), 3), round(float(hi), 3)],
                         "verdict": verdict(delta, lo, hi, per_seed)}
         res["comparisons"][f"{name} ({a} - {b})"] = row
         lines.append(f"- **{name}** `{a} − {b}`: Δ {delta:+.2f} points (s2 {per_seed[0]:+.2f}, s3 {per_seed[1]:+.2f});"
@@ -97,7 +97,7 @@ def main(r):
         bo = np.array([v[~old][rng.integers(0, (~old).sum(), (~old).sum())].mean()
                        - v[old][rng.integers(0, old.sum(), old.sum())].mean() for _ in range(B)])
         res["base_old32_vs_new"] = {"old32": round(v[old].mean(), 3), "new": round(v[~old].mean(), 3),
-                                    "new_minus_old_95": [round(x, 3) for x in np.percentile(bo, [2.5, 97.5])]}
+                                    "new_minus_old_95": [round(float(x), 3) for x in np.percentile(bo, [2.5, 97.5])]}
         lines.append(f"- **base model**: old 32 {v[old].mean():.2f}, other {(~old).sum()} {v[~old].mean():.2f} points; "
                      f"difference 95% {res['base_old32_vs_new']['new_minus_old_95']}.")
     lines += ["", "| model | all | " + " | ".join(sorted(set(G.values()))) + " | truncation |",

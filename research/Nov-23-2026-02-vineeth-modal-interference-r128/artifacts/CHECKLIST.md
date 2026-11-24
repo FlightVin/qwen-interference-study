@@ -25,11 +25,11 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 - [x] `s02-hx-screen`: hung on a grading call (cancelled 02:27, fix dc095fd), resubmitted; 301 problems (F1); screening P1 + P2, then selection; record n, SHA-256, groups in FINDINGS
 - [x] Reading check (F1): hand-read about 20 graded base answers of new problems (grader faults)
 - [x] `heldout_eval.py`: load weights from `ckpt.pt` (no bf16 file was kept); add the large set; CPU test
-- [~] `s02-hx64-s2`, `s02-hx64-s3`, base: evaluate on the large set (8 attempts)
-- [ ] Analysis under D3; fresh base pass@1 of the old 32 against the new problems; STATE decision point (D4)
+- [x] `s02-hx64-s2`, `s02-hx64-s3`, base: evaluate on the large set (8 attempts)
+- [x] Analysis under D3 (F2: both not detected; D4: continue); fresh base pass@1 of the old 32 against the new problems; STATE decision point (D4)
 
 ## 3. Step 2 — extension to round 128 (F-X128)
-- [ ] Run folders: copy `ckpt64/<run>` → `runs/<run>` on the Volume
+- [~] Run folders: copy `ckpt64/<run>` → `runs/<run>` on the Volume
 - [x] `train.py`: resume check (F-X128) and bf16 weights saved at rounds 96 and 128; CPU test
 - [ ] Canary: one run's first resumed round passes the check; cost per round measured
 - [ ] Six runs to round 128; routine evaluations as study 01
