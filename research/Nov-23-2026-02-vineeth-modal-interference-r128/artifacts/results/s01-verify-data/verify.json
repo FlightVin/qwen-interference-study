@@ -1,0 +1,613 @@
+{
+ "manifest_files": 5358,
+ "mismatched_or_missing": [],
+ "n_bad": 0,
+ "datasets": {
+  "hard_train": {
+   "sha256": "bdc13de7fc30fa47a853e50ebd311f6ca25c4238e39ba15c5248a6cfbb151884",
+   "n_items": 32,
+   "top_keys": [
+    "created",
+    "data_source",
+    "description",
+    "model",
+    "name",
+    "prompt_prefix",
+    "reward_rule",
+    "sampling",
+    "selection_rule",
+    "summary"
+   ],
+   "item_keys": [
+    "answer",
+    "correct_solutions",
+    "difficulty",
+    "domain",
+    "id",
+    "initial_metrics",
+    "problem",
+    "screened_by",
+    "screening",
+    "solution",
+    "source",
+    "source_contest",
+    "source_index",
+    "split"
+   ],
+   "correct_solutions_per_item": [
+    2,
+    4
+   ]
+  },
+  "hard_heldout": {
+   "sha256": "f42c448591e3c13998e8ffb9983302a6f9d3ad6e440cd190e3836cd3d01ead71",
+   "n_items": 32,
+   "top_keys": [
+    "created",
+    "data_source",
+    "description",
+    "model",
+    "name",
+    "prompt_prefix",
+    "reward_rule",
+    "sampling",
+    "selection_rule",
+    "summary"
+   ],
+   "item_keys": [
+    "answer",
+    "correct_solutions",
+    "difficulty",
+    "domain",
+    "id",
+    "initial_metrics",
+    "problem",
+    "screened_by",
+    "screening",
+    "solution",
+    "source",
+    "source_contest",
+    "source_index",
+    "split"
+   ],
+   "correct_solutions_per_item": [
+    2,
+    4
+   ]
+  },
+  "math500_check": {
+   "sha256": "6ad274fd7956628952cde971ec0eba46834d27e0c716e99bcc3aa45d6fcb3d15",
+   "n_items": 100,
+   "top_keys": [
+    "build_cost_usd",
+    "created",
+    "data_source",
+    "description",
+    "model",
+    "name",
+    "prompt_prefix",
+    "reward_rule",
+    "sampling",
+    "selection_rule",
+    "summary"
+   ],
+   "item_keys": [
+    "answer",
+    "id",
+    "initial_metrics",
+    "level",
+    "problem",
+    "subject"
+   ]
+  },
+  "companion_related": {
+   "sha256": "1c582b3d049aca1507aa49400ffd0c61538b298142cb038536a8ea07858ac908",
+   "n_items": 62,
+   "top_keys": [
+    "created",
+    "description",
+    "hard_problems_short",
+    "model",
+    "name",
+    "prompt_prefix",
+    "reward_rule",
+    "sampling",
+    "selection_rule",
+    "summary"
+   ],
+   "item_keys": [
+    "answer",
+    "gradient_check",
+    "id",
+    "initial_metrics",
+    "method_note",
+    "pair_hard_id",
+    "problem",
+    "screening"
+   ],
+   "distinct_pair_hard_ids": 32
+  },
+  "companion_conflicting": {
+   "sha256": "3f6fa2d59c2a0a3a2d9e4caf0a3b192f245705a89794a71a8a43030c459a5056",
+   "n_items": 59,
+   "top_keys": [
+    "created",
+    "description",
+    "hard_problems_short",
+    "model",
+    "name",
+    "prompt_prefix",
+    "reward_rule",
+    "sampling",
+    "selection_rule",
+    "summary"
+   ],
+   "item_keys": [
+    "answer",
+    "gradient_check",
+    "id",
+    "initial_metrics",
+    "method_note",
+    "pair_hard_id",
+    "problem",
+    "screening"
+   ],
+   "distinct_pair_hard_ids": 31
+  },
+  "companion_guided": {
+   "sha256": "46050310373f0632582882927d24b33b5c610206b2d8dfd8bb03e6b0d33bfcf7",
+   "n_items": 32,
+   "top_keys": [
+    "build_cost_usd",
+    "created",
+    "description",
+    "model",
+    "name",
+    "prompt_prefix",
+    "reward_rule",
+    "sampling",
+    "selection_rule",
+    "summary"
+   ],
+   "item_keys": [
+    "answer",
+    "gradient_check",
+    "id",
+    "initial_metrics",
+    "out_of_band",
+    "pair_hard_id",
+    "prefix_chars",
+    "prefix_fraction",
+    "prompt",
+    "screening",
+    "sentences_trimmed_for_leak",
+    "solution_chars",
+    "solution_prefix"
+   ],
+   "distinct_pair_hard_ids": 32
+  },
+  "companion_unrelated": {
+   "sha256": "4d1216f3822e794c21745658c7068f37c5677348acac8a248e9e51dfa8a2cf6c",
+   "n_items": 64,
+   "top_keys": [
+    "build_cost_usd",
+    "created",
+    "description",
+    "model",
+    "name",
+    "prompt_prefix",
+    "reasoning_gym_version",
+    "refill",
+    "reward_rule",
+    "sampling",
+    "selection_rule",
+    "summary"
+   ],
+   "item_keys": [
+    "answer",
+    "config",
+    "entry",
+    "gradient_check",
+    "id",
+    "initial_metrics",
+    "level",
+    "question",
+    "screening",
+    "task"
+   ],
+   "tasks": {
+    "word_sorting": 22,
+    "letter_jumble": 21,
+    "spell_backward": 21
+   }
+  }
+ },
+ "runs": {
+  "conflicting-s0": {
+   "rounds": 27,
+   "last_round": 27,
+   "evals": [],
+   "sample_files": 27,
+   "step_keys": [
+    "adam",
+    "comp",
+    "cos_comp_H",
+    "cos_comp_hard",
+    "cos_hard_H",
+    "cos_total_H",
+    "grad_norm_preclip",
+    "hard",
+    "norm_comp",
+    "norm_hard",
+    "norm_total",
+    "per_layer",
+    "seconds"
+   ],
+   "has_update_split": false
+  },
+  "conflicting-s0-r128": {
+   "rounds": 128,
+   "last_round": 128,
+   "evals": [
+    "eval_r032.json",
+    "eval_r064.json",
+    "eval_r096.json",
+    "eval_r128.json"
+   ],
+   "sample_files": 132,
+   "step_keys": [
+    "adam",
+    "comp",
+    "cos_comp_H",
+    "cos_comp_hard",
+    "cos_hard_H",
+    "cos_total_H",
+    "grad_norm_preclip",
+    "hard",
+    "norm_comp",
+    "norm_hard",
+    "norm_total",
+    "per_layer",
+    "seconds",
+    "update"
+   ],
+   "has_update_split": true
+  },
+  "conflicting-s1-r128": {
+   "rounds": 128,
+   "last_round": 128,
+   "evals": [
+    "eval_r032.json",
+    "eval_r064.json",
+    "eval_r096.json",
+    "eval_r128.json"
+   ],
+   "sample_files": 132,
+   "step_keys": [
+    "adam",
+    "comp",
+    "cos_comp_H",
+    "cos_comp_hard",
+    "cos_hard_H",
+    "cos_total_H",
+    "grad_norm_preclip",
+    "hard",
+    "norm_comp",
+    "norm_hard",
+    "norm_total",
+    "per_layer",
+    "seconds",
+    "update"
+   ],
+   "has_update_split": true
+  },
+  "guided-s0": {
+   "rounds": 10,
+   "last_round": 10,
+   "evals": [],
+   "sample_files": 11,
+   "step_keys": [
+    "adam",
+    "comp",
+    "cos_comp_H",
+    "cos_comp_hard",
+    "cos_hard_H",
+    "cos_total_H",
+    "grad_norm_preclip",
+    "hard",
+    "norm_comp",
+    "norm_hard",
+    "norm_total",
+    "per_layer",
+    "seconds"
+   ],
+   "has_update_split": false
+  },
+  "guided-s0-r128": {
+   "rounds": 128,
+   "last_round": 128,
+   "evals": [
+    "eval_r032.json",
+    "eval_r064.json",
+    "eval_r096.json",
+    "eval_r128.json"
+   ],
+   "sample_files": 132,
+   "step_keys": [
+    "adam",
+    "comp",
+    "cos_comp_H",
+    "cos_comp_hard",
+    "cos_hard_H",
+    "cos_total_H",
+    "grad_norm_preclip",
+    "hard",
+    "norm_comp",
+    "norm_hard",
+    "norm_total",
+    "per_layer",
+    "seconds",
+    "update"
+   ],
+   "has_update_split": true
+  },
+  "guided-s1-r128": {
+   "rounds": 128,
+   "last_round": 128,
+   "evals": [
+    "eval_r032.json",
+    "eval_r064.json",
+    "eval_r096.json",
+    "eval_r128.json"
+   ],
+   "sample_files": 132,
+   "step_keys": [
+    "adam",
+    "comp",
+    "cos_comp_H",
+    "cos_comp_hard",
+    "cos_hard_H",
+    "cos_total_H",
+    "grad_norm_preclip",
+    "hard",
+    "norm_comp",
+    "norm_hard",
+    "norm_total",
+    "per_layer",
+    "seconds",
+    "update"
+   ],
+   "has_update_split": true
+  },
+  "hard-s0": {
+   "rounds": 0,
+   "last_round": null,
+   "evals": [],
+   "sample_files": 0,
+   "step_keys": null,
+   "has_update_split": false
+  },
+  "hard-s0-r128": {
+   "rounds": 128,
+   "last_round": 128,
+   "evals": [
+    "eval_r000.json",
+    "eval_r032.json",
+    "eval_r064.json",
+    "eval_r096.json",
+    "eval_r128.json"
+   ],
+   "sample_files": 133,
+   "step_keys": [
+    "adam",
+    "comp",
+    "cos_comp_H",
+    "cos_comp_hard",
+    "cos_hard_H",
+    "cos_total_H",
+    "grad_norm_preclip",
+    "hard",
+    "norm_comp",
+    "norm_hard",
+    "norm_total",
+    "per_layer",
+    "seconds"
+   ],
+   "has_update_split": false
+  },
+  "hard-s1": {
+   "rounds": 15,
+   "last_round": 15,
+   "evals": [],
+   "sample_files": 15,
+   "step_keys": [
+    "adam",
+    "comp",
+    "cos_comp_H",
+    "cos_comp_hard",
+    "cos_hard_H",
+    "cos_total_H",
+    "grad_norm_preclip",
+    "hard",
+    "norm_comp",
+    "norm_hard",
+    "norm_total",
+    "per_layer",
+    "seconds"
+   ],
+   "has_update_split": false
+  },
+  "hard-s1-r128": {
+   "rounds": 128,
+   "last_round": 128,
+   "evals": [
+    "eval_r032.json",
+    "eval_r064.json",
+    "eval_r096.json",
+    "eval_r128.json"
+   ],
+   "sample_files": 132,
+   "step_keys": [
+    "adam",
+    "comp",
+    "cos_comp_H",
+    "cos_comp_hard",
+    "cos_hard_H",
+    "cos_total_H",
+    "grad_norm_preclip",
+    "hard",
+    "norm_comp",
+    "norm_hard",
+    "norm_total",
+    "per_layer",
+    "seconds",
+    "update"
+   ],
+   "has_update_split": true
+  },
+  "related-s0": {
+   "rounds": 0,
+   "last_round": null,
+   "evals": [],
+   "sample_files": 1,
+   "step_keys": null,
+   "has_update_split": false
+  },
+  "related-s0-r128": {
+   "rounds": 128,
+   "last_round": 128,
+   "evals": [
+    "eval_r032.json",
+    "eval_r064.json",
+    "eval_r096.json",
+    "eval_r128.json"
+   ],
+   "sample_files": 132,
+   "step_keys": [
+    "adam",
+    "comp",
+    "cos_comp_H",
+    "cos_comp_hard",
+    "cos_hard_H",
+    "cos_total_H",
+    "grad_norm_preclip",
+    "hard",
+    "norm_comp",
+    "norm_hard",
+    "norm_total",
+    "per_layer",
+    "seconds",
+    "update"
+   ],
+   "has_update_split": true
+  },
+  "related-s1-r128": {
+   "rounds": 128,
+   "last_round": 128,
+   "evals": [
+    "eval_r032.json",
+    "eval_r064.json",
+    "eval_r096.json",
+    "eval_r128.json"
+   ],
+   "sample_files": 132,
+   "step_keys": [
+    "adam",
+    "comp",
+    "cos_comp_H",
+    "cos_comp_hard",
+    "cos_hard_H",
+    "cos_total_H",
+    "grad_norm_preclip",
+    "hard",
+    "norm_comp",
+    "norm_hard",
+    "norm_total",
+    "per_layer",
+    "seconds",
+    "update"
+   ],
+   "has_update_split": true
+  },
+  "unrelated-s0": {
+   "rounds": 36,
+   "last_round": 36,
+   "evals": [
+    "eval_r030.json"
+   ],
+   "sample_files": 37,
+   "step_keys": [
+    "adam",
+    "comp",
+    "cos_comp_H",
+    "cos_comp_hard",
+    "cos_hard_H",
+    "cos_total_H",
+    "grad_norm_preclip",
+    "hard",
+    "norm_comp",
+    "norm_hard",
+    "norm_total",
+    "per_layer",
+    "seconds"
+   ],
+   "has_update_split": false
+  },
+  "unrelated-s0-r128": {
+   "rounds": 128,
+   "last_round": 128,
+   "evals": [
+    "eval_r032.json",
+    "eval_r064.json",
+    "eval_r096.json",
+    "eval_r128.json"
+   ],
+   "sample_files": 132,
+   "step_keys": [
+    "adam",
+    "comp",
+    "cos_comp_H",
+    "cos_comp_hard",
+    "cos_hard_H",
+    "cos_total_H",
+    "grad_norm_preclip",
+    "hard",
+    "norm_comp",
+    "norm_hard",
+    "norm_total",
+    "per_layer",
+    "seconds"
+   ],
+   "has_update_split": false
+  },
+  "unrelated-s1-r128": {
+   "rounds": 128,
+   "last_round": 128,
+   "evals": [
+    "eval_r032.json",
+    "eval_r064.json",
+    "eval_r096.json",
+    "eval_r128.json"
+   ],
+   "sample_files": 132,
+   "step_keys": [
+    "adam",
+    "comp",
+    "cos_comp_H",
+    "cos_comp_hard",
+    "cos_hard_H",
+    "cos_total_H",
+    "grad_norm_preclip",
+    "hard",
+    "norm_comp",
+    "norm_hard",
+    "norm_total",
+    "per_layer",
+    "seconds",
+    "update"
+   ],
+   "has_update_split": true
+  }
+ },
+ "train_heldout_overlap": 0
+}

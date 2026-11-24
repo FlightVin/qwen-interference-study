@@ -1,0 +1,21 @@
+{
+ "study": "Nov-23-2026-02-vineeth-modal-interference-r128",
+ "expid": "s01-verify-wandb",
+ "sha": "d9a8136d3f44cb05e3cfd9e4c206664308490d2b",
+ "expsha": "68773839fc0fe97123febe3a0f340010a162a5f44ce5bb3ab30d3089ff16800f",
+ "attempts": [
+  {
+   "n": 1,
+   "start": 1795470016.5031013,
+   "seconds": 0.8,
+   "state": "COMPLETED",
+   "gpu": null,
+   "call_id": "fc-01M855MCJXTSDKEEKDWD275483",
+   "status": 0,
+   "end": 1795470017.352879
+  }
+ ],
+ "state": "COMPLETED",
+ "status": 0,
+ "used_s": 0.8
+}
