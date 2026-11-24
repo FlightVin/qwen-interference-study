@@ -37,3 +37,16 @@
   the check cannot decide. Study 01 never hung, so no study-01 grade changes. Test `test_strict_check_time_limit`.
 - **Rule.** Every external call in a grading worker needs a time limit. A run with an idle GPU and no new output for
   more than 30 min is a hang: check `nvidia-smi` and `ps` in the container (`modal container exec <id> -- ...`).
+
+## 2026-11-24 09:15 EST — false FAILED states during a laptop internet outage (harness fix)
+- **Fault.** Between 07:50 and 07:57 EST the laptop could not reach Modal. `mx status` (called by the waiting loop)
+  got `ConnectionError: Could not connect to the Modal server` from `FunctionCall.get` and `remote.poll` mapped every
+  unexpected exception to the terminal state FAILED. It wrote `final` rows for all eight active jobs (ledger seq
+  17–24). The jobs kept running on Modal.
+- **Change.** `remote.poll` returns `UNKNOWN` for connection errors; `cli._refresh` shows it and records nothing.
+  Ledger: appended `reopen` events for seq 17–24 (history kept), which clear the false terminal state.
+- **Checked after the fix.** All six `s02-x128-*` runs RUNNING, both `s02-hx128-*` WAITING.
+- **Also seen.** `s02-x128-h-s2` and `s02-x128-h-s3` restarted once (attempt 2, 08:33–08:34 EST; no error in the
+  log, so most likely preemption). Both resumed from round 96, and both resume checks at round 97 pass (schedule
+  matches 96 recorded rounds, likelihood difference 0.0, optimizer step 384).
+- **Rule.** A network error on the laptop says nothing about a run. Only an answer from Modal sets a terminal state.

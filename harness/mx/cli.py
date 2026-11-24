@@ -155,7 +155,9 @@ def _refresh(cfg: dict, study: Study, rows: list[dict] | None = None) -> list[di
                                        "gate_id": r["jobid"], "gate": False})
             r.update(jobid=st["spawned"], gate=False)
             st = remote.poll(r["jobid"])
-        if st["state"] == "ACTIVE":
+        if st["state"] == "UNKNOWN":                      # Modal not reachable: show it, record nothing
+            r["live"] = "UNKNOWN"
+        elif st["state"] == "ACTIVE":
             if r.get("gate"):
                 r["live"] = "WAITING"
             else:

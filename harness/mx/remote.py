@@ -167,8 +167,14 @@ def poll(call_id: str) -> dict:
         return {"state": "CANCELLED", "detail": str(e)[:200]}
     except ex.NotFoundError as e:
         return {"state": "LOST", "detail": str(e)[:200]}
+    except (ex.ConnectionError, ConnectionError, OSError) as e:
+        # The laptop could not reach Modal: nothing is known about the run. Never a terminal state
+        # (2026-11-24: an internet outage recorded six running jobs as FAILED).
+        return {"state": "UNKNOWN", "detail": f"{type(e).__name__}: {str(e)[:200]}"}
     except Exception as e:  # the container crashed, or Modal gave up on the input
         name = type(e).__name__
+        if "connect" in f"{name} {e}".lower():
+            return {"state": "UNKNOWN", "detail": f"{name}: {str(e)[:200]}"}
         state = "CANCELLED" if "cancel" in f"{name} {e}".lower() else "FAILED"
         return {"state": state, "detail": f"{name}: {str(e)[:200]}"}
     if isinstance(out, dict) and "state" in out:
