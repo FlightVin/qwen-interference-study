@@ -75,3 +75,11 @@
 {"attempts": null, "detail": "reopened 2026-11-24T14:04:44Z: the FAILED was a laptop connection error, not a run end (harness fix)", "ended": null, "event": "reopen", "seq": 24, "state": null, "status": null, "used_s": null}
 {"attempts": 1, "detail": null, "ended": "2026-11-24T14:56:10Z", "event": "final", "seq": 17, "state": "TIMEOUT", "status": 124, "used_s": 12625.3}
 {"attempts": null, "detail": "RemoteError: Function call was cancelled by user or a failure.", "ended": "2026-11-24T14:57:26Z", "event": "final", "seq": 23, "state": "CANCELLED", "status": null, "used_s": 0.0}
+{"attempts": null, "detail": "RemoteError: Function call was cancelled by user or a failure.", "ended": "2026-11-24T14:57:31Z", "event": "final", "seq": 24, "state": "CANCELLED", "status": null, "used_s": 0.0}
+{"app": "qis-nov23-02", "cpu": 8.0, "deps": [], "env": "grpo_wb", "expid": "s02-x128-u-s2", "expsha": "ee7e4ef3ffa8d3b25f51c82d4b8ba662b0b66316dea60f99fcd7c34e7a846b2f", "gate": false, "gpu": "A100-80GB", "gpu_count": 1, "jobid": "fc-01M870ZWPP80DKS99WPCN6BWMP", "key": "c759a46-ee7e4ef", "max_attempts": 8, "memory_mib": 65536, "rate_usd_h": 3.3904, "seq": 25, "sha": "c759a46dfbff0b4d4d2b9966ea017fdc618c23db", "submitted": "2026-11-24T14:57:35Z", "time_s": 6300}
+{"attempts": 2, "detail": null, "ended": "2026-11-24T15:10:04Z", "event": "final", "seq": 21, "state": "COMPLETED", "status": 0, "used_s": 11464.6}
+{"attempts": 2, "detail": null, "ended": "2026-11-24T18:10:50Z", "event": "final", "seq": 18, "state": "TIMEOUT", "status": 124, "used_s": 12625.5}
+{"attempts": 1, "detail": null, "ended": "2026-11-24T18:10:51Z", "event": "final", "seq": 19, "state": "TIMEOUT", "status": 124, "used_s": 12622.3}
+{"attempts": 1, "detail": null, "ended": "2026-11-24T18:10:51Z", "event": "final", "seq": 20, "state": "COMPLETED", "status": 0, "used_s": 12535.0}
+{"attempts": 1, "detail": null, "ended": "2026-11-24T18:10:52Z", "event": "final", "seq": 22, "state": "TIMEOUT", "status": 124, "used_s": 12621.7}
+{"attempts": 1, "detail": null, "ended": "2026-11-24T18:10:52Z", "event": "final", "seq": 25, "state": "COMPLETED", "status": 0, "used_s": 4687.7}

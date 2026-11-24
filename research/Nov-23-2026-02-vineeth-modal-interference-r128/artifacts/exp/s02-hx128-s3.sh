@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Step 2 (owner §1): h, u, usep of seed 3 at rounds 96 and 128 on the large held-out set (DECISIONS D3).
-#EXP gpu=A100-80GB cpu=8 mem=64G time=05:00:00 env=grpo_wb attempts=4 after=s02-x128-h-s3,s02-x128-u-s3,s02-x128-usep-s3
+#EXP gpu=A100-80GB cpu=8 mem=64G time=03:00:00 env=grpo_wb attempts=4 after=s02-x128-h-s3,s02-x128-u-s3,s02-x128-usep-s3
 
 # HYPOTHESIS: see FAMILIES F-X128. bf16 weights saved by the training runs at rounds 96 and 128.
 
