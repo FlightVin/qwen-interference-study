@@ -44,7 +44,7 @@ Budget $185 (raised from $140 by the owner for step 3, D9). Spent about $114 at 
 - Step 3: owner chose (b) (D9). `s02-rescue-s2`, `s02-rescue-s3` submitted at 15:35 (4:30 limit, worst case
   $15.26 each); `s02-hx-rescue` waits for both.
 - Concurrency: at least 6 A100 runs ran at once.
-- Rescue s2 start (15:39): both Adam states copied from the shared u-s2 round-64 state; resume check passes (start 65, likelihood difference 0.0, optimizer step 256).
+- Rescue s2 (15:39) and s3 (15:42) starts: both Adam states copied from the shared round-64 state of the same seed; resume check passes (start 65, likelihood difference 0.0, optimizer step 256).
 
 ## Next actions
 1. Harvest step-2 runs; check each resume check (h-s2 129, usep-s2 113, usep-s3 105); check the rescue start.
