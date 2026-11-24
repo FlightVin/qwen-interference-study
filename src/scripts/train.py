@@ -304,9 +304,10 @@ def main():
                 sampler.update_and_wake(trainer.weights_for_vllm())
             diffs = [abs(now[k][i] - prev_lik[k][i]) / max(1.0, abs(prev_lik[k][i]))
                      for k in prev_lik if k in now for i in prev_lik[k]]
-            nxt = sched[start - 1]
+            nxt = sched[start - 1] if start - 1 < len(sched) else None      # None: resumed after the last round
             chk = {"start": start, "recorded_rounds": len(rec_rounds), "schedule_matches_record": sched_ok,
-                   "next_round": nxt, "next_seeds": {h: seed_for(h, f"train/s{a.seed}/r{start}") for h in nxt["hard"]},
+                   "next_round": nxt,
+                   "next_seeds": {h: seed_for(h, f"train/s{a.seed}/r{start}") for h in nxt["hard"]} if nxt else None,
                    "likelihood_values": len(diffs), "likelihood_max_rel_diff": max(diffs) if diffs else None,
                    "init_from": a.init_from, "optimizer_step": trainer.opt.state_dict()["state"][0]["step"].item()
                    if trainer.opt.state_dict()["state"] else None}
