@@ -146,3 +146,13 @@ Routine evaluations inside training runs stay: the protocol must be identical to
 
 **D8 (2026-11-24 07:20 EST) Owner's choice on step 3.** The owner chose option 3: wait for the measured
 cost of all six step-2 runs, then apply D7 with those numbers before any rescue run is submitted.
+
+**D9 (2026-11-24 15:45 EST) Owner raises the budget for step 3.** D7 with the measured step-2 cost: spent about
+$114 (15:30 EST), and step 2 ends near $122 when `s02-hx128-s{2,3}` finish. Both rescue runs and their large-set
+evaluation (about $28 expected) plus the $20 reserve exceed $140, so D7 rule 3 applied and the owner was asked.
+The owner chose option (b): raise the budget by about $35–45 and run both seeds. Budget is now **$185**
+(`study.toml`). Step 3 runs as written: `s02-rescue-s2`, `s02-rescue-s3`, then `s02-hx-rescue` (rounds 96 and 128
+on the large set; secondary). D5 is unchanged.
+Time limit of each rescue run: 4:30 (was 3:30). Reason: separate-state rounds took about 194 s in step 2, so 64
+rounds take about 3.5 h before routine evaluations, and a time-limit stop is not retried. Worst case of step 3:
+2 × 4.5 h + 3 h at $3.39/h = $40.7; committed worst case after submission about $172 of $185.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Step 3 (owner §1): s01-u-s3 at round 64 continued to round 128 with separate Adam states; both states start as
 # copies of the shared state (FAMILIES F-RESCUE; rule DECISIONS D5).
-#EXP gpu=A100-80GB cpu=8 mem=64G time=03:30:00 env=grpo_wb secrets=wandb attempts=8
+#EXP gpu=A100-80GB cpu=8 mem=64G time=04:30:00 env=grpo_wb secrets=wandb attempts=8
 
 # HYPOTHESIS: pure step-size effect (R >= 0.7, G_r >= G_h - 4) against low success as its own obstacle (D5).
 

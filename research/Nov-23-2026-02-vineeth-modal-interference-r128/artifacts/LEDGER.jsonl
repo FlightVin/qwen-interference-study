@@ -95,3 +95,9 @@
 {"app": "qis-nov23-02", "cpu": 8.0, "deps": [], "env": "grpo_wb", "expid": "s02-tests", "expsha": "4376059d9acd612d7d38fdd36da2f654b24a886cae4a36bdc85471a08feb039c", "gate": false, "gpu": null, "gpu_count": 0, "jobid": "fc-01M87CXBW82H1YHMZ40QWGCZ0A", "key": "55ab686-4376059", "max_attempts": 4, "memory_mib": 16384, "rate_usd_h": 0.5064, "seq": 32, "sha": "55ab68679e988070d6c3df051de84a2202e4290a", "submitted": "2026-11-24T18:25:54Z", "time_s": 2700}
 {"attempts": 1, "detail": null, "ended": "2026-11-24T18:28:07Z", "event": "final", "seq": 32, "state": "COMPLETED", "status": 0, "used_s": 96.6}
 {"event": "harvested", "harvest_kb": 63.9, "harvested": "2026-11-24T18:28:25Z", "seq": 32}
+{"app": "qis-nov23-02", "cpu": 8.0, "deps": [], "env": "grpo_wb", "expid": "s02-x128-h-s2", "expsha": "2cb9edb72b421096e9512ec48042402da41da083fa8cd104a45f2c042c1d4184", "gate": false, "gpu": "A100-80GB", "gpu_count": 1, "jobid": "fc-01M87D24TCKAAT8AD3FJ0JKEK7", "key": "134eeab-2cb9edb", "max_attempts": 8, "memory_mib": 65536, "rate_usd_h": 3.3904, "seq": 33, "sha": "134eeab433c176e0ef3dce6bc4ee5b39c47f8e8e", "submitted": "2026-11-24T18:28:30Z", "time_s": 2700}
+{"attempts": 1, "detail": null, "ended": "2026-11-24T18:43:55Z", "event": "final", "seq": 33, "state": "COMPLETED", "status": 0, "used_s": 653.3}
+{"attempts": 1, "detail": null, "ended": "2026-11-24T19:44:18Z", "event": "final", "seq": 26, "state": "COMPLETED", "status": 0, "used_s": 5283.6}
+{"event": "resolved", "gate": false, "gate_id": "fc-01M87C2YYAYK9R2QAXZY95PJ76", "jobid": "fc-01M87H46WPK7MMKHR4WY3246PE", "seq": 28}
+{"attempts": 1, "detail": null, "ended": "2026-11-24T20:24:32Z", "event": "final", "seq": 27, "state": "COMPLETED", "status": 0, "used_s": 7716.5}
+{"event": "resolved", "gate": false, "gate_id": "fc-01M87C315FB394C59QCETQ1CDG", "jobid": "fc-01M87KEN1FBAPTRN7ZS7F62E3M", "seq": 29}

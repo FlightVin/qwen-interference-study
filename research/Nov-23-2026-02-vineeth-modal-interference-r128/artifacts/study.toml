@@ -4,6 +4,6 @@ short = "nov23-02"          # Modal app: <project>-nov23-02
 created = "2026-11-23"
 status = "active"            # "frozen" after the final report: mx then refuses submissions
 
-budget_usd = 140.00          # owner's limit for this study; `mx submit` enforces it
+budget_usd = 185.00          # owner raised it from $140 by $45 for step 3 (DECISIONS D9); `mx submit` enforces it
 max_active_gpu_runs = 8          # 6 training runs + 2 chained evaluations (mx counts waiting jobs)
 # Optional overrides of mx.toml [defaults]: env, time, cpu, memory_mib, max_attempts, harvest_max_kb
