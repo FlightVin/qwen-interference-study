@@ -69,3 +69,7 @@
   exists, so a rerun evaluates only u and usep at round 128.
 - Fix: `s02-hx128-s{2,3}` rerun with a 2:30 limit (two models left at most). `s02-hx-rescue` cancelled while it
   still waited (no GPU time used); resubmitted with round 128 only and a 2:30 limit (D10).
+
+## 2026-11-24 18:30 EST — `s02-hx128-s3` stopped by its 3:00 limit; rerun for one model
+- Done: h, u, usep at round 96; h and u at round 128. Left: usep at round 128 (usep-s3 at round 96 took 3,319 s).
+- Rerun with a 1:30 limit (one model; fits the committed worst case under $185).

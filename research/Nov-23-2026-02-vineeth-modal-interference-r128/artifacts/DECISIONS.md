@@ -164,3 +164,11 @@ D7 projected the rescue evaluation at round 128 only, and D3 judges the rescue t
 training success only. So `s02-hx-rescue` evaluates the two rescue runs at round 128 only (limit 2:30). Expected
 end about $165. The rescue's round-96 weights stay on the Volume until closure, so round 96 can still be evaluated
 if the owner adds budget.
+
+**D11 (2026-11-24 18:30 EST) D7 rule 2 applied: the rescue large-set evaluation is dropped.** Measured at 18:25
+EST: spent about $153 (both rescue runs at about 2:45). Expected end with everything still planned: about $171
+(rescue runs about $7.5 more, `s02-hx128-s2` rerun about $3, `s02-hx128-s3` rerun about $3.5, `s02-hx-rescue`
+about $4.5), so less than $20 of the $185 remains. D7 rule 2 (written before step 3): drop the secondary rescue
+evaluation on the large set. `s02-hx-rescue` is cancelled before it started (no GPU time used). Expected end about
+$166–167, reserve about $18. D7 rule 3: the owner is told; the evaluation can be resubmitted (about $4.5, round
+128 only) if the owner accepts the smaller reserve.
