@@ -177,3 +177,9 @@ $166–167, reserve about $18. D7 rule 3: the owner is told; the evaluation can 
 owner was asked (D11, D7 rule 3) and answered yes: run `s02-hx-rescue` (round 128, 2:30 limit; expected about
 $4.5, worst case $8.48), accepting a reserve of about $13. It is judged under D3 as secondary (rescue − u,
 rescue − h, rescue − usep at round 128); D5 is unchanged (F5). Volume checkpoints are deleted only after it ends.
+
+**D13 (2026-11-24 23:15 EST) Names of the appendices in study 01's report.** Study 01's report already has
+Appendices A–D (full tables, traceability, run inventory, unused figures). The owner's Appendices A–D are therefore
+titled "Follow-up Appendix A" to "Follow-up Appendix D", under a heading that says so. Their content and order follow
+owner §1 part 5. Figures are numbered A.1, B.1, … so that they do not clash with Figures 1–24. The owner was told and
+can ask for other names.

@@ -9,7 +9,7 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 - [ ] Commit and push after every change; never print or store the W&B key
 - [ ] Protocol identical to study 01 (A100-80GB, fp32 state, same hyperparameters, per-round and W&B logging)
 - [x] Delete checkpoints from the Volume after the runs end and the laptop copies are hash-verified
-- [ ] Report as Appendices A–D of study 01's report.md; body unchanged except one intro paragraph and dated notes
+- [x] Report as Appendices A–D of study 01's report.md; body unchanged except one intro paragraph and dated notes (diff: 0 lines removed)
 
 ## 1. Setup
 - [x] `mx setup`; `mx doctor` clean
@@ -44,5 +44,5 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 ## Reporting and closure
 - [x] W&B download to the laptop (13 W&B runs, `artifacts/wandb/`; checked against rounds.jsonl, IMPLEMENTATION-LOG)
 - [x] Laptop backup of the new checkpoints, hash-verified (1,387 / 1,387); Volume checkpoints deleted (2026-11-24 23:05 EST)
-- [ ] Appendices A–D and figures (`appx-`); intro pointer; dated notes
+- [x] Appendices A–D and figures (`appx-`, 8 figures); intro pointer; dated notes in Sections 6, 7, 10 (D13: "Follow-up Appendix A–D")
 - [ ] Audit; `mx harvest`; `mx cost --metered`; handover; `mx freeze`
