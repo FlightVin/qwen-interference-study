@@ -172,3 +172,8 @@ about $4.5), so less than $20 of the $185 remains. D7 rule 2 (written before ste
 evaluation on the large set. `s02-hx-rescue` is cancelled before it started (no GPU time used). Expected end about
 $166–167, reserve about $18. D7 rule 3: the owner is told; the evaluation can be resubmitted (about $4.5, round
 128 only) if the owner accepts the smaller reserve.
+
+**D12 (2026-11-24 20:35 EST) Owner restores the rescue large-set evaluation (round 128 only).** After F5 the
+owner was asked (D11, D7 rule 3) and answered yes: run `s02-hx-rescue` (round 128, 2:30 limit; expected about
+$4.5, worst case $8.48), accepting a reserve of about $13. It is judged under D3 as secondary (rescue − u,
+rescue − h, rescue − usep at round 128); D5 is unchanged (F5). Volume checkpoints are deleted only after it ends.
