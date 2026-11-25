@@ -5,6 +5,8 @@
  "sigma_seed": 1.75,
  "bootstrap": 10000,
  "models": {
+  "rescue-s2": "artifacts/results/s02-hx-rescue/s01-rescue-s2_r128/eval_r128.json",
+  "rescue-s3": "artifacts/results/s02-hx-rescue/s01-rescue-s3_r128/eval_r128.json",
   "h-s2": "artifacts/results/s02-hx128-s2@ee36ea5-7800131/s01-h-s2_r128/eval_r128.json",
   "u-s2": "artifacts/results/s02-hx128-s2/s01-u-s2_r128/eval_r128.json",
   "usep-s2": "artifacts/results/s02-hx128-s2/s01-usep-s2_r128/eval_r128.json",
@@ -37,6 +39,22 @@
    "P0-old-heldout": 5.469,
    "P1": 9.643,
    "P2": 7.917
+  },
+  "rescue-s2": {
+   "all": 7.35,
+   "truncation": 0.16196013289036545,
+   "P0": 6.609,
+   "P0-old-heldout": 6.25,
+   "P1": 7.143,
+   "P2": 10.208
+  },
+  "rescue-s3": {
+   "all": 3.904,
+   "truncation": 0.015780730897009966,
+   "P0": 3.52,
+   "P0-old-heldout": 2.344,
+   "P1": 2.857,
+   "P2": 6.458
   },
   "u-s2": {
    "all": 8.14,
@@ -158,6 +176,96 @@
     "ci95": [
      -3.172,
      5.497
+    ],
+    "verdict": "not detected"
+   }
+  },
+  "rescue vs shared (secondary, D12) (rescue - u)": {
+   "per_seed": {
+    "s2": -0.789,
+    "s3": -1.62
+   },
+   "delta": -1.204,
+   "se_prob": 0.47,
+   "problems_only_95": [
+    -2.159,
+    -0.311
+   ],
+   "rule": {
+    "sigma_seed": 1.75,
+    "se": 1.324,
+    "ci95": [
+     -3.799,
+     1.39
+    ],
+    "verdict": "not detected"
+   },
+   "sensitivity": {
+    "sigma_seed": 3.0,
+    "se": 2.173,
+    "ci95": [
+     -5.463,
+     3.054
+    ],
+    "verdict": "not detected"
+   }
+  },
+  "rescue vs hard alone (secondary, D12) (rescue - h)": {
+   "per_seed": {
+    "s2": 3.862,
+    "s3": -3.447
+   },
+   "delta": 0.208,
+   "se_prob": 0.493,
+   "problems_only_95": [
+    -0.748,
+    1.163
+   ],
+   "rule": {
+    "sigma_seed": 1.75,
+    "se": 1.332,
+    "ci95": [
+     -2.403,
+     2.818
+    ],
+    "verdict": "not detected"
+   },
+   "sensitivity": {
+    "sigma_seed": 3.0,
+    "se": 2.178,
+    "ci95": [
+     -4.061,
+     4.476
+    ],
+    "verdict": "not detected"
+   }
+  },
+  "rescue vs separate (secondary, D12) (rescue - usep)": {
+   "per_seed": {
+    "s2": 2.616,
+    "s3": -4.527
+   },
+   "delta": -0.955,
+   "se_prob": 0.571,
+   "problems_only_95": [
+    -2.097,
+    0.145
+   ],
+   "rule": {
+    "sigma_seed": 1.75,
+    "se": 1.363,
+    "ci95": [
+     -3.626,
+     1.716
+    ],
+    "verdict": "not detected"
+   },
+   "sensitivity": {
+    "sigma_seed": 3.0,
+    "se": 2.197,
+    "ci95": [
+     -5.261,
+     3.351
     ],
     "verdict": "not detected"
    }

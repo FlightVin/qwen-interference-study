@@ -209,15 +209,31 @@ divisor, and its step recovers slowly. This agrees with Section 4.8 (with β2 = 
 whole-run average). A rescue that resets the hard-math second moment, or starts it from hard-math gradients only,
 would test this. That is a new Adam variant, which study 02 excluded.
 
-*Held-out, secondary (D3 at round 128, D12).* RESCUE_HX_PLACEHOLDER
+*Held-out, secondary (D3 at round 128, D12).* All three comparisons are **not detected**. The
+rescue minus the shared state continued is −1.20 points (seed 2 −0.79, seed 3 −1.62; 95% interval [−3.80, +1.39]).
+The rescue minus hard math alone is +0.21 (+3.86, −3.45; [−2.40, +2.82]), and the rescue minus separate states is
+−0.96 (+2.62, −4.53; [−3.63, +1.72]). Rescue pass@1 is 7.35 / 3.90 points, with 16.2 / 1.6% of answers truncated.
+Like the training-set result, the held-out result gives no sign that the switch to separate states helped.
 
 ## Follow-up Appendix D. Cost, deviations and what remains open
 
-**Cost.** Study 02 cost $COST_TOTAL by the harness estimate (run time × list price; container start-up, image builds
+**Cost.** Study 02 cost $171.35 by the harness estimate (run time × list price; container start-up, image builds
 and storage are not included). The budget was $140, raised by the owner to $185 before step 3 (D9). The forecast
 before any run was $99 expected and $142 worst case (D6).
 
-COST_TABLE_PLACEHOLDER
+| Part | Jobs | Cost (USD) |
+|---|---|---|
+| Step 1: screening for the large set (incl. $11.1 for the hung job) | `s02-hx-screen` | 14.47 |
+| Step 1: round-64 large-set evaluations | `s02-hx64-s{2,3}` | 9.03 |
+| Step 2: six training continuations, rounds 65–128 | `s02-x128-*` (11 jobs) | 87.73 |
+| Step 2: large-set evaluations at rounds 96 and 128 | `s02-hx128-s{2,3}` (4 jobs) | 32.27 |
+| Step 3: two rescue runs | `s02-rescue-s{2,3}` | 24.09 |
+| Step 3: rescue large-set evaluation, round 128 | `s02-hx-rescue` | 3.65 |
+| Tests, hashing, W&B export (CPU) | `s02-tests`, `s02-*-hashes`, `s02-wbx-*` | 0.11 |
+| **Total (estimate)** | | **171.35** |
+
+Modal's own metered cost for the study was $171.70 at 23:00 EST on 2026-11-24 (it lags by up to an hour). Storage
+on the Volume is not included; the checkpoints were deleted after the laptop copy was verified.
 
 The overrun against the forecast has three causes:
 - **Slower late rounds.** Rounds 65–128 took 140–200 s each, against 135–148 s measured early in this report's runs,

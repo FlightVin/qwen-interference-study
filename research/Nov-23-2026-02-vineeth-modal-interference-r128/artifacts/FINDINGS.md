@@ -111,6 +111,10 @@
   H4 account (the divisor is close to a whole-run average). A rescue that resets the hard second moment would test
   it; that is a new Adam variant, which owner §1 excludes from this study.
 - **Paths.** `reports/tables/d5.{json,md}` (`reports/build/hg_d5.py`); `results/s02-rescue-s{2,3}/`.
+- **Held-out, secondary (D3 at round 128, D12; added 2026-11-24 23:00 EST).** All not detected. rescue − u −1.20
+  (s2 −0.79, s3 −1.62), 95% [−3.80, +1.39]; rescue − h +0.21 (+3.86, −3.45), [−2.40, +2.82]; rescue − usep −0.96
+  (+2.62, −4.53), [−3.63, +1.72]. Problems only, rescue − u: [−2.16, −0.31]. Rescue pass@1 7.35 / 3.90; truncation
+  16.2% / 1.6%. `reports/tables/d3_r128.{json,md}`; `results/s02-hx-rescue/`.
 - 2026-11-24 harvested `s02-tests` job `fc-01M87CQXNW8E8DX5MBYBYCTJ15` sha `89842f5` recipe `f5c76ee` state FAILED used 0:01:39 (est. $0.014) -> `artifacts/results/s02-tests/` (7 files, 61.3 KB)
 - 2026-11-24 harvested `s02-tests` job `fc-01M87CXBW82H1YHMZ40QWGCZ0A` sha `55ab686` recipe `4376059` state COMPLETED used 0:01:36 (est. $0.014) -> `artifacts/results/s02-tests/` (9 files, 63.9 KB)
 - 2026-11-25 harvested `s02-x128-u-s2` job `fc-01M86MRT4T7Q7STM51GYXP7WTE` sha `43b890e` recipe `0d5e96c` state TIMEOUT used 3:30:25 (est. $11.890) -> `artifacts/results/s02-x128-u-s2/` (10 files, 94.4 KB; SKIPPED over the cap: ['rounds.jsonl'])
@@ -138,3 +142,5 @@
 - 2026-11-25 harvested `s02-wbx-02` job `fc-01M889DD6AMVRHSBVCA57090YG` sha `5952e23` recipe `ea17ed1` state COMPLETED used 0:00:12 (est. $0.000) -> `artifacts/results/s02-wbx-02/` (18 files, 293.7 KB)
 - 2026-11-25 harvested `s02-wbx-03` job `fc-01M889DG68HWEX1WE7YN0RA8C5` sha `5952e23` recipe `2bdcc18` state COMPLETED used 0:00:10 (est. $0.000) -> `artifacts/results/s02-wbx-03/` (10 files, 185.1 KB)
 - 2026-11-25 harvested `s02-wbx-04` job `fc-01M889DKDCJZXQ9FA9YB6QJDN3` sha `5952e23` recipe `5c7ade7` state COMPLETED used 0:00:10 (est. $0.000) -> `artifacts/results/s02-wbx-04/` (10 files, 246.3 KB)
+- 2026-11-25 harvested `s02-hx-rescue` job `fc-01M889AAV9DNMNH77FX3MCDZ5X` sha `2802a17` recipe `17dd302` state COMPLETED used 1:04:31 (est. $3.646) -> `artifacts/results/s02-hx-rescue/` (4 files, 17.0 KB)
+- 2026-11-25 harvested `s02-runs-hashes` job `fc-01M88D0W1X0FPNY5SHP6R2TR2F` sha `ef8ae9c` recipe `b8177a4` state COMPLETED used 0:03:39 (est. $0.027) -> `artifacts/results/s02-runs-hashes/` (3 files, 206.1 KB)

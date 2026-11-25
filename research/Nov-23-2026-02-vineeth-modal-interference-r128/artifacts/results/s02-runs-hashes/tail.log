@@ -1,0 +1,14 @@
+[runner] attempt 1 of at most 2; used 0 s of 5400 s
+[2026-11-25 03:47:10] [+0s] ===== MX JOB START =====
+[2026-11-25 03:47:10] [+0s] study=Nov-23-2026-02-vineeth-modal-interference-r128 exp=s02-runs-hashes sha=ef8ae9c1546466f625f62fddece57717dd9cb5e2 attempt=1 host=modal
+[2026-11-25 03:47:10] [+0s] PHASE hash -- running
+1389 files 289.29 GB
+[2026-11-25 03:50:48] [+218s] PHASE hash -- ok
+[2026-11-25 03:50:48] [+218s] ===== MX JOB END  status=0  elapsed=218s =====
+[2026-11-25 03:50:48] [+218s] all phases complete; distillates in /mx/results/Nov-23-2026-02-vineeth-modal-interference-r128/s02-runs-hashes/ef8ae9c-b8177a4:
+[2026-11-25 03:50:48] [+218s]   drwxr-xr-x 1 root root      0 Nov 25 03:50 .
+[2026-11-25 03:50:48] [+218s]   drwxr-xr-x 1 root root      0 Nov 25 03:47 ..
+[2026-11-25 03:50:48] [+218s]   -rw-r--r-- 1 root root   4300 Nov 25 03:47 job.sh
+[2026-11-25 03:50:48] [+218s]   -rw-r--r-- 1 root root    398 Nov 25 03:50 mx-run.json
+[2026-11-25 03:50:48] [+218s]   -rw-r--r-- 1 root root 206248 Nov 25 03:50 volume_sha256.json
+[runner] job script ended with status 0

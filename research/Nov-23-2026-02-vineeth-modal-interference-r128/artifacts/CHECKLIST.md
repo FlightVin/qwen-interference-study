@@ -8,7 +8,7 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 - [ ] Every decision rule in DECISIONS before the run it judges (D3–D5 written before any judged run)
 - [ ] Commit and push after every change; never print or store the W&B key
 - [ ] Protocol identical to study 01 (A100-80GB, fp32 state, same hyperparameters, per-round and W&B logging)
-- [ ] Delete checkpoints from the Volume after the runs end and the laptop copies are hash-verified
+- [x] Delete checkpoints from the Volume after the runs end and the laptop copies are hash-verified
 - [ ] Report as Appendices A–D of study 01's report.md; body unchanged except one intro paragraph and dated notes
 
 ## 1. Setup
@@ -43,6 +43,6 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 
 ## Reporting and closure
 - [x] W&B download to the laptop (13 W&B runs, `artifacts/wandb/`; checked against rounds.jsonl, IMPLEMENTATION-LOG)
-- [ ] Laptop backup of the new checkpoints, hash-verified; Volume checkpoints deleted
+- [x] Laptop backup of the new checkpoints, hash-verified (1,387 / 1,387); Volume checkpoints deleted (2026-11-24 23:05 EST)
 - [ ] Appendices A–D and figures (`appx-`); intro pointer; dated notes
 - [ ] Audit; `mx harvest`; `mx cost --metered`; handover; `mx freeze`

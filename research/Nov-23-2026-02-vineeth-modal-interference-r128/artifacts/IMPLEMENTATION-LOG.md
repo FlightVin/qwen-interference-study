@@ -81,3 +81,12 @@
   run did after its last checkpoint before its time limit stopped it (u-s2 rounds 113–116, usep-s3 rounds 106,
   108, 109). The continuation redid those rounds from the checkpoint, and `rounds.jsonl` holds the redone rounds.
   So W&B holds two versions of those rounds, in two W&B runs; the analysis uses `rounds.jsonl`. Not a fault.
+
+## 2026-11-24 23:05 EST — Volume checkpoints deleted after hash verification (owner §1)
+- Laptop copy: `~/qis-checkpoints/s02/qis-data/<study>/{runs,wandb}`, 1,387 files and 18 W&B symlinks (270 GB),
+  manifest `artifacts/backup/manifest-runs.jsonl`.
+- `s02-runs-hashes` computed SHA-256 on the Volume after the last job: 1,387 / 1,387 files match the laptop copy,
+  0 mismatches, 0 files on the Volume missing on the laptop.
+- `ckpt64/` was a copy of study 01's round-64 checkpoints, already on the laptop (`~/qis-checkpoints/s01`) and
+  verified 30 / 30 (`results/s02-ckpt64-hashes/compare.json`).
+- Deleted: `qis-data:/<study>/runs` and `qis-data:/<study>/ckpt64`. Kept (small): `pools/`, `wandb/`.
