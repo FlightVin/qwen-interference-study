@@ -18,7 +18,9 @@ SEEDS = (2, 3)
 SIGMA_SEED = 1.75          # D3, fixed from study 01
 SIGMA_SENS = 3.0           # D3 sensitivity line
 B = 10_000
-COMPARISONS = [("slowdown", "h", "u"), ("repair", "usep", "u"), ("secondary", "usep", "h")]
+COMPARISONS = [("slowdown", "h", "u"), ("repair", "usep", "u"), ("secondary", "usep", "h"),
+               ("rescue vs shared (secondary, D12)", "rescue", "u"), ("rescue vs hard alone (secondary, D12)", "rescue", "h"),
+               ("rescue vs separate (secondary, D12)", "rescue", "usep")]
 
 
 def load(r):
