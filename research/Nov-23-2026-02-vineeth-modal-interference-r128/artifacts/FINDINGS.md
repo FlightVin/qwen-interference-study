@@ -67,9 +67,10 @@
   128, `u-s2` is above both `h-s2` and `usep-s2` on unseen problems; the problems-only intervals of the slowdown
   exclude zero on the negative side at both rounds ([−2.29, −0.35] and [−2.49, −0.31]). The two seeds disagree in
   sign, so the held-out effect, if any, is smaller than the seed spread. Two seeds cannot say more (owner §1).
-- **Truncation rises with training** (exploratory): at round 96, 6–40% of large-set answers hit the length limit
-  (usep-s3 40.2%, u-s2 23.7%, usep-s2 24.1%); at round 128, 1.4–27.6%. Pass@1 on this set stays low (3.5–8.4 points;
-  base 2.28).
+- **Truncation rises with training** (exploratory): at round 96, 1.4–27.6% of large-set answers hit the length
+  limit; at round 128, 6.4–40.2% (usep-s3 40.2%, usep-s2 24.1%, u-s2 23.7%). Pass@1 on this set stays low (4.1–7.4
+  points at round 96, 3.5–8.4 at round 128; base 2.28). (Corrected 2026-11-24 21:20 EST: the first version gave the
+  round-96 and round-128 truncation ranges the wrong way round.)
 - **Paths.** `reports/tables/d3_r096.{json,md}`, `d3_r128.{json,md}` (`reports/build/d3.py 96 128`);
   `results/s02-hx128-s{2,3}/`.
 
