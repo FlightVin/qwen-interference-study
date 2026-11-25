@@ -1,11 +1,11 @@
 # STATE — study `Nov-23-2026-02-vineeth-modal-interference-r128` — keep under ~60 lines; rewrite in place
-Updated: 2026-11-24 20:25 EST
+Updated: 2026-11-24 23:45 EST — study complete, frozen
 
 ## Objective
 Follow-up of study 01 (PROJECT.md): held-out gap on about 300 unseen problems (HX); training gap from round 64 to
 128 (HG); whether a shared-state run recovers with separate states (HR).
 
-Budget $185 (owner raised it from $140 for step 3, D9). Spent $167.68 (estimate, 20:05 EST). All runs ended.
+Budget $185 (owner raised it from $140 for step 3, D9). Final: $171.35 estimate, $171.70 Modal metered. All runs ended.
 
 ## Results (all runs done)
 - **F1:** large held-out set, 301 problems.
@@ -16,7 +16,8 @@ Budget $185 (owner raised it from $140 for step 3, D9). Spent $167.68 (estimate,
 - **F5 (rescue, D5):** R = 0.47 and 0.61 < 0.7 → **rule not applicable** in both seeds: copying the shared
   state into separate states did not restore the hard step within 64 rounds. Rounds 65–72: no transient.
   Interpretation (untested): the copied second moment keeps the companion's large divisor (β2 0.999).
-- All exact-resume checks pass (65, 97, 105, 113, 129; rescue 65).
+- Rescue held-out at round 128 (D12): all comparisons not detected.
+- All exact-resume checks pass (65, 97, 105, 113, 129; rescue 65). Independent recomputation agrees (audit).
 
 ## Decisions (and why)
 - D1–D4: held-out set, D3 rule, stop rule. D5: rescue rule. D6–D8: budget forecast and step-3 rule.
@@ -28,9 +29,8 @@ Budget $185 (owner raised it from $140 for step 3, D9). Spent $167.68 (estimate,
   for late rounds and large-set evaluations (continuations; IMPLEMENTATION-LOG). Spend rose from about $122
   projected to $168 mainly from these limits and slower evaluations (35–55 min per model).
 
-## Next actions
-1. CARD.md: measured concurrency (at least 6 A100s) and per-round cost.
-2. W&B download; laptop backup of new checkpoints and round-96/128 weights, hash-verified; delete Volume
-   checkpoints (`ckpt64/`, `runs/`).
-3. Appendices A–D and `appx-` figures in study 01's report; intro paragraph; dated notes.
-4. Audit; `mx cost --metered`; handover; `mx freeze`.
+## Closed
+- Report: Follow-up Appendices A–D in study 01's `reports/report.md` (D13 naming); handover `reports/handover.md`;
+  audit `artifacts/audits/2026-11-24-final-audit.md`.
+- Laptop copy hash-verified (1,387 / 1,387); Volume `runs/`, `ckpt64/` deleted. W&B exported (13 runs).
+- Open questions for a next study: handover.md.

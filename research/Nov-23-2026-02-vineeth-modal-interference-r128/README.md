@@ -1,7 +1,7 @@
 # Study `Nov-23-2026-02-vineeth-modal-interference-r128`
 
 <!-- Two or three sentences: the question, the model, the method. Update the status line when it changes. -->
-**Status:** active (created 2026-11-23). **Question:** <one sentence>.
+**Status:** frozen 2026-11-24. **Question:** do study 01's slowdown and repair appear on about 300 unseen problems, does the training gap grow to round 128, and does switching a shared-state run to separate Adam states rescue it (Qwen3-1.7B, GRPO, seeds 2 and 3)? **Results:** Follow-up Appendices A–D of [study 01's report](../Nov-22-2026-01-vineeth-modal-optimizer-interference/reports/report.md); [`reports/handover.md`](reports/handover.md).
 
 | Read | For |
 |---|---|

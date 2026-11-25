@@ -4,10 +4,10 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 
 ## 0. Owner instructions (NON-NEGOTIABLE; project-instructions.md §1)
 - [x] Profile `new`; no paid work on the old workspace (checked at 22:59 EST)
-- [ ] Budget $140, hard limit; keep $20–30 in reserve
-- [ ] Every decision rule in DECISIONS before the run it judges (D3–D5 written before any judged run)
-- [ ] Commit and push after every change; never print or store the W&B key
-- [ ] Protocol identical to study 01 (A100-80GB, fp32 state, same hyperparameters, per-round and W&B logging)
+- [x] Budget $140, raised by the owner to $185 (D9); final $171.35 (reserve $13.3, accepted by the owner, D12)
+- [x] Every decision rule in DECISIONS before the run it judges (D3–D5 written before any judged run; audit)
+- [x] Commit and push after every change; never print or store the W&B key
+- [x] Protocol identical to study 01 (A100-80GB, fp32 state, same hyperparameters, per-round and W&B logging)
 - [x] Delete checkpoints from the Volume after the runs end and the laptop copies are hash-verified
 - [x] Report as Appendices A–D of study 01's report.md; body unchanged except one intro paragraph and dated notes (diff: 0 lines removed)
 
@@ -45,4 +45,4 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 - [x] W&B download to the laptop (13 W&B runs, `artifacts/wandb/`; checked against rounds.jsonl, IMPLEMENTATION-LOG)
 - [x] Laptop backup of the new checkpoints, hash-verified (1,387 / 1,387); Volume checkpoints deleted (2026-11-24 23:05 EST)
 - [x] Appendices A–D and figures (`appx-`, 8 figures); intro pointer; dated notes in Sections 6, 7, 10 (D13: "Follow-up Appendix A–D")
-- [ ] Audit; `mx harvest`; `mx cost --metered`; handover; `mx freeze`
+- [x] Audit; `mx harvest`; `mx cost --metered` ($171.70); handover; `mx freeze`
