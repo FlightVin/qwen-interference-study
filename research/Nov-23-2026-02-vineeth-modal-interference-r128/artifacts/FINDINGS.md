@@ -74,8 +74,12 @@
 - **Paths.** `reports/tables/d3_r096.{json,md}`, `d3_r128.{json,md}` (`reports/build/d3.py 96 128`);
   `results/s02-hx128-s{2,3}/`.
 
-## F4 (2026-11-24 20:20 EST, confirmed, descriptive) — training gap after round 64 (HG): it closes in seed 2, stays in seed 3
-- **Result.** Hard-math training success by 8-round block (`reports/tables/hg.md`):
+## F4 (2026-11-24 20:20 EST, confirmed, descriptive; HG lines added 21:35 EST) — training gap after round 64 (HG): it does not grow; the slowdown gap shrinks in both seeds
+- **HG as defined in PROJECT.md** (the gap grows from rounds 49–64 to rounds 113–128; no numeric rule was set):
+  **against HG for the slowdown, mixed for the repair.**
+  - `h − u`: seed 2 +10.8 → −3.8 points (change −14.7); seed 3 +14.8 → +9.8 (change −5.1). Shrinks in both seeds.
+  - `usep − u`: seed 2 +14.4 → −0.5 (change −14.8); seed 3 +10.0 → +11.8 (change +1.9).
+- **Result by block.** Hard-math training success by 8-round block (`reports/tables/hg.md`):
   - `h − u`: seed 2 falls from +9.4 points (block 8) to −6.2 (block 16; mean of blocks 9–16 −0.3); seed 3 stays
     large (+18.2 → +7.2; mean +13.4).
   - `usep − u`: seed 2 falls from +11.3 to +1.4 (mean +3.9); seed 3 stays (+10.0 → +9.2; mean +11.8).
@@ -84,8 +88,8 @@
 - **Step size.** The per-gradient hard step of `u` stays at 0.33–0.58 of `h` in every block 9–16, both seeds;
   `usep` stays at 0.83–1.60. So the shared state still cuts the hard step by about half at rounds 65–128, but in
   seed 2 that no longer gives slower training success.
-- **Reading.** With two seeds that disagree, the training gap after round 64 is undecided: it is not a stable
-  feature of the shared state. Study 01's rounds 1–64 gap is reproduced in the same runs (blocks 1–8).
+- **Reading.** The shared state's training-set deficit does not grow with more training; it shrinks, fully in
+  seed 2 and partly in seed 3. It is not a stable feature of the shared state at rounds 65–128. Study 01's rounds 1–64 gap is reproduced in the same runs (blocks 1–8).
 - **Paths.** `reports/tables/hg.{json,md}` (`reports/build/hg_d5.py`); per-round summaries
   `results/s02-rounds/*.summary.jsonl` (full `rounds.jsonl` on the laptop, `~/qis-checkpoints/s02/rounds`, SHA-256
   in `SHA256SUMS.full-rounds`).

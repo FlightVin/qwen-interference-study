@@ -65,11 +65,16 @@ def main():
         for s in SEEDS:
             d = B[(a, s)] - B[("u", s)]
             hg["gaps"][f"{name} s{s}"] = {"blocks_1_8": round(d[:8].mean(), 2), "blocks_9_16": round(d[8:].mean(), 2),
-                                          "block_8": round(d[7], 2), "block_16": round(d[15], 2)}
-    L += ["", "| gap | seed | mean blocks 1–8 | mean blocks 9–16 | block 8 | block 16 |", "|---|---|---|---|---|---|"]
+                                          "block_8": round(d[7], 2), "block_16": round(d[15], 2),
+                                          "rounds_49_64": round(d[6:8].mean(), 2), "rounds_113_128": round(d[14:16].mean(), 2),
+                                          "change": round(d[14:16].mean() - d[6:8].mean(), 2)}
+    L += ["", "HG as defined in PROJECT.md: does the gap grow from rounds 49–64 to rounds 113–128? (descriptive; no numeric rule)",
+          "", "| gap | seed | mean blocks 1–8 | mean blocks 9–16 | block 8 | block 16 | rounds 49–64 | rounds 113–128 | change |",
+          "|---|---|---|---|---|---|---|---|---|"]
     for k, v in hg["gaps"].items():
         n, s = k.split()
-        L.append(f"| {n} | {s} | {v['blocks_1_8']:+.2f} | {v['blocks_9_16']:+.2f} | {v['block_8']:+.2f} | {v['block_16']:+.2f} |")
+        L.append(f"| {n} | {s} | {v['blocks_1_8']:+.2f} | {v['blocks_9_16']:+.2f} | {v['block_8']:+.2f} | {v['block_16']:+.2f} | "
+                 f"{v['rounds_49_64']:+.2f} | {v['rounds_113_128']:+.2f} | {v['change']:+.2f} |")
     # step-size ratio against h per block (context for D5)
     L += ["", "Per-gradient hard step against `h`, same seed and block (ratio):", "",
           "| block | " + " | ".join(f"{a}-s{s}" for a in ("u", "usep", "rescue") for s in SEEDS) + " |", "|---|" + "---|" * 6]

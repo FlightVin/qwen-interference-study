@@ -11,8 +11,8 @@ Budget $185 (owner raised it from $140 for step 3, D9). Spent $167.68 (estimate,
 - **F1:** large held-out set, 301 problems.
 - **F2 (round 64), F3 (rounds 96, 128):** every held-out gap is **not detected** under D3. Round 64: both seeds
   positive. Rounds 96 and 128: the seeds disagree in sign; seed 2 is against the hypothesis (u above h and usep).
-- **F4 (HG):** training gap h − u after round 64 closes in seed 2 (+9.4 → −6.2 points) and stays in seed 3
-  (+18.2 → +7.2). Undecided. u's hard step stays about 0.4–0.5 of h's in both seeds.
+- **F4 (HG):** against HG for the slowdown: h − u shrinks from rounds 49–64 to 113–128 in both seeds (s2 +10.8 →
+  −3.8; s3 +14.8 → +9.8). usep − u: s2 shrinks, s3 +1.9. u's hard step stays about 0.4–0.5 of h's.
 - **F5 (rescue, D5):** R = 0.47 and 0.61 < 0.7 → **rule not applicable** in both seeds: copying the shared
   state into separate states did not restore the hard step within 64 rounds. Rounds 65–72: no transient.
   Interpretation (untested): the copied second moment keeps the companion's large divisor (β2 0.999).
