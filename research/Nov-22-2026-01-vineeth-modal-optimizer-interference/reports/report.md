@@ -1185,7 +1185,7 @@ answer equal to the gold answer after normalisation. Fresh base-model pass@1 on 
 the other 269 (2.28%) is the same (difference 95% interval [−1.97, +1.64]), so the two groups have the same
 difficulty. SHA-256 of the problem list: `dce8620f…beeb4b`.
 
-*Pass@1 at round 64 (points).* Base model 2.28. Hard math alone 4.19 / 5.36, shared state 3.03 / 3.94, separate states
+*Pass@1 at round 64 (points).* Base model 2.28. Hard math alone 4.19 / 5.36, shared state 3.03 / 3.95, separate states
 4.57 / 5.69 (seed 2 / seed 3). All setups are within about 3.5 points of the base model.
 
 <img src="figures/appx-a-heldout-slowdown.png" alt="Figure A.1" width="70%">
@@ -1233,7 +1233,12 @@ difference below 10⁻³), and the optimizer step is 256.
 
 The σ_seed = 3 line gives "not detected" everywhere. The problems-only intervals of the slowdown exclude zero on the
 negative side at both rounds: for these two pairs of runs, the shared state is ahead on unseen problems after round
-64. This comes from seed 2 alone.
+64. This comes from seed 2 alone. An independent check found that it is broad, not a few problems: at round 128, 97
+problems favour the shared state and 35 favour hard math alone, and without the 10 problems that favour it most the
+gap is still 3.2 points. Truncation does not explain it either: the seed-2 shared-state run truncates more (23.7%
+against 12.0%), and counting only answers within 4,096 tokens it still leads (5.4 against 2.7 points). The seed-2 run
+of hard math alone is weak: its held-out score falls from 4.69 at round 96 to 3.49 at round 128, and its training
+success stays near 15–20% after round 49, against 31–33% for seed 3.
 
 **Evidence.**
 
@@ -1270,7 +1275,10 @@ below zero after round 88; in seed 3 it stays positive but shrinks after round 9
 *Why the gap shrinks is not tested.* In seed 2, hard math alone stops improving after about round 50 while the
 shared-state run keeps improving at its smaller step. This report found that learning here is carried by a few
 problems that take off at random times (Section 4.6), so two seeds cannot separate a general effect from these runs'
-histories.
+histories. The shared state also catches up on its own: in both seeds it rises from about 8–11% to about 24% in rounds
+65–128 while its step stays at 0.33–0.58 of hard math alone, with about the same number of hard-gradient steps per
+round. So late in training the step size alone does not set the pace. In seed 3, hard math alone levels off near
+31–33% after round 97, so part of the change there may be a ceiling.
 
 *Truncation.* The share of held-out answers cut at the 8,192-token limit grows with training: 0.4–15.6% at round 64,
 1.4–27.6% at round 96 and 6.4–40.2% at round 128 (Figure B.4). Separate states truncate most. A cut answer counts as
@@ -1319,7 +1327,9 @@ to the record, optimizer step 256). Both new Adam states were copies of the shar
 *Rounds 65–72.* There is no short-lived effect in either direction. Hard-math training success was 10.6 / 9.2% for
 the rescue, against 8.0 / 11.1% for the shared state continued and 20.5 / 19.1% for separate states (seed 2 / seed
 3). The rescue's step was 0.51 / 0.69 of hard math alone. Easy-puzzle success stayed at 91.4 / 92.0%, against 94.7 /
-89.7% for the shared state in rounds 57–64.
+89.7% for the shared state in rounds 57–64. This is weak evidence: the rescue's step in these rounds was 1.04 and 1.82
+times the shared state's, and the success differences against it (+2.5 and −2.0 points) are within the noise of one
+block (about 1.4 points).
 
 <img src="figures/appx-c-step-ratio.png" alt="Figure C.1" width="70%">
 
@@ -1339,7 +1349,12 @@ puzzles' larger gradients dominate. With β2 = 0.999 that average forgets with a
 optimizer steps, and rounds 65–128 are only 256 steps. So the hard-math state keeps most of the puzzles' large
 divisor, and its step recovers slowly. This agrees with Section 4.8 (with β2 = 0.999 the divisor is close to a
 whole-run average). A rescue that resets the hard-math second moment, or starts it from hard-math gradients only,
-would test this. That is a new Adam variant, which study 02 excluded.
+would test this. That is a new Adam variant, which study 02 excluded. The account fits seed 2 (the rescue's step stays
+at 0.44–0.53, close to the shared state's) better than seed 3. With about 150 hard-gradient steps after round 64,
+about 86% of the copied average would remain (0.999¹⁵⁰) if the hard state updates only on those steps, yet in seed 3
+the ratio climbs to 0.78–0.92 in rounds 105–128. Smaller hard gradients at low success may also play a part; the data
+cannot separate these causes. Measured against hard math alone over the same rounds 73–128, instead of the matched
+window, seed 3's R would be 0.68; the verdict is the same.
 
 *Held-out, secondary (D3 at round 128, D12).* All three comparisons are **not detected**. The
 rescue minus the shared state continued is −1.20 points (seed 2 −0.79, seed 3 −1.62; 95% interval [−3.80, +1.39]).
