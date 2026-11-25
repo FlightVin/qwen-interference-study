@@ -55,5 +55,77 @@
   on what its answers contain. Not part of any rule.
 - **Paths.** `reports/tables/d3_r064.{json,md}` (built by `reports/build/d3.py 64`); `results/s02-hx64-s{2,3}/`.
 - **Cost.** $5.12 + $3.91 = $9.03 (D6 estimate $10).
+
+## F3 (2026-11-24 20:20 EST, confirmed under D3) — rounds 96 and 128 on the large held-out set: all gaps "not detected"
+- **Result.** At both rounds, slowdown (`h − u`), repair (`usep − u`) and `usep − h` are **not detected** under D3
+  and under the σ_seed = 3 sensitivity line.
+  - Round 96: slowdown −1.33 points (s2 −2.66, s3 +0.00), 95% [−3.95, +1.29]; repair −1.06 (s2 −3.24, s3 +1.12),
+    95% [−3.68, +1.56].
+  - Round 128: slowdown −1.41 (s2 −4.65, s3 +1.83), 95% [−4.08, +1.26]; repair −0.25 (s2 −3.41, s3 +2.91),
+    95% [−2.95, +2.45]; `usep − h` +1.16 (s2 +1.25, s3 +1.08), 95% [−1.56, +3.88].
+- **Against the hypothesis in seed 2.** The round-64 signs (F2: both seeds positive) do not hold. At rounds 96 and
+  128, `u-s2` is above both `h-s2` and `usep-s2` on unseen problems; the problems-only intervals of the slowdown
+  exclude zero on the negative side at both rounds ([−2.29, −0.35] and [−2.49, −0.31]). The two seeds disagree in
+  sign, so the held-out effect, if any, is smaller than the seed spread. Two seeds cannot say more (owner §1).
+- **Truncation rises with training** (exploratory): at round 96, 6–40% of large-set answers hit the length limit
+  (usep-s3 40.2%, u-s2 23.7%, usep-s2 24.1%); at round 128, 1.4–27.6%. Pass@1 on this set stays low (3.5–8.4 points;
+  base 2.28).
+- **Paths.** `reports/tables/d3_r096.{json,md}`, `d3_r128.{json,md}` (`reports/build/d3.py 96 128`);
+  `results/s02-hx128-s{2,3}/`.
+
+## F4 (2026-11-24 20:20 EST, confirmed, descriptive) — training gap after round 64 (HG): it closes in seed 2, stays in seed 3
+- **Result.** Hard-math training success by 8-round block (`reports/tables/hg.md`):
+  - `h − u`: seed 2 falls from +9.4 points (block 8) to −6.2 (block 16; mean of blocks 9–16 −0.3); seed 3 stays
+    large (+18.2 → +7.2; mean +13.4).
+  - `usep − u`: seed 2 falls from +11.3 to +1.4 (mean +3.9); seed 3 stays (+10.0 → +9.2; mean +11.8).
+  - In seed 2, `u` keeps rising (5.7 → 24.6) while `h` stalls near 15–20; in seed 3, `h` and `usep` reach about
+    31–36 and `u` about 24.
+- **Step size.** The per-gradient hard step of `u` stays at 0.33–0.58 of `h` in every block 9–16, both seeds;
+  `usep` stays at 0.83–1.60. So the shared state still cuts the hard step by about half at rounds 65–128, but in
+  seed 2 that no longer gives slower training success.
+- **Reading.** With two seeds that disagree, the training gap after round 64 is undecided: it is not a stable
+  feature of the shared state. Study 01's rounds 1–64 gap is reproduced in the same runs (blocks 1–8).
+- **Paths.** `reports/tables/hg.{json,md}` (`reports/build/hg_d5.py`); per-round summaries
+  `results/s02-rounds/*.summary.jsonl` (full `rounds.jsonl` on the laptop, `~/qis-checkpoints/s02/rounds`, SHA-256
+  in `SHA256SUMS.full-rounds`).
+
+## F5 (2026-11-24 20:20 EST, confirmed under D5) — rescue: the step did not return to full size; D5 not applicable
+- **Result.** Both seeds: **step not full-size (rule not applicable)**. R = 0.47 (seed 2) and 0.61 (seed 3),
+  below the 0.7 threshold. D5 cannot say whether the slowdown is a pure step-size effect.
+  - Seed 2: s0 5.66, t* 29.8, G_r +14.1, G_h +10.0, G_u +19.0.
+  - Seed 3: s0 7.81, t* 24.5, G_r +13.1, G_h +21.2, G_u +16.4.
+- **Rounds 65–72 alone.** Hard success: rescue 10.6 / 9.2 points against u 8.0 / 11.1 and usep 20.5 / 19.1. Step
+  ratio against `h`: rescue 0.51 / 0.69, u 0.49 / 0.38, usep 1.11 / 1.22. Companion success did not drop
+  (rescue 91.4 / 92.0; u in rounds 57–64 94.7 / 89.7). No transient in either direction.
+- **The step recovers slowly** (descriptive): rescue step ratio by block 9–16, seed 2 0.51 → 0.53, seed 3
+  0.69 → 0.86 (0.92 in block 14). In training success the rescue is not above `u`'s own continuation (mean of
+  blocks 9–16: −0.8 and −0.7 points).
+- **Interpretation (not tested).** Both separate states start as copies of the shared second moment, which the
+  companion's larger gradients dominate. With β2 = 0.999 that memory decays with a time constant of about 1,000
+  steps, and rounds 65–128 are only 256 steps, so the hard state keeps a large divisor. This agrees with study 01's
+  H4 account (the divisor is close to a whole-run average). A rescue that resets the hard second moment would test
+  it; that is a new Adam variant, which owner §1 excludes from this study.
+- **Paths.** `reports/tables/d5.{json,md}` (`reports/build/hg_d5.py`); `results/s02-rescue-s{2,3}/`.
 - 2026-11-24 harvested `s02-tests` job `fc-01M87CQXNW8E8DX5MBYBYCTJ15` sha `89842f5` recipe `f5c76ee` state FAILED used 0:01:39 (est. $0.014) -> `artifacts/results/s02-tests/` (7 files, 61.3 KB)
 - 2026-11-24 harvested `s02-tests` job `fc-01M87CXBW82H1YHMZ40QWGCZ0A` sha `55ab686` recipe `4376059` state COMPLETED used 0:01:36 (est. $0.014) -> `artifacts/results/s02-tests/` (9 files, 63.9 KB)
+- 2026-11-25 harvested `s02-x128-u-s2` job `fc-01M86MRT4T7Q7STM51GYXP7WTE` sha `43b890e` recipe `0d5e96c` state TIMEOUT used 3:30:25 (est. $11.890) -> `artifacts/results/s02-x128-u-s2/` (10 files, 94.4 KB; SKIPPED over the cap: ['rounds.jsonl'])
+- 2026-11-25 harvested `s02-x128-h-s2` job `fc-01M86PHFJDV12YSK95YV8D6YA5` sha `43b890e` recipe `8b8ccb0` state TIMEOUT used 3:30:25 (est. $11.890) -> `artifacts/results/s02-x128-h-s2/` (12 files, 82.2 KB; SKIPPED over the cap: ['rounds.jsonl'])
+- 2026-11-25 harvested `s02-x128-usep-s2` job `fc-01M86PHJE6ATKPZH67E2SRWWR1` sha `43b890e` recipe `3c80a2d` state TIMEOUT used 3:30:22 (est. $11.887) -> `artifacts/results/s02-x128-usep-s2/` (9 files, 87.5 KB; SKIPPED over the cap: ['rounds.jsonl'])
+- 2026-11-25 harvested `s02-x128-u-s3` job `fc-01M86PHNNBMPFFN2H2A2CWG88V` sha `43b890e` recipe `3c88188` state COMPLETED used 3:28:55 (est. $11.805) -> `artifacts/results/s02-x128-u-s3/` (14 files, 116.3 KB; SKIPPED over the cap: ['rounds.jsonl'])
+- 2026-11-25 harvested `s02-x128-h-s3` job `fc-01M86PJF3NFXBSWGAXX7QW9AE8` sha `a54358e` recipe `70e1b58` state COMPLETED used 3:11:04 (est. $10.797) -> `artifacts/results/s02-x128-h-s3/` (15 files, 97.1 KB; SKIPPED over the cap: ['rounds.jsonl'])
+- 2026-11-25 harvested `s02-x128-usep-s3` job `fc-01M86PJJHN7NWAH9EK96RB639R` sha `a54358e` recipe `bca4d59` state TIMEOUT used 3:30:21 (est. $11.887) -> `artifacts/results/s02-x128-usep-s3/` (9 files, 87.5 KB; SKIPPED over the cap: ['rounds.jsonl'])
+- 2026-11-25 harvested `s02-hx128-s2` job `fc-01M86PMGWXAMWKDC88Q3W5REB5` sha `2385656` recipe `51ede94` state CANCELLED used 0:00:00 (est. $0.000) -> `artifacts/results/s02-hx128-s2/` (0 files, 0.0 KB)
+- 2026-11-25 harvested `s02-hx128-s3` job `fc-01M86PMNP4N4094KAQ2DRK9MA0` sha `2385656` recipe `53e1a21` state CANCELLED used 0:00:00 (est. $0.000) -> `artifacts/results/s02-hx128-s3/` (0 files, 0.0 KB)
+- 2026-11-25 harvested `s02-x128-u-s2` job `fc-01M870ZWPP80DKS99WPCN6BWMP` sha `c759a46` recipe `ee7e4ef` state COMPLETED used 1:18:07 (est. $4.415) -> `artifacts/results/s02-x128-u-s2/` (15 files, 116.9 KB; SKIPPED over the cap: ['rounds.jsonl'])
+- 2026-11-25 harvested `s02-x128-usep-s2` job `fc-01M87C2VB50QZD75VN452F5Q8V` sha `ee36ea5` recipe `b288e6c` state COMPLETED used 1:28:03 (est. $4.976) -> `artifacts/results/s02-x128-usep-s2/` (15 files, 116.9 KB; SKIPPED over the cap: ['rounds.jsonl'])
+- 2026-11-25 harvested `s02-x128-usep-s3` job `fc-01M87C2X5BXF69YWHVJAAYSGWP` sha `ee36ea5` recipe `adef985` state COMPLETED used 2:08:36 (est. $7.267) -> `artifacts/results/s02-x128-usep-s3/` (15 files, 117.0 KB; SKIPPED over the cap: ['rounds.jsonl'])
+- 2026-11-25 harvested `s02-hx128-s2` job `fc-01M87H46WPK7MMKHR4WY3246PE` sha `ee36ea5` recipe `7800131` state TIMEOUT used 3:00:21 (est. $10.191) -> `artifacts/results/s02-hx128-s2/` (6 files, 30.0 KB)
+- 2026-11-25 harvested `s02-hx128-s3` job `fc-01M87KEN1FBAPTRN7ZS7F62E3M` sha `ee36ea5` recipe `a3f1a2e` state TIMEOUT used 3:00:24 (est. $10.194) -> `artifacts/results/s02-hx128-s3/` (7 files, 36.5 KB)
+- 2026-11-25 harvested `s02-x128-h-s2` job `fc-01M87C3WEYJCHVECFPMJT7VPWG` sha `8e07097` recipe `2cb9edb` state FAILED used 0:05:34 (est. $0.315) -> `artifacts/results/s02-x128-h-s2/` (3 files, 32.1 KB)
+- 2026-11-25 harvested `s02-x128-h-s2` job `fc-01M87D24TCKAAT8AD3FJ0JKEK7` sha `134eeab` recipe `2cb9edb` state COMPLETED used 0:10:53 (est. $0.615) -> `artifacts/results/s02-x128-h-s2/` (16 files, 97.3 KB)
+- 2026-11-25 harvested `s02-rescue-s2` job `fc-01M87M45S29HAWZ6VYJ8ZSAR9B` sha `16ff72f` recipe `aabbdfe` state COMPLETED used 4:00:48 (est. $13.608) -> `artifacts/results/s02-rescue-s2/` (14 files, 115.8 KB; SKIPPED over the cap: ['rounds.jsonl'])
+- 2026-11-25 harvested `s02-rescue-s3` job `fc-01M87M48KSKCYPBJ3VENJSEEGJ` sha `16ff72f` recipe `ab15c0c` state COMPLETED used 3:05:28 (est. $10.480) -> `artifacts/results/s02-rescue-s3/` (14 files, 115.8 KB; SKIPPED over the cap: ['rounds.jsonl'])
+- 2026-11-25 harvested `s02-hx-rescue` job `fc-01M87M4CN2SH3S8JF2AVZ23QSW` sha `16ff72f` recipe `115ddb3` state CANCELLED used 0:00:00 (est. $0.000) -> `artifacts/results/s02-hx-rescue/` (0 files, 0.0 KB)
+- 2026-11-25 harvested `s02-hx128-s2` job `fc-01M87VGX8FHY6K00HPZG5FZY91` sha `4aa9a20` recipe `bd7a31b` state COMPLETED used 2:19:44 (est. $7.896) -> `artifacts/results/s02-hx128-s2/` (8 files, 43.1 KB)
+- 2026-11-25 harvested `s02-hx-rescue` job `fc-01M87VHWD1XQJ0445DHSRRFKWV` sha `d517ab2` recipe `17dd302` state CANCELLED used 0:00:00 (est. $0.000) -> `artifacts/results/s02-hx-rescue/` (0 files, 0.0 KB)
+- 2026-11-25 harvested `s02-hx128-s3` job `fc-01M87XY6GN3Y7GAAETSXQ51HSJ` sha `66e3865` recipe `11e7d46` state COMPLETED used 1:10:35 (est. $3.989) -> `artifacts/results/s02-hx128-s3/` (8 files, 42.9 KB)

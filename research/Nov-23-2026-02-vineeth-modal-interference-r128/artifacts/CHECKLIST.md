@@ -32,14 +32,14 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 - [x] Run folders: copy `ckpt64/<run>` → `runs/<run>` on the Volume
 - [x] `train.py`: resume check (F-X128) and bf16 weights saved at rounds 96 and 128; CPU test
 - [x] Canary: one run's first resumed round passes the check; cost per round measured (D7)
-- [~] Six runs to round 128; routine evaluations as study 01
-- [ ] Large-set evaluations at rounds 96 and 128; D3 verdicts; training gap by block (HG)
+- [x] Six runs to round 128; routine evaluations as study 01 (all resume checks pass)
+- [x] Large-set evaluations at rounds 96 and 128; D3 verdicts (F3); training gap by block (HG, F4)
 
 ## 4. Step 3 — rescue (F-RESCUE)
 - [x] Rescue rule D5 (written)
 - [x] `train.py --init-from` a shared checkpoint into separate states (both copies); CPU test of the copy
-- [ ] Two rescue runs to round 128; rounds 65–72 reported on their own
-- [ ] D5 verdicts per seed; round-128 large-set evaluation
+- [x] Two rescue runs to round 128; rounds 65–72 reported on their own (F5)
+- [x] D5 verdicts per seed (F5: not applicable, R < 0.7); round-128 large-set evaluation dropped (D11)
 
 ## Reporting and closure
 - [ ] W&B download to the laptop

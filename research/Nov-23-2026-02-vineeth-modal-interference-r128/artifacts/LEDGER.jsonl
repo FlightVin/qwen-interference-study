@@ -110,3 +110,31 @@
 {"event": "resolved", "gate": false, "gate_id": "fc-01M87VGTGQWC7E0JWYFZ60DNHN", "jobid": "fc-01M87VGX8FHY6K00HPZG5FZY91", "seq": 37}
 {"app": "qis-nov23-02", "cpu": 8.0, "deps": ["s02-rescue-s2", "s02-rescue-s3"], "env": "grpo_wb", "expid": "s02-hx-rescue", "expsha": "17dd302cd7ba8260d9d288c92b70e9df78c664b3fdcf34fdefecd89337e73a6c", "gate": true, "gpu": "A100-80GB", "gpu_count": 1, "jobid": "fc-01M87VHWD1XQJ0445DHSRRFKWV", "key": "d517ab2-17dd302", "max_attempts": 4, "memory_mib": 65536, "rate_usd_h": 3.3904, "seq": 38, "sha": "d517ab20431ecd2ad631ce089a007f932a320216", "submitted": "2026-11-24T22:41:48Z", "time_s": 9000}
 {"attempts": 1, "detail": null, "ended": "2026-11-24T23:22:37Z", "event": "final", "seq": 29, "state": "TIMEOUT", "status": 124, "used_s": 10824.6}
+{"attempts": null, "detail": "RemoteError: Function call was cancelled by user or a failure.", "ended": "2026-11-24T23:23:23Z", "event": "final", "seq": 38, "state": "CANCELLED", "status": null, "used_s": 0.0}
+{"app": "qis-nov23-02", "cpu": 8.0, "deps": ["s02-x128-h-s3", "s02-x128-u-s3", "s02-x128-usep-s3"], "env": "grpo_wb", "expid": "s02-hx128-s3", "expsha": "11e7d46a655b4f5af1839026e4ac6587c8834b7b34cb3d50f12375ce9c546662", "gate": true, "gpu": "A100-80GB", "gpu_count": 1, "jobid": "fc-01M87XY2F4XJFD0NCTBV2AM8BV", "key": "66e3865-11e7d46", "max_attempts": 4, "memory_mib": 65536, "rate_usd_h": 3.3904, "seq": 39, "sha": "66e386554891a6b8cdc55a3968f5a193b5e2cc5d", "submitted": "2026-11-24T23:23:25Z", "time_s": 5400}
+{"event": "resolved", "gate": false, "gate_id": "fc-01M87XY2F4XJFD0NCTBV2AM8BV", "jobid": "fc-01M87XY6GN3Y7GAAETSXQ51HSJ", "seq": 39}
+{"attempts": 1, "detail": null, "ended": "2026-11-24T23:45:58Z", "event": "final", "seq": 35, "state": "COMPLETED", "status": 0, "used_s": 11128.4}
+{"attempts": 1, "detail": null, "ended": "2026-11-25T00:34:51Z", "event": "final", "seq": 39, "state": "COMPLETED", "status": 0, "used_s": 4235.8}
+{"attempts": 1, "detail": null, "ended": "2026-11-25T00:38:54Z", "event": "final", "seq": 34, "state": "COMPLETED", "status": 0, "used_s": 14448.9}
+{"attempts": 2, "detail": null, "ended": "2026-11-25T01:03:08Z", "event": "final", "seq": 37, "state": "COMPLETED", "status": 0, "used_s": 8384.4}
+{"event": "harvested", "harvest_kb": 94.4, "harvested": "2026-11-25T01:03:19Z", "seq": 17}
+{"event": "harvested", "harvest_kb": 82.2, "harvested": "2026-11-25T01:03:25Z", "seq": 18}
+{"event": "harvested", "harvest_kb": 87.5, "harvested": "2026-11-25T01:03:29Z", "seq": 19}
+{"event": "harvested", "harvest_kb": 116.3, "harvested": "2026-11-25T01:03:36Z", "seq": 20}
+{"event": "harvested", "harvest_kb": 97.1, "harvested": "2026-11-25T01:03:43Z", "seq": 21}
+{"event": "harvested", "harvest_kb": 87.5, "harvested": "2026-11-25T01:03:47Z", "seq": 22}
+{"event": "harvested", "harvest_kb": 0.0, "harvested": "2026-11-25T01:03:47Z", "seq": 23}
+{"event": "harvested", "harvest_kb": 0.0, "harvested": "2026-11-25T01:03:47Z", "seq": 24}
+{"event": "harvested", "harvest_kb": 116.9, "harvested": "2026-11-25T01:03:53Z", "seq": 25}
+{"event": "harvested", "harvest_kb": 116.9, "harvested": "2026-11-25T01:03:59Z", "seq": 26}
+{"event": "harvested", "harvest_kb": 117.0, "harvested": "2026-11-25T01:04:04Z", "seq": 27}
+{"event": "harvested", "harvest_kb": 30.0, "harvested": "2026-11-25T01:04:07Z", "seq": 28}
+{"event": "harvested", "harvest_kb": 36.5, "harvested": "2026-11-25T01:04:10Z", "seq": 29}
+{"event": "harvested", "harvest_kb": 32.1, "harvested": "2026-11-25T01:04:12Z", "seq": 30}
+{"event": "harvested", "harvest_kb": 97.3, "harvested": "2026-11-25T01:04:18Z", "seq": 33}
+{"event": "harvested", "harvest_kb": 115.8, "harvested": "2026-11-25T01:04:24Z", "seq": 34}
+{"event": "harvested", "harvest_kb": 115.8, "harvested": "2026-11-25T01:04:30Z", "seq": 35}
+{"event": "harvested", "harvest_kb": 0.0, "harvested": "2026-11-25T01:04:30Z", "seq": 36}
+{"event": "harvested", "harvest_kb": 43.1, "harvested": "2026-11-25T01:04:34Z", "seq": 37}
+{"event": "harvested", "harvest_kb": 0.0, "harvested": "2026-11-25T01:04:34Z", "seq": 38}
+{"event": "harvested", "harvest_kb": 42.9, "harvested": "2026-11-25T01:04:38Z", "seq": 39}

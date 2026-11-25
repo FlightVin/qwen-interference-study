@@ -1,0 +1,72 @@
+{
+ "s2": {
+  "s0": 5.66,
+  "t_star": 29.83999999999946,
+  "G_r": 14.06,
+  "G_h": 9.96,
+  "G_u": 18.95,
+  "R": 0.472,
+  "step_rescue_73_128": 0.015127220980160404,
+  "hard_steps_rescue": 149,
+  "h_window": [
+   42,
+   97
+  ],
+  "step_h_window": 0.03203768842339021,
+  "hard_steps_h": 134,
+  "verdict": "step not full-size (rule not applicable)",
+  "rounds_65_72": {
+   "hard_success": {
+    "u": 8.01,
+    "usep": 20.51,
+    "rescue": 10.55
+   },
+   "step_ratio_vs_h": {
+    "u": 0.487,
+    "usep": 1.108,
+    "rescue": 0.506
+   },
+   "companion_success": {
+    "u": 90.62,
+    "usep": 92.58,
+    "rescue": 91.41
+   },
+   "u_companion_success_57_64": 94.73
+  }
+ },
+ "s3": {
+  "s0": 7.81,
+  "t_star": 24.50999999999957,
+  "G_r": 13.09,
+  "G_h": 21.2,
+  "G_u": 16.41,
+  "R": 0.613,
+  "step_rescue_73_128": 0.01989033355635354,
+  "hard_steps_rescue": 134,
+  "h_window": [
+   37,
+   92
+  ],
+  "step_h_window": 0.03243942619589953,
+  "hard_steps_h": 139,
+  "verdict": "step not full-size (rule not applicable)",
+  "rounds_65_72": {
+   "hard_success": {
+    "u": 11.13,
+    "usep": 19.14,
+    "rescue": 9.18
+   },
+   "step_ratio_vs_h": {
+    "u": 0.379,
+    "usep": 1.224,
+    "rescue": 0.691
+   },
+   "companion_success": {
+    "u": 91.21,
+    "usep": 83.59,
+    "rescue": 91.99
+   },
+   "u_companion_success_57_64": 89.65
+  }
+ }
+}

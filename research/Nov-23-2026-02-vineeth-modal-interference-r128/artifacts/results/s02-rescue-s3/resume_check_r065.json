@@ -1,0 +1,31 @@
+{
+ "start": 65,
+ "recorded_rounds": 64,
+ "schedule_matches_record": true,
+ "next_round": {
+  "round": 65,
+  "hard": [
+   "omni-2600",
+   "omni-3709",
+   "omni-0912",
+   "omni-2543"
+  ],
+  "companions": [
+   "rgv2-word_sorting-L1-s2001-035",
+   "rgv2-word_sorting-L1-s2001-041",
+   "rgv2-word_sorting-L1-s2001-077",
+   "rgv2-letter_jumble-L1-s2001-056"
+  ]
+ },
+ "next_seeds": {
+  "omni-2600": 463184673,
+  "omni-3709": 3690164060,
+  "omni-0912": 384336125,
+  "omni-2543": 3721917344
+ },
+ "likelihood_values": 160,
+ "likelihood_max_rel_diff": 0.0,
+ "init_from": "/data/Nov-23-2026-02-vineeth-modal-interference-r128/ckpt64/s01-u-s3/ckpt.pt",
+ "optimizer_step": 256.0,
+ "pass": true
+}

@@ -1,0 +1,31 @@
+{
+ "start": 105,
+ "recorded_rounds": 104,
+ "schedule_matches_record": true,
+ "next_round": {
+  "round": 105,
+  "hard": [
+   "omni-1900",
+   "omni-2546",
+   "omni-0596",
+   "omni-0962"
+  ],
+  "companions": [
+   "rgv2-word_sorting-L1-s2001-035",
+   "rgv2-letter_jumble-L1-s2001-063",
+   "rgv2-letter_jumble-L1-s1001-012",
+   "rgv2-letter_jumble-L1-s1001-032"
+  ]
+ },
+ "next_seeds": {
+  "omni-1900": 46930970,
+  "omni-2546": 2149307049,
+  "omni-0596": 642572493,
+  "omni-0962": 1672785354
+ },
+ "likelihood_values": 160,
+ "likelihood_max_rel_diff": 0.0,
+ "init_from": null,
+ "optimizer_step": 416.0,
+ "pass": true
+}

@@ -1,0 +1,31 @@
+{
+ "start": 113,
+ "recorded_rounds": 112,
+ "schedule_matches_record": true,
+ "next_round": {
+  "round": 113,
+  "hard": [
+   "omni-1735",
+   "omni-2430",
+   "omni-0528",
+   "omni-2546"
+  ],
+  "companions": [
+   "rgv2-spell_backward-L2-s1002-017",
+   "rgv2-word_sorting-L1-s2001-035",
+   "rgv2-spell_backward-L2-s1002-030",
+   "rgv2-word_sorting-L1-s1001-008"
+  ]
+ },
+ "next_seeds": {
+  "omni-1735": 546699709,
+  "omni-2430": 3480548447,
+  "omni-0528": 1244578441,
+  "omni-2546": 2781141697
+ },
+ "likelihood_values": 160,
+ "likelihood_max_rel_diff": 0.0,
+ "init_from": null,
+ "optimizer_step": 448.0,
+ "pass": true
+}
