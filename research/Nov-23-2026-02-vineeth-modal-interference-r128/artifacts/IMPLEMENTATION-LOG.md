@@ -73,3 +73,11 @@
 ## 2026-11-24 18:30 EST — `s02-hx128-s3` stopped by its 3:00 limit; rerun for one model
 - Done: h, u, usep at round 96; h and u at round 128. Left: usep at round 128 (usep-s3 at round 96 took 3,319 s).
 - Rerun with a 1:30 limit (one model; fits the committed worst case under $185).
+
+## 2026-11-24 21:00 EST — W&B export (`s02-wbx-01..04`) and check against rounds.jsonl
+- 13 W&B runs exported to `artifacts/wandb/` (`reports/build/wandb_pull.py`). Every run has W&B round rows for
+  all rounds 65–128.
+- `round/hard/success` against `rounds.jsonl`: 522 rows compared, 515 equal. The 7 that differ are rounds that a
+  run did after its last checkpoint before its time limit stopped it (u-s2 rounds 113–116, usep-s3 rounds 106,
+  108, 109). The continuation redid those rounds from the checkpoint, and `rounds.jsonl` holds the redone rounds.
+  So W&B holds two versions of those rounds, in two W&B runs; the analysis uses `rounds.jsonl`. Not a fault.

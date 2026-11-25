@@ -42,7 +42,7 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 - [x] D5 verdicts per seed (F5: not applicable, R < 0.7); round-128 large-set evaluation dropped (D11)
 
 ## Reporting and closure
-- [ ] W&B download to the laptop
+- [x] W&B download to the laptop (13 W&B runs, `artifacts/wandb/`; checked against rounds.jsonl, IMPLEMENTATION-LOG)
 - [ ] Laptop backup of the new checkpoints, hash-verified; Volume checkpoints deleted
 - [ ] Appendices A–D and figures (`appx-`); intro pointer; dated notes
 - [ ] Audit; `mx harvest`; `mx cost --metered`; handover; `mx freeze`

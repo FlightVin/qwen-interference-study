@@ -129,3 +129,7 @@
 - 2026-11-25 harvested `s02-hx128-s2` job `fc-01M87VGX8FHY6K00HPZG5FZY91` sha `4aa9a20` recipe `bd7a31b` state COMPLETED used 2:19:44 (est. $7.896) -> `artifacts/results/s02-hx128-s2/` (8 files, 43.1 KB)
 - 2026-11-25 harvested `s02-hx-rescue` job `fc-01M87VHWD1XQJ0445DHSRRFKWV` sha `d517ab2` recipe `17dd302` state CANCELLED used 0:00:00 (est. $0.000) -> `artifacts/results/s02-hx-rescue/` (0 files, 0.0 KB)
 - 2026-11-25 harvested `s02-hx128-s3` job `fc-01M87XY6GN3Y7GAAETSXQ51HSJ` sha `66e3865` recipe `11e7d46` state COMPLETED used 1:10:35 (est. $3.989) -> `artifacts/results/s02-hx128-s3/` (8 files, 42.9 KB)
+- 2026-11-25 harvested `s02-wbx-01` job `fc-01M889DAV57WGRSXT7REZHE8RF` sha `5952e23` recipe `ddbeb48` state COMPLETED used 0:00:13 (est. $0.000) -> `artifacts/results/s02-wbx-01/` (22 files, 231.5 KB)
+- 2026-11-25 harvested `s02-wbx-02` job `fc-01M889DD6AMVRHSBVCA57090YG` sha `5952e23` recipe `ea17ed1` state COMPLETED used 0:00:12 (est. $0.000) -> `artifacts/results/s02-wbx-02/` (18 files, 293.7 KB)
+- 2026-11-25 harvested `s02-wbx-03` job `fc-01M889DG68HWEX1WE7YN0RA8C5` sha `5952e23` recipe `2bdcc18` state COMPLETED used 0:00:10 (est. $0.000) -> `artifacts/results/s02-wbx-03/` (10 files, 185.1 KB)
+- 2026-11-25 harvested `s02-wbx-04` job `fc-01M889DKDCJZXQ9FA9YB6QJDN3` sha `5952e23` recipe `5c7ade7` state COMPLETED used 0:00:10 (est. $0.000) -> `artifacts/results/s02-wbx-04/` (10 files, 246.3 KB)
