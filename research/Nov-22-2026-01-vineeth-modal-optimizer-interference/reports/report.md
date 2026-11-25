@@ -14,6 +14,15 @@ seeds, restored learning on the training problems. On held-out problems the slow
 measurable after 48–64 rounds, so the repair could not be tested there. The pre-set test of the repair is
 undecided because two of its conditions failed.
 
+**Addendum (2026-11-25): what the follow-up changes.** A follow-up continued two seeds of each core setup from round
+64 to round 128. It scored them on 301 held-out problems. It also ran a rescue run: the shared-state run switched to
+separate Adam states at round 64 (Appendices E–H). Two claims stand to round 128: the shared state cuts the hard-math
+step, and separate states restore it. One claim is weakened: that with one shared state, hard-math success on the
+training problems stalled. It holds for the first 64 rounds. After round 64 the shared-state run caught up while its
+step stayed cut to less than half of its size alone, so the step size does not by itself set the pace of learning late in
+training. Past round 64, the stall is not supported in seed 2 and is weaker in seed 3. Still open: any effect on
+unseen problems, and whether the slowdown is reversible.
+
 ## 1. Introduction
 
 Multi-task reinforcement learning is now the usual way to post-train language models for reasoning: one policy is
@@ -45,12 +54,11 @@ The study asks four questions:
 4. **Does any of this carry over to unseen problems?** Not measurably at 48–64 rounds. On held-out problems the
    slowdown itself was too small to detect, so there was no deficit for separate states to repair (Section 6).
 
-*Follow-up (added 2026-11-24).* A follow-up study continued seeds 2 and 3 of the three core setups to round 128,
-evaluated them on 301 held-out problems, and switched the shared-state run to separate states at round 64 (a
-"rescue"). Its results are in Follow-up Appendices A–D at the end of this report. In short: on unseen problems
-neither the slowdown nor the repair was detected at rounds 64, 96 or 128, and in seed 2 the order reversed after
-round 64. The training-set slowdown shrank after round 64 in both seeds. The rescue did not restore the hard-math step
-within 64 rounds, so it could not test whether the damage is reversible.
+*Follow-up (added 2026-11-24, rewritten 2026-11-25).* A follow-up study continued two seeds of each core setup to
+round 128. It also used 301 held-out problems and a rescue run (Appendices E–H, summarised on the page before them).
+On unseen problems it found no effect at any round. On the training problems the shared-state run caught up after
+round 64 although its step stayed cut, so the stall of question 2 holds for the first 64 rounds only. The rescue
+could not test whether the damage is reversible, because it copied the shared Adam state.
 
 ## 2. Background and hypothesis
 
@@ -731,11 +739,10 @@ they matter for generalization to unseen problems is open. Three changes would s
 - hundreds of held-out problems, so that a 1-point difference becomes detectable;
 - more seeds, since the seed-to-seed spread dominates the uncertainty.
 
-*Note added 2026-11-24 (Follow-up Appendices A and B).* The first two changes were made: 301 held-out problems and
-128 rounds, for seeds 2 and 3. Neither the slowdown nor the repair was detected at rounds 64, 96 or 128 under a rule
-set in advance. At round 64 both seeds were in the hypothesised direction by 1–2 points; at rounds 96 and 128 the
-seeds disagreed in sign, and in seed 2 the shared state scored highest. The held-out question stays open, and the
-seed spread is now the clear limit.
+*Note added 2026-11-24, rewritten 2026-11-25 (Appendices E and F).* The first two changes were made: 301 held-out
+problems and 128 rounds, with two seeds. No held-out gap was found at round 64, 96 or 128. After round 64 the two
+seeds disagree, and in seed 2 the shared state scored highest. More seeds are now the clear limit: about 9 per setup
+would find a 2-point gap.
 
 ## 7. Discussion
 
@@ -750,12 +757,12 @@ over five seeds, training-set learning on average. The one seed that lagged is e
 seed-to-seed spread is large and single-seed comparisons mislead: the noise floor among the three core setups was
 9.3 points.
 
-*Note added 2026-11-24 (Follow-up Appendices B and C).* Past round 64 the shared state's step stayed cut (about 0.4
-of hard math alone), but its training-set deficit shrank: from rounds 49–64 to rounds 113–128 the slowdown fell from
-+10.8 to −3.8 points in seed 2 and from +14.8 to +9.8 in seed 3. So in these two seeds the deficit shrinks with
-more training instead of growing: fully in seed 2, partly in seed 3. Switching a shared-state run to separate
-states at round 64, with both states copied from the shared one, did not restore the step within 64 rounds (step
-ratio 0.47 and 0.61); the copied second moment appears to keep the puzzles' large divisor.
+*Note added 2026-11-24, rewritten 2026-11-25 (Appendices F and G).* After round 64 the shared state's step stayed
+cut to less than half on average, but the shared-state run caught up on the training problems: fully in seed 2, partly in seed
+3. So the stall described here holds for the first 64 rounds; late in training the step size does not by itself set
+the pace of learning. A rescue that switched the shared-state run to separate states at round 64 did not restore the
+step, because its new states copied the easy puzzles' large divisor. Whether the damage is reversible is therefore
+still open.
 
 **Optimizer choices for GRPO, ranked by the evidence here.**
 1. *Separate second moments per task (or per reward source)* — tested. Restores the hard-math step in every seed and
@@ -902,9 +909,12 @@ failed. With hard puzzles the same mechanism acts more weakly. On unseen problem
 is clearly measurable after 48–64 training rounds with 32 held-out problems. Whether this optimizer coupling matters for generalization
 is the main open question, and a longer horizon with many more held-out problems and seeds would settle it.
 
-*Note added 2026-11-24 (Follow-up Appendices A–D).* A longer horizon (128 rounds) and 301 held-out problems did not
-settle it: with two seeds, no held-out gap was detected, and the seeds disagreed after round 64. More seeds are the
-remaining requirement.
+*Note added 2026-11-24, rewritten 2026-11-25 (Appendices E–H).* A longer horizon and 301 held-out problems did not
+settle the held-out question: with two seeds, no gap was found at any round up to 128. The follow-up also limits this
+conclusion's claim that the cut alone is enough to stall hard-math learning on the training problems. The cut lasts
+to round 128, but the stall holds for the first 64 rounds only. Past round 64, the stall is not supported in seed 2
+and is weaker in seed 3. Whether the slowdown is reversible is still open, and more seeds are the main remaining
+requirement.
 
 ---
 
@@ -1133,285 +1143,470 @@ notes and are superseded by the paper figures, which follow the readability rule
 
 ---
 
-# Follow-up appendices (study 02, 2026-11-24)
+# What the follow-up found
 
-These four appendices report a follow-up study, `Nov-23-2026-02-vineeth-modal-interference-r128` ("study 02"), run
-on 2026-11-23 and 2026-11-24 at the owner's instruction. They are named Follow-up Appendix A to D so that they do
-not clash with Appendices A to D above. The body of this report is unchanged, except one paragraph in Section 1 and
-dated notes in Sections 6, 7 and 10. Every rule below was written in study 02's `artifacts/DECISIONS.md` before the
-run it judges. The protocol is the same as in this report: Qwen3-1.7B, GRPO, AdamW with fp32 state, the same
-hyperparameters, data order and sampling seeds, A100-80GB, per-round and W&B logging. Study 02 used no new seeds
-from scratch, no new companion and no new Adam variant. Only seeds 2 and 3 were continued, so every comparison has
-two seeds.
+A follow-up study continued two seeds of each core setup from round 64 to round 128. It scored them on 301
+held-out problems. It also ran a "rescue": the shared-state run switched to separate Adam states at round 64. Appendices E to H give the details.
 
-## Follow-up Appendix A. The larger held-out set and the round-64 re-evaluation
+- **No effect found on unseen problems.** At rounds 64, 96 and 128, no difference between the setups was found on the
+  held-out problems. With two seeds, this design could only have found a gap of about 3.7 points or more.
+- **The shared-state run caught up late.** After round 64 the shared-state run caught up on the training problems,
+  fully in seed 2 and partly in seed 3. Its hard-math step (the weight change caused by hard-math gradients) stayed cut to
+  less than half of the step of hard math alone, on average, all the while. So late in training the step size does not by itself set the pace of learning.
+- **The rescue did not test reversibility.** Copying the shared Adam state into the new separate states also copied
+  the easy puzzles' large divisor (the running average of squared gradients that Adam divides by), so the
+  hard-math step stayed small; this was a design fault of the experiment.
+- **Late held-out scores partly measure answer length.** At round 128, up to 40% of held-out answers were cut at the
+  token limit, and a cut answer counts as wrong.
 
-**Question.** Section 6 found no measurable held-out slowdown or repair with 32 held-out problems. With about 300
-held-out problems, is either visible at round 64?
+**The follow-up's questions and answers.**
 
-**Pre-set rule (D3, written before any evaluation on the large set).** For each seed, take the pass@1 difference in
-points on the large set (8 attempts per problem). Δ is the mean over seeds 2 and 3. The standard error combines the
-spread between seeds, fixed in advance at σ_seed = 1.75 points from this report's five seeds, and the spread over
-problems from a paired bootstrap (10,000 draws): SE = √(σ_seed²/2 + SE_prob²). The verdict is **present** if
-Δ ≥ 1.5 points, the 95% interval excludes zero and both seeds are positive; **against** if the interval is below
-zero; **not detected** if it includes zero; **unresolved** otherwise. With two seeds, the smallest gap this design
-detects with 80% power is about 3.7 points. A sensitivity line uses σ_seed = 3 points. A stop rule (D4) ended the
-study at step 1 only if both gaps were "present".
+| Question | Plain answer | What it means for this report | How sure |
+|---|---|---|---|
+| Does the slowdown or the repair show on unseen problems by round 128? (E, F) | No gap was found at any round; after round 64 the two seeds disagree | Section 6 stands: no held-out effect is shown | Two seeds find only gaps of about 3.7 points or more |
+| Does the training-set slowdown grow after round 64? (F) | No. It shrinks: to below zero in seed 2, by a third in seed 3 | The stall is shown for the first 64 rounds only | Clear in both seeds; why is not known |
+| Does the shared state still cut the step after round 64? (F) | Yes, to less than half on average, in both seeds | Section 4.2 stands to round 128 | Clear: below 0.6 in every block |
+| Can a shared-state run recover with separate states? (G) | Not answered: the copied state kept the step small | Reversibility stays open | The experiment could not test it |
 
-**Result.** Both gaps are **not detected** at round 64. Both seeds are positive for both gaps, in the direction of
-the hypothesis, but the gaps are about 1.3 and 1.6 points, well below the 3.7 points that two seeds can detect.
+The step cut and the late catch-up are clear; the held-out and rescue questions stay open.
 
-| Comparison, round 64 (pass@1 points) | Seed 2 | Seed 3 | Mean Δ | 95% interval (D3) | Verdict | Problems only (these two runs) |
-|---|---|---|---|---|---|---|
-| hard math alone − shared state (slowdown) | +1.16 | +1.41 | +1.29 | [−1.29, +3.86] | not detected | [+0.42, +2.14] |
-| separate states − shared state (repair) | +1.54 | +1.74 | +1.64 | [−0.94, +4.22] | not detected | [+0.75, +2.53] |
-| separate states − hard math alone | +0.37 | +0.33 | +0.35 | [−2.27, +2.98] | not detected | [−0.66, +1.35] |
+---
 
-The interval that resamples only problems excludes zero for the slowdown and the repair. That statement is about
-these two pairs of training runs: on unseen problems they differ by 1–2 points in the hypothesised direction. It is
-not a statement about training runs in general, which needs the seed term. The σ_seed = 3 line gives the same
-verdicts.
+## Appendix E. A larger held-out set, at round 64
 
-**Evidence.**
+**Question.** Section 6 could not detect a held-out slowdown or repair with 32 held-out problems. With 301 held-out
+problems, does either show at round 64?
 
-*The large held-out set.* It has 301 Omni-MATH problems from the same source as the 32 training problems. All have
-1–8 correct of 128 base-model attempts (0.8–6.3%) and at most 10% truncated attempts. The set contains this report's
-32 held-out problems, 174 problems from the earlier screening that were in the band, and 95 problems from a new
-screening. A problem is excluded if it is a training problem, or if half or more of its 8-word sequences occur in a
-training problem or a MATH-500 check problem (D1, D2). The band is wider than the earlier 2–4 of 128 because that band
-had only 118 problems in 1,780, and a new source would cost about $0.50 per accepted problem. A hand check of 20
-graded base answers found no grading fault, and a scan of all 10,240 new screening attempts found no wrong grade of an
-answer equal to the gold answer after normalisation. Fresh base-model pass@1 on the old 32 problems (2.34%) and on
-the other 269 (2.28%) is the same (difference 95% interval [−1.97, +1.64]), so the two groups have the same
-difficulty. SHA-256 of the problem list: `dce8620f…beeb4b`.
+**Answer.** No. At round 64, hard math alone scored 1.3 points above the shared state on unseen problems, and
+separate states scored 1.6 points above it. Both seeds point the same way. This design cannot tell gaps of that size
+from zero: with two seeds it can only find a gap of about 3.7 points or more.
 
-*Pass@1 at round 64 (points).* Base model 2.28. Hard math alone 4.19 / 5.36, shared state 3.03 / 3.95, separate states
-4.57 / 5.69 (seed 2 / seed 3). All setups are within about 3.5 points of the base model.
+**What it means.** Section 6's conclusion stands with a set ten times larger. If the shared state costs anything on
+unseen problems at round 64, the cost is too small for this design to find.
 
-<img src="figures/appx-a-heldout-slowdown.png" alt="Figure A.1" width="70%">
-
-*Figure A.1. Held-out slowdown, hard math alone minus shared state, on the 301-problem set. Grey points: seeds 2
-(square) and 3 (triangle). Black: mean of the two seeds with its 95% interval under rule D3. At round 64 both seeds
-are positive; at rounds 96 and 128 (Follow-up Appendix B) seed 2 is negative. Every interval includes zero.*
-
-<img src="figures/appx-a-heldout-repair.png" alt="Figure A.2" width="70%">
-
-*Figure A.2. Held-out repair, separate states minus shared state, drawn as in Figure A.1. Every interval includes
-zero.*
-
-## Follow-up Appendix B. The extension to round 128
-
-**Question.** Section 6 suggested that a longer horizon might show a held-out effect. Do the slowdown and the repair
-appear on unseen problems at rounds 96 and 128 (HX)? Does the training-set gap grow from rounds 49–64 to rounds
-113–128 (HG)?
-
-**Pre-set rules.** The held-out comparisons use D3 (Follow-up Appendix A) at rounds 96 and 128. HG had no numeric
-rule; it is reported as a description. Each continuation started from the round-64 checkpoint of this report
-(weights and Adam state, SHA-256 verified on the Volume) and had to pass an exact-resume check on its first round:
-the data schedule equals the record for rounds 1–64, the likelihood probes equal the round-64 record (relative
-difference below 10⁻³), and the optimizer step is 256.
-
-**Result.**
-- **Held-out (HX): not detected at both rounds, and against the hypothesis in seed 2.** In seed 2 the shared-state
-  run scores above both hard math alone and separate states at rounds 96 and 128. Seed 3 keeps the hypothesised
-  order at round 128. The seeds disagree in sign, so any held-out effect is smaller than the spread between seeds.
-- **Training-set gap (HG): it does not grow. The slowdown gap shrinks in both seeds.** From rounds 49–64 to rounds
-  113–128, hard math alone minus shared state falls from +10.8 to −3.8 points in seed 2 and from +14.8 to +9.8 in
-  seed 3. Separate states minus shared state falls from +14.4 to −0.5 in seed 2 and rises from +10.0 to +11.8 in
-  seed 3.
-- **The step cut stays.** The shared state's hard-math step stays at 0.33–0.58 of the step of hard math alone in
-  every block of rounds 65–128, in both seeds. In seed 2 this cut no longer goes with slower training success.
-
-| Comparison (pass@1 points) | Round | Seed 2 | Seed 3 | Mean Δ | 95% interval (D3) | Verdict | Problems only |
-|---|---|---|---|---|---|---|---|
-| slowdown (hard alone − shared) | 96 | −2.66 | +0.00 | −1.33 | [−3.95, +1.29] | not detected | [−2.29, −0.35] |
-| slowdown | 128 | −4.65 | +1.83 | −1.41 | [−4.08, +1.26] | not detected | [−2.49, −0.31] |
-| repair (separate − shared) | 96 | −3.24 | +1.12 | −1.06 | [−3.68, +1.56] | not detected | [−2.04, −0.06] |
-| repair | 128 | −3.41 | +2.91 | −0.25 | [−2.95, +2.45] | not detected | [−1.41, +0.93] |
-| separate − hard alone | 96 | −0.58 | +1.12 | +0.27 | [−2.38, +2.92] | not detected | [−0.79, +1.33] |
-| separate − hard alone | 128 | +1.25 | +1.08 | +1.16 | [−1.56, +3.88] | not detected | [−0.02, +2.41] |
-
-The σ_seed = 3 line gives "not detected" everywhere. The problems-only intervals of the slowdown exclude zero on the
-negative side at both rounds: for these two pairs of runs, the shared state is ahead on unseen problems after round
-64. This comes from seed 2 alone. An independent check found that it is broad, not a few problems: at round 128, 97
-problems favour the shared state and 35 favour hard math alone, and without the 10 problems that favour it most the
-gap is still 3.2 points. Truncation does not explain it either: the seed-2 shared-state run truncates more (23.7%
-against 12.0%), and counting only answers within 4,096 tokens it still leads (5.4 against 2.7 points). The seed-2 run
-of hard math alone is weak: its held-out score falls from 4.69 at round 96 to 3.49 at round 128, and its training
-success stays near 15–20% after round 49, against 31–33% for seed 3.
+**Terms used in Appendices E to H.**
+- *The three setups.* **Hard math alone** trains on hard math only. **Shared state** trains hard math together with
+  easy word puzzles, with one Adam state for both tasks. **Separate states** trains the same two tasks with one Adam
+  state per task.
+- *Seed.* One training run of a setup, with its own random sampling. Seeds 2 and 3 are two independent repeats.
+- *Pass@1.* The percentage of attempts that are correct, averaged over problems. Each held-out problem gets 8
+  attempts. A difference in pass@1 is given in points.
+- *Truncated answer.* An answer cut off at the limit of 8,192 tokens. It counts as wrong.
+- *The two intervals.* The **general interval** asks: would other training runs of these setups show this gap? It
+  includes the spread between seeds, and it is the one that counts. The **same-runs interval** asks only: do these
+  two particular runs differ on these problems? It ignores the spread between seeds.
+- *The rescue.* The shared-state run, continued from round 64 with separate states (Appendix G).
 
 **Evidence.**
 
-*Exact resume.* Every first resumed round passed the check: likelihood difference 0.0, schedule equal to the record,
-optimizer step 256. Four runs were stopped by their time limit, and one run restarted after a container loss; each
-was continued from its last checkpoint (Follow-up Appendix D), and each continuation passed the same check at its first round (rounds 97, 105, 113, 129).
+**Table E.1. Held-out pass@1 at round 64, per setup and seed (percent).**
 
-*Training success.* Figures B.1 and B.2 show hard-math training success per 8-round block for each seed.
-
-<img src="figures/appx-b-train-success-s2.png" alt="Figure B.1" width="70%">
-
-*Figure B.1. Seed 2: hard-math training success per 8-round block, rounds 1–128. Rounds 1–64 are this report's runs;
-rounds 65–128 continue them. After round 64 the shared-state run (orange) catches up with hard math alone (blue),
-which stays near 15–20%, and with separate states (green) by about round 100. The rescue run (yellow) is in Follow-up
-Appendix C.*
-
-<img src="figures/appx-b-train-success-s3.png" alt="Figure B.2" width="70%">
-
-*Figure B.2. Seed 3, drawn as in Figure B.1. Hard math alone and separate states reach 31–36%; the shared state rises
-to about 24% but stays below them through round 128.*
-
-<img src="figures/appx-b-train-gap.png" alt="Figure B.3" width="70%">
-
-*Figure B.3. The training-set slowdown, hard math alone minus shared state, per 8-round block. In seed 2 it falls
-below zero after round 88; in seed 3 it stays positive but shrinks after round 96.*
-
-| Training gap, block mean (points) | Seed | Rounds 49–64 | Rounds 113–128 | Change |
-|---|---|---|---|---|
-| hard alone − shared | 2 | +10.84 | −3.81 | −14.65 |
-| hard alone − shared | 3 | +14.84 | +9.77 | −5.08 |
-| separate − shared | 2 | +14.36 | −0.49 | −14.84 |
-| separate − shared | 3 | +9.96 | +11.82 | +1.86 |
-
-*Why the gap shrinks is not tested.* In seed 2, hard math alone stops improving after about round 50 while the
-shared-state run keeps improving at its smaller step. This report found that learning here is carried by a few
-problems that take off at random times (Section 4.6), so two seeds cannot separate a general effect from these runs'
-histories. The shared state also catches up on its own: in both seeds it rises from about 8–11% to about 24% in rounds
-65–128 while its step stays at 0.33–0.58 of hard math alone, with about the same number of hard-gradient steps per
-round. So late in training the step size alone does not set the pace. In seed 3, hard math alone levels off near
-31–33% after round 97, so part of the change there may be a ceiling.
-
-*Truncation.* The share of held-out answers cut at the 8,192-token limit grows with training: 0.4–15.6% at round 64,
-1.4–27.6% at round 96 and 6.4–40.2% at round 128 (Figure B.4). Separate states truncate most. A cut answer counts as
-wrong, so pass@1 is a lower bound on what the longer answers contain. This is exploratory and is not part of any
-rule.
-
-<img src="figures/appx-b-truncation.png" alt="Figure B.4" width="80%">
-
-*Figure B.4. Share of held-out answers cut at 8,192 tokens, per run and evaluation round.*
-
-## Follow-up Appendix C. The rescue run
-
-**Question.** Is the damage of the shared state reversible? Take the shared-state run at round 64 and continue it
-with separate Adam states, both started as copies of the shared first and second moments. If its hard-math step and
-its training-success gain match hard math alone at the same success level, the slowdown is a pure step-size effect.
-If it stays slow with a full-size step, low success has become its own obstacle (HR).
-
-**Pre-set rule (D5, written before the rescue runs).** Per seed, with block success placed at the block midpoints
-and interpolated linearly:
-1. s0 is the shared-state run's block success in rounds 57–64.
-2. t* is the first round at which hard math alone reaches s0.
-3. Gains over 64 rounds: rescue G_r = b_rescue(124.5) − s0; hard alone at the same level G_h = b_h(t* + 64) − s0;
-   shared state continued G_u = b_u(124.5) − s0.
-4. R is the rescue's per-gradient hard step over rounds 73–128 divided by that of hard math alone over its matched
-   window, rounds t* + 12.5 to t* + 67.5.
-5. Verdict: **step not full-size (rule not applicable)** if R < 0.7; **pure step-size effect** if R ≥ 0.7 and
-   G_r ≥ G_h − 4; **low success is its own obstacle** if R ≥ 0.7, G_r < G_h − 4 and G_r ≤ G_u + 4; **partial
-   recovery** otherwise.
-
-Rounds 65–72 are reported on their own, in case of a short-lived effect of the switch.
-
-**Result. The rule does not apply in either seed: the hard-math step did not return to full size.** R is 0.47 in
-seed 2 and 0.61 in seed 3, below 0.7. The question of the rescue (step size against low success) is therefore not
-answered. In training success the rescue is not above the shared state continued unchanged (Figure C.2).
-
-| Seed | s0 | t* | G_r (rescue) | G_h (hard alone) | G_u (shared continued) | R | Verdict |
-|---|---|---|---|---|---|---|---|
-| 2 | 5.66 | 29.8 | +14.06 | +9.96 | +18.95 | 0.47 | step not full-size |
-| 3 | 7.81 | 24.5 | +13.09 | +21.20 | +16.41 | 0.61 | step not full-size |
-
-**Evidence.**
-
-*Start check.* Both rescue runs passed the exact-resume check at round 65 (likelihood difference 0.0, schedule equal
-to the record, optimizer step 256). Both new Adam states were copies of the shared state.
-
-*Rounds 65–72.* There is no short-lived effect in either direction. Hard-math training success was 10.6 / 9.2% for
-the rescue, against 8.0 / 11.1% for the shared state continued and 20.5 / 19.1% for separate states (seed 2 / seed
-3). The rescue's step was 0.51 / 0.69 of hard math alone. Easy-puzzle success stayed at 91.4 / 92.0%, against 94.7 /
-89.7% for the shared state in rounds 57–64. This is weak evidence: the rescue's step in these rounds was 1.04 and 1.82
-times the shared state's, and the success differences against it (+2.5 and −2.0 points) are within the noise of one
-block (about 1.4 points).
-
-<img src="figures/appx-c-step-ratio.png" alt="Figure C.1" width="70%">
-
-*Figure C.1. Hard-math step per gradient-carrying step, divided by that of hard math alone in the same block (mean of
-seeds 2 and 3). Separate states (green) stay near 1. The shared state (orange) stays near 0.4. The rescue (yellow)
-starts at about 0.6 and rises slowly, to 0.53 (seed 2) and 0.86 (seed 3) in rounds 121–128. The dotted line is the
-0.7 threshold of rule D5.*
-
-<img src="figures/appx-c-rescue-success.png" alt="Figure C.2" width="70%">
-
-*Figure C.2. Hard-math training success of the rescue (yellow, stars) and of the shared state continued unchanged
-(orange, squares), seed 2 (solid) and seed 3 (dashed), from rounds 57–64. The rescue does not pull ahead of the
-shared state in either seed.*
-
-*A likely reason, not tested.* Both separate states start as copies of the shared second moment, which the easy
-puzzles' larger gradients dominate. With β2 = 0.999 that average forgets with a time constant of about 1,000
-optimizer steps, and rounds 65–128 are only 256 steps. So the hard-math state keeps most of the puzzles' large
-divisor, and its step recovers slowly. This agrees with Section 4.8 (with β2 = 0.999 the divisor is close to a
-whole-run average). A rescue that resets the hard-math second moment, or starts it from hard-math gradients only,
-would test this. That is a new Adam variant, which study 02 excluded. The account fits seed 2 (the rescue's step stays
-at 0.44–0.53, close to the shared state's) better than seed 3. With about 150 hard-gradient steps after round 64,
-about 86% of the copied average would remain (0.999¹⁵⁰) if the hard state updates only on those steps, yet in seed 3
-the ratio climbs to 0.78–0.92 in rounds 105–128. Smaller hard gradients at low success may also play a part; the data
-cannot separate these causes. Measured against hard math alone over the same rounds 73–128, instead of the matched
-window, seed 3's R would be 0.68; the verdict is the same.
-
-*Held-out, secondary (D3 at round 128, D12).* All three comparisons are **not detected**. The
-rescue minus the shared state continued is −1.20 points (seed 2 −0.79, seed 3 −1.62; 95% interval [−3.80, +1.39]).
-The rescue minus hard math alone is +0.21 (+3.86, −3.45; [−2.40, +2.82]), and the rescue minus separate states is
-−0.96 (+2.62, −4.53; [−3.63, +1.72]). Rescue pass@1 is 7.35 / 3.90 points, with 16.2 / 1.6% of answers truncated.
-Like the training-set result, the held-out result gives no sign that the switch to separate states helped.
-
-## Follow-up Appendix D. Cost, deviations and what remains open
-
-**Cost.** Study 02 cost $171.35 by the harness estimate (run time × list price; container start-up, image builds
-and storage are not included). The budget was $140, raised by the owner to $185 before step 3 (D9). The forecast
-before any run was $99 expected and $142 worst case (D6).
-
-| Part | Jobs | Cost (USD) |
+| Setup | Seed 2 (%) | Seed 3 (%) |
 |---|---|---|
-| Step 1: screening for the large set (incl. $11.1 for the hung job) | `s02-hx-screen` | 14.47 |
-| Step 1: round-64 large-set evaluations | `s02-hx64-s{2,3}` | 9.03 |
-| Step 2: six training continuations, rounds 65–128 | `s02-x128-*` (11 jobs) | 87.73 |
-| Step 2: large-set evaluations at rounds 96 and 128 | `s02-hx128-s{2,3}` (4 jobs) | 32.27 |
-| Step 3: two rescue runs | `s02-rescue-s{2,3}` | 24.09 |
-| Step 3: rescue large-set evaluation, round 128 | `s02-hx-rescue` | 3.65 |
-| Tests, hashing, W&B export (CPU) | `s02-tests`, `s02-*-hashes`, `s02-wbx-*` | 0.11 |
-| **Total (estimate)** | | **171.35** |
+| base model (before training) | 2.28 | 2.28 |
+| hard math alone | 4.19 | 5.36 |
+| shared state | 3.03 | 3.95 |
+| separate states | 4.57 | 5.69 |
 
-Modal's own metered cost for the study was $171.70 at 23:00 EST on 2026-11-24 (it lags by up to an hour). Storage
-on the Volume is not included; the checkpoints were deleted after the laptop copy was verified.
+All three setups stay within about 3.5 points of the base model on unseen problems.
 
-The overrun against the forecast has three causes:
-- **Slower late rounds.** Rounds 65–128 took 140–200 s each, against 135–148 s measured early in this report's runs,
-  because answers grow longer. Large-set evaluations took 19–55 minutes per model at rounds 96 and 128, against 23–30 minutes at
-  round 64.
-- **Time limits set too short.** Four training runs and two evaluation jobs were stopped by their time limit and
-  continued from their last checkpoint. The rounds after that checkpoint and the start-up were paid twice, about $5
-  in all.
-- **One hung screening job.** The answer grader called a symbolic simplification without a time limit and hung for
-  2.5 hours ($11.1). A 10-second limit was added to the extra exact numeric check that follows Math-Verify; if that
-  check times out, Math-Verify's verdict stands.
+**Table E.2. Held-out differences at round 64 (pass@1 points).**
 
-**Deviations from the instruction.**
-1. *Eligible problems and band (D1, D2).* "No overlap with any screening problem" was read as "never trained on and not
-   a near-duplicate"; base-model screening alone does not make a problem seen. The band was widened from 2–4 to 1–8
-   correct of 128. The literal readings needed a new problem source.
-2. *Continuations.* Runs stopped by a time limit were continued from their last 8-round checkpoint, not run in one
-   job. Every continuation passed the exact-resume check, so the computation is the same as one uninterrupted run.
-   W&B therefore holds two versions of 11 rounds (done after the last checkpoint, then redone; 7 of them differ); the analysis
-   uses the per-round log, which holds each round once.
-3. *Rescue held-out evaluation.* The rescue was evaluated on the large set at round 128 only, not also at round 96,
-   to keep the reserve (D10–D12).
-4. *Budget.* Raised from $140 to $185 by the owner for step 3 (D9).
+| Comparison | Seed 2 (points) | Seed 3 (points) | Mean (points) | General 95% interval (points) | Same-runs 95% interval (points) |
+|---|---|---|---|---|---|
+| hard math alone minus shared state (the slowdown) | +1.16 | +1.41 | +1.29 | −1.29 to +3.86 | +0.42 to +2.14 |
+| separate states minus shared state (the repair) | +1.54 | +1.74 | +1.64 | −0.94 to +4.22 | +0.75 to +2.53 |
+| separate states minus hard math alone | +0.37 | +0.33 | +0.35 | −2.27 to +2.98 | −0.66 to +1.35 |
+
+Every general interval includes zero; the same-runs intervals show that these particular runs do differ.
+
+The same-runs intervals of the slowdown and the repair exclude zero. So these two pairs of runs do differ on unseen
+problems, by 1 to 2 points, in the direction the main study expected. That is a statement about these runs only.
+
+<img src="figures/appx-e-heldout-r64.png" alt="Figure E.1" width="100%">
+
+*Figure E.1. At round 64 every held-out difference is small, and every general interval includes zero. Each column is
+one comparison. Grey square: seed 2; grey triangle: seed 3. Black dot and bar: the mean of the two seeds and its
+general 95% interval. The horizontal line marks no difference.*
+
+*The held-out set.* It has 301 problems from Omni-MATH, the same source as the 32 training problems. Before
+training, the base model solved each of them in 1 to 8 of 128 attempts. It includes the main study's 32
+held-out problems, 174 problems from an earlier screening and 95 from a new screening. It excludes the training problems and any problem whose wording largely repeats a training
+problem or a MATH-500 problem (a set used for routine checks of general math). The base model scored 2.34% on the main study's held-out problems and 2.28% on
+the others, so the larger set is no easier or harder. A hand check of 20 graded answers found no grading error.
+
+### How it was judged
+
+The rule was written before any run on this set (decision D3). For each seed, take the difference in pass@1. The
+general interval combines two spreads. The first is the spread between seeds, fixed in advance at 1.75 points from
+the main study's five seeds. The second is the spread over problems, from 10,000 resamples of the 301 problems. A gap
+counts as **found** if the mean is at least 1.5 points, the general interval excludes zero, and both seeds are
+positive. It counts as **evidence against** if the whole general interval is below zero. If the general interval
+includes zero, the design cannot tell the gap from zero. With two seeds, the smallest gap found with 80% probability
+is about 3.7 points. A check with a larger seed spread of 3 points gave the same results everywhere. The follow-up
+would have stopped after round 64 only if both the slowdown and the repair had been found.
+
+---
+
+## Appendix F. Continuing to round 128
+
+**Question.** Does a held-out gap appear at rounds 96 or 128? Does the training-set slowdown grow from rounds 49–64
+to the last 16 rounds?
+
+**Answer.** No held-out gap was found at round 96 or 128. After round 64 the two seeds disagree. In seed 2 the
+shared state scored highest on unseen problems; in seed 3 it scored lowest at the last round. The training-set
+slowdown did not grow; it shrank. In seed 2 the shared-state run overtook hard math alone after round 88. In seed 3
+the gap fell by about a third. All the while, the shared state's hard-math step stayed cut to less than half, on average.
+
+**What it means.** The main study's stall holds for the first 64 rounds. Past round 64 it is not supported in seed
+2 and is weaker in seed 3. Because the step stayed cut while the shared-state run caught up, the step size does not
+by itself set the pace of learning late in training. Section 4.2 (the shared state cuts the step) holds to round 128.
+On unseen problems nothing is shown either way.
+
+**More terms.**
+- *Block.* Eight consecutive training rounds. In one block, every one of the 32 training problems is trained once.
+  Training success is given as a mean over a block.
+- *The hard-math step.* The size of the weight change that hard-math gradients cause in one optimizer step. It is
+  measured on the steps that carry a hard-math gradient. It is given as a fraction of the step of hard math alone in
+  the same rounds and seed.
+- *Round.* One cycle of sampling answers and training on them. A round has 4 optimizer steps.
+
+Every continuation resumed exactly; see Records and checks (Appendix H).
+
+**Evidence: unseen problems.**
+
+**Table F.1. Held-out pass@1 at rounds 96 and 128, per setup and seed (percent).**
+
+| Setup | Round 96, seed 2 (%) | Round 96, seed 3 (%) | Round 128, seed 2 (%) | Round 128, seed 3 (%) |
+|---|---|---|---|---|
+| hard math alone | 4.69 | 5.07 | 3.49 | 7.35 |
+| shared state | 7.35 | 5.07 | 8.14 | 5.52 |
+| separate states | 4.11 | 6.19 | 4.73 | 8.43 |
+
+In seed 2 the shared state leads at both rounds; in seed 3 it trails at round 128.
+
+**Table F.2. Held-out differences at rounds 96 and 128 (pass@1 points).**
+
+| Comparison | Round | Seed 2 (points) | Seed 3 (points) | Mean (points) | General 95% interval (points) | Same-runs 95% interval (points) |
+|---|---|---|---|---|---|---|
+| hard math alone minus shared state | 96 | −2.66 | +0.00 | −1.33 | −3.95 to +1.29 | −2.29 to −0.35 |
+| hard math alone minus shared state | 128 | −4.65 | +1.83 | −1.41 | −4.08 to +1.26 | −2.49 to −0.31 |
+| separate states minus shared state | 96 | −3.24 | +1.12 | −1.06 | −3.68 to +1.56 | −2.04 to −0.06 |
+| separate states minus shared state | 128 | −3.41 | +2.91 | −0.25 | −2.95 to +2.45 | −1.41 to +0.93 |
+| separate states minus hard math alone | 96 | −0.58 | +1.12 | +0.27 | −2.38 to +2.92 | −0.79 to +1.33 |
+| separate states minus hard math alone | 128 | +1.25 | +1.08 | +1.16 | −1.56 to +3.88 | −0.02 to +2.41 |
+
+Every general interval includes zero; in the first two comparisons seed 2 is negative at both rounds.
+
+At round 96 the mean slowdown on unseen problems was −1.3 points. At round 128 it was −1.4 points. This design
+cannot tell gaps of that size from zero. The same-runs intervals of the slowdown are below zero at both rounds. So these
+particular runs favour the shared state. The seed-2 runs drive this; in seed 3 the slowdown is zero or positive.
+
+<img src="figures/appx-f-heldout-slowdown.png" alt="Figure F.1" width="100%">
+
+*Figure F.1. On unseen problems the slowdown turns negative in seed 2 after round 64, and every general interval
+includes zero. Each column is one evaluation round. Grey square: seed 2; grey triangle: seed 3. Black dot and bar:
+the mean of the two seeds and its general 95% interval.*
+
+<img src="figures/appx-f-heldout-repair.png" alt="Figure F.2" width="100%">
+
+*Figure F.2. On unseen problems the repair also turns negative in seed 2 after round 64, and every general interval
+includes zero. Read it as Figure F.1.*
+
+The seed-2 lead of the shared state is broad. An independent check found that, at round 128, 97 problems favour the
+shared state and 35 favour hard math alone. Without the 10 problems that favour the shared state most, its lead is
+still 3.2 points. Truncation does not explain the lead. The seed-2 shared-state run truncates 23.7% of its answers,
+against 12.0% for hard math alone. Counting only answers within 4,096 tokens, it still scores 5.4 points against 2.7. The seed-2 run of hard math alone is weak. Its held-out pass@1 fell from 4.69 to 3.49 between the two
+late rounds.
+
+**Evidence: the training problems.**
+
+<img src="figures/appx-f-train-success-s2.png" alt="Figure F.3" width="100%">
+
+*Figure F.3. In seed 2 the shared-state run overtakes hard math alone after round 88. The lines show hard-math
+success on the training problems, as a mean per block. The dotted line marks round 64, where the follow-up starts.*
+
+<img src="figures/appx-f-train-success-s3.png" alt="Figure F.4" width="100%">
+
+*Figure F.4. In seed 3 the shared-state run gains on hard math alone after round 64 but stays below it. Read it as
+Figure F.3.*
+
+**Table F.3. Hard-math training success, first and last block of the follow-up (percent).**
+
+| Setup | Rounds 57–64, seed 2 (%) | Rounds 57–64, seed 3 (%) | Rounds 121–128, seed 2 (%) | Rounds 121–128, seed 3 (%) |
+|---|---|---|---|---|
+| hard math alone | 15.0 | 26.0 | 18.4 | 31.4 |
+| shared state | 5.7 | 7.8 | 24.6 | 24.2 |
+| separate states | 17.0 | 17.8 | 26.0 | 33.4 |
+
+The shared state gains the most in both seeds.
+
+**Table F.4. The training-set slowdown, as a mean over two blocks (points).**
+
+| Comparison | Seed 2, rounds 49–64 (points) | Seed 2, rounds 113–128 (points) | Seed 2, change (points) | Seed 3, rounds 49–64 (points) | Seed 3, rounds 113–128 (points) | Seed 3, change (points) |
+|---|---|---|---|---|---|---|
+| hard math alone minus shared state | +10.84 | −3.81 | −14.65 | +14.84 | +9.77 | −5.08 |
+| separate states minus shared state | +14.36 | −0.49 | −14.84 | +9.96 | +11.82 | +1.86 |
+
+The slowdown shrinks in both seeds; the lead of separate states shrinks in seed 2 only.
+
+<img src="figures/appx-f-train-gap.png" alt="Figure F.5" width="100%">
+
+*Figure F.5. The training-set slowdown falls below zero in seed 2 after round 88. In seed 3 it shrinks after round 96.
+Each line is hard math alone minus shared state, per block. The dotted line marks round 64.*
+
+<img src="figures/appx-f-step.png" alt="Figure F.6" width="100%">
+
+*Figure F.6. The shared state keeps the hard-math step cut through round 128, while separate states keep it near
+full size. Each line is the hard-math step as a fraction of the step of hard math alone, per block. The solid
+horizontal line marks full size.*
+
+**Table F.5. The hard-math step in rounds 65–128, as a fraction of the step of hard math alone.**
+
+| Setup | Seed 2, mean (fraction) | Seed 2, range over blocks (fraction) | Seed 3, mean (fraction) | Seed 3, range over blocks (fraction) |
+|---|---|---|---|---|
+| shared state | 0.41 | 0.33 to 0.50 | 0.47 | 0.38 to 0.58 |
+| separate states | 1.03 | 0.83 to 1.18 | 1.15 | 0.83 to 1.60 |
+
+The shared state stays below one half on average and below 0.6 in every block; separate states stay near full size.
+
+*Why the slowdown shrinks is not known.* Two things happen together. First, the shared-state run keeps learning at
+its cut step. It takes about the same number of hard-math steps per round as hard math alone. Second, hard math alone
+stalls in seed 2. After round 49 it stays near 15 to 20%. In seed 3, hard math alone levels off after round 97. It
+stays near 31 to 33%, so part of the change there may be a ceiling. The main study found that learning here is carried by a few
+problems that take off at random times (Section 4.6). Two seeds cannot separate a general effect from these runs'
+histories.
+
+**Evidence: truncated answers.**
+
+<img src="figures/appx-f-truncation.png" alt="Figure F.7" width="100%">
+
+*Figure F.7. Truncated held-out answers become more common with training, most of all with separate states. Each
+line is one run; the value is the share of its held-out answers that were cut at 8,192 tokens.*
+
+**Table F.6. Truncated held-out answers, lowest and highest run at each round (percent).**
+
+| Round | Lowest run (%) | Highest run (%) |
+|---|---|---|
+| 64 | 0.4 | 15.6 |
+| 96 | 1.4 | 27.6 |
+| 128 | 6.4 | 40.2 |
+
+At round 128 up to 40% of the answers of one run are cut, so late held-out scores partly measure answer length.
+
+A truncated answer counts as wrong. So late held-out pass@1 is a lower bound on what the longer answers contain. This
+analysis was not planned in advance.
+
+### How it was judged
+
+The held-out comparisons use the rule of Appendix E, unchanged, at rounds 96 and 128 (decision D3). The question on
+the training-set slowdown was written before the runs, but without a numeric rule. It is reported as a description.
+
+---
+
+## Appendix G. The rescue
+
+**Question.** Can a shared-state run recover if it switches to separate Adam states? The **rescue** took the
+shared-state run at round 64 and continued it to round 128 with separate states. The question was whether it would
+then learn as fast as hard math alone did at the same success level.
+
+**Answer.** The experiment cannot answer its question. Both new states started as copies of the shared Adam state,
+so the hard-math state kept the easy puzzles' large divisor; this was a design fault. The switch therefore did not
+restore the step. After the switch, the step reached only about one half to three fifths of the step of hard math
+alone. In seed 3 it rose above 0.7 only in the last three blocks. On the training problems the rescue stayed level
+with the shared state on average, within 1 point, but ended 3 to 5 points below it. On unseen problems no
+difference was found.
+
+**What it means.** Whether the slowdown is reversible is still open. A rescue that starts the hard-math state from
+hard-math gradients only would test it. That is a new Adam variant, which the follow-up was not allowed to run.
+
+Every continuation resumed exactly; see Records and checks (Appendix H).
+
+**Evidence.**
+
+**Table G.1. The rescue against its comparisons, over 64 rounds after the switch.**
+
+| Quantity (unit in the row) | Seed 2 | Seed 3 |
+|---|---|---|
+| Starting training success, rounds 57–64 (%) | 5.66 | 7.81 |
+| Round at which hard math alone reached that level (round) | 29.8 | 24.5 |
+| The rescue's gain over 64 rounds (points) | +14.06 | +13.09 |
+| Gain of hard math alone over 64 rounds, from the same level (points) | +9.96 | +21.20 |
+| Gain of the shared state continued, over 64 rounds (points) | +18.95 | +16.41 |
+| Rescue minus shared state, mean over rounds 65–128 (points) | −0.81 | −0.66 |
+| Rounds of hard math alone used for comparing the step (rounds) | 42–97 | 37–92 |
+| The rescue's step as a fraction of the step of hard math alone, rounds 73–128 (fraction) | 0.47 | 0.61 |
+
+The rescue's step stays well below full size in both seeds, so its gains cannot test reversibility.
+
+<img src="figures/appx-g-rescue-step.png" alt="Figure G.1" width="100%">
+
+*Figure G.1. The rescue's step stays below full size in both seeds, and in seed 2 it stays level with the shared
+state. Each line is the hard-math step as a fraction of the step of hard math alone, per block. The dashed line at
+0.7 is the least step that counts as restored. The dotted line marks the switch at round 64.*
+
+**Table G.2. The rescue's step per block after the switch, as a fraction of the step of hard math alone.**
+
+| Rounds | Seed 2 (fraction) | Seed 3 (fraction) |
+|---|---|---|
+| 65–72 | 0.51 | 0.69 |
+| 73–80 | 0.51 | 0.61 |
+| 81–88 | 0.46 | 0.49 |
+| 89–96 | 0.47 | 0.58 |
+| 97–104 | 0.44 | 0.63 |
+| 105–112 | 0.47 | 0.92 |
+| 113–120 | 0.49 | 0.78 |
+| 121–128 | 0.53 | 0.86 |
+
+In seed 2 the step never recovers; in seed 3 it rises after round 104.
+
+<img src="figures/appx-g-rescue-success.png" alt="Figure G.2" width="100%">
+
+*Figure G.2. On the training problems the rescue stays level with the shared state on average, in both seeds, but
+ends below it. The lines show hard-math training success per block. The dotted line marks the switch at round 64.*
+
+*Why the step stayed small.* Adam's second moment is a running average of squared gradients. With β2 = 0.999 it
+forgets with a time constant of about 1,000 optimizer steps. Rounds 65 to 128 are only 256 optimizer steps. So the
+hard-math state kept most of the easy puzzles' large squared gradients, and its step stayed small. This fits seed 2
+well. It fits seed 3 less well. After the switch there are only about 150 hard-math steps, so about 86% of the
+copied average would remain; yet in seed 3 the step rises to 0.78–0.92 of full size after round 104. Smaller hard-math
+gradients at low success may also play a part. The data cannot separate these causes.
+
+*The first block after the switch.* In rounds 65 to 72 the rescue showed no sudden change on the training problems.
+
+**Table G.3. Rounds 65–72, the first block after the switch.**
+
+| Quantity (unit in the row) | Seed 2 | Seed 3 |
+|---|---|---|
+| Hard-math training success, rescue (%) | 10.6 | 9.2 |
+| Hard-math training success, shared state (%) | 8.0 | 11.1 |
+| Hard-math training success, separate states (%) | 20.5 | 19.1 |
+| Easy-puzzle success, rescue (%) | 91.4 | 92.0 |
+| Easy-puzzle success, shared state, rounds 57–64 (%) | 94.7 | 89.7 |
+| The rescue's step as a multiple of the shared state's step (multiple) | 1.04 | 1.82 |
+
+In this block the rescue and the shared state differ by about 2 points, one seed each way.
+
+The standard error of a difference between two blocks is about 1.4 points. Differences of about 2 points are less
+than twice that, so this check cannot show a small change.
+
+*Unseen problems.* At round 128 the rescue scored 1.2 points below the shared state on unseen problems. This design
+cannot tell a gap of that size from zero.
+
+**Table G.4. The rescue on unseen problems at round 128 (pass@1 points).**
+
+| Quantity | Seed 2 (points) | Seed 3 (points) | Mean (points) | General 95% interval (points) |
+|---|---|---|---|---|
+| Rescue pass@1 (percent) | 7.35 | 3.90 | | |
+| Rescue minus shared state | −0.79 | −1.62 | −1.20 | −3.80 to +1.39 |
+| Rescue minus hard math alone | +3.86 | −3.45 | +0.21 | −2.40 to +2.82 |
+| Rescue minus separate states | +2.62 | −4.53 | −0.96 | −3.63 to +1.72 |
+| Truncated answers, rescue (percent) | 16.2 | 1.6 | | |
+
+Every general interval includes zero.
+
+### How it was judged
+
+The rule was written before the rescue runs (decision D5). For each seed:
+1. The **starting level** is the shared-state run's training success in rounds 57–64.
+2. The **matching round** is the first round at which hard math alone reached that level. Block means are placed at
+   the block centres and joined by straight lines.
+3. Three gains over 64 rounds are compared: the rescue's gain from round 64; the gain of hard math alone from the
+   matching round; and the gain of the shared state continued from round 64.
+4. The rescue's step is measured over rounds 73–128. It is divided by the step of hard math alone over 56 rounds
+   that start 12.5 rounds after the matching round (Table G.1 gives these rounds). The rescue's own window,
+   rounds 73–128, starts 12.5 rounds after the centre of the starting block, so the two windows match.
+5. If that fraction is below 0.7, the switch did not restore the step, and the rule does not judge the gains. If it is
+   0.7 or more, the rescue counts as a **pure step-size effect** when its gain is within 4 points of the gain of hard
+   math alone or above it. It counts as **low success as its own obstacle** when its gain is lower than that and not
+   more than 4 points above the gain of the shared state continued. Anything else counts as **partial recovery**.
+
+Measured against hard math alone over the rescue's own rounds instead, the fraction in seed 3 is 0.68; the result is
+the same. The held-out comparisons use the rule of Appendix E at round 128.
+
+---
+
+## Appendix H. Cost, departures from the plan, and records
+
+**Cost.** The follow-up cost $171.35 by the run-time estimate, and $171.70 by Modal's own meter. The budget was
+$140, and the owner raised it to $185 before the rescue. The forecast before any run was $99, with $142 as the
+worst case.
+
+**Table H.1. Cost by part of the follow-up (US dollars, run-time estimate).**
+
+| Part | Jobs | Cost (US$) |
+|---|---|---|
+| Screening problems for the held-out set (includes $11.1 for a hung job) | `s02-hx-screen` | 14.47 |
+| Held-out evaluations at round 64 | `s02-hx64-s{2,3}` | 9.03 |
+| Six training continuations, rounds 65–128 | `s02-x128-*` (11 jobs) | 87.73 |
+| Held-out evaluations at rounds 96 and 128 | `s02-hx128-s{2,3}` (4 jobs) | 32.27 |
+| Two rescue runs | `s02-rescue-s{2,3}` | 24.09 |
+| Held-out evaluation of the rescue at round 128 | `s02-hx-rescue` | 3.65 |
+| Tests, hashing and W&B export (CPU) | `s02-tests`, `s02-*-hashes`, `s02-wbx-*` | 0.11 |
+| **Total** | | **171.35** |
+
+The training continuations took half of the cost. Storage, container start-up and image builds are not included.
+
+The cost rose above the forecast for three reasons.
+- *Slower late rounds.* Answers grow longer with training. Late rounds, after round 64, took 140 to 200 seconds
+  each. Early rounds of the main study took 135 to 148 seconds. At the late rounds, a held-out evaluation took 19 to
+  55 minutes per model. At round 64 it took 23 to 30 minutes.
+- *Time limits set too short.* Four training runs and two evaluation jobs reached their time limit. Each continued
+  from its last checkpoint. The rounds after that checkpoint were paid twice, about $5 in all.
+- *A hung job.* The answer grader called a symbolic simplification without a time limit. One screening job hung for
+  2.5 hours ($11.1). A 10-second limit was added to that extra check. If it times out, the main grader's verdict
+  stands.
+
+**Departures from the plan.**
+1. *Which problems count as unseen.* The owner asked for problems with "no overlap with any screening problem".
+   Taken literally, this excludes every problem that the base model was ever tested on. The follow-up excluded only
+   problems that a trained model had seen: the training problems and near-copies of them. A test of the base model
+   alone does not show the problem to any trained model.
+2. *Difficulty band.* The main study's held-out problems needed 2–4 correct of 128 base-model attempts. The
+   follow-up accepted 1–8 correct. The narrow band had only 118 problems in 1,780. A new source of problems would have cost about $0.50 per accepted problem.
+3. *Runs in several jobs.* Runs stopped by a time limit were continued from their last checkpoint. Every continuation
+   resumed exactly, so the result is the same as one uninterrupted run.
+4. *Rescue held-out evaluation.* The rescue was evaluated on unseen problems at round 128 only, to keep a reserve.
+5. *Budget.* The owner raised the budget from $140 to $185 for the rescue.
 
 **What remains open.**
-1. **Held-out effect.** Two seeds cannot detect a gap below about 3.7 points, and the observed gaps are 0–2 points
-   with seeds that disagree in sign after round 64. The seed spread dominates; more seeds, not more problems or more
-   attempts, would help most. With σ_seed = 1.75, about 9 seeds would detect a 2-point gap.
-2. **Why the training gap shrinks.** In seed 2 the shared state catches up while its step stays cut. Whether this is
-   a general late-training effect or these runs' history needs more seeds.
-3. **Reversibility.** The rescue did not restore the step, so whether the slowdown is a pure step-size effect is
-   still open. A rescue that resets the hard-math second moment would answer it.
-4. **Truncation.** Up to 40% of held-out answers hit the 8,192-token limit at round 128, so held-out pass@1 at late
-   rounds partly measures answer length.
+1. *Unseen problems.* The spread between seeds limits the held-out comparison, not the number of problems. About 9
+   seeds per setup would find a 2-point gap.
+2. *Why the training-set slowdown shrinks.* In seed 2 the shared-state run caught up while its step stayed cut. More
+   seeds would show whether this is general.
+3. *Reversibility.* A rescue that starts the hard-math state from hard-math gradients only would test it.
+4. *Answer length.* Up to 40% of held-out answers are cut at round 128. A longer token limit would show what the cut
+   answers contain.
+
+### Records and checks
+
+- *Exact resume.* Each continued run started from the main study's round-64 checkpoint: weights and Adam state. On
+  its first round, a check compared the data schedule with the record of rounds 1–64. It compared the likelihood
+  probes (the model's log-likelihood of stored reference solutions) with the round-64 record, with a tolerance of 0.1%, and the optimizer step count with 256. Every run passed,
+  with a likelihood difference of 0.0. The two rescue runs passed the same check at round 65.
+- *Continuations.* Four runs reached their time limit. Both runs of hard math alone also restarted once after a lost
+  container. Each was continued
+  from its last checkpoint and passed the same check at its first round (Table H.2).
+
+**Table H.2. First round of each run's jobs, each checked for an exact resume (round number).**
+
+| Run | Seed 2 | Seed 3 |
+|---|---|---|
+| hard math alone | 65, 97, 129 | 65, 97 |
+| shared state | 65, 113 | 65 |
+| separate states | 65, 113 | 65, 105 |
+| rescue | 65 | 65 |
+
+Every listed round passed the check, so each run equals one uninterrupted run.
+- *Hashes.* The main study's round-64 checkpoints were compared with their laptop copies by SHA-256 on the Modal
+  Volume. All 30 files matched. At the end, all 1,387 files of the follow-up matched their laptop copies. The checkpoints were
+  then deleted from the Volume. The laptop copy is in `~/qis-checkpoints/s02/`.
+- *Held-out set.* SHA-256 of the problem list: `dce8620f…beeb4b`. A scan of all 10,240 new screening attempts found no
+  wrong grade of an answer equal to the correct answer after normalisation.
+- *W&B.* Each round is logged once in the per-round records, which the analysis uses. W&B holds two versions of 11
+  rounds: rounds done after a run's last checkpoint and redone by its continuation. Of these, 7 differ.
+- *The hung job.* `s02-hx-screen` hung in the grader on 2026-11-24 and was cancelled after 2.5 hours. It was rerun
+  after the fix.
+- *Where the records are.* Study `Nov-23-2026-02-vineeth-modal-interference-r128`: its `artifacts/` folder holds the
+  decisions (D1–D13), findings (F1–F5), the implementation log and the final audit. An independent reviewer
+  recomputed every number of Appendices E to G from the raw files, and all agree.
