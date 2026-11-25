@@ -1269,6 +1269,9 @@ On unseen problems nothing is shown either way.
 - *The hard-math step.* The size of the weight change that hard-math gradients cause in one optimizer step. It is
   measured on the steps that carry a hard-math gradient. It is given as a fraction of the step of hard math alone in
   the same rounds and seed.
+- *A step that carries a hard-math gradient.* An optimizer step in which at least one hard problem got both right
+  and wrong answers; a problem with all answers right or all wrong gives no gradient. About 2.4 of the 4 steps of a
+  round carry one, both for hard math alone and for the shared state.
 - *Round.* One cycle of sampling answers and training on them. A round has 4 optimizer steps.
 
 Every continuation resumed exactly; see Records and checks (Appendix H).
@@ -1296,7 +1299,7 @@ In seed 2 the shared state leads at both rounds; in seed 3 it trails at round 12
 | separate states minus hard math alone | 96 | −0.58 | +1.12 | +0.27 | −2.38 to +2.92 | −0.79 to +1.33 |
 | separate states minus hard math alone | 128 | +1.25 | +1.08 | +1.16 | −1.56 to +3.88 | −0.02 to +2.41 |
 
-Every general interval includes zero; in the first two comparisons seed 2 is negative at both rounds.
+Every general interval includes zero; for the slowdown and the repair, seed 2 is negative at both rounds.
 
 At round 96 the mean slowdown on unseen problems was −1.3 points. At round 128 it was −1.4 points. This design
 cannot tell gaps of that size from zero. The same-runs intervals of the slowdown are below zero at both rounds. So these
@@ -1384,7 +1387,7 @@ histories.
 *Figure F.7. Truncated held-out answers become more common with training, most of all with separate states. Each
 line is one run; the value is the share of its held-out answers that were cut at 8,192 tokens.*
 
-**Table F.6. Truncated held-out answers, lowest and highest run at each round (percent).**
+**Table F.6. Truncated held-out answers, lowest and highest of the six core runs at each round (percent).**
 
 | Round | Lowest run (%) | Highest run (%) |
 |---|---|---|
@@ -1394,12 +1397,12 @@ line is one run; the value is the share of its held-out answers that were cut at
 
 At round 128 up to 40% of the answers of one run are cut, so late held-out scores partly measure answer length.
 
-A truncated answer counts as wrong. So late held-out pass@1 is a lower bound on what the longer answers contain. This
+A truncated answer counts as wrong. So late held-out pass@1 understates what the model could solve with a longer token limit. This
 analysis was not planned in advance.
 
 ### How it was judged
 
-The held-out comparisons use the rule of Appendix E, unchanged, at rounds 96 and 128 (decision D3). The question on
+The held-out comparisons use the rule of Appendix E, unchanged, at rounds 96 and 128. The question on
 the training-set slowdown was written before the runs, but without a numeric rule. It is reported as a description.
 
 ---
@@ -1437,12 +1440,14 @@ Every continuation resumed exactly; see Records and checks (Appendix H).
 | Rounds of hard math alone used for comparing the step (rounds) | 42–97 | 37–92 |
 | The rescue's step as a fraction of the step of hard math alone, rounds 73–128 (fraction) | 0.47 | 0.61 |
 
-The rescue's step stays well below full size in both seeds, so its gains cannot test reversibility.
+The rescue's step stays well below full size in both seeds, so its gains cannot test reversibility. In seed 2 the
+rescue gained more than hard math alone from the same level, but with the step not restored this says nothing about
+reversibility.
 
 <img src="figures/appx-g-rescue-step.png" alt="Figure G.1" width="100%">
 
-*Figure G.1. The rescue's step stays below full size in both seeds, and in seed 2 it stays level with the shared
-state. Each line is the hard-math step as a fraction of the step of hard math alone, per block. The dashed line at
+*Figure G.1. The rescue's step stays below full size in both seeds; in seed 2 it stays near one half, just above the
+shared state. Each line is the hard-math step as a fraction of the step of hard math alone, per block. The dashed line at
 0.7 is the least step that counts as restored. The dotted line marks the switch at round 64.*
 
 **Table G.2. The rescue's step per block after the switch, as a fraction of the step of hard math alone.**
@@ -1495,13 +1500,13 @@ cannot tell a gap of that size from zero.
 
 **Table G.4. The rescue on unseen problems at round 128 (pass@1 points).**
 
-| Quantity | Seed 2 (points) | Seed 3 (points) | Mean (points) | General 95% interval (points) |
+| Quantity (unit in the row) | Seed 2 | Seed 3 | Mean | General 95% interval |
 |---|---|---|---|---|
-| Rescue pass@1 (percent) | 7.35 | 3.90 | | |
-| Rescue minus shared state | −0.79 | −1.62 | −1.20 | −3.80 to +1.39 |
-| Rescue minus hard math alone | +3.86 | −3.45 | +0.21 | −2.40 to +2.82 |
-| Rescue minus separate states | +2.62 | −4.53 | −0.96 | −3.63 to +1.72 |
-| Truncated answers, rescue (percent) | 16.2 | 1.6 | | |
+| Rescue pass@1 (%) | 7.35 | 3.90 | | |
+| Rescue minus shared state (points) | −0.79 | −1.62 | −1.20 | −3.80 to +1.39 |
+| Rescue minus hard math alone (points) | +3.86 | −3.45 | +0.21 | −2.40 to +2.82 |
+| Rescue minus separate states (points) | +2.62 | −4.53 | −0.96 | −3.63 to +1.72 |
+| Truncated answers, rescue (%) | 16.2 | 1.6 | | |
 
 Every general interval includes zero.
 
@@ -1517,8 +1522,9 @@ The rule was written before the rescue runs (decision D5). For each seed:
    that start 12.5 rounds after the matching round (Table G.1 gives these rounds). The rescue's own window,
    rounds 73–128, starts 12.5 rounds after the centre of the starting block, so the two windows match.
 5. If that fraction is below 0.7, the switch did not restore the step, and the rule does not judge the gains. If it is
-   0.7 or more, the rescue counts as a **pure step-size effect** when its gain is within 4 points of the gain of hard
-   math alone or above it. It counts as **low success as its own obstacle** when its gain is lower than that and not
+   0.7 or more, the rescue counts as a **pure step-size effect** (the slowdown came only from the small step) when its gain is within 4 points of the gain of hard
+   math alone or above it. It counts as **low success as its own obstacle** (so few problems are solved that few steps carry a gradient,
+   and a full step does not help) when its gain is lower than that and not
    more than 4 points above the gain of the shared state continued. Anything else counts as **partial recovery**.
 
 Measured against hard math alone over the rescue's own rounds instead, the fraction in seed 3 is 0.68; the result is
@@ -1588,7 +1594,7 @@ The cost rose above the forecast for three reasons.
   container. Each was continued
   from its last checkpoint and passed the same check at its first round (Table H.2).
 
-**Table H.2. First round of each run's jobs, each checked for an exact resume (round number).**
+**Table H.2. First round after each start or restart, each checked for an exact resume (round number).**
 
 | Run | Seed 2 | Seed 3 |
 |---|---|---|
@@ -1597,7 +1603,9 @@ The cost rose above the forecast for three reasons.
 | separate states | 65, 113 | 65, 105 |
 | rescue | 65 | 65 |
 
-Every listed round passed the check, so each run equals one uninterrupted run.
+Every listed round passed the check, so each run equals one uninterrupted run. Restarts inside a job are listed, so
+the rows do not count jobs. Round 129 is a short job after the last round: it only ran the round-128 evaluation and
+the final checks.
 - *Hashes.* The main study's round-64 checkpoints were compared with their laptop copies by SHA-256 on the Modal
   Volume. All 30 files matched. At the end, all 1,387 files of the follow-up matched their laptop copies. The checkpoints were
   then deleted from the Volume. The laptop copy is in `~/qis-checkpoints/s02/`.
