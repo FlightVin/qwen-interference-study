@@ -65,7 +65,10 @@ canary before you forecast a fleet.
 | 2026-11-23 | **Trap:** `torch.cuda.max_memory_allocated` counts vLLM's sleeping pool (KV cache + weights, about 27 GiB at 0.35) as allocated | it read 83.8 GiB on a 79.3 GiB A100; use `torch.cuda.mem_get_info` for physical memory |
 | 2026-11-23 | Physical free memory with vLLM awake, round 3 | shared state 21.8 GiB; two Adam states 15.2 GiB |
 | 2026-11-23 | Concurrent A100-80GB containers, old workspace `vineeth-bhat` (study s01, ~01:00 EST) | about 10 ran at once; further runs stayed PENDING (unbilled) until one ended |
-| 2026-11-23 | Workspace `kushal-for-vineethb`: concurrent-GPU limit | not yet measured (study 02 measures it at its first fleet) |
+| 2026-11-24 | Workspace `kushal-for-vineethb`: concurrent A100-80GB containers (study 02) | at least 6 ran at once (no hard limit seen); at 06:57 EST, 4 of 6 started within 4 min and 2 stayed PENDING for a while |
+| 2026-11-24 | GRPO round at rounds 65–128 (study 02), A100-80GB | 140–200 s (answers grow longer); separate Adam states about 194 s; a 64-round continuation with routine evaluations 3.1–4.0 h, $10.5–13.6 |
+| 2026-11-24 | Large held-out set, 301 problems × 8 attempts, one model, vLLM 0.85 (study 02) | 23–30 min at round 64; 19–55 min at rounds 96–128 (longer answers, up to 40% truncated); allow 1 h per model |
+| 2026-11-24 | **Trap:** a job time limit set from early-round times | late rounds are up to 2× slower; set limits from the slowest recent rounds plus 30% |
 | 2026-11-23 | Upload to a Volume from the laptop (`modal volume put`), workspace `kushal-for-vineethb` | 446 MB in 52 s (about 8.6 MB/s) |
 | 2026-11-23 | Evaluation throughput, vLLM at 0.85 of memory, 512 sequences, hard math (study 01 `s01-hx-*`) | 3,900–5,800 output tokens/s, about $0.19 per million tokens |
 

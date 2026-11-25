@@ -18,7 +18,7 @@ Marks: [x] done  [~] active  [!] blocked  [ ] pending.
 - [x] Phase-2 data → `/phase2-main-study`; pools → `/<study>/pools`
 - [x] Six round-64 run folders → `/<study>/ckpt64/` (upload done 02:22 EST)
 - [x] SHA-256 of each `ckpt.pt` on the Volume equals `~/qis-checkpoints/s01/manifest-ckpt.jsonl` (30 of 30 files match; `results/s02-ckpt64-hashes/compare.json`)
-- [ ] CARD.md: account line, prices, measured concurrent-GPU limit
+- [x] CARD.md: account line, prices, measured concurrent-GPU limit (2026-11-24)
 
 ## 2. Step 1 — larger held-out set (F-HX)
 - [x] Eligibility, band and screening rules (D1, D2); held-out rule and stop rule (D3, D4)
