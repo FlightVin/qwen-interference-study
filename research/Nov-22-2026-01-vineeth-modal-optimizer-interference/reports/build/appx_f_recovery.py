@@ -5,11 +5,13 @@ reports/tables/appx_f_recovery.{json,md} here. Usage: python appx_f_recovery.py
 
 All values are means over an 8-round block. Blocks: 8 = rounds 57-64, 16 = rounds 121-128.
 - comp_success, hard_success: training success (%).
-- U_comp: puzzle update per round (norm).
+- U_comp: puzzle update norm per round (summed over the round's 4 optimizer steps).
+- U_hard: hard-math update norm per round, summed the same way.
 - share_b2: hard math's share of Adam's second moment (the divisor).
 - arrivals_hard: optimizer steps per round that carry a hard-math gradient (of 4).
 - step_ratio: per-gradient hard step (sum U_hard / sum arrivals.hard) of u, divided by that of h.
 - total_ratio: sum U_hard of u divided by sum U_hard of h (hard update per round, all steps).
+- share_b2: hard-gradient part of the second moment, sum over weights, as a fraction of the whole.
 """
 import json
 from pathlib import Path
@@ -63,11 +65,12 @@ def main():
     lines = [
         ("Easy-puzzle success, shared state (%)", lambda d: f"{d['u']['comp_success']:.1f}"),
         ("Puzzle update per round, shared state (norm)", lambda d: f"{d['u']['U_comp']:.3f}"),
-        ("Hard math's share of the divisor, shared state (fraction)", lambda d: f"{d['u']['share_b2']:.3f}"),
-        ("Square root of that share", lambda d: f"{d['sqrt_share']:.2f}"),
+        ("Hard math's share of Adam's divisor, shared state (fraction)", lambda d: f"{d['u']['share_b2']:.3f}"),
         ("Hard-math step, shared state ÷ hard math alone (fraction)", lambda d: f"{d['step_ratio']:.2f}"),
         ("Steps per round with a hard-math gradient, shared state (of 4)", lambda d: f"{d['u']['arrivals_hard']:.2f}"),
         ("Steps per round with a hard-math gradient, hard math alone (of 4)", lambda d: f"{d['h']['arrivals_hard']:.2f}"),
+        ("Hard-math update per round, shared state (norm)", lambda d: f"{d['u']['sum_U_hard'] / 8:.3f}"),
+        ("Hard-math update per round, hard math alone (norm)", lambda d: f"{d['h']['sum_U_hard'] / 8:.3f}"),
         ("Hard-math update per round, shared state ÷ hard math alone (fraction)", lambda d: f"{d['total_ratio']:.2f}"),
         ("Hard-math training success, shared state (%)", lambda d: f"{d['u']['hard_success']:.1f}"),
         ("Hard-math training success, hard math alone (%)", lambda d: f"{d['h']['hard_success']:.1f}"),

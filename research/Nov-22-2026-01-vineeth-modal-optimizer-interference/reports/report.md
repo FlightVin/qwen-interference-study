@@ -1372,48 +1372,8 @@ horizontal line marks full size.*
 | separate states | 1.03 | 0.83 to 1.18 | 1.15 | 0.83 to 1.60 |
 
 The shared state stays below one half on average and below 0.6 in every block; separate states stay near full size.
-
-**Evidence: why the slowdown shrinks (exploratory, added 2026-11-26).**
-
-The cause is not known. Table F.7 shows what changes in the logs between the first and the last block of the
-follow-up. This analysis was not planned in advance, and it describes two seeds; it does not test a cause.
-
-**Table F.7. What changes in the shared-state run from rounds 57–64 to rounds 121–128 (mean per block).**
-
-| Quantity | Seed 2, rounds 57–64 | Seed 2, rounds 121–128 | Seed 3, rounds 57–64 | Seed 3, rounds 121–128 |
-|---|---|---|---|---|
-| Easy-puzzle success, shared state (%) | 94.7 | 95.3 | 89.6 | 96.1 |
-| Puzzle update per round, shared state (norm) | 0.047 | 0.049 | 0.059 | 0.043 |
-| Hard math's share of Adam's divisor, shared state (fraction) | 0.052 | 0.142 | 0.069 | 0.147 |
-| Hard-math step, shared state ÷ hard math alone (fraction) | 0.39 | 0.50 | 0.36 | 0.56 |
-| Steps per round with a hard-math gradient, shared state (of 4) | 2.00 | 2.50 | 2.12 | 3.00 |
-| Steps per round with a hard-math gradient, hard math alone (of 4) | 2.38 | 2.25 | 2.75 | 2.25 |
-| Hard-math update per round, all steps, shared state ÷ hard math alone (fraction) | 0.33 | 0.56 | 0.28 | 0.74 |
-| Hard-math training success, shared state (%) | 5.7 | 24.6 | 7.8 | 24.2 |
-| Hard-math training success, hard math alone (%) | 15.0 | 18.4 | 26.0 | 31.4 |
-
-The shared-state run's total hard-math update per round about doubles relative to hard math alone, while the puzzles
-stay near saturation.
-
-*Terms.* *Hard math's share of Adam's divisor* is the part of Adam's second moment that comes from hard-math
-gradients; the rest comes from the puzzles. *Hard-math update per round, all steps* adds the hard-math step over all
-steps of a round, so it counts both the step size and the number of steps that carry a hard-math gradient.
-
-*One possible reading.* The easy puzzles did not stop competing for the divisor. Their success was already near 90 to
-95% at round 64 and stayed there. Their update per round fell only a little in seed 3 and not at all in seed 2. So
-hard math's share of the divisor stays below 15%, and the step stays cut. What changes is the hard math itself. As
-the shared-state run solves more hard problems, more of them get both right and wrong answers. So more of its steps
-carry a hard-math gradient, and hard math's share of the divisor about doubles or triples. The step rises a little
-with it, from about 0.4 to about 0.5 of full size. Together, these two changes raise the total hard-math update per
-round from about 0.3 to between 0.56 and 0.74 of that of hard math alone. These quantities feed each other: more
-success gives more hard-math gradients, a larger share and a larger step, which give more success. The logs cannot
-show which change came first.
-
-At the same time hard math alone slows. In seed 2 it stays near 15 to 20% after round 49. In seed 3 it levels off
-after round 97 near 31 to 33%, so part of the change there may be a ceiling. The main study found that learning here
-is carried by a few problems that take off at random times (Section 4.6). Two seeds cannot separate a general effect
-from these runs' histories. Table F.7 is built by `reports/build/appx_f_recovery.py` from the follow-up's per-round
-summaries.
+Why the training-set slowdown shrinks while the step stays cut is examined, as an exploratory analysis, after the
+truncation evidence (Table F.7).
 
 **Evidence: truncated answers.**
 
@@ -1434,6 +1394,56 @@ At round 128 up to 40% of the answers of one run are cut, so late held-out score
 
 A truncated answer counts as wrong. So late held-out pass@1 understates what the model could solve with a longer token limit. This
 analysis was not planned in advance.
+
+**Evidence: why the slowdown shrinks (exploratory, added 2026-11-26).**
+
+The cause is not known. Table F.7 shows what changes in the logs between the first and the last block of the
+follow-up. This analysis was not planned in advance. It describes two seeds and does not test a cause.
+
+**Table F.7. What changes from rounds 57–64 to rounds 121–128 (mean per block).**
+
+| Quantity | Seed 2, rounds 57–64 | Seed 2, rounds 121–128 | Seed 3, rounds 57–64 | Seed 3, rounds 121–128 |
+|---|---|---|---|---|
+| Easy-puzzle success, shared state (%) | 94.7 | 95.3 | 89.6 | 96.1 |
+| Puzzle update per round, shared state (norm) | 0.047 | 0.049 | 0.059 | 0.043 |
+| Hard math's share of Adam's divisor, shared state (fraction) | 0.052 | 0.142 | 0.069 | 0.147 |
+| Hard-math step, shared state ÷ hard math alone (fraction) | 0.39 | 0.50 | 0.36 | 0.56 |
+| Steps per round with a hard-math gradient, shared state (of 4) | 2.00 | 2.50 | 2.12 | 3.00 |
+| Steps per round with a hard-math gradient, hard math alone (of 4) | 2.38 | 2.25 | 2.75 | 2.25 |
+| Hard-math update per round, shared state (norm) | 0.027 | 0.038 | 0.024 | 0.043 |
+| Hard-math update per round, hard math alone (norm) | 0.083 | 0.069 | 0.085 | 0.058 |
+| Hard-math update per round, shared state ÷ hard math alone (fraction) | 0.33 | 0.56 | 0.28 | 0.74 |
+| Hard-math training success, shared state (%) | 5.7 | 24.6 | 7.8 | 24.2 |
+| Hard-math training success, hard math alone (%) | 15.0 | 18.4 | 26.0 | 31.4 |
+
+The shared state's hard-math update per round, relative to hard math alone, rises from about 0.3 to 0.56–0.74.
+Part of this rise is its own update growing; part is the update of hard math alone falling.
+
+*Terms.*
+- *Update per round (norm).* The size (L2 norm) of the weight change that one task's gradients cause, summed over
+  the 4 optimizer steps of a round. It counts both the step size and the number of steps that carry a gradient.
+- *Hard math's share of Adam's divisor.* The part of Adam's second moment that comes from hard-math gradients,
+  summed over all weights, as a fraction of the whole second moment. The rest comes from the puzzles.
+- *Hard-math step.* As in Table F.5, but for one block. Table F.5 gives the mean over rounds 65–128, which is below
+  one half. In the last block the step is about one half.
+
+*One possible reading.* The easy puzzles kept their hold on the divisor. Their success was at about 90 to 96% in both
+blocks. Their update per round did not fall in seed 2 and fell by about a quarter in seed 3. Hard math's share of the
+divisor stayed below 15%, and the step stayed cut. In the shared-state run, three things rose together with its
+hard-math success. Its steps with a hard-math gradient became more frequent. Hard math's share of the divisor about
+doubled in seed 3 and nearly tripled in seed 2. Its step rose from about 0.4 to 0.50–0.56 of full size. Its own
+hard-math update per round grew by a factor of 1.4 in seed 2 and 1.8 in seed 3.
+
+At the same time the run of hard math alone slowed. Its hard-math update per round fell, to 0.83 of its earlier value
+in seed 2 and to 0.69 in seed 3. On a log scale, this fall gives about a third of the rise of the ratio in both
+seeds. Its success also levelled off. In seed 2 it stayed between 13 and 20% after round 49. In seed 3 it levelled off
+after round 97, near 31 to 34%, so part of the change there may be a ceiling.
+
+These changes went together; the logs cannot show which came first or which caused which. More hard-math success
+does not by itself mean more steps with a hard-math gradient: in the run of hard math alone, success rose while
+such steps became less frequent. The main study found that learning here is carried by a few problems that take off
+at random times (Section 4.6). Two seeds cannot separate a general effect from these runs' histories. Table F.7 is
+built by `reports/build/appx_f_recovery.py` from the follow-up's per-round summaries.
 
 ### How it was judged
 
