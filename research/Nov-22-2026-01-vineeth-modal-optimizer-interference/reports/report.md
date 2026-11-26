@@ -1373,12 +1373,47 @@ horizontal line marks full size.*
 
 The shared state stays below one half on average and below 0.6 in every block; separate states stay near full size.
 
-*Why the slowdown shrinks is not known.* Two things happen together. First, the shared-state run keeps learning at
-its cut step. It takes about the same number of hard-math steps per round as hard math alone. Second, hard math alone
-stalls in seed 2. After round 49 it stays near 15 to 20%. In seed 3, hard math alone levels off after round 97. It
-stays near 31 to 33%, so part of the change there may be a ceiling. The main study found that learning here is carried by a few
-problems that take off at random times (Section 4.6). Two seeds cannot separate a general effect from these runs'
-histories.
+**Evidence: why the slowdown shrinks (exploratory, added 2026-11-26).**
+
+The cause is not known. Table F.7 shows what changes in the logs between the first and the last block of the
+follow-up. This analysis was not planned in advance, and it describes two seeds; it does not test a cause.
+
+**Table F.7. What changes in the shared-state run from rounds 57–64 to rounds 121–128 (mean per block).**
+
+| Quantity | Seed 2, rounds 57–64 | Seed 2, rounds 121–128 | Seed 3, rounds 57–64 | Seed 3, rounds 121–128 |
+|---|---|---|---|---|
+| Easy-puzzle success, shared state (%) | 94.7 | 95.3 | 89.6 | 96.1 |
+| Puzzle update per round, shared state (norm) | 0.047 | 0.049 | 0.059 | 0.043 |
+| Hard math's share of Adam's divisor, shared state (fraction) | 0.052 | 0.142 | 0.069 | 0.147 |
+| Hard-math step, shared state ÷ hard math alone (fraction) | 0.39 | 0.50 | 0.36 | 0.56 |
+| Steps per round with a hard-math gradient, shared state (of 4) | 2.00 | 2.50 | 2.12 | 3.00 |
+| Steps per round with a hard-math gradient, hard math alone (of 4) | 2.38 | 2.25 | 2.75 | 2.25 |
+| Hard-math update per round, all steps, shared state ÷ hard math alone (fraction) | 0.33 | 0.56 | 0.28 | 0.74 |
+| Hard-math training success, shared state (%) | 5.7 | 24.6 | 7.8 | 24.2 |
+| Hard-math training success, hard math alone (%) | 15.0 | 18.4 | 26.0 | 31.4 |
+
+The shared-state run's total hard-math update per round about doubles relative to hard math alone, while the puzzles
+stay near saturation.
+
+*Terms.* *Hard math's share of Adam's divisor* is the part of Adam's second moment that comes from hard-math
+gradients; the rest comes from the puzzles. *Hard-math update per round, all steps* adds the hard-math step over all
+steps of a round, so it counts both the step size and the number of steps that carry a hard-math gradient.
+
+*One possible reading.* The easy puzzles did not stop competing for the divisor. Their success was already near 90 to
+95% at round 64 and stayed there. Their update per round fell only a little in seed 3 and not at all in seed 2. So
+hard math's share of the divisor stays below 15%, and the step stays cut. What changes is the hard math itself. As
+the shared-state run solves more hard problems, more of them get both right and wrong answers. So more of its steps
+carry a hard-math gradient, and hard math's share of the divisor about doubles or triples. The step rises a little
+with it, from about 0.4 to about 0.5 of full size. Together, these two changes raise the total hard-math update per
+round from about 0.3 to between 0.56 and 0.74 of that of hard math alone. These quantities feed each other: more
+success gives more hard-math gradients, a larger share and a larger step, which give more success. The logs cannot
+show which change came first.
+
+At the same time hard math alone slows. In seed 2 it stays near 15 to 20% after round 49. In seed 3 it levels off
+after round 97 near 31 to 33%, so part of the change there may be a ceiling. The main study found that learning here
+is carried by a few problems that take off at random times (Section 4.6). Two seeds cannot separate a general effect
+from these runs' histories. Table F.7 is built by `reports/build/appx_f_recovery.py` from the follow-up's per-round
+summaries.
 
 **Evidence: truncated answers.**
 
@@ -1404,6 +1439,7 @@ analysis was not planned in advance.
 
 The held-out comparisons use the rule of Appendix E, unchanged, at rounds 96 and 128. The question on
 the training-set slowdown was written before the runs, but without a numeric rule. It is reported as a description.
+Table F.7 and its reading were added on 2026-11-26, after the results were known, at the owner's request.
 
 ---
 
