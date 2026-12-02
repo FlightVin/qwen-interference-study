@@ -12,8 +12,10 @@ For each: mean signed value, its standard error from 8-round block means (steps 
 median |cos|, 90th percentile |cos|, fraction negative.
 - cross_v: the cross term 2<g_h,g_p> as a fraction of the squared gradient entering Adam, summed from step 1
   (shared runs: the part of v that the step law neglects).
-- own_sig: mean signed cosine of the hard gradient with the hard-math likelihood direction; cross_sig: the same for
-  the puzzle gradient. A same-scale reference for how much a gradient lines up with a hard-math direction.
+- hard_grad_vs_hard_dir / puzzle_grad_vs_hard_dir: signed cosine of each task's LOSS gradient with d_H, the ASCENT
+  direction of the log-likelihood of stored correct hard-math solutions (positive = the update lowers that likelihood).
+- proj_hard / proj_puzzle: sum over steps 2..end of <d_H, u_hard> and <d_H, u_puzzle>, the movement of the weights
+  along d_H caused by each part of the applied update (raw direction paired with the rescaled update).
 """
 import json
 import math
@@ -51,7 +53,7 @@ def stats(pairs):
 
 def run_stats(folder):
     raw, adam, upd, own, cross = [], [], [], [], []
-    xnum = xden = 0.0
+    xnum = xden = ph = pp = 0.0
     for line in (RES / folder / "rounds.jsonl").read_text().splitlines():
         if not line.strip():
             continue
@@ -69,6 +71,9 @@ def run_stats(folder):
             if s.get("cos_hc_adam") is not None:
                 adam.append((r["round"], s["cos_hc_adam"]))
             u = s.get("update") or {}
+            if u.get("has_dH"):
+                ph += u.get("dH_hard") or 0.0
+                pp += u.get("dH_comp") or 0.0
             if u.get("cos_hard_comp") is not None and u.get("norm_hard", 0) > 1e-9 and u.get("norm_comp", 0) > 1e-9:
                 upd.append((r["round"], u["cos_hard_comp"]))
             if s.get("cos_h_dH") is not None:
@@ -76,7 +81,8 @@ def run_stats(folder):
             if s.get("cos_c_dH") is not None:
                 cross.append((r["round"], s["cos_c_dH"]))
     return {"raw": stats(raw), "adam": stats(adam), "update": stats(upd), "cross_v": xnum / xden if xden else None,
-            "hard_grad_vs_hard_dir": stats(own), "puzzle_grad_vs_hard_dir": stats(cross)}
+            "hard_grad_vs_hard_dir": stats(own), "puzzle_grad_vs_hard_dir": stats(cross),
+            "proj_hard": ph, "proj_puzzle": pp}
 
 
 def main():
@@ -86,12 +92,13 @@ def main():
     f = lambda d: "—" if d is None else (f"{d['mean']:+.4f} ± {d['se_block']:.4f}; |·| med {d['median_abs']:.3f}, "
                                          f"p90 {d['p90_abs']:.3f}; neg {d['frac_neg']:.2f}; n {d['n']}")
     md = ["| Run | Raw gradients | After Adam rescaling | Update parts | Cross term in v | Hard grad · hard dir | "
-          "Puzzle grad · hard dir |", "|---|---|---|---|---|---|---|"]
+          "Puzzle grad · hard dir | Movement along hard dir: hard part, puzzle part |", "|---|---|---|---|---|---|---|---|"]
     for k, d in out.items():
         cv = "—" if d["cross_v"] is None else f"{d['cross_v']:+.4f}"
         g = lambda x: "—" if x is None else f"{x['mean']:+.4f} ± {x['se_block']:.4f}"
         md.append(f"| {k} | {f(d['raw'])} | {f(d['adam'])} | {f(d['update'])} | {cv} | "
-                  f"{g(d['hard_grad_vs_hard_dir'])} | {g(d['puzzle_grad_vs_hard_dir'])} |")
+                  f"{g(d['hard_grad_vs_hard_dir'])} | {g(d['puzzle_grad_vs_hard_dir'])} | "
+                  f"{d['proj_hard']:+.4f}, {d['proj_puzzle']:+.4f} |")
     (OUT / "cosine_check.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
 
