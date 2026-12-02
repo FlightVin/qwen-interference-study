@@ -231,7 +231,7 @@ neither confirm nor refute the mechanism. At the final weights, training-problem
 nearly vanished on the 32 held-out problems (Figure 5). The slowdown averaged +1.3 points, was positive in only
 two of five seeds, and had a general interval of −0.3 to +3.1: **unresolved**. The repair averaged +0.7 points
 (same-runs interval −0.02 to +1.50): **no measurable difference**. With no clear deficit, it is neither a repair nor a
-failure. Hard puzzles showed the same pattern (+8.6 points on training problems, +0.3 held-out). The design detects only
+failure. Hard puzzles showed the same pattern (+8.6 points on training problems, +0.3 held-out). The design detects
 about 2.5–3.4 points in general, so effects of 1–2 points cannot be told from zero.
 
 <img src="figures/paper/fig22_final_weights.png" alt="Figure 5" width="85%">
