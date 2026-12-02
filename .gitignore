@@ -11,3 +11,15 @@ wandb/
 # Modal harness: laptop-local caches (deploy fingerprint, watch watermark, generated deploy config)
 harness/mx/_deploycfg.py
 research/*/artifacts/.mx/
+
+# LaTeX build outputs of the paper in context/ (the compiled PDF and temp files)
+context/neurips_2024.pdf
+context/*.aux
+context/*.bbl
+context/*.blg
+context/*.fdb_latexmk
+context/*.fls
+context/*.log
+context/*.out
+context/*.synctex.gz
+context/*.toc
