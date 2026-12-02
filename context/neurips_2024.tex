@@ -436,7 +436,8 @@ intervention (a) to Table~\ref{tab:setups} instead, and go straight to the resul
 \end{figure}
 
 \paragraph{(b) Separate optimizer states.} Following AdaTask, we give each task its own Adam state and gradient clip.
-This restores hard math's step in every seed and its training progress on average (Figure~\ref{fig:repair}): over
+This restores hard math's step in every seed and its training progress on average (Figure~\ref{fig:teaser} for progress over rounds;
+Figure~\ref{fig:repair} per seed): over
 rounds 33--48, hard-math success averages 13.1\% with separate states, against 11.9\% alone and 4.6\% with a shared
 state, while easy-puzzle success stays at the shared-state level, a few points below puzzles trained alone. We note that
 one seed lags because of a gradient spike that knocked back the one problem it was beginning to learn.
