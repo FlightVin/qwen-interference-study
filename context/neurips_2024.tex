@@ -31,9 +31,16 @@
 \usepackage{nicefrac}       % compact symbols for 1/2, etc.
 \usepackage{microtype}      % microtypography
 \usepackage{xcolor}         % colors
+\usepackage{graphicx}       % figures
+\usepackage{array}          % column formats
+\usepackage{amsmath}        % equations
+\usepackage{amssymb}        % symbols
+\usepackage[shortlabels]{enumitem}
+\newcommand{\todo}[1]{{\color{red}\textbf{[TODO: #1]}}}
+\newcommand{\takeaway}[1]{\par\smallskip\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\textbf{Takeaway.} #1}}\par\smallskip}
 
 
-\title{Tales on Ray and Optimizer Interference in on-policy LLM post-training}
+\title{Tales of Ray and Optimizer Interference in On-Policy LLM Post-Training}
 
 
 % The \author macro works with any number of authors. There are two commands
@@ -63,646 +70,581 @@
 
 
 \begin{abstract}
-  While the phenomenon of ray interference, which arises through gradient interference and negative coupling, has been demonstrated to exist through construction on multi-arm bandit solutions as well as through didactic singular problem post-training for language models, and the necessary conditions for which can be theoretically demonstrated to arise on multi-task GRPO in LLMS, we find over myriad datasets and problem datasets, there to be no persistent interference of this form. On the contrary, we demonstrate that gradients on two-task problems remain mostly orthogonal, and interference instead exists through dynamics of our optimizer, Adam, and showcase two interventions that remove suppression of problem domain learning, and thereby remove said interference. 
+  While the phenomenon of ray interference, which arises through gradient interference and negative coupling, has been demonstrated to exist through construction on contextual bandits as well as through didactic two problem dataset post-training for language models, and the necessary conditions for which can be theoretically demonstrated to arise on multi-task GRPO in LLMs, we find over myriad datasets, there to be no persistent interference of this form in Qwen3-1.7B. On the contrary, we demonstrate that gradients on two-task problems remain nearly orthogonal on average, and interference instead arises mainly through the popular optimizer, Adam. Both tasks share its per-weight running average of squared gradients, so the task with larger and more frequent gradients (easy puzzles, when mixed with hard math) dominates the shared divisor, and hard math's step shrinks to roughly the square root of its share of the squared gradient. Hard math trained alone with an equally small step stalls in the same way. Building on this, we show two interventions that restore hard-math learning: \emph{(a)} deliberately reducing the gradient share of the dominant domain, and \emph{(b)} keeping a separate optimizer state for each domain. Consistent with the tasks' gradients not interfering on net, restoring the step is enough to recover learning, which points to simple fixes for multi-task GRPO post-training.
 \end{abstract}
 
 
-\section{Submission of papers to NeurIPS 2024}
-
-
-Please read the instructions below carefully and follow them faithfully.
-
-
-\subsection{Style}
-
-
-Papers to be submitted to NeurIPS 2024 must be prepared according to the
-instructions presented here. Papers may only be up to {\bf nine} pages long,
-including figures. Additional pages \emph{containing only acknowledgments and
-references} are allowed. Papers that exceed the page limit will not be
-reviewed, or in any other way considered for presentation at the conference.
-
-
-The margins in 2024 are the same as those in previous years.
-
-
-Authors are required to use the NeurIPS \LaTeX{} style files obtainable at the
-NeurIPS website as indicated below. Please make sure you use the current files
-and not previous versions. Tweaking the style files may be grounds for
-rejection.
-
-
-\subsection{Retrieval of style files}
-
-
-The style files for NeurIPS and other conference information are available on
-the website at
-\begin{center}
-  \url{http://www.neurips.cc/}
-\end{center}
-The file \verb+neurips_2024.pdf+ contains these instructions and illustrates the
-various formatting requirements your NeurIPS paper must satisfy.
-
-
-The only supported style file for NeurIPS 2024 is \verb+neurips_2024.sty+,
-rewritten for \LaTeXe{}.  \textbf{Previous style files for \LaTeX{} 2.09,
-  Microsoft Word, and RTF are no longer supported!}
-
-
-The \LaTeX{} style file contains three optional arguments: \verb+final+, which
-creates a camera-ready copy, \verb+preprint+, which creates a preprint for
-submission to, e.g., arXiv, and \verb+nonatbib+, which will not load the
-\verb+natbib+ package for you in case of package clash.
-
-
-\paragraph{Preprint option}
-If you wish to post a preprint of your work online, e.g., on arXiv, using the
-NeurIPS style, please use the \verb+preprint+ option. This will create a
-nonanonymized version of your work with the text ``Preprint. Work in progress.''
-in the footer. This version may be distributed as you see fit, as long as you do not say which conference it was submitted to. Please \textbf{do
-  not} use the \verb+final+ option, which should \textbf{only} be used for
-papers accepted to NeurIPS.
-
-
-At submission time, please omit the \verb+final+ and \verb+preprint+
-options. This will anonymize your submission and add line numbers to aid
-review. Please do \emph{not} refer to these line numbers in your paper as they
-will be removed during generation of camera-ready copies.
-
-
-The file \verb+neurips_2024.tex+ may be used as a ``shell'' for writing your
-paper. All you have to do is replace the author, title, abstract, and text of
-the paper with your own.
-
-
-The formatting instructions contained in these style files are summarized in
-Sections \ref{gen_inst}, \ref{headings}, and \ref{others} below.
-
-
-\section{General formatting instructions}
-\label{gen_inst}
-
-
-The text must be confined within a rectangle 5.5~inches (33~picas) wide and
-9~inches (54~picas) long. The left margin is 1.5~inch (9~picas).  Use 10~point
-type with a vertical spacing (leading) of 11~points.  Times New Roman is the
-preferred typeface throughout, and will be selected for you by default.
-Paragraphs are separated by \nicefrac{1}{2}~line space (5.5 points), with no
-indentation.
-
-
-The paper title should be 17~point, initial caps/lower case, bold, centered
-between two horizontal rules. The top rule should be 4~points thick and the
-bottom rule should be 1~point thick. Allow \nicefrac{1}{4}~inch space above and
-below the title to rules. All pages should start at 1~inch (6~picas) from the
-top of the page.
-
-
-For the final version, authors' names are set in boldface, and each name is
-centered above the corresponding address. The lead author's name is to be listed
-first (left-most), and the co-authors' names (if different address) are set to
-follow. If there is only one co-author, list both author and co-author side by
-side.
-
-
-Please pay special attention to the instructions in Section \ref{others}
-regarding figures, tables, acknowledgments, and references.
-
-
-\section{Headings: first level}
-\label{headings}
-
-
-All headings should be lower case (except for first word and proper nouns),
-flush left, and bold.
-
-
-First-level headings should be in 12-point type.
-
-
-\subsection{Headings: second level}
-
-
-Second-level headings should be in 10-point type.
-
-
-\subsubsection{Headings: third level}
-
-
-Third-level headings should be in 10-point type.
-
-
-\paragraph{Paragraphs}
-
-
-There is also a \verb+\paragraph+ command available, which sets the heading in
-bold, flush left, and inline with the text, with the heading followed by 1\,em
-of space.
-
-
-\section{Citations, figures, tables, references}
-\label{others}
-
-
-These instructions apply to everyone.
-
-
-\subsection{Citations within the text}
-
-
-The \verb+natbib+ package will be loaded for you by default.  Citations may be
-author/year or numeric, as long as you maintain internal consistency.  As to the
-format of the references themselves, any style is acceptable as long as it is
-used consistently.
-
-
-The documentation for \verb+natbib+ may be found at
-\begin{center}
-  \url{http://mirrors.ctan.org/macros/latex/contrib/natbib/natnotes.pdf}
-\end{center}
-Of note is the command \verb+\citet+, which produces citations appropriate for
-use in inline text.  For example,
-\begin{verbatim}
-   \citet{hasselmo} investigated\dots
-\end{verbatim}
-produces
-\begin{quote}
-  Hasselmo, et al.\ (1995) investigated\dots
-\end{quote}
-
-
-If you wish to load the \verb+natbib+ package with options, you may add the
-following before loading the \verb+neurips_2024+ package:
-\begin{verbatim}
-   \PassOptionsToPackage{options}{natbib}
-\end{verbatim}
-
-
-If \verb+natbib+ clashes with another package you load, you can add the optional
-argument \verb+nonatbib+ when loading the style file:
-\begin{verbatim}
-   \usepackage[nonatbib]{neurips_2024}
-\end{verbatim}
-
-
-As submission is double blind, refer to your own published work in the third
-person. That is, use ``In the previous work of Jones et al.\ [4],'' not ``In our
-previous work [4].'' If you cite your other papers that are not widely available
-(e.g., a journal paper under review), use anonymous author names in the
-citation, e.g., an author of the form ``A.\ Anonymous'' and include a copy of the anonymized paper in the supplementary material.
-
-
-\subsection{Footnotes}
-
-
-Footnotes should be used sparingly.  If you do require a footnote, indicate
-footnotes with a number\footnote{Sample of the first footnote.} in the
-text. Place the footnotes at the bottom of the page on which they appear.
-Precede the footnote with a horizontal rule of 2~inches (12~picas).
-
-
-Note that footnotes are properly typeset \emph{after} punctuation
-marks.\footnote{As in this example.}
-
-
-\subsection{Figures}
-
-
-\begin{figure}
+\section{Introduction}
+\label{sec:intro}
+
+Reinforcement-learning (RL) post-training of language models now routinely mixes verifiable domains, such as
+mathematics, code and puzzles, in one run \citep{yu2025dapo,ramesh2026mtgrpo,wu2025imbalanced}, and one domain can then
+learn markedly more slowly than it would alone. Such slowdowns can be silent, since the aggregate reward keeps rising,
+and a slowdown blamed on the wrong cause invites the wrong remedy: gradient-surgery methods such as PCGrad
+\citep{yu2020pcgrad} act only where task gradients conflict, and cannot help when they do not.
+
+An account of such slowdowns is \emph{ray interference} \citep{schaul2019ray}: negative interference between
+the components of an objective, combined with on-policy coupling, in which a component that gets worse also generates
+less signal to recover, so that learning plateaus. Recent work attributes the slowing of hard problems by easy ones in
+LLM post-training to this phenomenon \citep{qu2026pope}, and GRPO supplies the coupling by construction
+(Section~\ref{sec:background}).
+
+Building on an initial study in which easy word puzzles delayed hard-math learning, we look for ray interference
+directly and do not find it. Across our task pairs, the Adam-corrected gradients of two tasks remain nearly orthogonal
+on average, with no persistent negative alignment, and yet one task still slows the other. Why might a pre-trained
+language model avoid the gradient conflict that ray interference needs? We offer an \emph{intuition}:
+Pre-training gives the model rich internal representations of concepts, and a large model has the
+capacity to change one behavior with little effect on another. Updates for two different tasks may therefore rarely
+oppose each other, even where they touch the same weights. A randomly initialized model has no such structure and could
+show stronger conflict. This view agrees with evidence that pre-training lowers the number of directions a model needs to
+adapt to a new task \citep{aghajanyan2021intrinsic}, and that tasks trained jointly with RL largely coexist
+\citep{zhu2026sft}. If it holds, conflict between tasks would be rare when pre-trained LLMs are post-trained, and other
+routes of coupling, such as the optimizer's, would matter more.
+
+We find that the optimizer is precisely such a route. Adam \citep{kingma2015adam} divides every weight's update by the
+square root of a running average of squared gradients. When two tasks share this average, the task with larger and more
+frequent gradients fills it, and the other task's step shrinks to roughly the square root of its share of the squared
+gradient (Figure~\ref{fig:teaser}). Our contributions are as follows.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]
+  \item \textbf{A negative result.} Across our task pairs in GRPO on Qwen3-1.7B, we find no persistent gradient
+  interference: Adam-corrected cosines show no persistent negative sign, even where one task stalls (Section~\ref{sec:ray}).
+  \item \textbf{The mechanism in RL post-training.} We derive a square-root law for the step cut that a shared second
+  moment imposes, and show why sparse rewards make the hard task's gradients rarer, and in our runs also smaller
+  (Section~\ref{sec:mechanism}). The shared accumulator and the fix of separate states were identified for supervised
+  multi-task learning by AdaTask \citep{yang2023adatask}; our novelty lies in showing that both carry over to on-policy
+  RL post-training of LLMs, and why: sparse rewards leave the hard task a small share, and because the tasks' gradients
+  barely interact, the shared second moment splits almost exactly into per-task parts, so separating them loses almost no
+  cross-task information.
+  \item \textbf{A causal test.} In both seeds tested, hard math trained alone with an equally small step stalls in the
+  same way, which indicates that the step cut alone suffices to produce a stall (Section~\ref{sec:sufficiency}).
+  \item \textbf{Two interventions,} \emph{(a)} reducing the dominant domain's gradient share and \emph{(b)} separate
+  optimizer states, and the condition under which they fully repair learning (Section~\ref{sec:interventions}).
+\end{itemize}
+
+\begin{figure}[t]
   \centering
-  \fbox{\rule[-.5cm]{0cm}{4cm} \rule[-.5cm]{4cm}{0cm}}
-  \caption{Sample figure caption.}
+  \includegraphics[width=0.95\linewidth]{figures/teaser_success_step.pdf}
+  \caption{\textbf{A shared Adam state stalls hard math by cutting its step; separate states restore both on average.} Left:
+  hard-math training success (8-round moving average). Right: L2 norm of the hard-math part of the update, summed over
+  each round's 4 steps (4-round moving average; from round 2, as Adam's first step is excluded). Bold: mean of 5 seeds.}
+  \label{fig:teaser}
 \end{figure}
 
+\section{Background: ray interference, GRPO and Adam}
+\label{sec:background}
 
-All artwork must be neat, clean, and legible. Lines should be dark enough for
-purposes of reproduction. The figure number and caption always appear after the
-figure. Place one line space before the figure caption and one line space after
-the figure. The figure caption should be lower case (except for first word and
-proper nouns); figures are numbered consecutively.
+\paragraph{Ray interference needs two ingredients.} Interference occurs when learning on one task harms another through
+shared parameters. For task returns $J_k(\theta)$, gradient ascent on their weighted sum gives
+$\dot J_k = \sum_j w_j \langle \nabla_\theta J_k, \nabla_\theta J_j\rangle$, so negative cross-task terms can outweigh a
+task's own progress. Ray interference arises when such gradient interference suppresses a task \emph{and} the coupling
+between performance and learning signal weakens its subsequent corrective feedback. In the contextual-bandit construction
+of \citeauthor{schaul2019ray}, $\nabla_\theta J_k = J_k(1-J_k)\,v_k$ for fixed directions $v_k$, so suppressing a weak
+component shrinks its own signal further, and contexts are learned one after another (Figure~\ref{fig:bandit}). \citeauthor{qu2026pope} illustrate the same effect with a didactic two-problem example in a
+language model.
 
-
-You may use color figures.  However, it is best for the figure captions and the
-paper body to be legible if the paper is printed in either black/white or in
-color.
-
-
-\subsection{Tables}
-
-
-All tables must be centered, neat, clean and legible.  The table number and
-title always appear before the table.  See Table~\ref{sample-table}.
-
-
-Place one line space before the table title, one line space after the
-table title, and one line space after the table. The table title must
-be lower case (except for first word and proper nouns); tables are
-numbered consecutively.
-
-
-Note that publication-quality tables \emph{do not contain vertical rules.} We
-strongly suggest the use of the \verb+booktabs+ package, which allows for
-typesetting high-quality, professional tables:
-\begin{center}
-  \url{https://www.ctan.org/pkg/booktabs}
-\end{center}
-This package was used to typeset Table~\ref{sample-table}.
-
-
-\begin{table}
-  \caption{Sample table title}
-  \label{sample-table}
+\begin{figure}[t]
   \centering
-  \begin{tabular}{lll}
+  \includegraphics[width=0.62\linewidth]{figures/bandit_simulation.png}
+  \caption{\textbf{Ray interference needs both shared parameters and on-policy coupling.} An eight-context bandit
+  simulation based on the two-bandit construction of \citeauthor{schaul2019ray}. Grey: success per context; blue: their mean.
+  With a shared action bias and on-policy learning, contexts are learned one after another and the mean plateaus (left);
+  without a shared parameter (middle) or with supervised targets (right), the plateaus disappear.}
+  \label{fig:bandit}
+\end{figure}
+
+\paragraph{GRPO supplies the coupling.} GRPO \citep{shao2024deepseekmath} samples a group of $G$ answers per problem
+and normalizes each answer's reward within the group, so with binary rewards an all-right or all-wrong group supplies no
+gradient. If each answer succeeds independently with probability $p$, a group is informative, or \emph{mixed}, with
+probability $1 - p^G - (1-p)^G$; with $G=16$, reducing success from 10\% to 1\% reduces this probability from about
+81\% to 15\%. Thus, if updates on other problems make a hard problem less solvable, GRPO receives fewer groups that can
+teach it to recover. We argue that this is the coupling ray interference requires, so its conditions can arise in
+multi-task GRPO whenever gradients conflict.
+
+\paragraph{Adam changes the size, not only the direction, of each task's step.} Adam keeps, for every weight $i$, a
+momentum $m_i$ and a running average of squared gradients $v_i$, and applies
+$u_i = -\eta\,\hat m_i / (\sqrt{\hat v_i} + \epsilon)$, where hats denote bias correction. Writing
+$D=\mathrm{diag}(\sqrt{\hat v}+\epsilon)$, an update produced by task $A$ changes task $B$'s return to first order by
+$\nabla J_B^\top u_A = -\eta\,\nabla J_B^\top D^{-1}\hat m_A$, which need not share the sign of
+$\nabla J_B^\top \nabla J_A$. We therefore separate the \emph{direction effect}, the push that another task's update gives along or
+against what this task needs (gradient conflict, which ray interference requires, is a negative direction effect), from
+the \emph{scale effect}, a change in the size of this task's step without turning it. When tasks share $v$, a scale
+effect arises even if the direction effect is zero.
+
+Section~\ref{sec:related} relates our results to further prior work once the mechanism is in place.
+
+\section{Looking for ray interference}
+\label{sec:ray}
+
+\paragraph{The initial study.} Our first experiments trained Qwen3-1.7B \citep{qwen3} with GRPO in two seeds (0 and 1)
+for 128 \emph{rounds}, each of which samples groups from the current policy and then takes optimizer steps on them. The
+task was 32 hard Omni-MATH problems \citep{gao2024omnimath}, which the base model solves only 2--4 times in 128 attempts,
+trained alone or with companions that the base model solves 30--70\% of the time: \emph{related} companions, 62 easy
+math problems that each isolate one key step of a training problem, or \emph{unrelated} companions, 64 Reasoning Gym
+word puzzles \citep{stojanovski2025reasoninggym} (sorting words, unscrambling letters, spelling words backward), the easy
+puzzles of Section~\ref{sec:experiments}. On every optimizer step with both tasks' gradients, we measured the cosine
+between their \emph{Adam-corrected} gradients, $\cos(D^{-1} g_C,\, D^{-1} g_H)$, with $D$ from the second moment before
+the step, since Adam moves the weights along the corrected gradient rather than the raw one.
+
+\paragraph{Unrelated companions slow hard math without conflict.} With unrelated word puzzles, hard math reached 10\%
+training success only at rounds 75 and 48, against 34 and 35 alone (Figure~\ref{fig:midterm}, left). Yet the
+Adam-corrected cosine between the two tasks' gradients stayed near zero throughout (Figure~\ref{fig:midterm}, right;
+per-round mean $-0.0001$, 95\% interval $[-0.0004, +0.0003]$). With related companions it was slightly negative in the
+first 16 rounds ($-0.007$, $[-0.018, +0.004]$) and positive in the last 32 ($+0.008$, $[+0.003, +0.014]$). Instead, the
+unrelated puzzles dominated the update: they held most of the squared gradient norm, pushed 70--77\% of updates past the
+clipping threshold, and left the hard-math part of each update at about a third of its size alone.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/midway_success_cosine.pdf}
+  \caption{\textbf{Unrelated puzzles delay hard math, yet the tasks' Adam-corrected gradients do not conflict} (initial
+  study, seeds 0 and 1, 128 rounds). Left two panels: hard-math training success (8-round trailing mean). Right two
+  panels: cosine between the companion and hard-math gradients, each divided by Adam's $\sqrt{\hat v}+\epsilon$ from
+  before the step (per-round mean, 16-round trailing mean). Neither companion shows persistent negative alignment.}
+  \label{fig:midterm}
+\end{figure}
+
+\paragraph{The five-seed study confirms it.} In the 16 runs of Section~\ref{sec:experiments} with both tasks on one
+step (under separate states, each gradient divided by its own task's second moment), the signed mean of the same cosine,
+over all such steps except Adam's first, lay between $-0.9\times10^{-4}$ and $+5.1\times10^{-4}$, never more than
+$6\times10^{-4}$ from zero, so it shows no persistent negative sign.\footnote{Two independent random directions in
+$d = 1.72\times10^{9}$ dimensions, the number of model weights, are also nearly orthogonal: their cosine is roughly
+$\mathcal{N}(0, 1/d)$, so its median magnitude is about $0.67/\sqrt d \approx 1.6\times10^{-5}$, within a factor of
+about 30 of our per-run medians. Our claim therefore rests on the signed mean.}
+
+\paragraph{A wider sweep.} \todo{Arnav: at most two sentences here. Name the task pairs and say in one line what
+Figure~\ref{fig:sweep} shows; leave the numbers, seeds and rounds to the figure and its caption. \textbf{\textit{Write dataset statistics, dataset
+names, sizes, base-model success rates and training settings in an appendix, not in the main text.}}}
+
+\begin{figure}[t]
+  \centering
+  \fbox{\begin{minipage}[c][0.2\textheight][c]{0.95\linewidth}
+    \centering\color{red}\small
+    \textbf{[TODO: Arnav, figure placeholder. The figure, its caption and the paragraph above together must take at
+    most one third of a page.]}\\[6pt]
+    One figure, full text width and at most this box's height (0.2 of the text height). Plot, for each task pair of the
+    32-round sweep, the signed-mean Adam-corrected cosine (each gradient divided by Adam's $\sqrt{\hat v}+\epsilon$
+    from before the step, as in Figure~\ref{fig:midterm}) with 95\% intervals, and draw the random-direction level
+    ($\approx 1.6\times10^{-5}$) as a reference. Show which pairs slowed the hard task, and by how much, in a second
+    panel or as annotations. Use the paper's colours (blue: hard math alone; orange: shared state).
+  \end{minipage}}
+  \caption{\todo{Arnav: at most three lines. Lead with the takeaway (for example, ``Across $N$ task pairs, the
+  Adam-corrected gradients show no persistent negative alignment, yet $k$ pairs slow the hard task''), then state the
+  pairs, seeds and rounds, and what the bars and intervals show.}}
+  \label{fig:sweep}
+\end{figure}
+
+\takeaway{The tasks' gradients do not conflict on average, yet one task still slows another, so ray interference does
+not appear to explain the slowdown.}
+
+\section{A shared second moment shrinks the smaller task's step}
+\label{sec:mechanism}
+
+\paragraph{The square-root law.} Let hard math ($H$) and puzzles ($P$) share one Adam state. The second moment
+accumulates $(g_H + g_P)^2 = g_H^2 + g_P^2 + 2\,g_H \odot g_P$, and the cross term, summed over weights, is bounded by
+the cosine: $|\sum_i 2 g_{H,i} g_{P,i}| \le |\cos(g_H,g_P)|\,(\lVert g_H\rVert^2 + \lVert g_P\rVert^2)$. When the
+gradients are nearly orthogonal and their cosine varies in sign, the cross term averages out and $v \approx v_H + v_P$,
+the running averages of each task's own squared gradient. Because the momentum is linear in the gradients, the update
+splits exactly into a hard-math part $u_H = -\eta\,\hat m_H/(\sqrt{\hat v}+\epsilon)$, with $m_H$ the momentum of the
+hard-math gradients alone, and a puzzle part. Let hard math's \emph{share} of the second moment be
+$s = \sum_i v_{H,i} / \sum_i (v_{H,i} + v_{P,i})$. If $v_{H,i} = s\,v_i$ in every weight and $\epsilon$ is negligible,
+then $\sqrt{\hat v_i} = \sqrt{\hat v_{H,i}/s}$ and $u_{H,i} = \sqrt{s}\,\big(-\eta\,\hat m_{H,i}/\sqrt{\hat v_{H,i}}\big)$,
+where the bracket is the update of a state holding only hard-math gradients; bias correction divides $v_H$ and $v_P$ by
+the same factor and leaves $s$ unchanged. Therefore, if hard math's gradients also have the same statistics as when it
+trains alone, we form the proposition (\emph{square-root law}):
+\begin{equation}
+  \lVert u_H^{\text{shared}} \rVert \;\approx\; \sqrt{s}\;\lVert u_H^{\text{alone}} \rVert .
+  \label{eq:law}
+\end{equation}
+
+\paragraph{Assumptions.} The law assumes (i) a negligible cross term, which came to $-0.06\%$ to $+0.09\%$ of the
+second moment in every shared-state run; (ii) a share similar across weights (Section~\ref{sec:law} discusses the offset
+this causes); (iii) a negligible $\epsilon$, three orders of magnitude below a typical per-weight gradient,
+$\lVert g_H\rVert/\sqrt d \approx 1.1\times10^{-5}$; (iv) similar hard-math gradient statistics alone and in the mix,
+which hold only on average, so we test the law on eight-round blocks; and (v) a memory longer than the run, since
+$\beta_2 = 0.999$ remembers about 1,000 steps and the 64-round runs last 256 optimizer steps (four per round; longer runs are an approximation).
+
+\paragraph{Sparse rewards shrink the hard task's share.} If hard math has a gradient on a fraction $f_H$ of steps,
+with squared norm $G_H^2$, and the puzzles on a fraction $f_P$, with $G_P^2$, then
+\begin{equation}
+  s \;\approx\; \frac{f_H\,G_H^2}{f_H\,G_H^2 + f_P\,G_P^2}.
+  \label{eq:share}
+\end{equation}
+Sparse rewards hurt hard math on both counts: most of its groups are all wrong, so its gradients are rare, and in our
+runs they are also small. Our medians ($f_H = 0.38$, $G_H = 0.46$; $f_P = 0.83$, $G_P = 2.9$) give $s \approx 1.1\%$, a
+step of $\sqrt{s} \approx 0.10$ of its size alone; clipping, which shrinks steps that carry only a puzzle gradient,
+raises this to $s \approx 2.5\%$ ($\sqrt{s} \approx 0.16$). Why hard-math gradients are smaller remains open.
+Their answers are about ten times longer, which dilutes each token's weight; \emph{however}, \citeauthor{wu2025imbalanced}
+find no link between gradient size and answer length. Crucially, we identify that the mechanism needs no
+gradient interference, \emph{so methods that act only on conflict cannot detect it.} It is also \emph{lopsided}: because the square
+root is steep near zero and flat near one, hard math keeps only $\sqrt{s} \approx 0.16$ of its step, while the puzzles
+keep $\sqrt{1-s} \approx 0.99$ of theirs.
+
+\section{Experiments: hard math with easy puzzles}
+\label{sec:experiments}
+
+\paragraph{Setup.} We train Qwen3-1.7B (non-thinking chat template, all weights trained) with GRPO:
+groups of $G=16$ answers sampled with vLLM \citep{kwon2023vllm} at temperature 1.0 and
+top-p 1.0, a binary reward for a correct final boxed answer, and group-normalized advantages. The loss follows PPO
+\citep{schulman2017ppo} with a ratio clip of 0.2 and no KL or entropy term; token terms are averaged within each answer
+and divided by a fixed constant of 32, so a group's gradient has the same scale with one task or two. Each round samples
+four hard-math problems and four puzzles and takes four optimizer steps, each on one hard-math group and one puzzle group
+through separate backward passes, with importance ratios against the sampling policy; each hard problem thus returns
+every 8 rounds. AdamW \citep{loshchilov2019adamw} uses learning rate $2\times10^{-6}$, $\beta_1 = 0.9$,
+$\beta_2 = 0.999$, $\epsilon = 10^{-8}$, no weight decay, a 32-bit state and a global gradient clip at norm 1.0. Answers
+are capped at 8,192 tokens, and a truncated answer earns no reward.\footnote{Anecdotally, when we let the final checkpoints continue generating
+up to 20K tokens, their success rates remained mostly the same.} The 32 hard problems, and 32 held-out ones, were
+selected from 1,310 Omni-MATH problems of difficulty 4 and above with numeric answers, as those the base model solved
+2--4 times in 128 attempts with few truncations; the base model solves them 2.3\% of the time. The easy puzzles are
+solved 41\% of the time, and hard puzzles from the same generators about 6\%. Math is graded with Math-Verify
+\citep{mathverify}, backed by an exact numeric check, and puzzles with Reasoning Gym's checkers. Runs last 48 rounds;
+the core setups of seeds 2--4 and the matched-step runs continue to round 64, on A100-80GB GPUs
+(Table~\ref{tab:setups}).\footnote{Code, configurations and logs:
+\url{https://github.com/FlightVin/qwen-interference-study}.}
+
+\begin{table}[t]
+  \caption{\textbf{Setups, baselines and controls.} Within a seed, every setup sees the same hard-math problems in the
+  same order with the same sampling seeds.}
+  \label{tab:setups}
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}@{}}
     \toprule
-    \multicolumn{2}{c}{Part}                   \\
-    \cmidrule(r){1-2}
-    Name     & Description     & Size ($\mu$m) \\
+    Setup & Tasks and optimizer & Role & Seeds \\
     \midrule
-    Dendrite & Input terminal  & $\sim$100     \\
-    Axon     & Output terminal & $\sim$10      \\
-    Soma     & Cell body       & up to $10^6$  \\
+    Hard math alone & hard math; one Adam state & baseline & 5 \\
+    Shared state & hard math + easy (or hard) puzzles; one Adam state & condition under test & 5 (2 with hard puzzles) \\
+    Separate states & hard math + easy (or hard) puzzles; Adam state and clip per task & intervention \emph{(b)} & 5 (2 with hard puzzles) \\
+    Matched step & hard math; learning rate cut to the shared-state step & causal control & 2 \\
+    Puzzles alone & easy or hard puzzles; one Adam state & puzzle baseline & 2 (1 with hard puzzles) \\
+    Ablations & shared state with $\beta_2 = 0.95$, no clip, or one task per step; hard math alone without empty steps, or at learning rate $\times\frac12$ or $\times2$ & mechanism checks & 1 each \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\subsection{Math}
-Note that display math in bare TeX commands will not create correct line numbers for submission. Please use LaTeX (or AMSTeX) commands for unnumbered display math. (You really shouldn't be using \$\$ anyway; see \url{https://tex.stackexchange.com/questions/503/why-is-preferable-to} and \url{https://tex.stackexchange.com/questions/40492/what-are-the-differences-between-align-equation-and-displaymath} for more information.)
+\paragraph{Measures.} We judge each setup by its training success, which directly estimates the reward that GRPO
+maximizes and that the mechanism predicts; held-out accuracy also depends on generalization, so we defer it to
+Section~\ref{sec:discussion}. We define the \emph{block ratio} as the hard-math step (the L2 norm of the hard-math part
+of the update) summed over the 32 steps of an eight-round block, divided by the same sum for hard math alone in the
+same seed; this is what Equation~\eqref{eq:law} predicts. When the block ratio is below 1, we say hard math's step is
+\textbf{\textit{cut}}: it is smaller than when hard math trains alone, and the lower the ratio, the deeper the cut. We define the \emph{per-gradient ratio} as the same comparison
+averaged only over steps with a hard-math gradient.
 
-\subsection{Final instructions}
+\subsection{The shared state stalls hard math and cuts its step}
+\label{sec:stall}
 
-Do not change any aspects of the formatting parameters in the style files.  In
-particular, do not modify the width or length of the rectangle the text should
-fit into, and do not change font sizes (except perhaps in the
-\textbf{References} section; see below). Please note that pages should be
-numbered.
+A shared Adam state stalls hard-math learning. Across all five seeds, hard math trained with a shared state barely
+improves on the base model over rounds 33--48 (3.6--5.9\% training success, against 2.3\% for the base model and
+9.7--14.5\% for hard math alone), and every shared-state run falls below every run of the other two setups
+(Figure~\ref{fig:teaser}, left); within 64 rounds, this is a stall rather than a delay (Section~\ref{sec:discussion}
+discusses later rounds). The hard-math step shrinks accordingly, to between an eighth and two fifths of its size alone
+(block ratio 0.13--0.38 in every block of every seed; per-gradient ratio 0.21--0.26; Figure~\ref{fig:teaser}, right).
+Both inputs of Equation~\eqref{eq:share} \emph{explain the cut}: hard-math gradients are about six times smaller than the
+puzzles' (median norm before clipping 0.44--0.49 against 2.63--3.26) and arrive less than half as often (on 36--41\% of
+steps against 82--84\%), because most hard-math groups are all wrong.
 
+\subsection{The square-root law predicts the cut}
+\label{sec:law}
 
-\section{Preparing PDF files}
+Across a tenfold range of predicted cuts (0.05--0.55), the block ratio tracks $\sqrt{s}$ to within a factor of two (87
+of 90 shared-state blocks with three companions, from both studies; Figure~\ref{fig:law-matched}, left). With separate
+states, where $s = 1$ and the law predicts no cut, the block ratio stays near 1 (0.72--1.34 across 48 blocks). The law
+underpredicts the step with easy puzzles (median measured-to-predicted ratio 1.27--1.60 per run) but is close with hard
+puzzles (1.06--1.15) and related math (0.94). We posit that this offset comes from a share that varies across weights,
+contrary to assumption~\emph{(ii)}: if puzzle gradients concentrate on weights that hard math rarely moves, then $s$
+understates hard math's share in the weights it does move. Computing the prediction layer by layer barely changes it
+(1--6\%), so such variation would have to lie within layers, which we did not directly test.
 
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth,height=0.22\textheight,keepaspectratio]{figures/law_matched_step.pdf}
+  \caption{\textbf{The square-root law predicts the step cut, and the cut alone reproduces the stall.} Left: measured
+  block ratio against $\sqrt{s}$ for every block of both studies; shading marks a factor of two. Middle and right: hard math alone with its learning
+  rate cut to the shared-state step (pink) stalls like the shared-state run (orange), while hard
+  math alone learns (blue); 8-round moving averages.}
+  \label{fig:law-matched}
+\end{figure}
 
-Please prepare submission files with paper size ``US Letter,'' and not, for
-example, ``A4.''
+\subsection{The step cut alone is enough to stall learning}
+\label{sec:sufficiency}
 
+Cutting hard math's step reproduces the stall without any puzzles. To isolate the cut from any direction effect of the
+puzzles, we train hard math alone at the shared-state step, matched round by round. These matched-step runs stall like
+the shared-state runs in both seeds (within 1.2 points; Figure~\ref{fig:law-matched}, middle and right). Both setups
+stay near the base model, leaving little room for a further slowdown, so the test shows that the cut is enough to
+produce a stall, not that nothing else contributes. A dose response in one seed agrees: halving the learning rate of
+hard math alone stalls it, while doubling it gains nothing (3.8\% and 8.1\% training success, against 9.7\% at the
+standard rate).
 
-Fonts were the main cause of problems in the past years. Your PDF file must only
-contain Type 1 or Embedded TrueType fonts. Here are a few instructions to
-achieve this.
+\paragraph{Ablations.} Table~\ref{tab:verdicts} tests what the cut depends on. It persists with a shorter memory,
+because easy puzzles keep producing mixed groups after they are mostly solved (a puzzle solved 90\% of the time still
+gives a mixed group of 16 with probability $1 - 0.9^{16} \approx 0.81$), and with one task per step, because the shared
+second moment still carries the puzzles' squared gradients. Clipping and a harder companion both act through hard
+math's share (Section~\ref{sec:mechanism}): removing the clip deepens the cut, and a harder companion softens it.
 
+\begin{table}[h]
+  \caption{\textbf{Hard math's step stays cut without a long memory or shared steps, is cut more without clipping,
+  and is cut less with a harder companion.} Block ratios compare the hard-math step with hard math alone (1 means no cut). The no-clipping and
+  one-task-per-step runs last 12 rounds (ratios for rounds 1--8 and 9--12); success is hard-math training success over
+  rounds 33--48.}
+  \label{tab:verdicts}
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}@{}}
+    \toprule
+    Ablation & Effect & Evidence \\
+    \midrule
+    Shorter memory ($\beta_2 = 0.95$) & step still cut & block ratio 0.15--0.35; gap to hard math alone 5.96 points (6.06 with $\beta_2 = 0.999$) \\
+    No gradient clipping & step cut more & block ratio 0.11 and 0.22 (0.15 and 0.24 with clipping) \\
+    One task per step & step still cut & block ratio 0.20 and 0.37 \\
+    Harder companion (hard puzzles) & step cut less; smaller slowdown & hard-math share 7--10\%; per-gradient ratio 0.29--0.36; slowdown 3.9 and 5.8 points \\
+    Hard math alone, skipping steps without a hard-math gradient & summed step halves; learning barely changes & per-gradient ratio 0.95; success 8.5\% (9.7\% with every step) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
-\begin{itemize}
+\takeaway{A shared Adam state cuts the hard task's step to about $\sqrt{s}$, and that cut alone suffices to stall it.}
 
+\section{Interventions}
+\label{sec:interventions}
 
-\item You should directly generate PDF files using \verb+pdflatex+.
+\paragraph{(a) Reducing the dominant domain's gradient share.} The law suggests a direct remedy: lower the dominant
+domain's share of the second moment. Scaling the dominant domain's loss by $z<1$ scales its squared gradients
+by $z^2$, so while hard math's share is small, its step grows roughly as $1/z$, at some cost to the dominant domain. Unlike GradNorm \citep{chen2018gradnorm}, which equalizes gradient
+size but not the frequency $f$ of Equation~\eqref{eq:share} (Section~\ref{sec:related}), or Multi-Task GRPO,
+which reweights toward the worst-performing task, this intervention targets the share of the
+second moment that Equation~\eqref{eq:law} names.
+\todo{Arnav: describe intervention (a) (what was scaled, by how much, on which pairs and seeds) and report its effect on
+training progress, with a figure.} \todo{Arnav: confirm the positioning against GradNorm.} \todo{Arnav: do not describe the setup here; it is the same as in Section~\ref{sec:experiments}. Add one row for
+intervention (a) to Table~\ref{tab:setups} instead, and go straight to the results.}
 
+\begin{figure}[t]
+  \centering
+  \fbox{\begin{minipage}[c][0.18\textheight][c]{0.95\linewidth}
+    \centering\color{red}\small
+    \textbf{[TODO: Arnav, figure placeholder for intervention \emph{(a)}. The figure and its caption must take at most
+    one third of a page.]}\\[6pt]
+    One figure, full text width and at most this box's height. Mirror Figure~\ref{fig:repair} so that \emph{(a)} and
+    \emph{(b)} compare directly: per-seed hard-math training success, hard-math step relative to hard math alone, and
+    easy-puzzle success, with thin lines joining seeds and large markers for means. Include hard math alone, the shared
+    state and intervention \emph{(a)}. Use the paper's colours (blue: hard math alone; orange: shared state) and one new
+    colour for \emph{(a)}.
+  \end{minipage}}
+  \caption{\todo{Arnav: at most three lines. Lead with the takeaway (for example, ``Reducing the puzzles' share
+  restores hard math's step and training progress''), then say what each panel shows.}}
+  \label{fig:intervention-a}
+\end{figure}
 
-\item You can check which fonts a PDF files uses.  In Acrobat Reader, select the
-  menu Files$>$Document Properties$>$Fonts and select Show All Fonts. You can
-  also use the program \verb+pdffonts+ which comes with \verb+xpdf+ and is
-  available out-of-the-box on most Linux machines.
+\paragraph{(b) Separate optimizer states.} Following AdaTask, we give each task its own Adam state and gradient clip.
+This restores hard math's step in every seed and its training progress on average (Figure~\ref{fig:repair}): over
+rounds 33--48, hard-math success averages 13.1\% with separate states, against 11.9\% alone and 4.6\% with a shared
+state, while easy-puzzle success stays at the shared-state level, a few points below puzzles trained alone. We note that
+one seed lags because of a gradient spike that knocked back the one problem it was beginning to learn.
 
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth,height=0.2\textheight,keepaspectratio]{figures/repair_seeds.pdf}
+  \caption{\textbf{Separate states restore hard math's step in every seed and its training progress on average, at no
+  cost to the puzzles relative to a shared state.} Left: hard-math training success over rounds 33--48. Middle:
+  hard-math step relative to hard math alone, summed over rounds 2--48. Right: easy-puzzle training success over rounds
+  33--48. Thin grey lines join the same seed; large markers are means over five seeds.}
+  \label{fig:repair}
+\end{figure}
 
-\item \verb+xfig+ "patterned" shapes are implemented with bitmap fonts.  Use
-  "solid" shapes instead.
+\paragraph{Why restoring the step is enough.} Restoring the step suffices only if the puzzles' net effect on hard
+math is small, and our data suggest it is. To first order, hard math's progress on a step is
+$\nabla J_H^\top u_H + \nabla J_H^\top u_P$: its \emph{own progress}, set by the size of its step, plus the
+\emph{direction effect} of the puzzle update. Separate states restore the first term whatever the second is, and
+separating is itself nearly lossless: the cross term is at most 0.09\% of the second moment, so the shared state is
+almost exactly the sum of the two per-task states. A separate-state run therefore differs from hard math alone only
+through the direction effect, higher-order terms and the separate clip. These nearly cancel on net: separate states
+end level with hard math alone ($+1.2$ points, 95\% interval $-4.3$ to $+6.6$), against a shared-state slowdown of 7.3
+points.
 
+\takeaway{Fixing the step restores hard-math learning on average, consistent with no net interference.}
 
-\item The \verb+\bbold+ package almost always uses bitmap fonts.  You should use
-  the equivalent AMS Fonts:
-\begin{verbatim}
-   \usepackage{amsfonts}
-\end{verbatim}
-followed by, e.g., \verb+\mathbb{R}+, \verb+\mathbb{N}+, or \verb+\mathbb{C}+
-for $\mathbb{R}$, $\mathbb{N}$ or $\mathbb{C}$.  You can also use the following
-workaround for reals, natural and complex:
-\begin{verbatim}
-   \newcommand{\RR}{I\!\!R} %real numbers
-   \newcommand{\Nat}{I\!\!N} %natural numbers
-   \newcommand{\CC}{I\!\!\!\!C} %complex numbers
-\end{verbatim}
-Note that \verb+amsfonts+ is automatically loaded by the \verb+amssymb+ package.
+\section{Related work}
+\label{sec:related}
 
+\paragraph{A shared adaptive optimizer in multi-task learning.} AdaTask \citep{yang2023adatask} observes that tasks
+sharing an adaptive optimizer also share its accumulated squared gradients, so a dominant task ``would dominate both the
+overall accumulative gradients and the learning rate'', and it keeps a separate accumulator per task. Its evidence comes
+from supervised regression, CityScapes depth and segmentation, and recommendation data. Its analysis treats the shared
+accumulator as the sum of per-task accumulators; we measure the cross term that this assumption ignores. The mechanism and the fix were previously posited by them; we
+\emph{(a)} re-validate both in on-policy RL post-training of an LLM, \emph{(b)} add a quantitative law for the step cut,
+\emph{(c)} identify the role of sparse rewards in setting the share, \emph{(d)} give a causal test that the cut alone
+reproduces the stall, and \emph{(e)} provide evidence against the gradient conflict that ray interference needs.
 
-\end{itemize}
+\paragraph{Ray interference and easy problems that slow hard ones.} \citet{schaul2019ray} explain plateaus in deep RL by
+negative interference combined with on-policy coupling, with analytical evidence from contextual bandits.
+\citet{qu2026pope} report that adding easy problems lowers pass@1 on hard problems from 13.55\% to 8.22\% for
+Qwen3-4B-Instruct under GRPO and attribute this to ray interference; they address it by guiding exploration with prefixes
+of reference solutions, and do not examine the optimizer. Section~\ref{sec:ray} tests their attribution in a similar
+setting.
 
+\paragraph{Gradient imbalance and interference in multi-task GRPO.} \citet{wu2025imbalanced} find that tasks' squared
+gradient norms differ by up to 33 times in multi-task GRPO and read this as a larger effective learning rate for the
+large-gradient task; under a shared Adam state, Equation~\eqref{eq:law} instead implies that in a two-task mix with
+equally frequent gradients, the smaller task keeps only about $\sqrt{1/34} \approx 0.17$ of its step. \citet{zhu2026sft} find gradient cosines of about $10^{-5}$ across
+domains under RL and prove that RL interference is bounded by within-group reward variance, concluding that RL tasks
+largely coexist; consistent with this, we find no persistent negative alignment, and our mechanism shows that tasks can still couple through the optimizer.
+\citet{ramesh2026mtgrpo} attribute imbalanced multi-task outcomes to unequal rates of zero-gradient prompts, which is the
+frequency input $f$ of Equation~\eqref{eq:share}.
 
-If your file contains type 3 fonts or non embedded TrueType fonts, we will ask
-you to fix it.
+\paragraph{Balancing methods.} GradNorm \citep{chen2018gradnorm} tunes loss weights so that all tasks' gradient norms
+approach a common target. This equalizes gradient size but not frequency, so under a shared state, by
+Equation~\eqref{eq:share}, hard math would still hold only $f_H/(f_H+f_P) \approx 31\%$ of the share, a step of about
+0.56. PopArt \citep{hessel2019popart} normalizes each task's targets to equalize update sizes; GRPO
+already normalizes advantages per group, yet our tasks' gradient norms still differ about sixfold. PCGrad \citep{yu2020pcgrad} projects a gradient only
+when it conflicts with another, so it leaves nearly orthogonal gradients unchanged: it acts on the direction effect,
+while separate states act on the scale effect, so the two are complements. Dr.~GRPO \citep{liu2025drgrpo} removes GRPO's per-answer length
+normalization and DAPO \citep{yu2025dapo} averages the loss over all tokens of a group, so long answers carry more
+weight; either choice changes the gradient-size ratio between tasks whose answers differ in length, and hence the share.
 
+\section{Discussion and limitations}
+\label{sec:discussion}
 
-\subsection{Margins in \LaTeX{}}
+\paragraph{When the cut slows learning.} The size of the cut does not fully set the pace: related math cuts the
+hard-math step to about 0.45 in the initial study, yet hard math learns as well as alone, and over 128 rounds the shared
+state partly catches up despite a persistent cut. We posit that the scale effect can produce a ray-like plateau without
+conflict, since a stalled task yields fewer mixed groups and so a smaller share; testing this, and our pre-training
+intuition, is future work.
 
+\paragraph{Generalization.} Our claims concern optimization, that is, how fast the training reward rises. On 32
+held-out hard problems, the training-set gaps of about 10 points nearly vanish (slowdown $+1.3$ points, repair $+0.7$,
+against a detection limit of about 2.5--3.4 points), which is unsurprising when a run fits only 32 training problems.
+Separate states also leave general math intact on a 100-problem MATH-500 subset \citep{lightman2023verify} (80.3\%
+against 77.6\% for hard math alone, mean of two seeds).
 
-Most of the margin problems come from figures positioned by hand using
-\verb+\special+ or other commands. We suggest using the command
-\verb+\includegraphics+ from the \verb+graphicx+ package. Always specify the
-figure width as a multiple of the line width as in the example below:
-\begin{verbatim}
-   \usepackage[pdftex]{graphicx} ...
-   \includegraphics[width=0.8\linewidth]{myfile.pdf}
-\end{verbatim}
-See Section 4.4 in the graphics bundle documentation
-(\url{http://mirrors.ctan.org/macros/latex/required/graphics/grfguide.pdf})
+\paragraph{Limitations.} We test the mechanism and the interventions on one model size and one main task pair, hard
+math with puzzles, although Section~\ref{sec:ray} shows no gradient interference across many more pairs. The core
+comparison uses five seeds and the remaining runs one or two, over 48--64 rounds. Separate states also clip each task
+separately, which our runs cannot disentangle from the state itself; the stalled runs sit near the base model, which
+limits the sufficiency test; and the per-step corrected cosine does not measure the net direction effect directly.
 
+\section{Conclusion}
+\label{sec:conclusion}
 
-A number of width problems arise when \LaTeX{} cannot properly hyphenate a
-line. Please give LaTeX hyphenation hints using the \verb+\-+ command when
-necessary.
+We set out to find ray interference in multi-task GRPO and found instead that interference arises mainly through the
+optimizer. In multi-task GRPO on a pre-trained LLM, the tasks' gradients do not conflict on average, yet a shared Adam
+state couples them: it cuts the smaller task's step to about the square root of its share, and that cut alone can stall
+learning. Both interventions, rebalancing the shares and separating the optimizer states, restore hard-math
+learning, and logging each task's share of the second moment predicts its step cut, which points to simple fixes for
+multi-task GRPO.
 
-\begin{ack}
-Use unnumbered first level headings for the acknowledgments. All acknowledgments
-go at the end of the paper before the list of references. Moreover, you are required to declare
-funding (financial activities supporting the submitted work) and competing interests (related financial activities outside the submitted work).
-More information about this disclosure can be found at: \url{https://neurips.cc/Conferences/2024/PaperInformation/FundingDisclosure}.
-
-
-Do {\bf not} include this section in the anonymized submission, only in the final paper. You can use the \texttt{ack} environment provided in the style file to automatically hide this section in the anonymized submission.
-\end{ack}
-
-\section*{References}
-
-
-References follow the acknowledgments in the camera-ready paper. Use unnumbered first-level heading for
-the references. Any choice of citation style is acceptable as long as you are
-consistent. It is permissible to reduce the font size to \verb+small+ (9 point)
-when listing the references.
-Note that the Reference section does not count towards the page limit.
-\medskip
-
-
-{
+\begin{thebibliography}{99}
 \small
 
+\bibitem[Aghajanyan et~al.(2021)]{aghajanyan2021intrinsic}
+A.~Aghajanyan, S.~Gupta, and L.~Zettlemoyer.
+\newblock Intrinsic dimensionality explains the effectiveness of language model fine-tuning.
+\newblock In \emph{ACL-IJCNLP}, 2021.
 
-[1] Alexander, J.A.\ \& Mozer, M.C.\ (1995) Template-based algorithms for
-connectionist rule extraction. In G.\ Tesauro, D.S.\ Touretzky and T.K.\ Leen
-(eds.), {\it Advances in Neural Information Processing Systems 7},
-pp.\ 609--616. Cambridge, MA: MIT Press.
+\bibitem[Chen et~al.(2018)]{chen2018gradnorm}
+Z.~Chen, V.~Badrinarayanan, C.-Y. Lee, and A.~Rabinovich.
+\newblock {GradNorm}: Gradient normalization for adaptive loss balancing in deep multitask networks.
+\newblock In \emph{ICML}, 2018.
 
+\bibitem[Gao et~al.(2024)]{gao2024omnimath}
+B.~Gao et~al.
+\newblock {Omni-MATH}: A universal olympiad level mathematic benchmark for large language models.
+\newblock \emph{arXiv:2410.07985}, 2024.
 
-[2] Bower, J.M.\ \& Beeman, D.\ (1995) {\it The Book of GENESIS: Exploring
-  Realistic Neural Models with the GEneral NEural SImulation System.}  New York:
-TELOS/Springer--Verlag.
+\bibitem[Hessel et~al.(2019)]{hessel2019popart}
+M.~Hessel, H.~Soyer, L.~Espeholt, W.~Czarnecki, S.~Schmitt, and H.~van Hasselt.
+\newblock Multi-task deep reinforcement learning with {PopArt}.
+\newblock In \emph{AAAI}, 2019.
 
+\bibitem[Hugging Face(2025)]{mathverify}
+Hugging Face.
+\newblock {Math-Verify}.
+\newblock \url{https://github.com/huggingface/Math-Verify}, 2025.
 
-[3] Hasselmo, M.E., Schnell, E.\ \& Barkai, E.\ (1995) Dynamics of learning and
-recall at excitatory recurrent synapses and cholinergic modulation in rat
-hippocampal region CA3. {\it Journal of Neuroscience} {\bf 15}(7):5249-5262.
-}
+\bibitem[Kingma and Ba(2015)]{kingma2015adam}
+D.~P. Kingma and J.~Ba.
+\newblock Adam: A method for stochastic optimization.
+\newblock In \emph{ICLR}, 2015.
 
+\bibitem[Kwon et~al.(2023)]{kwon2023vllm}
+W.~Kwon, Z.~Li, S.~Zhuang, Y.~Sheng, L.~Zheng, C.~H. Yu, J.~E. Gonzalez, H.~Zhang, and I.~Stoica.
+\newblock Efficient memory management for large language model serving with {PagedAttention}.
+\newblock In \emph{SOSP}, 2023.
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibitem[Lightman et~al.(2023)]{lightman2023verify}
+H.~Lightman, V.~Kosaraju, Y.~Burda, H.~Edwards, B.~Baker, T.~Lee, J.~Leike, J.~Schulman, I.~Sutskever, and K.~Cobbe.
+\newblock Let's verify step by step.
+\newblock \emph{arXiv:2305.20050}, 2023.
 
-\appendix
+\bibitem[Liu et~al.(2025)]{liu2025drgrpo}
+Z.~Liu et~al.
+\newblock Understanding {R1-Zero}-like training: A critical perspective.
+\newblock \emph{arXiv:2503.20783}, 2025.
 
-\section{Appendix / supplemental material}
+\bibitem[Loshchilov and Hutter(2019)]{loshchilov2019adamw}
+I.~Loshchilov and F.~Hutter.
+\newblock Decoupled weight decay regularization.
+\newblock In \emph{ICLR}, 2019.
 
+\bibitem[Qu et~al.(2026)]{qu2026pope}
+Y.~Qu, A.~Setlur, V.~Smith, R.~Salakhutdinov, and A.~Kumar.
+\newblock {POPE}: Learning to reason on hard problems via privileged on-policy exploration.
+\newblock \emph{arXiv:2601.18779}, 2026.
 
-Optionally include supplemental material (complete proofs, additional experiments and plots) in appendix.
-All such materials \textbf{SHOULD be included in the main submission.}
+\bibitem[Qwen Team(2025)]{qwen3}
+Qwen Team.
+\newblock {Qwen3} technical report.
+\newblock \emph{arXiv:2505.09388}, 2025.
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibitem[Ramesh et~al.(2026)]{ramesh2026mtgrpo}
+S.~Ramesh et~al.
+\newblock Multi-task {GRPO}: Reliable {LLM} reasoning across tasks.
+\newblock \emph{arXiv:2602.05547}, 2026.
 
-\newpage
-\section*{NeurIPS Paper Checklist}
+\bibitem[Schaul et~al.(2019)]{schaul2019ray}
+T.~Schaul, D.~Borsa, J.~Modayil, and R.~Pascanu.
+\newblock Ray interference: A source of plateaus in deep reinforcement learning.
+\newblock \emph{arXiv:1904.11455}, 2019.
 
-%%% BEGIN INSTRUCTIONS %%%
-The checklist is designed to encourage best practices for responsible machine learning research, addressing issues of reproducibility, transparency, research ethics, and societal impact. Do not remove the checklist: {\bf The papers not including the checklist will be desk rejected.} The checklist should follow the references and follow the (optional) supplemental material.  The checklist does NOT count towards the page
-limit. 
+\bibitem[Schulman et~al.(2017)]{schulman2017ppo}
+J.~Schulman, F.~Wolski, P.~Dhariwal, A.~Radford, and O.~Klimov.
+\newblock Proximal policy optimization algorithms.
+\newblock \emph{arXiv:1707.06347}, 2017.
 
-Please read the checklist guidelines carefully for information on how to answer these questions. For each question in the checklist:
-\begin{itemize}
-    \item You should answer \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item \answerNA{} means either that the question is Not Applicable for that particular paper or the relevant information is Not Available.
-    \item Please provide a short (1–2 sentence) justification right after your answer (even for NA). 
-   % \item {\bf The papers not including the checklist will be desk rejected.}
-\end{itemize}
+\bibitem[Shao et~al.(2024)]{shao2024deepseekmath}
+Z.~Shao, P.~Wang, Q.~Zhu, R.~Xu, J.~Song, X.~Bi, H.~Zhang, M.~Zhang, Y.~K. Li, Y.~Wu, and D.~Guo.
+\newblock {DeepSeekMath}: Pushing the limits of mathematical reasoning in open language models.
+\newblock \emph{arXiv:2402.03300}, 2024.
 
-{\bf The checklist answers are an integral part of your paper submission.} They are visible to the reviewers, area chairs, senior area chairs, and ethics reviewers. You will be asked to also include it (after eventual revisions) with the final version of your paper, and its final version will be published with the paper.
+\bibitem[Stojanovski et~al.(2025)]{stojanovski2025reasoninggym}
+Z.~Stojanovski et~al.
+\newblock {Reasoning Gym}: Reasoning environments for reinforcement learning with verifiable rewards.
+\newblock \emph{arXiv:2505.24760}, 2025.
 
-The reviewers of your paper will be asked to use the checklist as one of the factors in their evaluation. While "\answerYes{}" is generally preferable to "\answerNo{}", it is perfectly acceptable to answer "\answerNo{}" provided a proper justification is given (e.g., "error bars are not reported because it would be too computationally expensive" or "we were unable to find the license for the dataset we used"). In general, answering "\answerNo{}" or "\answerNA{}" is not grounds for rejection. While the questions are phrased in a binary way, we acknowledge that the true answer is often more nuanced, so please just use your best judgment and write a justification to elaborate. All supporting evidence can appear either in the main paper or the supplemental material, provided in appendix. If you answer \answerYes{} to a question, in the justification please point to the section(s) where related material for the question can be found.
+\bibitem[Wu et~al.(2025)]{wu2025imbalanced}
+Wu et~al.
+\newblock Imbalanced gradients in {RL} post-training of multi-task {LLMs}.
+\newblock \emph{arXiv:2510.19178}, 2025.
 
-IMPORTANT, please:
-\begin{itemize}
-    \item {\bf Delete this instruction block, but keep the section heading ``NeurIPS paper checklist"},
-    \item  {\bf Keep the checklist subsection headings, questions/answers and guidelines below.}
-    \item {\bf Do not modify the questions and only use the provided macros for your answers}.
-\end{itemize} 
- 
+\bibitem[Yang et~al.(2023)]{yang2023adatask}
+E.~Yang et~al.
+\newblock {AdaTask}: A task-aware adaptive learning rate approach to multi-task learning.
+\newblock In \emph{AAAI}, 2023.
 
-%%% END INSTRUCTIONS %%%
+\bibitem[Yu et~al.(2025)]{yu2025dapo}
+Q.~Yu et~al.
+\newblock {DAPO}: An open-source {LLM} reinforcement learning system at scale.
+\newblock \emph{arXiv:2503.14476}, 2025.
 
+\bibitem[Yu et~al.(2020)]{yu2020pcgrad}
+T.~Yu, S.~Kumar, A.~Gupta, S.~Levine, K.~Hausman, and C.~Finn.
+\newblock Gradient surgery for multi-task learning.
+\newblock In \emph{NeurIPS}, 2020.
 
-\begin{enumerate}
+\bibitem[Zhu et~al.(2026)]{zhu2026sft}
+Zhu et~al.
+\newblock {SFT} conflicts, {RL} coexists: A theoretical and empirical analysis of multi-task learning paradigms for
+{LLMs}.
+\newblock \emph{arXiv:2608.03573}, 2026.
 
-\item {\bf Claims}
-    \item[] Question: Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope?
-    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: \justificationTODO{}
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer NA means that the abstract and introduction do not include the claims made in the paper.
-        \item The abstract and/or introduction should clearly state the claims made, including the contributions made in the paper and important assumptions and limitations. A No or NA answer to this question will not be perceived well by the reviewers. 
-        \item The claims made should match theoretical and experimental results, and reflect how much the results can be expected to generalize to other settings. 
-        \item It is fine to include aspirational goals as motivation as long as it is clear that these goals are not attained by the paper. 
-    \end{itemize}
-
-\item {\bf Limitations}
-    \item[] Question: Does the paper discuss the limitations of the work performed by the authors?
-    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: \justificationTODO{}
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer NA means that the paper has no limitation while the answer No means that the paper has limitations, but those are not discussed in the paper. 
-        \item The authors are encouraged to create a separate "Limitations" section in their paper.
-        \item The paper should point out any strong assumptions and how robust the results are to violations of these assumptions (e.g., independence assumptions, noiseless settings, model well-specification, asymptotic approximations only holding locally). The authors should reflect on how these assumptions might be violated in practice and what the implications would be.
-        \item The authors should reflect on the scope of the claims made, e.g., if the approach was only tested on a few datasets or with a few runs. In general, empirical results often depend on implicit assumptions, which should be articulated.
-        \item The authors should reflect on the factors that influence the performance of the approach. For example, a facial recognition algorithm may perform poorly when image resolution is low or images are taken in low lighting. Or a speech-to-text system might not be used reliably to provide closed captions for online lectures because it fails to handle technical jargon.
-        \item The authors should discuss the computational efficiency of the proposed algorithms and how they scale with dataset size.
-        \item If applicable, the authors should discuss possible limitations of their approach to address problems of privacy and fairness.
-        \item While the authors might fear that complete honesty about limitations might be used by reviewers as grounds for rejection, a worse outcome might be that reviewers discover limitations that aren't acknowledged in the paper. The authors should use their best judgment and recognize that individual actions in favor of transparency play an important role in developing norms that preserve the integrity of the community. Reviewers will be specifically instructed to not penalize honesty concerning limitations.
-    \end{itemize}
-
-\item {\bf Theory Assumptions and Proofs}
-    \item[] Question: For each theoretical result, does the paper provide the full set of assumptions and a complete (and correct) proof?
-    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: \justificationTODO{}
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer NA means that the paper does not include theoretical results. 
-        \item All the theorems, formulas, and proofs in the paper should be numbered and cross-referenced.
-        \item All assumptions should be clearly stated or referenced in the statement of any theorems.
-        \item The proofs can either appear in the main paper or the supplemental material, but if they appear in the supplemental material, the authors are encouraged to provide a short proof sketch to provide intuition. 
-        \item Inversely, any informal proof provided in the core of the paper should be complemented by formal proofs provided in appendix or supplemental material.
-        \item Theorems and Lemmas that the proof relies upon should be properly referenced. 
-    \end{itemize}
-
-    \item {\bf Experimental Result Reproducibility}
-    \item[] Question: Does the paper fully disclose all the information needed to reproduce the main experimental results of the paper to the extent that it affects the main claims and/or conclusions of the paper (regardless of whether the code and data are provided or not)?
-    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: \justificationTODO{}
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer NA means that the paper does not include experiments.
-        \item If the paper includes experiments, a No answer to this question will not be perceived well by the reviewers: Making the paper reproducible is important, regardless of whether the code and data are provided or not.
-        \item If the contribution is a dataset and/or model, the authors should describe the steps taken to make their results reproducible or verifiable. 
-        \item Depending on the contribution, reproducibility can be accomplished in various ways. For example, if the contribution is a novel architecture, describing the architecture fully might suffice, or if the contribution is a specific model and empirical evaluation, it may be necessary to either make it possible for others to replicate the model with the same dataset, or provide access to the model. In general. releasing code and data is often one good way to accomplish this, but reproducibility can also be provided via detailed instructions for how to replicate the results, access to a hosted model (e.g., in the case of a large language model), releasing of a model checkpoint, or other means that are appropriate to the research performed.
-        \item While NeurIPS does not require releasing code, the conference does require all submissions to provide some reasonable avenue for reproducibility, which may depend on the nature of the contribution. For example
-        \begin{enumerate}
-            \item If the contribution is primarily a new algorithm, the paper should make it clear how to reproduce that algorithm.
-            \item If the contribution is primarily a new model architecture, the paper should describe the architecture clearly and fully.
-            \item If the contribution is a new model (e.g., a large language model), then there should either be a way to access this model for reproducing the results or a way to reproduce the model (e.g., with an open-source dataset or instructions for how to construct the dataset).
-            \item We recognize that reproducibility may be tricky in some cases, in which case authors are welcome to describe the particular way they provide for reproducibility. In the case of closed-source models, it may be that access to the model is limited in some way (e.g., to registered users), but it should be possible for other researchers to have some path to reproducing or verifying the results.
-        \end{enumerate}
-    \end{itemize}
-
-
-\item {\bf Open access to data and code}
-    \item[] Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results, as described in supplemental material?
-    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: \justificationTODO{}
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer NA means that paper does not include experiments requiring code.
-        \item Please see the NeurIPS code and data submission guidelines (\url{https://nips.cc/public/guides/CodeSubmissionPolicy}) for more details.
-        \item While we encourage the release of code and data, we understand that this might not be possible, so “No” is an acceptable answer. Papers cannot be rejected simply for not including code, unless this is central to the contribution (e.g., for a new open-source benchmark).
-        \item The instructions should contain the exact command and environment needed to run to reproduce the results. See the NeurIPS code and data submission guidelines (\url{https://nips.cc/public/guides/CodeSubmissionPolicy}) for more details.
-        \item The authors should provide instructions on data access and preparation, including how to access the raw data, preprocessed data, intermediate data, and generated data, etc.
-        \item The authors should provide scripts to reproduce all experimental results for the new proposed method and baselines. If only a subset of experiments are reproducible, they should state which ones are omitted from the script and why.
-        \item At submission time, to preserve anonymity, the authors should release anonymized versions (if applicable).
-        \item Providing as much information as possible in supplemental material (appended to the paper) is recommended, but including URLs to data and code is permitted.
-    \end{itemize}
-
-
-\item {\bf Experimental Setting/Details}
-    \item[] Question: Does the paper specify all the training and test details (e.g., data splits, hyperparameters, how they were chosen, type of optimizer, etc.) necessary to understand the results?
-    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: \justificationTODO{}
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer NA means that the paper does not include experiments.
-        \item The experimental setting should be presented in the core of the paper to a level of detail that is necessary to appreciate the results and make sense of them.
-        \item The full details can be provided either with the code, in appendix, or as supplemental material.
-    \end{itemize}
-
-\item {\bf Experiment Statistical Significance}
-    \item[] Question: Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?
-    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: \justificationTODO{}
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer NA means that the paper does not include experiments.
-        \item The authors should answer "Yes" if the results are accompanied by error bars, confidence intervals, or statistical significance tests, at least for the experiments that support the main claims of the paper.
-        \item The factors of variability that the error bars are capturing should be clearly stated (for example, train/test split, initialization, random drawing of some parameter, or overall run with given experimental conditions).
-        \item The method for calculating the error bars should be explained (closed form formula, call to a library function, bootstrap, etc.)
-        \item The assumptions made should be given (e.g., Normally distributed errors).
-        \item It should be clear whether the error bar is the standard deviation or the standard error of the mean.
-        \item It is OK to report 1-sigma error bars, but one should state it. The authors should preferably report a 2-sigma error bar than state that they have a 96\% CI, if the hypothesis of Normality of errors is not verified.
-        \item For asymmetric distributions, the authors should be careful not to show in tables or figures symmetric error bars that would yield results that are out of range (e.g. negative error rates).
-        \item If error bars are reported in tables or plots, The authors should explain in the text how they were calculated and reference the corresponding figures or tables in the text.
-    \end{itemize}
-
-\item {\bf Experiments Compute Resources}
-    \item[] Question: For each experiment, does the paper provide sufficient information on the computer resources (type of compute workers, memory, time of execution) needed to reproduce the experiments?
-    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: \justificationTODO{}
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer NA means that the paper does not include experiments.
-        \item The paper should indicate the type of compute workers CPU or GPU, internal cluster, or cloud provider, including relevant memory and storage.
-        \item The paper should provide the amount of compute required for each of the individual experimental runs as well as estimate the total compute. 
-        \item The paper should disclose whether the full research project required more compute than the experiments reported in the paper (e.g., preliminary or failed experiments that didn't make it into the paper). 
-    \end{itemize}
-    
-\item {\bf Code Of Ethics}
-    \item[] Question: Does the research conducted in the paper conform, in every respect, with the NeurIPS Code of Ethics \url{https://neurips.cc/public/EthicsGuidelines}?
-    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: \justificationTODO{}
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer NA means that the authors have not reviewed the NeurIPS Code of Ethics.
-        \item If the authors answer No, they should explain the special circumstances that require a deviation from the Code of Ethics.
-        \item The authors should make sure to preserve anonymity (e.g., if there is a special consideration due to laws or regulations in their jurisdiction).
-    \end{itemize}
-
-
-\item {\bf Broader Impacts}
-    \item[] Question: Does the paper discuss both potential positive societal impacts and negative societal impacts of the work performed?
-    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: \justificationTODO{}
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer NA means that there is no societal impact of the work performed.
-        \item If the authors answer NA or No, they should explain why their work has no societal impact or why the paper does not address societal impact.
-        \item Examples of negative societal impacts include potential malicious or unintended uses (e.g., disinformation, generating fake profiles, surveillance), fairness considerations (e.g., deployment of technologies that could make decisions that unfairly impact specific groups), privacy considerations, and security considerations.
-        \item The conference expects that many papers will be foundational research and not tied to particular applications, let alone deployments. However, if there is a direct path to any negative applications, the authors should point it out. For example, it is legitimate to point out that an improvement in the quality of generative models could be used to generate deepfakes for disinformation. On the other hand, it is not needed to point out that a generic algorithm for optimizing neural networks could enable people to train models that generate Deepfakes faster.
-        \item The authors should consider possible harms that could arise when the technology is being used as intended and functioning correctly, harms that could arise when the technology is being used as intended but gives incorrect results, and harms following from (intentional or unintentional) misuse of the technology.
-        \item If there are negative societal impacts, the authors could also discuss possible mitigation strategies (e.g., gated release of models, providing defenses in addition to attacks, mechanisms for monitoring misuse, mechanisms to monitor how a system learns from feedback over time, improving the efficiency and accessibility of ML).
-    \end{itemize}
-    
-\item {\bf Safeguards}
-    \item[] Question: Does the paper describe safeguards that have been put in place for responsible release of data or models that have a high risk for misuse (e.g., pretrained language models, image generators, or scraped datasets)?
-    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: \justificationTODO{}
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer NA means that the paper poses no such risks.
-        \item Released models that have a high risk for misuse or dual-use should be released with necessary safeguards to allow for controlled use of the model, for example by requiring that users adhere to usage guidelines or restrictions to access the model or implementing safety filters. 
-        \item Datasets that have been scraped from the Internet could pose safety risks. The authors should describe how they avoided releasing unsafe images.
-        \item We recognize that providing effective safeguards is challenging, and many papers do not require this, but we encourage authors to take this into account and make a best faith effort.
-    \end{itemize}
-
-\item {\bf Licenses for existing assets}
-    \item[] Question: Are the creators or original owners of assets (e.g., code, data, models), used in the paper, properly credited and are the license and terms of use explicitly mentioned and properly respected?
-    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: \justificationTODO{}
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer NA means that the paper does not use existing assets.
-        \item The authors should cite the original paper that produced the code package or dataset.
-        \item The authors should state which version of the asset is used and, if possible, include a URL.
-        \item The name of the license (e.g., CC-BY 4.0) should be included for each asset.
-        \item For scraped data from a particular source (e.g., website), the copyright and terms of service of that source should be provided.
-        \item If assets are released, the license, copyright information, and terms of use in the package should be provided. For popular datasets, \url{paperswithcode.com/datasets} has curated licenses for some datasets. Their licensing guide can help determine the license of a dataset.
-        \item For existing datasets that are re-packaged, both the original license and the license of the derived asset (if it has changed) should be provided.
-        \item If this information is not available online, the authors are encouraged to reach out to the asset's creators.
-    \end{itemize}
-
-\item {\bf New Assets}
-    \item[] Question: Are new assets introduced in the paper well documented and is the documentation provided alongside the assets?
-    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: \justificationTODO{}
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer NA means that the paper does not release new assets.
-        \item Researchers should communicate the details of the dataset/code/model as part of their submissions via structured templates. This includes details about training, license, limitations, etc. 
-        \item The paper should discuss whether and how consent was obtained from people whose asset is used.
-        \item At submission time, remember to anonymize your assets (if applicable). You can either create an anonymized URL or include an anonymized zip file.
-    \end{itemize}
-
-\item {\bf Crowdsourcing and Research with Human Subjects}
-    \item[] Question: For crowdsourcing experiments and research with human subjects, does the paper include the full text of instructions given to participants and screenshots, if applicable, as well as details about compensation (if any)? 
-    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: \justificationTODO{}
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer NA means that the paper does not involve crowdsourcing nor research with human subjects.
-        \item Including this information in the supplemental material is fine, but if the main contribution of the paper involves human subjects, then as much detail as possible should be included in the main paper. 
-        \item According to the NeurIPS Code of Ethics, workers involved in data collection, curation, or other labor should be paid at least the minimum wage in the country of the data collector. 
-    \end{itemize}
-
-\item {\bf Institutional Review Board (IRB) Approvals or Equivalent for Research with Human Subjects}
-    \item[] Question: Does the paper describe potential risks incurred by study participants, whether such risks were disclosed to the subjects, and whether Institutional Review Board (IRB) approvals (or an equivalent approval/review based on the requirements of your country or institution) were obtained?
-    \item[] Answer: \answerTODO{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: \justificationTODO{}
-    \item[] Guidelines:
-    \begin{itemize}
-        \item The answer NA means that the paper does not involve crowdsourcing nor research with human subjects.
-        \item Depending on the country in which research is conducted, IRB approval (or equivalent) may be required for any human subjects research. If you obtained IRB approval, you should clearly state this in the paper. 
-        \item We recognize that the procedures for this may vary significantly between institutions and locations, and we expect authors to adhere to the NeurIPS Code of Ethics and the guidelines for their institution. 
-        \item For initial submissions, do not include any information that would break anonymity (if applicable), such as the institution conducting the review.
-    \end{itemize}
-
-\end{enumerate}
-
+\end{thebibliography}
 
 \end{document}
