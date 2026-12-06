@@ -1,0 +1,40 @@
+[2026-12-06 14:10:45]    "top_p": 1.0,
+[2026-12-06 14:10:45]    "top_k": -1,
+[2026-12-06 14:10:45]    "min_p": 0.0,
+[2026-12-06 14:10:45]    "repetition_penalty": 1.0,
+[2026-12-06 14:10:45]    "presence_penalty": 0.0,
+[2026-12-06 14:10:45]    "frequency_penalty": 0.0,
+[2026-12-06 14:10:45]    "max_tokens": 8192
+[2026-12-06 14:10:45]   },
+[2026-12-06 14:10:45]   "model_generation_defaults_applied": {},
+[2026-12-06 14:10:45]   "generation_config_mode": "vllm",
+[2026-12-06 14:10:45]   "max_model_len": 10240,
+[2026-12-06 14:10:45]   "dtype": "torch.bfloat16",
+[2026-12-06 14:10:45]   "chat_template_thinking_on_tail": "<|im_start|>user\nx<|im_end|>\n<|im_start|>assistant\n",
+[2026-12-06 14:10:45]   "chat_template_thinking_off_tail": "|>user\nx<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+[2026-12-06 14:10:45]   "thinking_off_has_empty_think": true,
+[2026-12-06 14:10:45]   "thinking_on_has_empty_think": false
+[2026-12-06 14:10:45]  },
+[2026-12-06 14:10:45]  "gen_seconds": 22.95570397377014,
+[2026-12-06 14:10:45]  "gen_tokens": 201678,
+[2026-12-06 14:10:45]  "tok_per_s": 8785.52887031664,
+[2026-12-06 14:10:45]  "mean_len": 787.8046875,
+[2026-12-06 14:10:45]  "max_len": 1337,
+[2026-12-06 14:10:45]  "truncated": 0,
+[2026-12-06 14:10:45]  "correct": 240,
+[2026-12-06 14:10:45]  "status": {
+[2026-12-06 14:10:45]   "wrong": 16,
+[2026-12-06 14:10:45]   "ok": 240
+[2026-12-06 14:10:45]  },
+[2026-12-06 14:10:45]  "finish_reasons": [
+[2026-12-06 14:10:45]   "stop"
+[2026-12-06 14:10:45]  ],
+[2026-12-06 14:10:45]  "seed_repeat_identical_alone_vs_batch": false
+[2026-12-06 14:10:45] }
+[2026-12-06 14:10:48] [+118s] PHASE smoke -- ok
+[2026-12-06 14:10:48] [+118s] ===== AE JOB END  status=0  elapsed=118s =====
+[2026-12-06 14:10:48] [+118s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-gpu-smoke/109f948-335484743828:
+[2026-12-06 14:10:48] [+118s]   drwxr-xr-x 2 vineethb vineethb    4 Dec  6 14:10 .
+[2026-12-06 14:10:48] [+118s]   drwxr-xr-x 3 vineethb vineethb    3 Dec  6 14:08 ..
+[2026-12-06 14:10:48] [+118s]   -rw-r--r-- 1 vineethb vineethb  101 Dec  6 14:08 nvidia.txt
+[2026-12-06 14:10:48] [+118s]   -rw-r--r-- 1 vineethb vineethb 2232 Dec  6 14:10 smoke.json

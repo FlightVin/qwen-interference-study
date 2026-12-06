@@ -1,0 +1,59 @@
+{
+ "engine_start_s": 86.7707371711731,
+ "effective": {
+  "phase": {
+   "name": "A",
+   "model": "Qwen/Qwen3-1.7B",
+   "thinking": false,
+   "decoding": {
+    "max_tokens": 8192,
+    "max_model_len": 10240,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": -1,
+    "min_p": 0.0,
+    "repetition_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0
+   },
+   "frozen": true
+  },
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "sampling_params": {
+   "temperature": 1.0,
+   "top_p": 1.0,
+   "top_k": -1,
+   "min_p": 0.0,
+   "repetition_penalty": 1.0,
+   "presence_penalty": 0.0,
+   "frequency_penalty": 0.0,
+   "max_tokens": 8192
+  },
+  "model_generation_defaults_applied": {},
+  "generation_config_mode": "vllm",
+  "max_model_len": 10240,
+  "dtype": "torch.bfloat16",
+  "chat_template_thinking_on_tail": "<|im_start|>user\nx<|im_end|>\n<|im_start|>assistant\n",
+  "chat_template_thinking_off_tail": "|>user\nx<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "thinking_off_has_empty_think": true,
+  "thinking_on_has_empty_think": false
+ },
+ "template_on": "<|im_start|>user\nx<|im_end|>\n<|im_start|>assistant\n",
+ "template_off": "<|im_start|>user\nx<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+ "gen_seconds": 22.95570397377014,
+ "gen_tokens": 201678,
+ "tok_per_s": 8785.52887031664,
+ "mean_len": 787.8046875,
+ "max_len": 1337,
+ "truncated": 0,
+ "correct": 240,
+ "status": {
+  "wrong": 16,
+  "ok": 240
+ },
+ "sample_text": "uiv 2 \\text{ or } 3 \\mod 5\n$$\n\n---\n\n### Step 3: Count how many such $ n $ are \u2264 1000\n\nWe need to count how many integers $ n \\le 1000 $ are congruent to 2 or 3 mod 5.\n\nThere are:\n- 1000 numbers from 1 to 1000.\n- Each residue class (0, 1, 2, 3, 4) occurs about $ \\frac{1000}{5} = 200 $ times.\n\nSo the number of numbers in each residue class is:\n\n- $ \\lfloor 1000/5 \\rfloor = 200 $\n- Since 1000 is divisible by 5, exactly 200 numbers in each residue class\n\nBut we are only counting numbers **\u2261 2** or **\u2261 3** mod 5, so:\n\n$$\n\\text{Total} = 200 + 200 = 400\n$$\n\n---\n\n### \u2705 Final Answer:\n\n$$\n\\boxed{400}\n$$",
+ "finish_reasons": [
+  "stop"
+ ],
+ "seed_repeat_identical_alone_vs_batch": false
+}

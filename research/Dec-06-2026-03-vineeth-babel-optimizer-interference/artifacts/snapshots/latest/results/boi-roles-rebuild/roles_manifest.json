@@ -1,0 +1,191 @@
+{
+ "rule": "Build the candidate universes and freeze split roles (CPU). Run once, before any screening.",
+ "omni_math": {
+  "revision": "40ba231d8f16e29ecd40e6407e2c8640145a8f62",
+  "file": "test.jsonl",
+  "sha256": "7c87be8ee41ac7c7a597ef5a5500e84bd2b639a85a06db3da7f69bf9a32ef168",
+  "rows": 4428
+ },
+ "math_exclusions": {
+  "answer_letters": 231,
+  "answer_guessable": 80,
+  "answer_latex_command": 190,
+  "proof_or_all": 613,
+  "answer_banned_char": 190,
+  "answer_length": 127,
+  "difficulty_lt4": 902,
+  "short_solution": 151,
+  "answer_complex": 1,
+  "answer_not_numeric": 8,
+  "quality_review_gold": 3
+ },
+ "math_roles": {
+  "heldout": 1035,
+  "train": 769,
+  "dev": 64,
+  "panel": 64
+ },
+ "math_role_by_family": {
+  "heldout|math:Geometry": 241,
+  "heldout|math:Discrete Mathematics": 173,
+  "train|math:Geometry": 190,
+  "train|math:Discrete Mathematics": 120,
+  "heldout|math:Algebra": 233,
+  "train|math:Algebra": 197,
+  "train|math:Number Theory": 98,
+  "heldout|math:Number Theory": 122,
+  "dev|math:Geometry": 12,
+  "heldout|math:Applied Mathematics": 237,
+  "panel|math:Discrete Mathematics": 11,
+  "dev|math:Discrete Mathematics": 10,
+  "train|math:Applied Mathematics": 146,
+  "dev|math:Algebra": 18,
+  "heldout|math:Calculus": 19,
+  "dev|math:Number Theory": 11,
+  "panel|math:Applied Mathematics": 10,
+  "panel|math:Geometry": 12,
+  "train|math:Calculus": 11,
+  "panel|math:Algebra": 18,
+  "heldout|math:Precalculus": 10,
+  "panel|math:Number Theory": 13,
+  "train|math:Precalculus": 6,
+  "dev|math:Applied Mathematics": 12,
+  "train|math:[]": 1,
+  "dev|math:Calculus": 1
+ },
+ "math_clusters": 1920,
+ "math_candidates": 1932,
+ "math_historical_missing_from_universe": [
+  "omni-0743",
+  "omni-0825",
+  "omni-0900",
+  "omni-0907",
+  "omni-3607",
+  "omni-3855",
+  "omni-4003"
+ ],
+ "puzzle_levels": {
+  "word_sorting": [
+   {
+    "min_words": 5,
+    "max_words": 6
+   },
+   {
+    "min_words": 6,
+    "max_words": 8
+   },
+   {
+    "min_words": 8,
+    "max_words": 10
+   },
+   {
+    "min_words": 10,
+    "max_words": 13
+   },
+   {
+    "min_words": 13,
+    "max_words": 16
+   }
+  ],
+  "letter_jumble": [
+   {
+    "min_words": 2,
+    "max_words": 3
+   },
+   {
+    "min_words": 3,
+    "max_words": 4
+   },
+   {
+    "min_words": 4,
+    "max_words": 6
+   },
+   {
+    "min_words": 6,
+    "max_words": 8
+   },
+   {
+    "min_words": 8,
+    "max_words": 10
+   }
+  ],
+  "spell_backward": [
+   {
+    "min_word_len": 8,
+    "max_word_len": 10
+   },
+   {
+    "min_word_len": 10,
+    "max_word_len": 10
+   }
+  ],
+  "caesar_cipher": [
+   {
+    "min_words": 3,
+    "max_words": 5
+   },
+   {
+    "min_words": 5,
+    "max_words": 8
+   },
+   {
+    "min_words": 8,
+    "max_words": 12
+   },
+   {
+    "min_words": 12,
+    "max_words": 16
+   }
+  ]
+ },
+ "puzzle_role_seed_base": {
+  "dev": 31000,
+  "panel": 32000,
+  "train": 33000,
+  "heldout": 34000
+ },
+ "puzzle_per_level": {
+  "dev": 12,
+  "panel": 16,
+  "train": 160,
+  "heldout": 160
+ },
+ "puzzle_exclusions": {
+  "dup_within_train": 167,
+  "dup_cross_role_heldout": 375,
+  "dup_cross_role_train": 374,
+  "dup_cross_role_panel": 1,
+  "dup_within_panel": 1,
+  "dup_within_heldout": 159
+ },
+ "puzzle_roles": {
+  "train": 1950,
+  "heldout": 1971,
+  "dev": 175,
+  "panel": 62
+ },
+ "puzzle_role_by_task": {
+  "train|letter_jumble": 732,
+  "train|spell_backward": 350,
+  "train|word_sorting": 771,
+  "heldout|letter_jumble": 738,
+  "heldout|spell_backward": 346,
+  "heldout|word_sorting": 778,
+  "dev|word_sorting": 53,
+  "dev|letter_jumble": 51,
+  "dev|spell_backward": 24,
+  "dev|caesar_cipher": 47,
+  "panel|word_sorting": 16,
+  "panel|letter_jumble": 16,
+  "panel|spell_backward": 16,
+  "panel|caesar_cipher": 14,
+  "heldout|caesar_cipher": 109,
+  "train|caesar_cipher": 97
+ },
+ "files": {
+  "math.jsonl": "123c8a2d28b61aed7a0306c9e8712a8dc051498d08f5b5e6c93924ff28f64770",
+  "puzzle.jsonl": "42f78c3d570a0fadf90a6cac1358962ba2a35559d4003b8de1ca9c557c1bbf0b"
+ },
+ "historical_file_sha256": "07a5fb3ea7e1b126be8dc6596cd15403063a1d6d0d7e0402b48eea5fdfc279aa",
+ "role_seed": "roles-v1"
+}

@@ -1,0 +1,40 @@
+[2026-12-06 14:20:56]   "train": 769,
+[2026-12-06 14:20:56]   "dev": 64,
+[2026-12-06 14:20:56]   "panel": 64
+[2026-12-06 14:20:56]  },
+[2026-12-06 14:20:56]  "puzzle_roles": {
+[2026-12-06 14:20:56]   "train": 1950,
+[2026-12-06 14:20:56]   "heldout": 1971,
+[2026-12-06 14:20:56]   "dev": 175,
+[2026-12-06 14:20:56]   "panel": 62
+[2026-12-06 14:20:56]  },
+[2026-12-06 14:20:56]  "math_exclusions": {
+[2026-12-06 14:20:56]   "answer_letters": 231,
+[2026-12-06 14:20:56]   "answer_guessable": 80,
+[2026-12-06 14:20:56]   "answer_latex_command": 190,
+[2026-12-06 14:20:56]   "proof_or_all": 613,
+[2026-12-06 14:20:56]   "answer_banned_char": 190,
+[2026-12-06 14:20:56]   "answer_length": 127,
+[2026-12-06 14:20:56]   "difficulty_lt4": 902,
+[2026-12-06 14:20:56]   "short_solution": 151,
+[2026-12-06 14:20:56]   "answer_complex": 1,
+[2026-12-06 14:20:56]   "answer_not_numeric": 8,
+[2026-12-06 14:20:56]   "quality_review_gold": 3
+[2026-12-06 14:20:56]  },
+[2026-12-06 14:20:56]  "puzzle_exclusions": {
+[2026-12-06 14:20:56]   "dup_within_train": 167,
+[2026-12-06 14:20:56]   "dup_cross_role_heldout": 375,
+[2026-12-06 14:20:56]   "dup_cross_role_train": 374,
+[2026-12-06 14:20:56]   "dup_cross_role_panel": 1,
+[2026-12-06 14:20:56]   "dup_within_panel": 1,
+[2026-12-06 14:20:56]   "dup_within_heldout": 159
+[2026-12-06 14:20:56]  }
+[2026-12-06 14:20:56] }
+[2026-12-06 14:20:57] [+12s] PHASE main -- ok
+[2026-12-06 14:20:57] [+12s] ===== AE JOB END  status=0  elapsed=12s =====
+[2026-12-06 14:20:57] [+12s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-roles-rebuild/5130027-502d0f715d8e:
+[2026-12-06 14:20:57] [+12s]   drwxr-xr-x 2 vineethb vineethb      5 Dec  6 14:20 .
+[2026-12-06 14:20:57] [+12s]   drwxr-xr-x 3 vineethb vineethb      3 Dec  6 14:20 ..
+[2026-12-06 14:20:57] [+12s]   -rw-r--r-- 1 vineethb vineethb    362 Dec  6 14:20 math_hash_compare.txt
+[2026-12-06 14:20:57] [+12s]   -rw-r--r-- 1 vineethb vineethb 225972 Dec  6 14:20 roles_ids.json
+[2026-12-06 14:20:57] [+12s]   -rw-r--r-- 1 vineethb vineethb   4030 Dec  6 14:20 roles_manifest.json
