@@ -132,7 +132,12 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     summary = {}
     for task in ("math", "puzzle"):
-        cand = {json.loads(l)["id"]: json.loads(l) for l in (PROJ_DATA / "candidates" / f"{task}.jsonl").read_text().splitlines() if l.strip()}
+        cand = {}
+        for cf in sorted((PROJ_DATA / "candidates").glob(f"{task}*.jsonl")):   # frozen pool + expansions
+            for l in cf.read_text().splitlines():
+                if l.strip():
+                    x = json.loads(l)
+                    cand[x["id"]] = x
         screen = read_screen(pdir / "screen" / task)
         for split in ("train", "heldout"):
             sel, rep = select_split(cand, screen, task, split, a.phase, cleared)

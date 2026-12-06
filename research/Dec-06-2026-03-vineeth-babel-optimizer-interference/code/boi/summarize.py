@@ -22,7 +22,7 @@ def main():
     cand = {}
     if recs:
         name = "math" if recs[0]["task"] == "math" else "puzzle"
-        for l in (PROJ_DATA / "candidates" / f"{name}.jsonl").read_text().splitlines():
+        for l in [l for cf in sorted((PROJ_DATA / "candidates").glob(f"{name}*.jsonl")) for l in cf.read_text().splitlines()]:
             x = json.loads(l)
             cand[x["id"]] = {"level": x.get("level"), "family": x.get("family"), "difficulty": x.get("difficulty")}
     items = []

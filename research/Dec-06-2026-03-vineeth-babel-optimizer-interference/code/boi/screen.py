@@ -36,8 +36,8 @@ def _grade(job):
     return grade(*job)
 
 
-def load_items(task: str, roles: list[str], ids_file: str | None, levels: str | None):
-    f = PROJ_DATA / "candidates" / f"{task}.jsonl"
+def load_items(task: str, roles: list[str], ids_file: str | None, levels: str | None, cand_file: str | None = None):
+    f = PROJ_DATA / "candidates" / f"{cand_file or task}.jsonl"
     items = [json.loads(l) for l in f.read_text().splitlines() if l.strip()]
     items = [it for it in items if it["role"] in roles]
     if ids_file:
@@ -63,6 +63,7 @@ def main():
     ap.add_argument("--purpose", default=None)
     ap.add_argument("--ids", default=None, help="JSON list of item ids to restrict to")
     ap.add_argument("--levels", default=None)
+    ap.add_argument("--cand-file", default=None, help="candidate file stem, e.g. math_ext1 (default: the task)")
     ap.add_argument("--wave", default=None, help="'1' or '2': seeded half / complement of the candidates")
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--nshards", type=int, default=1)
@@ -84,7 +85,7 @@ def main():
     draws = {"screen": SCREEN_DRAWS, "baseline": 128}.get(a.mode, a.draws)
     assert draws, "--draws required for pilot"
 
-    items = load_items(a.task, a.roles.split(","), a.ids, a.levels)
+    items = load_items(a.task, a.roles.split(","), a.ids, a.levels, a.cand_file)
     if a.wave:   # deterministic halves of the candidate list (screen more only when a bin is short)
         from boi.common import stream_seed
         half = lambda iid: stream_seed("screen-wave", a.task, iid) % 2 == 0
