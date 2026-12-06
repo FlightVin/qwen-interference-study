@@ -1,0 +1,11 @@
+[2026-12-06 18:28:46] [+0s] ===== AE JOB START =====
+[2026-12-06 18:28:46] [+0s] exp=boi-storage-usage  sha=aaafbe3c2d286aa5ee491fb94f11356c1ce57a0f  job=11421439  node=babel-m5-28
+[2026-12-06 18:28:46] [+0s] restart=0  qos=preempt_cpu_qos  part=preempt
+[2026-12-06 18:28:46] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-storage-usage-aaafbe3 git=aaafbe3
+[2026-12-06 18:28:46] [+0s] PHASE usage -- running
+[2026-12-06 18:41:12] [+746s] PHASE usage -- ok
+[2026-12-06 18:41:12] [+746s] ===== AE JOB END  status=0  elapsed=746s =====
+[2026-12-06 18:41:12] [+746s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-storage-usage/aaafbe3-079eaea40f73:
+[2026-12-06 18:41:12] [+746s]   drwxr-xr-x 2 vineethb vineethb    3 Dec  6 18:28 .
+[2026-12-06 18:41:12] [+746s]   drwxr-xr-x 3 vineethb vineethb    3 Dec  6 18:28 ..
+[2026-12-06 18:41:12] [+746s]   -rw-r--r-- 1 vineethb vineethb 4544 Dec  6 18:41 usage.txt

@@ -1,0 +1,58 @@
+== host babel-m5-28 2026-12-06T23:28:46Z
+nas5:/srv/nfs/data/user_data/vineethb  500G  197G  304G  40% /data/user_data/vineethb
+== top level of /data/user_data/vineethb
+161K	/data/user_data/vineethb/wllms-runs.md
+952M	/data/user_data/vineethb/robomimic
+1.8G	/data/user_data/vineethb/.cache
+20G	/data/user_data/vineethb/envs
+20G	/data/user_data/vineethb/research
+153G	/data/user_data/vineethb/pdc-study
+== depth 2 (entries >= 1 GB)
+1.2G	/data/user_data/vineethb/.cache/pip
+1.3G	/data/user_data/vineethb/pdc-study/arx-validation
+1.8G	/data/user_data/vineethb/.cache
+2.7G	/data/user_data/vineethb/pdc-study/study2
+4.8G	/data/user_data/vineethb/pdc-study/venv2
+6.1G	/data/user_data/vineethb/envs/discrete-critics
+6.1G	/data/user_data/vineethb/envs/wllms
+7.1G	/data/user_data/vineethb/envs/ogpo-cu12
+20G	/data/user_data/vineethb/envs
+20G	/data/user_data/vineethb/research
+20G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference
+28G	/data/user_data/vineethb/pdc-study/ars
+116G	/data/user_data/vineethb/pdc-study/arx
+153G	/data/user_data/vineethb/pdc-study
+195G	/data/user_data/vineethb
+== this study
+2.0K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/historical
+33K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv-freeze.txt
+35K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/models
+71K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/selftest
+293K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/dev_split
+1.8M	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/canary
+2.9M	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/candidates.v0-superseded
+3.2M	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/candidates
+155M	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA
+175M	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools
+747M	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv
+19G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/cache
+== this study depth 3 (>= 500 MB)
+7.7G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv
+7.7G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib
+7.7G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12
+12G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/cache
+12G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/cache/hf
+12G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/cache/hf/hub
+20G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference
+== HF cache
+33K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/cache/hf/hub/CACHEDIR.TAG
+557K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/cache/hf/hub/datasets--di-zhang-fdu--AIME_1983_2024
+3.6M	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/cache/hf/hub/models--Qwen--Qwen3-1.7B
+3.6M	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/cache/hf/hub/models--Qwen--Qwen3-4B
+4.0M	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/cache/hf/hub/datasets--KbsdJames--Omni-MATH
+12G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/cache/hf/hub/blobs
+== largest files (top 30)
+4.0 GB 2026-12-06 /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/cache/hf/hub/blobs/ec/ecdf348827111862a9e3830801e7ee1724029573294e851f4aefa70b69116fdd
+4.0 GB 2026-12-06 /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/cache/hf/hub/blobs/a6/a6f5dec111c34cd267ff4fd7889ef961237b30418d123d5b60b2c1fd3cbd3cc7
+3.4 GB 2026-12-06 /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/cache/hf/hub/blobs/17/17a41bb52c7f7ac39f0060f9d12213e0448696767d13dfddc10fc00f79a84a9d
+1.2 GB 2026-09-09 /data/user_data/vineethb/envs/wllms/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so

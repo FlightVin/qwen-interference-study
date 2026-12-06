@@ -5,7 +5,7 @@ optimizer state, sparse reward) explains it, across SGD/Adam/SOAP/Muon and four 
 
 Established:
 - Harness works on Babel (self-tests passed). Environment built (vllm 0.31.0, torch 2.13.0).
-- Storage deletion target absent; nothing deleted. 264 GB free on /data/user_data/vineethb (22:40Z).
+- Storage deletion target absent; nothing deleted. 304 GB free on /data/user_data/vineethb (23:28Z; this study uses 20 GB).
 - All four rules pass GPU canaries; matched-KL LR calibration rule (DECISIONS); runs pinned to L40S.
 - Mining (Phase A): Omni-MATH screen complete and fills every bin; puzzles fill every bin; AIME expansion 1/4 done.
 - Prior studies: shared Adam state cut the math step ~√s with easy puzzles; corrected cosine ≈ 0.
