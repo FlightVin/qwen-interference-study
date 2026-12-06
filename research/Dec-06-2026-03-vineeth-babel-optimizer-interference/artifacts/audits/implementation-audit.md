@@ -29,9 +29,18 @@ Status labels: verified (evidence cited) / pending.
 ## 3. Precision on the GPU (real model)
 | check | status | evidence |
 |---|---|---|
-| master weights fp32; tied embedding/LM head counted once | pending | canary `run_start_*.json` trainer_audit |
+| master weights fp32; tied embedding/LM head counted once | verified | canary-adam trainer_audit: 310 tensors, 1,720,574,976 weights, dtypes {fp32}, tied=True |
 | bf16 autocast forward/backward; logits cast to fp32 before log-softmax | by construction | `trainer.token_logps` |
-| optimizer and diagnostic states fp32 (host, pinned) | pending | canary audit |
-| vLLM receives exact bf16 copies (sync check) | pending | canary `sync_check` |
-| checkpoint fidelity on the real model (save/load equality) | pending | canary part 2 |
+| optimizer and diagnostic states fp32 (host, pinned) | verified | `init_state`/`_init_diag` allocate fp32; checkpoint opt.pt 13.76 GB = 2×6.88 GB fp32 (Adam m, v) |
+| vLLM receives exact bf16 copies (sync check) | verified | canary-adam rounds 1 and 3: embed_tokens and norm equal (torch.equal) |
+| checkpoint fidelity on the real model | partly verified | canary-adam part 2 resumed from round 2; round-3 step-1 ratio exactly 1; GPU comparison with an uninterrupted 3-round run pending |
 | step-1 ratio = 1 (behavior pass vs grad pass) | verified (Adam canary, round 1, step 2: ratio min = max = 1.0) | canary steps.jsonl |
+
+## 4. Diagnostics on the real model (canary-adam, dev items, 3 rounds)
+- Replay of the full step reproduces the live update: live_resid_sq = 0.0 on both replay steps.
+- Shapley decomposition closes: fx_decomp_resid_sq ≈ 3e-44 (fp32 rounding).
+- Adam identity v = v_H + v_R + 2 v_X on the subset layers: residual 0.0.
+- Finite-change check sign agrees with −g_H·u on both replay steps (ΔL_H = −1.5e-4, −5.2e-5).
+- Silent steps (no informative group) still move the weights by carry (‖u‖ ≈ 0.026–0.041).
+- Early observation (engineering only): short puzzle answers give a large per-answer token-mean gradient
+  (‖g_R‖ = 2.63 vs ‖g_H‖ = 0.92 at r3 s3), so joint clipping scaled the step by c = 0.36.

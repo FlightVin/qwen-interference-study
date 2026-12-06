@@ -163,9 +163,12 @@ def save_ckpt(run_dir: Path, trainer, rnd: int, extra: dict):
     tmp = run_dir / f"ckpt.tmp{os.getpid()}"
     shutil.rmtree(tmp, ignore_errors=True)
     tmp.mkdir(parents=True)
-    torch.save({n: p.detach().cpu() for n, p in trainer.named}, tmp / "weights.pt")
-    torch.save(trainer.opt.state_dict(), tmp / "opt.pt")
-    torch.save(trainer.diag.state_dict(), tmp / "diag.pt")
+    from concurrent.futures import ThreadPoolExecutor
+    parts = {"weights.pt": {n: p.detach().cpu() for n, p in trainer.named},
+             "opt.pt": trainer.opt.state_dict(), "diag.pt": trainer.diag.state_dict()}
+    with ThreadPoolExecutor(3) as ex:          # three files written concurrently (NFS bandwidth per stream)
+        list(ex.map(lambda kv: torch.save(kv[1], tmp / kv[0]), parts.items()))
+    del parts
     meta = {"round": rnd, "t": trainer.t, "ema": {k: (dict(v) if isinstance(v, dict) else v) for k, v in trainer.ema.items()},
             "torch_rng": torch.get_rng_state().tolist(), "cuda_rng": [x.tolist() for x in torch.cuda.get_rng_state_all()] if torch.cuda.is_available() else [],
             **extra}
