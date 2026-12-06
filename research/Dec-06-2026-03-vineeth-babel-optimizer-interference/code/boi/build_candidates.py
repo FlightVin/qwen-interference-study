@@ -14,7 +14,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from boi import candidates as C
-from boi.common import PROJ_DATA, model_revision, save_json, sha256_file
+from boi.common import PROJ_DATA, model_revision, save_json, sha256_file, stream_seed
 
 HIST = Path(__file__).resolve().parents[2] / "data" / "historical" / "historical.json"
 N_DEV = {"math": 64, "puzzle": None}      # puzzle dev/panel come from their own generator seeds
@@ -92,8 +92,8 @@ def main():
         for it in items:
             it["role"], it["historical_role"] = role, None
         pz.extend(items)
-    # Near-duplicates: same task and same normalised answer. Keep one role per cluster:
-    # historical > dev > panel > heldout > train; drop the conflicting members of other roles.
+    # Near-duplicates: same task and same normalised answer. Keep one role per cluster: historical role, else
+    # dev > panel, else a seeded 50/50 choice between train and held-out; drop the members of other roles.
     prio = {"dev": 0, "panel": 1, "heldout": 2, "train": 3}
     by_k = defaultdict(list)
     for it in pz:
@@ -101,7 +101,15 @@ def main():
     keep, pz_excl = [], Counter()
     for k, lst in by_k.items():
         hist_roles = [x["role"] for x in lst if x["historical_role"]]
-        win = hist_roles[0] if hist_roles else min((x["role"] for x in lst), key=prio.get)
+        roles_here = {x["role"] for x in lst}
+        if hist_roles:
+            win = hist_roles[0]
+        elif roles_here & {"dev", "panel"}:
+            win = min(roles_here, key=prio.get)
+        elif roles_here == {"train", "heldout"}:    # split a cross-pool duplicate cluster 50/50 (seeded by its key)
+            win = "train" if stream_seed(C.ROLE_SEED, "pz-cluster", k) % 2 == 0 else "heldout"
+        else:
+            win = next(iter(roles_here))
         first = True
         for x in sorted(lst, key=lambda x: (x["historical_role"] is None, x["id"])):
             if x["role"] != win:
