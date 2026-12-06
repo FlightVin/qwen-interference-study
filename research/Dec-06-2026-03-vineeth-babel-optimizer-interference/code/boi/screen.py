@@ -63,6 +63,7 @@ def main():
     ap.add_argument("--purpose", default=None)
     ap.add_argument("--ids", default=None, help="JSON list of item ids to restrict to")
     ap.add_argument("--levels", default=None)
+    ap.add_argument("--selected", action="store_true", help="restrict to the phase's selected train+held-out items")
     ap.add_argument("--cand-file", default=None, help="candidate file stem, e.g. math_ext1 (default: the task)")
     ap.add_argument("--wave", default=None, help="'1' or '2': seeded half / complement of the candidates")
     ap.add_argument("--shard", type=int, default=0)
@@ -85,7 +86,12 @@ def main():
     draws = {"screen": SCREEN_DRAWS, "baseline": 128}.get(a.mode, a.draws)
     assert draws, "--draws required for pilot"
 
-    items = load_items(a.task, a.roles.split(","), a.ids, a.levels, a.cand_file)
+    if a.selected:     # baseline draws: the frozen selected items of this phase, from every candidate file
+        sel = PROJ_DATA / f"phase{a.phase}" / "selected"
+        items = [it for sp in ("train", "heldout") for it in json.loads((sel / f"{a.task}_{sp}.json").read_text())["items"]]
+        items = sorted(items, key=lambda it: it["id"])
+    else:
+        items = load_items(a.task, a.roles.split(","), a.ids, a.levels, a.cand_file)
     if a.wave:   # deterministic halves of the candidate list (screen more only when a bin is short)
         from boi.common import stream_seed
         half = lambda iid: stream_seed("screen-wave", a.task, iid) % 2 == 0
