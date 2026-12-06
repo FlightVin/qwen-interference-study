@@ -7,7 +7,7 @@
 ## 1. Setup
 - [x] Branch, study folder, launcher (`env.sh`, `ae-run`), harness init, `config.sh`, `ae setup`/`doctor`
 - [x] Self-tests `ae-smoke`, `ae-smoke-dep`, `ae-smoke-gen` passed
-- [ ] ACTIVE: preemption-recovery test `boi-preempt-test` — started 14:38 EST, requeued at 19:39Z mid-`count`; verify
+- [x] Preemption recovery (job 11418650): requeued mid-phase; `once` ran once; `count` resumed from 60 on another node; final 240
 - [x] Storage deletion: target absent on verified mount; recorded (DECISIONS)
 - [x] Env build: venv + model and dataset pins
 - [x] Register study in `research/README.md` on main (4eb3659)
@@ -16,7 +16,8 @@
 ## 2. Implementation and verification
 - [x] CPU tests 37/37 (job 11419110, commit d42a604)
 - [x] GPU smoke (L40S, driver 610, decoding exact, templates OK, 8.8K tok/s)
-- [ ] Trainer GPU canary: 2 rounds × each rule × {H, HR} on real items; dtype audit; memory; timing
+- [x] Trainer GPU canaries (dev items, H+R, 3 rounds incl. checkpoint/resume) for all four rules pass (audit §3–4)
+- [ ] ACTIVE: GPU resume fidelity: uninterrupted Adam canary vs resumed (boi-canary-adam-unint)
 - [ ] Precision audit file `audits/implementation-audit.md` (dtypes, optimizer internals, checkpoint fidelity)
 - [ ] Eight-round audit per arm: pairing, coverage, 32 steps
 - [ ] Interrupted vs uninterrupted resume on GPU (real model, 2 rounds)
@@ -24,7 +25,7 @@
 ## 3. Phase A data (blocks Phase A training only)
 - [x] Candidate universes + frozen roles (rebuilt once before screening; DECISIONS)
 - [x] Puzzle level pilot on dev items; levels chosen (DECISIONS)
-- [ ] ACTIVE: Math screen (12 shards; 6 running)
+- [ ] ACTIVE: Math screen (12 shards; 5 done) + AIME expansion (929 candidates, 4 shards queued)
 - [ ] ACTIVE: Puzzle screen wave 1 (4 shards queued)
 - [ ] Grader audit: >= 24 answers per family; zero-success grader-defect checks; boundary tests k=5/6
 - [ ] Seeded balanced selection (10/11 per k), manifests with hashes; 128 baseline draws; panel; phase baseline eval

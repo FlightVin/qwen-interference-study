@@ -55,3 +55,24 @@ L1 3.6%; caesar_cipher 0 at every level. 12% of answers had no box (counted as f
 Screen word_sorting L0–2, letter_jumble L0–2, spell_backward L0–1, caesar_cipher L0 (supplies k=0 items and
 diversity), plus the historical hard puzzles. Wave 1 = a seeded half of these candidates (train and held-out pools
 alike); wave 2 (the complement) only if a k bin of either split is short. Caesar may end up only in k=0 bins.
+
+## 2026-12-06 — amendment to the LR calibration rule (before any calibration pilot ran)
+Evidence (engineering canaries on development items, rounds 1–2): SGD at lr 0.1 moved the weights 2–4× as far as
+Adam at 2e-6 (‖u‖/‖θ‖ 1.5–4.9e-5 vs 1.0–2.1e-5) but changed the policy ~200× as much (k3 KL per token
+0.07–0.15 vs 4e-4; ratios up to 35; 18% of tokens outside the clip range); math success fell from 11.7% to 0 and
+answers degenerated. SGD concentrates its motion in a few directions, so parameter movement is not a comparable
+"step size" across rules with different update geometry.
+New rule (replaces the movement-matching rule above): among stable grid points, choose the LR whose median
+per-token k3 KL(behavior‖current) over step positions 2–4 (math answers, rounds 1–16) is closest on a log scale to
+the Adam 2e-6 pilot's. Relative movement and learning are reported for every grid point. Stability gate unchanged.
+Grids: Adam {1e-6, 2e-6, 4e-6}; SOAP {1e-6, 2e-6, 4e-6}; Muon {1e-6, 2e-6, 4e-6}; SGD {2.5e-3, 7.5e-3, 2.5e-2}
+(centred where KL ∝ lr² extrapolation from the canary meets the Adam reference). If no grid point is stable, or the
+closest point is at a grid edge, extend the grid by one factor-3 step in that direction.
+
+## 2026-12-06 — math candidate expansion (AIME) before any redistribution of bin slots
+After 4/12 math shards, the TRAINING pool projected ~9 items at k=2 and ~9 at k=5 (targets 11 and 10); held-out is
+ample. The mandate requires expanding scarce bins before redistributing. Expansion 1: AIME 1983–2024
+(`di-zhang-fdu/AIME_1983_2024`, integer answers), near-duplicates of any existing candidate dropped, roles 50/50
+train/held-out by seeded hash (both pools, so source mix stays symmetric), screened with the identical rule. The
+frozen Omni-MATH roles and manifest are unchanged; the expansion has its own manifest. Selection draws from
+frozen + expansion pools with family round-robin (AIME is one family).

@@ -1,0 +1,60 @@
+Capturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 31.06it/s]
+(MainProcess pid=1916525) INFO 12-06 14:20:47 [model_runner.py:1087] Graph capturing finished in 9 secs, took 0.29 GiB
+(MainProcess pid=1916525) INFO 12-06 14:20:48 [gpu_worker.py:692] Available KV cache memory: 44.86 GiB
+(MainProcess pid=1916525) INFO 12-06 14:20:48 [gpu_worker.py:707] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.6200 is equivalent to --gpu-memory-utilization=0.6156 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.6244. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(MainProcess pid=1916525) INFO 12-06 14:20:48 [kv_cache_utils.py:2464] GPU KV cache size: 420,032 tokens, Maximum concurrency for 10,240 tokens per request: 41.02x
+(MainProcess pid=1916525) INFO 12-06 14:20:49 [kernel_warmup.py:172] JIT kernel warmup starting.
+(MainProcess pid=1916525) INFO 12-06 14:20:49 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:02, 18.91it/s]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:00<00:02, 20.23it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:00<00:02, 20.63it/s]Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:00<00:01, 20.69it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:00<00:01, 20.68it/s]Capturing CUDA graphs (PIECEWISE):  33%|███▎      | 17/51 [00:00<00:01, 19.27it/s]Capturing CUDA graphs (PIECEWISE):  37%|███▋      | 19/51 [00:00<00:01, 18.64it/s]Capturing CUDA graphs (PIECEWISE):  41%|████      | 21/51 [00:01<00:01, 17.97it/s]Capturing CUDA graphs (PIECEWISE):  45%|████▌     | 23/51 [00:01<00:01, 17.72it/s]Capturing CUDA graphs (PIECEWISE):  49%|████▉     | 25/51 [00:01<00:01, 17.52it/s]Capturing CUDA graphs (PIECEWISE):  53%|█████▎    | 27/51 [00:01<00:01, 17.38it/s]Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 29/51 [00:01<00:01, 17.37it/s]Capturing CUDA graphs (PIECEWISE):  61%|██████    | 31/51 [00:01<00:01, 17.38it/s]Capturing CUDA graphs (PIECEWISE):  65%|██████▍   | 33/51 [00:01<00:01, 17.38it/s]Capturing CUDA graphs (PIECEWISE):  69%|██████▊   | 35/51 [00:01<00:00, 17.33it/s]Capturing CUDA graphs (PIECEWISE):  73%|███████▎  | 37/51 [00:02<00:00, 17.32it/s]Capturing CUDA graphs (PIECEWISE):  76%|███████▋  | 39/51 [00:02<00:00, 17.33it/s]Capturing CUDA graphs (PIECEWISE):  80%|████████  | 41/51 [00:02<00:00, 17.33it/s]Capturing CUDA graphs (PIECEWISE):  84%|████████▍ | 43/51 [00:02<00:00, 17.39it/s]Capturing CUDA graphs (PIECEWISE):  88%|████████▊ | 45/51 [00:02<00:00, 17.43it/s]Capturing CUDA graphs (PIECEWISE):  92%|█████████▏| 47/51 [00:02<00:00, 17.76it/s]Capturing CUDA graphs (PIECEWISE):  96%|█████████▌| 49/51 [00:02<00:00, 18.20it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:02<00:00, 18.38it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:02<00:00, 18.19it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   9%|▊         | 3/35 [00:00<00:01, 23.43it/s]Capturing CUDA graphs (FULL):  17%|█▋        | 6/35 [00:00<00:01, 25.08it/s]Capturing CUDA graphs (FULL):  26%|██▌       | 9/35 [00:00<00:00, 26.54it/s]Capturing CUDA graphs (FULL):  34%|███▍      | 12/35 [00:00<00:00, 27.56it/s]Capturing CUDA graphs (FULL):  46%|████▌     | 16/35 [00:00<00:00, 29.32it/s]Capturing CUDA graphs (FULL):  57%|█████▋    | 20/35 [00:00<00:00, 30.29it/s]Capturing CUDA graphs (FULL):  69%|██████▊   | 24/35 [00:00<00:00, 30.77it/s]Capturing CUDA graphs (FULL):  80%|████████  | 28/35 [00:01<00:00, 16.43it/s]Capturing CUDA graphs (FULL):  89%|████████▊ | 31/35 [00:01<00:00, 12.03it/s]Capturing CUDA graphs (FULL):  94%|█████████▍| 33/35 [00:02<00:00,  9.41it/s]Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:02<00:00, 15.97it/s]
+(MainProcess pid=1916525) INFO 12-06 14:20:55 [model_runner.py:1087] Graph capturing finished in 6 secs, took 0.19 GiB
+(MainProcess pid=1916525) INFO 12-06 14:20:55 [gpu_worker.py:892] CUDA graph pool memory: 0.19 GiB (actual), 0.35 GiB (estimated), difference: 0.15 GiB (78.8%).
+(MainProcess pid=1916525) INFO 12-06 14:20:55 [gpu_worker.py:955] Free memory on device (78.86/79.27 GiB) on startup. Desired GPU memory utilization is (0.62, 49.15 GiB). Actual usage is 3.56 GiB for consumed memory (weights + non-torch), 0.72 GiB for peak activation, and 0.19 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=47807846790` (44.52 GiB) to fit into requested memory, or `--kv-cache-memory=79707696640` (74.23 GiB) to fully utilize gpu memory. Current kv cache memory in use is 44.86 GiB.
+(MainProcess pid=1916525) INFO 12-06 14:20:56 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(MainProcess pid=1916525) INFO 12-06 14:20:57 [core.py:373] init engine (profile, create kv cache, warmup model) took 20.87 s (compilation: 0.19 s)
+(MainProcess pid=1916525) INFO 12-06 14:20:57 [hf.py:646] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(MainProcess pid=1916525) INFO 12-06 14:20:57 [scheduler.py:2691] setting pause state to PAUSED_NEW
+(MainProcess pid=1916525) INFO 12-06 14:20:57 [block_pool.py:864] Successfully reset prefix cache
+(MainProcess pid=1916525) INFO 12-06 14:20:57 [sleep_mode_backend.py:197] Using sleep-mode backend: cumem
+(MainProcess pid=1916525) INFO 12-06 14:21:03 [cumem.py:282] CuMemAllocator: sleep freed 48.30 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 44.87 GiB is discarded directly.
+(MainProcess pid=1916525) INFO 12-06 14:21:03 [gpu_worker.py:303] Sleep mode freed 48.29 GiB memory, 1.04 GiB memory is still in use.
+(MainProcess pid=1916525) INFO 12-06 14:21:03 [abstract.py:355] It took 5.771999 seconds to fall asleep.
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:00<00:57,  5.41it/s]Loading weights:  72%|███████▏  | 224/311 [00:00<00:00, 961.19it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 879.93it/s]
+[run] canary-sgd-HR start round 1; audit {'n_tensors': 310, 'n_weights': 1720574976, 'tied_embedding_lm_head': True, 'param_dtypes': ['torch.float32'], 'groups': {'matrix': 1720451072, 'vector': 123904}, 'opt_store_bytes': 0, 'diag_store_bytes': 0, 'resident': False}
+(MainProcess pid=1916525) INFO 12-06 14:21:05 [abstract.py:373] It took 0.341319 seconds to wake up tags ['weights'].
+(MainProcess pid=1916525) INFO 12-06 14:21:06 [abstract.py:373] It took 1.315387 seconds to wake up tags ['kv_cache'].
+(MainProcess pid=1916525) INFO 12-06 14:21:06 [scheduler.py:2691] setting pause state to UNPAUSED
+(MainProcess pid=1916525) INFO 12-06 14:21:06 [block_pool.py:864] Successfully reset prefix cache
+[run] vLLM weight sync exact: {'model.embed_tokens.weight': True, 'model.norm.weight': True}
+(MainProcess pid=1916525) WARNING 12-06 14:21:06 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _topk_log_softmax_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(MainProcess pid=1916525) INFO 12-06 14:22:52 [scheduler.py:2691] setting pause state to PAUSED_NEW
+(MainProcess pid=1916525) INFO 12-06 14:22:52 [block_pool.py:864] Successfully reset prefix cache
+(MainProcess pid=1916525) INFO 12-06 14:22:53 [cumem.py:282] CuMemAllocator: sleep freed 48.30 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 44.87 GiB is discarded directly.
+(MainProcess pid=1916525) INFO 12-06 14:22:53 [gpu_worker.py:303] Sleep mode freed 51.39 GiB memory, 7.57 GiB memory is still in use.
+(MainProcess pid=1916525) INFO 12-06 14:22:53 [abstract.py:355] It took 0.473427 seconds to fall asleep.
+(MainProcess pid=1916525) WARNING 12-06 14:22:53 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _bmm_outer_product_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(MainProcess pid=1916525) INFO 12-06 14:24:09 [abstract.py:373] It took 1.105476 seconds to wake up tags ['weights'].
+(MainProcess pid=1916525) INFO 12-06 14:24:11 [abstract.py:373] It took 1.381669 seconds to wake up tags ['kv_cache'].
+(MainProcess pid=1916525) INFO 12-06 14:24:11 [scheduler.py:2691] setting pause state to UNPAUSED
+(MainProcess pid=1916525) INFO 12-06 14:24:11 [block_pool.py:864] Successfully reset prefix cache
+[run] r01 math=0.117 pz=0.000 rollout=106s behavior=3s train=72s sync=3s
+(MainProcess pid=1916525) INFO 12-06 14:25:01 [scheduler.py:2691] setting pause state to PAUSED_NEW
+(MainProcess pid=1916525) INFO 12-06 14:25:01 [block_pool.py:864] Successfully reset prefix cache
+(MainProcess pid=1916525) INFO 12-06 14:25:02 [cumem.py:282] CuMemAllocator: sleep freed 48.30 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 44.87 GiB is discarded directly.
+(MainProcess pid=1916525) INFO 12-06 14:25:02 [gpu_worker.py:303] Sleep mode freed 51.41 GiB memory, 7.62 GiB memory is still in use.
+(MainProcess pid=1916525) INFO 12-06 14:25:02 [abstract.py:355] It took 0.971013 seconds to fall asleep.
+(MainProcess pid=1916525) INFO 12-06 14:25:47 [abstract.py:373] It took 1.656151 seconds to wake up tags ['weights'].
+(MainProcess pid=1916525) INFO 12-06 14:25:49 [abstract.py:373] It took 1.393863 seconds to wake up tags ['kv_cache'].
+(MainProcess pid=1916525) INFO 12-06 14:25:49 [scheduler.py:2691] setting pause state to UNPAUSED
+(MainProcess pid=1916525) INFO 12-06 14:25:49 [block_pool.py:864] Successfully reset prefix cache
+[run] r02 math=0.016 pz=0.000 rollout=50s behavior=2s train=42s sync=3s eval=495s
+(MainProcess pid=1916525) INFO 12-06 14:34:04 [scheduler.py:2691] setting pause state to PAUSED_NEW
+(MainProcess pid=1916525) INFO 12-06 14:34:04 [block_pool.py:864] Successfully reset prefix cache
+(MainProcess pid=1916525) INFO 12-06 14:34:04 [cumem.py:282] CuMemAllocator: sleep freed 48.30 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 44.87 GiB is discarded directly.
+(MainProcess pid=1916525) INFO 12-06 14:34:04 [gpu_worker.py:303] Sleep mode freed 51.41 GiB memory, 7.62 GiB memory is still in use.
+(MainProcess pid=1916525) INFO 12-06 14:34:04 [abstract.py:355] It took 0.412678 seconds to fall asleep.
+(MainProcess pid=1916525) INFO 12-06 14:35:36 [abstract.py:373] It took 0.401152 seconds to wake up tags ['weights'].
+(MainProcess pid=1916525) INFO 12-06 14:35:37 [abstract.py:373] It took 1.327097 seconds to wake up tags ['kv_cache'].
+(MainProcess pid=1916525) INFO 12-06 14:35:37 [scheduler.py:2691] setting pause state to UNPAUSED
+(MainProcess pid=1916525) INFO 12-06 14:35:37 [block_pool.py:864] Successfully reset prefix cache
+[run] checkpoint r2 92s

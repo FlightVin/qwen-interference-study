@@ -1,10 +1,26 @@
-[2026-12-06 14:21:16] [+0s] ===== AE JOB START =====
-[2026-12-06 14:21:16] [+0s] exp=boi-canary-muon  sha=ebfc29593ed0438afdae1b6b3cdf4a6310d999e9  job=11418889  node=babel-x5-20
-[2026-12-06 14:21:16] [+0s] restart=0  qos=normal  part=general
-[2026-12-06 14:21:16] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-canary-muon-ebfc295 git=ebfc295
-[2026-12-06 14:21:16] [+0s] PHASE devsplit -- already complete, skipping
-[2026-12-06 14:21:16] [+0s] PHASE part1 -- running
-[2026-12-06 14:26:52] [+336s] PHASE part1 -- FAILED (status 1)
-[2026-12-06 14:26:52] [+336s] ===== AE JOB END  status=1  elapsed=336s =====
-[2026-12-06 14:26:52] [+336s] NOT complete. If this was a preemption Slurm has already requeued the
-[2026-12-06 14:26:52] [+336s] same JobID; a dependent afterany job correctly stays PENDING.
+[2026-12-06 14:46:44] [+0s] ===== AE JOB START =====
+[2026-12-06 14:46:44] [+0s] exp=boi-canary-muon  sha=d42a6045988921e9453d792861941d1b0d314bc7  job=11419116  node=babel-w5-16
+[2026-12-06 14:46:44] [+0s] restart=0  qos=normal  part=general
+[2026-12-06 14:46:44] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-canary-muon-d42a604 git=d42a604
+[2026-12-06 14:46:45] [+1s] PHASE devsplit -- already complete, skipping
+[2026-12-06 14:46:45] [+1s] PHASE part1 -- running
+[2026-12-06 15:04:10] [+1046s] PHASE part1 -- ok
+[2026-12-06 15:04:10] [+1046s] PHASE part2 -- running
+[2026-12-06 15:14:20] [+1656s] PHASE part2 -- ok
+[2026-12-06 15:14:20] [+1656s] PHASE distill -- running
+[2026-12-06 15:14:20] [+1656s] PHASE distill -- ok
+[2026-12-06 15:14:20] [+1656s] ===== AE JOB END  status=0  elapsed=1656s =====
+[2026-12-06 15:14:20] [+1656s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-canary-muon/d42a604-b95b828e7ff1:
+[2026-12-06 15:14:20] [+1656s]   drwxr-xr-x 2 vineethb vineethb    13 Dec  6 15:14 .
+[2026-12-06 15:14:20] [+1656s]   drwxr-xr-x 4 vineethb vineethb     4 Dec  6 14:46 ..
+[2026-12-06 15:14:20] [+1656s]   -rw-r--r-- 1 vineethb vineethb  1295 Dec  6 15:14 evals.jsonl
+[2026-12-06 15:14:20] [+1656s]   -rw-r--r-- 1 vineethb vineethb  9552 Dec  6 15:14 groups.jsonl.gz
+[2026-12-06 15:14:20] [+1656s]   -rw-r--r-- 1 vineethb vineethb 65979 Dec  6 15:14 layers.jsonl.gz
+[2026-12-06 15:14:20] [+1656s]   -rw-r--r-- 1 vineethb vineethb 11571 Dec  6 15:04 part1.log
+[2026-12-06 15:14:20] [+1656s]   -rw-r--r-- 1 vineethb vineethb  5719 Dec  6 15:14 part2.log
+[2026-12-06 15:14:20] [+1656s]   -rw-r--r-- 1 vineethb vineethb  3400 Dec  6 15:14 rounds.jsonl
+[2026-12-06 15:14:20] [+1656s]   -rw-r--r-- 1 vineethb vineethb  2998 Dec  6 15:14 run_start_1796584946.json
+[2026-12-06 15:14:20] [+1656s]   -rw-r--r-- 1 vineethb vineethb  2998 Dec  6 15:14 run_start_1796586502.json
+[2026-12-06 15:14:20] [+1656s]   -rw-r--r-- 1 vineethb vineethb  2998 Dec  6 15:14 run_start_1796587537.json
+[2026-12-06 15:14:20] [+1656s]   -rw-r--r-- 1 vineethb vineethb 27229 Dec  6 15:14 schedule.json
+[2026-12-06 15:14:20] [+1656s]   -rw-r--r-- 1 vineethb vineethb  7696 Dec  6 15:14 steps.jsonl.gz

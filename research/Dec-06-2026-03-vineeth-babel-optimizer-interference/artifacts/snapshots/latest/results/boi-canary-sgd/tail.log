@@ -1,0 +1,25 @@
+[2026-12-06 14:20:16] [+0s] ===== AE JOB START =====
+[2026-12-06 14:20:16] [+0s] exp=boi-canary-sgd  sha=ebfc29593ed0438afdae1b6b3cdf4a6310d999e9  job=11418881  node=babel-v5-20
+[2026-12-06 14:20:16] [+0s] restart=0  qos=normal  part=general
+[2026-12-06 14:20:16] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-canary-sgd-ebfc295 git=ebfc295
+[2026-12-06 14:20:16] [+0s] PHASE devsplit -- already complete, skipping
+[2026-12-06 14:20:16] [+0s] PHASE part1 -- running
+[2026-12-06 14:35:56] [+940s] PHASE part1 -- ok
+[2026-12-06 14:35:56] [+940s] PHASE part2 -- running
+[2026-12-06 14:44:56] [+1480s] PHASE part2 -- ok
+[2026-12-06 14:44:56] [+1480s] PHASE distill -- running
+[2026-12-06 14:44:57] [+1481s] PHASE distill -- ok
+[2026-12-06 14:44:57] [+1481s] ===== AE JOB END  status=0  elapsed=1481s =====
+[2026-12-06 14:44:57] [+1481s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-canary-sgd/ebfc295-09f6b09773f1:
+[2026-12-06 14:44:57] [+1481s]   drwxr-xr-x 2 vineethb vineethb    12 Dec  6 14:44 .
+[2026-12-06 14:44:57] [+1481s]   drwxr-xr-x 3 vineethb vineethb     3 Dec  6 14:20 ..
+[2026-12-06 14:44:57] [+1481s]   -rw-r--r-- 1 vineethb vineethb  1268 Dec  6 14:44 evals.jsonl
+[2026-12-06 14:44:57] [+1481s]   -rw-r--r-- 1 vineethb vineethb  4693 Dec  6 14:44 groups.jsonl.gz
+[2026-12-06 14:44:57] [+1481s]   -rw-r--r-- 1 vineethb vineethb 18170 Dec  6 14:44 layers.jsonl.gz
+[2026-12-06 14:44:57] [+1481s]   -rw-r--r-- 1 vineethb vineethb 11571 Dec  6 14:35 part1.log
+[2026-12-06 14:44:57] [+1481s]   -rw-r--r-- 1 vineethb vineethb  5605 Dec  6 14:44 part2.log
+[2026-12-06 14:44:57] [+1481s]   -rw-r--r-- 1 vineethb vineethb  3332 Dec  6 14:44 rounds.jsonl
+[2026-12-06 14:44:57] [+1481s]   -rw-r--r-- 1 vineethb vineethb  2988 Dec  6 14:44 run_start_1796584865.json
+[2026-12-06 14:44:57] [+1481s]   -rw-r--r-- 1 vineethb vineethb  2988 Dec  6 14:44 run_start_1796585842.json
+[2026-12-06 14:44:57] [+1481s]   -rw-r--r-- 1 vineethb vineethb 27229 Dec  6 14:44 schedule.json
+[2026-12-06 14:44:57] [+1481s]   -rw-r--r-- 1 vineethb vineethb  3231 Dec  6 14:44 steps.jsonl.gz

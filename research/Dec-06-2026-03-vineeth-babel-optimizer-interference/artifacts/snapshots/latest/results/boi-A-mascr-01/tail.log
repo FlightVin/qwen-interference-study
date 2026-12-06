@@ -1,0 +1,40 @@
+[2026-12-06 15:08:50] [screen] 96/151 items  4007 tok/s  44.5 min
+[2026-12-06 15:14:27] Timeout during comparison
+[2026-12-06 15:23:58] Timeout during comparison
+[2026-12-06 15:28:04] [screen] 151/151 items  4157 tok/s  63.8 min
+[2026-12-06 15:28:09] [+3893s] PHASE screen -- ok
+[2026-12-06 15:28:09] [+3893s] PHASE summary -- running
+[2026-12-06 15:28:09] {
+[2026-12-06 15:28:09]  "n_items": 151,
+[2026-12-06 15:28:09]  "status": {
+[2026-12-06 15:28:09]   "wrong": 8215,
+[2026-12-06 15:28:09]   "ok": 401,
+[2026-12-06 15:28:09]   "truncated": 8
+[2026-12-06 15:28:09]  },
+[2026-12-06 15:28:09]  "draws": 8624,
+[2026-12-06 15:28:09]  "mean_tokens": 1843.900974025974,
+[2026-12-06 15:28:09]  "max_tokens": 8192,
+[2026-12-06 15:28:09]  "mean_reasoning_tokens": 0.0,
+[2026-12-06 15:28:09]  "hist_role_k": {
+[2026-12-06 15:28:09]   "heldout|cens": 14,
+[2026-12-06 15:28:09]   "heldout|0": 47,
+[2026-12-06 15:28:09]   "heldout|1": 7,
+[2026-12-06 15:28:09]   "heldout|2": 6,
+[2026-12-06 15:28:09]   "heldout|3": 5,
+[2026-12-06 15:28:09]   "heldout|4": 1,
+[2026-12-06 15:28:09]   "heldout|5": 4,
+[2026-12-06 15:28:09]   "heldout|6": 4,
+[2026-12-06 15:28:09]   "train|cens": 14,
+[2026-12-06 15:28:09]   "train|0": 36,
+[2026-12-06 15:28:09]   "train|1": 4,
+[2026-12-06 15:28:09]   "train|3": 2,
+[2026-12-06 15:28:09]   "train|4": 2,
+[2026-12-06 15:28:09]   "train|6": 5
+[2026-12-06 15:28:09]  }
+[2026-12-06 15:28:09] }
+[2026-12-06 15:28:09] [+3893s] PHASE summary -- ok
+[2026-12-06 15:28:09] [+3893s] ===== AE JOB END  status=0  elapsed=3893s =====
+[2026-12-06 15:28:09] [+3893s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-A-mascr-01/b085ad7-013f7e97ed3a:
+[2026-12-06 15:28:09] [+3893s]   drwxr-xr-x 2 vineethb vineethb     3 Dec  6 15:28 .
+[2026-12-06 15:28:09] [+3893s]   drwxr-xr-x 3 vineethb vineethb     3 Dec  6 14:23 ..
+[2026-12-06 15:28:09] [+3893s]   -rw-r--r-- 1 vineethb vineethb 25175 Dec  6 15:28 summary.json

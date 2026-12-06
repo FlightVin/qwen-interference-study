@@ -1,0 +1,23 @@
+[2026-12-06 14:38:09] [+0s] ===== AE JOB START =====
+[2026-12-06 14:38:09] [+0s] exp=boi-preempt-test  sha=c183af8a1916df8bd3c50e547da0dbc290658c66  job=11418650  node=babel-z9-28
+[2026-12-06 14:38:09] [+0s] restart=0  qos=preempt_qos  part=preempt
+[2026-12-06 14:38:09] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-preempt-test-c183af8 git=c183af8
+[2026-12-06 14:38:09] [+0s] PHASE once -- running
+[2026-12-06 14:38:09] [+0s] PHASE once -- ok
+[2026-12-06 14:38:09] [+0s] PHASE count -- running
+[2026-12-06T14:39:09.749] error: *** JOB 11418650 ON babel-z9-28 CANCELLED AT 2026-12-06T14:39:09 DUE TO JOB REQUEUE ***
+[2026-12-06 14:42:14] [+0s] ===== AE JOB START =====
+[2026-12-06 14:42:14] [+0s] exp=boi-preempt-test  sha=c183af8a1916df8bd3c50e547da0dbc290658c66  job=11418650  node=babel-t5-32
+[2026-12-06 14:42:14] [+0s] restart=1  qos=preempt_qos  part=preempt
+[2026-12-06 14:42:14] [+0s] *** REQUEUE ATTEMPT #1 (appending to same log) ***
+[2026-12-06 14:42:14] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-preempt-test-c183af8 git=c183af8
+[2026-12-06 14:42:14] [+0s] PHASE once -- already complete, skipping
+[2026-12-06 14:42:14] [+0s] PHASE count -- running
+[2026-12-06 14:45:15] [+181s] PHASE count -- ok
+[2026-12-06 14:45:15] [+181s] PHASE report -- running
+[2026-12-06 14:45:15] [+181s] PHASE report -- ok
+[2026-12-06 14:45:15] [+181s] ===== AE JOB END  status=0  elapsed=181s =====
+[2026-12-06 14:45:15] [+181s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-preempt-test/c183af8-5391246a5764:
+[2026-12-06 14:45:15] [+181s]   drwxr-xr-x 2 vineethb vineethb   3 Dec  6 14:45 .
+[2026-12-06 14:45:15] [+181s]   drwxr-xr-x 3 vineethb vineethb   3 Dec  6 14:38 ..
+[2026-12-06 14:45:15] [+181s]   -rw-r--r-- 1 vineethb vineethb 167 Dec  6 14:45 preempt.json

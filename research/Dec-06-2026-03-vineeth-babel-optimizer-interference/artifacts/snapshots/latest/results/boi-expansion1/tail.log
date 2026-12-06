@@ -1,0 +1,37 @@
+[2026-12-06 15:30:55] [+0s] ===== AE JOB START =====
+[2026-12-06 15:30:55] [+0s] exp=boi-expansion1  sha=13d772803103b8db14d1603f7a7c234704358e0e  job=11419645  node=babel-p9-16
+[2026-12-06 15:30:55] [+0s] restart=0  qos=preempt_cpu_qos  part=preempt
+[2026-12-06 15:30:55] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-expansion1-13d7728 git=13d7728
+[2026-12-06 15:30:55] [+0s] PHASE main -- running
+[2026-12-06 15:31:21] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-12-06 15:31:23] Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 933 examples [00:00, 4652.14 examples/s]Generating train split: 933 examples [00:00, 4632.41 examples/s]
+[2026-12-06 15:31:23] {
+[2026-12-06 15:31:23]  "source": "di-zhang-fdu/AIME_1983_2024",
+[2026-12-06 15:31:23]  "revision": "3e2cc86390666c5c756622afc0eeb9e6194496bc",
+[2026-12-06 15:31:23]  "columns": [
+[2026-12-06 15:31:23]   "ID",
+[2026-12-06 15:31:23]   "Year",
+[2026-12-06 15:31:23]   "Problem Number",
+[2026-12-06 15:31:23]   "Question",
+[2026-12-06 15:31:23]   "Answer",
+[2026-12-06 15:31:23]   "Part"
+[2026-12-06 15:31:23]  ],
+[2026-12-06 15:31:23]  "rows": 933,
+[2026-12-06 15:31:23]  "kept": 929,
+[2026-12-06 15:31:23]  "roles": {
+[2026-12-06 15:31:23]   "heldout": 466,
+[2026-12-06 15:31:23]   "train": 463
+[2026-12-06 15:31:23]  },
+[2026-12-06 15:31:23]  "exclusions": {
+[2026-12-06 15:31:23]   "guessable": 3,
+[2026-12-06 15:31:23]   "non_integer_answer": 1
+[2026-12-06 15:31:23]  },
+[2026-12-06 15:31:23]  "sha256": "2b0e2c7772e1fa82c87d2be8fac1feeddd3f6bf04817873d06cfc99911ec4b05",
+[2026-12-06 15:31:23]  "rule": "Expansion of the math candidate pools with AIME 1983-2024 (mandate: \"expand scarce bins before redistributing\")."
+[2026-12-06 15:31:23] }
+[2026-12-06 15:31:24] [+29s] PHASE main -- ok
+[2026-12-06 15:31:24] [+29s] ===== AE JOB END  status=0  elapsed=29s =====
+[2026-12-06 15:31:24] [+29s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-expansion1/13d7728-d208f7c34bc3:
+[2026-12-06 15:31:24] [+29s]   drwxr-xr-x 2 vineethb vineethb   3 Dec  6 15:31 .
+[2026-12-06 15:31:24] [+29s]   drwxr-xr-x 3 vineethb vineethb   3 Dec  6 15:30 ..
+[2026-12-06 15:31:24] [+29s]   -rw-r--r-- 1 vineethb vineethb 540 Dec  6 15:31 expansion1_manifest.json
