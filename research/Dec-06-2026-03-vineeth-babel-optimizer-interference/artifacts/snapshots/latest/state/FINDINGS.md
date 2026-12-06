@@ -37,3 +37,8 @@
 - 2026-12-06  **boi-A-puscr-w1-01**  COMPLETED  sha=82778d81558045c0dcc973e7f039487f72db60ac  job=11419490  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-puscr-w1-01/
 - 2026-12-06  **boi-A-puscr-w1-02**  COMPLETED  sha=c4858bdff8b1f585cc3f46a61593a0beea123f53  job=11419159  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-puscr-w1-02/
 - 2026-12-06  **boi-A-puscr-w1-03**  COMPLETED  sha=c4858bdff8b1f585cc3f46a61593a0beea123f53  job=11419160  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-puscr-w1-03/
+- 2026-12-06  **boi-A-mascr-06**  COMPLETED  sha=ca092c6ee0a8fcdaa1f5ddb8f937cf18af054b90  job=11419517  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-mascr-06/
+- 2026-12-06  **boi-A-mascr-07**  COMPLETED  sha=91976df8c4286d6e422855e1e867f556b9db669f  job=11419522  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-mascr-07/
+- 2026-12-06  **boi-A-mascr-08**  COMPLETED  sha=b085ad7690de4687cbed250ce67d159ac931da9a  job=11418973  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-mascr-08/
+- 2026-12-06  **boi-A-mascr-11**  COMPLETED  sha=b085ad7690de4687cbed250ce67d159ac931da9a  job=11418980  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-mascr-11/
+- 2026-12-06  **boi-A-mascr-ext1-01**  COMPLETED  sha=13d772803103b8db14d1603f7a7c234704358e0e  job=11419652  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-mascr-ext1-01/
