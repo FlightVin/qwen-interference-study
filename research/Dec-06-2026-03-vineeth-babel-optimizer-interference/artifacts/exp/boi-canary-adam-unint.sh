@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#EXP gpus=1 cpus=12 time=03:00:00 part=general mem=180G
+#EXP gpus=1 cpus=12 time=03:00:00 part=general mem=180G exclude=babel-m5-32
 # HYPOTHESIS: none -- resume fidelity on GPU: the Adam canary (dev items, seed 900) run 3 rounds WITHOUT interruption.
 # Compare with canary-adam-HR (checkpoint at round 2, resumed for round 3): rounds 1-2 must match exactly
 # (same code path), round 3 should match to GPU nondeterminism.

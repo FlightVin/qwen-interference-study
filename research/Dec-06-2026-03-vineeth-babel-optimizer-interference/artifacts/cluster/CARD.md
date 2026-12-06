@@ -145,3 +145,4 @@ Account (association): `msimchow`.
 ## Bad nodes (dated)
 - babel-m5-32 (2026-12-06 15:15 EST): `torch._C._cuda_init()` → "CUDA unknown error" at process start (job 11419158).
   Excluded in retries of this study.
+- babel-m5-32 also failed jobs 11418969, 11418971, 11419250 at 15:15–15:17 EST (same error).
