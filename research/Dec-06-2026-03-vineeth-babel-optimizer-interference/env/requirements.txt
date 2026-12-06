@@ -1,0 +1,13 @@
+# Study Dec-06-2026-03 runtime on Babel. Pins follow the prior study's grpo image (envs/grpo_wb) minus wandb,
+# plus data and reference-optimizer packages. Do not edit after primary runs start; add a new file instead.
+vllm==0.31.0
+transformers==5.10.4
+math-verify[antlr4_13_2]==0.9.0
+reasoning-gym==0.1.25
+datasets
+pyarrow
+pandas
+scipy
+matplotlib
+pytest
+pytorch_optimizer
