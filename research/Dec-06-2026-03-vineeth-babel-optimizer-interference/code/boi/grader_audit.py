@@ -50,11 +50,56 @@ def texts_for(root: Path, want: dict) -> dict:
     return got
 
 
+def positives_and_latex_space(a):
+    """Audit part 2. (a) Every draw graded correct on a selected math item (train + held-out): gold, answer, and
+    the full boxed answer, for reading each success. (b) Puzzles, all screened items: draws graded wrong whose
+    answer becomes correct when the LaTeX space "\\ " is read as a space; per item, and k after that change."""
+    from boi.grading import word_task_correct
+    pdir = PROJ_DATA / f"phase{a.phase}"
+    out = {"math_positives": [], "latex_space": {}}
+    cand = load_cands("math")
+    screen = read_screen(pdir / "screen" / "math")
+    for split in ("train", "heldout"):
+        for x in json.loads((pdir / "selected" / f"math_{split}.json").read_text())["items"]:
+            for d in screen[x["id"]]["draws"]:
+                if d["c"]:
+                    out["math_positives"].append({"id": x["id"], "split": split, "k": x["screen"]["k"], "gold": x["answer"],
+                                                  "d": d["d"], "a": d.get("a")})
+    pc = load_cands("puzzle")
+    ps = read_screen(pdir / "screen" / "puzzle")
+    sel = {}
+    for split in ("train", "heldout"):
+        for x in json.loads((pdir / "selected" / f"puzzle_{split}.json").read_text())["items"]:
+            sel[x["id"]] = split
+    for iid, r in ps.items():
+        it = pc.get(iid)
+        if it is None:
+            continue
+        fix = [d["d"] for d in r["draws"] if not d["c"] and "\\ " in (d.get("a") or "")
+               and word_task_correct(it["grader"]["task"], it["grader"]["entry"], d["a"].replace("\\ ", " "))]
+        n_ls = sum("\\ " in (d.get("a") or "") for d in r["draws"])
+        if n_ls:
+            out["latex_space"][iid] = {"role": it["role"], "selected": sel.get(iid), "k": r["k"], "n": r["n"],
+                                       "draws_with_latex_space": n_ls, "would_be_correct": len(fix),
+                                       "k_after": r["k"] + len(fix)}
+    v = out["latex_space"].values()
+    out["latex_space_summary"] = {"items_with_any": len(out["latex_space"]),
+                                  "draws_would_flip": sum(x["would_be_correct"] for x in v),
+                                  "screened_draws": sum(r["n"] for r in ps.values()),
+                                  "selected_items_affected": sorted(i for i, x in out["latex_space"].items()
+                                                                    if x["selected"] and x["would_be_correct"])}
+    save_json(Path(a.results) / "grader_audit2.json", out)
+    print(json.dumps(out["latex_space_summary"]), len(out["math_positives"]))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--phase", default="A")
     ap.add_argument("--results", required=True)
+    ap.add_argument("--part2", action="store_true")
     a = ap.parse_args()
+    if a.part2:
+        return positives_and_latex_space(a)
     pdir = PROJ_DATA / f"phase{a.phase}"
     rep = json.loads((pdir / "selected" / "selection_report.json").read_text())
     out = {"flagged": [], "sample": {}, "scorers": {}}
