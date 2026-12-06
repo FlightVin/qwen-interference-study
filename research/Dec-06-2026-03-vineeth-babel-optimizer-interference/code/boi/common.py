@@ -19,7 +19,7 @@ PROMPT_PREFIX = "Solve the following problem. Show your working and put your fin
 # Pinned revisions (one revision and tokenizer per size). 1.7B keeps the revision of the prior studies.
 MODELS = {
     "Qwen/Qwen3-1.7B": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
-    "Qwen/Qwen3-4B": None,   # filled from models/pins.json by boi.common.model_revision()
+    "Qwen/Qwen3-4B": "1cfa9a7208912126459214e8b04321603b3df60c",   # HF main on 2026-12-06 (boi-env-build)
 }
 
 

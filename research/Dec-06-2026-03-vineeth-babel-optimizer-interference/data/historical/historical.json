@@ -1,0 +1,5293 @@
+{
+ "note": "Historical roles of math items (phase-2 hard_train -> train; phase-2 hard_heldout and the 301-item set of study Nov-23-2026-02 -> heldout) and the hard puzzles of study Nov-22-2026-01. Quality exclusions: phase-2 hand review found the gold answer wrong or unverifiable.",
+ "sources": {
+  "hard_train": {
+   "n": 32,
+   "sha256": "bdc13de7fc30fa47a853e50ebd311f6ca25c4238e39ba15c5248a6cfbb151884"
+  },
+  "hard_heldout": {
+   "n": 32,
+   "sha256": "f42c448591e3c13998e8ffb9983302a6f9d3ad6e440cd190e3836cd3d01ead71"
+  },
+  "hard_heldout_large": {
+   "n": 301,
+   "sha256": "dce8620f3af1e49a21ee411fbf87b6580dd90e07e72dd7d01613258996beeb4b"
+  },
+  "hardpz_train": {
+   "n": 64,
+   "sha256": "a9c74968f4485f959fab5b71c2be7c907a244a8e6f11b24c55cd2a1da90109ce"
+  },
+  "hardpz_heldout": {
+   "n": 64,
+   "sha256": "aae42b0fe50a052011bee041e2f489c55f74f4265b012abfc21fea38cef38244"
+  }
+ },
+ "math_roles": {
+  "omni-0793": "train",
+  "omni-1735": "train",
+  "omni-1814": "train",
+  "omni-2140": "train",
+  "omni-2430": "train",
+  "omni-0962": "train",
+  "omni-0528": "train",
+  "omni-0596": "train",
+  "omni-1877": "train",
+  "omni-0757": "train",
+  "omni-1299": "train",
+  "omni-0848": "train",
+  "omni-1590": "train",
+  "omni-0912": "train",
+  "omni-1315": "train",
+  "omni-2082": "train",
+  "omni-2543": "train",
+  "omni-2584": "train",
+  "omni-2215": "train",
+  "omni-2546": "train",
+  "omni-1362": "train",
+  "omni-2207": "train",
+  "omni-1689": "train",
+  "omni-2600": "train",
+  "omni-1346": "train",
+  "omni-1728": "train",
+  "omni-1900": "train",
+  "omni-3709": "train",
+  "omni-1391": "train",
+  "omni-0166": "train",
+  "omni-1488": "train",
+  "omni-3926": "train",
+  "omni-1321": "heldout",
+  "omni-1510": "heldout",
+  "omni-2617": "heldout",
+  "omni-3380": "heldout",
+  "omni-0634": "heldout",
+  "omni-1427": "heldout",
+  "omni-1607": "heldout",
+  "omni-1978": "heldout",
+  "omni-1222": "heldout",
+  "omni-1409": "heldout",
+  "omni-3369": "heldout",
+  "omni-2461": "heldout",
+  "omni-2575": "heldout",
+  "omni-1177": "heldout",
+  "omni-2072": "heldout",
+  "omni-2104": "heldout",
+  "omni-2258": "heldout",
+  "omni-0970": "heldout",
+  "omni-1963": "heldout",
+  "omni-0817": "heldout",
+  "omni-0996": "heldout",
+  "omni-1681": "heldout",
+  "omni-1502": "heldout",
+  "omni-1613": "heldout",
+  "omni-2211": "heldout",
+  "omni-2606": "heldout",
+  "omni-2204": "heldout",
+  "omni-1259": "heldout",
+  "omni-1562": "heldout",
+  "omni-0563": "heldout",
+  "omni-0238": "heldout",
+  "omni-1605": "heldout",
+  "omni-0017": "heldout",
+  "omni-0079": "heldout",
+  "omni-0101": "heldout",
+  "omni-0145": "heldout",
+  "omni-0196": "heldout",
+  "omni-0225": "heldout",
+  "omni-0314": "heldout",
+  "omni-0318": "heldout",
+  "omni-0333": "heldout",
+  "omni-0334": "heldout",
+  "omni-0438": "heldout",
+  "omni-0455": "heldout",
+  "omni-0502": "heldout",
+  "omni-0510": "heldout",
+  "omni-0531": "heldout",
+  "omni-0539": "heldout",
+  "omni-0540": "heldout",
+  "omni-0541": "heldout",
+  "omni-0542": "heldout",
+  "omni-0543": "heldout",
+  "omni-0565": "heldout",
+  "omni-0579": "heldout",
+  "omni-0582": "heldout",
+  "omni-0583": "heldout",
+  "omni-0588": "heldout",
+  "omni-0592": "heldout",
+  "omni-0604": "heldout",
+  "omni-0619": "heldout",
+  "omni-0661": "heldout",
+  "omni-0666": "heldout",
+  "omni-0668": "heldout",
+  "omni-0672": "heldout",
+  "omni-0679": "heldout",
+  "omni-0687": "heldout",
+  "omni-0689": "heldout",
+  "omni-0693": "heldout",
+  "omni-0698": "heldout",
+  "omni-0703": "heldout",
+  "omni-0716": "heldout",
+  "omni-0728": "heldout",
+  "omni-0740": "heldout",
+  "omni-0743": "heldout",
+  "omni-0749": "heldout",
+  "omni-0761": "heldout",
+  "omni-0763": "heldout",
+  "omni-0765": "heldout",
+  "omni-0785": "heldout",
+  "omni-0804": "heldout",
+  "omni-0806": "heldout",
+  "omni-0812": "heldout",
+  "omni-0818": "heldout",
+  "omni-0819": "heldout",
+  "omni-0825": "heldout",
+  "omni-0836": "heldout",
+  "omni-0843": "heldout",
+  "omni-0846": "heldout",
+  "omni-0853": "heldout",
+  "omni-0854": "heldout",
+  "omni-0864": "heldout",
+  "omni-0874": "heldout",
+  "omni-0875": "heldout",
+  "omni-0876": "heldout",
+  "omni-0879": "heldout",
+  "omni-0888": "heldout",
+  "omni-0900": "heldout",
+  "omni-0906": "heldout",
+  "omni-0907": "heldout",
+  "omni-0915": "heldout",
+  "omni-0917": "heldout",
+  "omni-0935": "heldout",
+  "omni-0956": "heldout",
+  "omni-0978": "heldout",
+  "omni-0992": "heldout",
+  "omni-1007": "heldout",
+  "omni-1017": "heldout",
+  "omni-1023": "heldout",
+  "omni-1024": "heldout",
+  "omni-1027": "heldout",
+  "omni-1034": "heldout",
+  "omni-1066": "heldout",
+  "omni-1071": "heldout",
+  "omni-1082": "heldout",
+  "omni-1091": "heldout",
+  "omni-1099": "heldout",
+  "omni-1107": "heldout",
+  "omni-1109": "heldout",
+  "omni-1124": "heldout",
+  "omni-1131": "heldout",
+  "omni-1135": "heldout",
+  "omni-1138": "heldout",
+  "omni-1140": "heldout",
+  "omni-1144": "heldout",
+  "omni-1175": "heldout",
+  "omni-1184": "heldout",
+  "omni-1187": "heldout",
+  "omni-1194": "heldout",
+  "omni-1207": "heldout",
+  "omni-1258": "heldout",
+  "omni-1290": "heldout",
+  "omni-1291": "heldout",
+  "omni-1302": "heldout",
+  "omni-1320": "heldout",
+  "omni-1322": "heldout",
+  "omni-1326": "heldout",
+  "omni-1334": "heldout",
+  "omni-1338": "heldout",
+  "omni-1356": "heldout",
+  "omni-1378": "heldout",
+  "omni-1385": "heldout",
+  "omni-1438": "heldout",
+  "omni-1448": "heldout",
+  "omni-1460": "heldout",
+  "omni-1470": "heldout",
+  "omni-1483": "heldout",
+  "omni-1486": "heldout",
+  "omni-1490": "heldout",
+  "omni-1499": "heldout",
+  "omni-1535": "heldout",
+  "omni-1536": "heldout",
+  "omni-1539": "heldout",
+  "omni-1543": "heldout",
+  "omni-1551": "heldout",
+  "omni-1552": "heldout",
+  "omni-1553": "heldout",
+  "omni-1555": "heldout",
+  "omni-1571": "heldout",
+  "omni-1581": "heldout",
+  "omni-1585": "heldout",
+  "omni-1589": "heldout",
+  "omni-1621": "heldout",
+  "omni-1623": "heldout",
+  "omni-1651": "heldout",
+  "omni-1654": "heldout",
+  "omni-1666": "heldout",
+  "omni-1673": "heldout",
+  "omni-1678": "heldout",
+  "omni-1686": "heldout",
+  "omni-1690": "heldout",
+  "omni-1719": "heldout",
+  "omni-1725": "heldout",
+  "omni-1740": "heldout",
+  "omni-1768": "heldout",
+  "omni-1774": "heldout",
+  "omni-1791": "heldout",
+  "omni-1799": "heldout",
+  "omni-1813": "heldout",
+  "omni-1818": "heldout",
+  "omni-1823": "heldout",
+  "omni-1825": "heldout",
+  "omni-1832": "heldout",
+  "omni-1836": "heldout",
+  "omni-1849": "heldout",
+  "omni-1861": "heldout",
+  "omni-1862": "heldout",
+  "omni-1895": "heldout",
+  "omni-1903": "heldout",
+  "omni-1906": "heldout",
+  "omni-1907": "heldout",
+  "omni-1911": "heldout",
+  "omni-1912": "heldout",
+  "omni-1923": "heldout",
+  "omni-1926": "heldout",
+  "omni-1929": "heldout",
+  "omni-1941": "heldout",
+  "omni-1942": "heldout",
+  "omni-1954": "heldout",
+  "omni-1961": "heldout",
+  "omni-1964": "heldout",
+  "omni-1966": "heldout",
+  "omni-1973": "heldout",
+  "omni-1975": "heldout",
+  "omni-1976": "heldout",
+  "omni-1981": "heldout",
+  "omni-2013": "heldout",
+  "omni-2042": "heldout",
+  "omni-2050": "heldout",
+  "omni-2075": "heldout",
+  "omni-2076": "heldout",
+  "omni-2078": "heldout",
+  "omni-2090": "heldout",
+  "omni-2095": "heldout",
+  "omni-2097": "heldout",
+  "omni-2108": "heldout",
+  "omni-2113": "heldout",
+  "omni-2119": "heldout",
+  "omni-2124": "heldout",
+  "omni-2126": "heldout",
+  "omni-2159": "heldout",
+  "omni-2162": "heldout",
+  "omni-2176": "heldout",
+  "omni-2180": "heldout",
+  "omni-2185": "heldout",
+  "omni-2188": "heldout",
+  "omni-2192": "heldout",
+  "omni-2194": "heldout",
+  "omni-2197": "heldout",
+  "omni-2199": "heldout",
+  "omni-2202": "heldout",
+  "omni-2218": "heldout",
+  "omni-2234": "heldout",
+  "omni-2262": "heldout",
+  "omni-2269": "heldout",
+  "omni-2274": "heldout",
+  "omni-2294": "heldout",
+  "omni-2303": "heldout",
+  "omni-2309": "heldout",
+  "omni-2310": "heldout",
+  "omni-2318": "heldout",
+  "omni-2333": "heldout",
+  "omni-2344": "heldout",
+  "omni-2352": "heldout",
+  "omni-2361": "heldout",
+  "omni-2382": "heldout",
+  "omni-2402": "heldout",
+  "omni-2405": "heldout",
+  "omni-2412": "heldout",
+  "omni-2450": "heldout",
+  "omni-2464": "heldout",
+  "omni-2468": "heldout",
+  "omni-2475": "heldout",
+  "omni-2476": "heldout",
+  "omni-2484": "heldout",
+  "omni-2490": "heldout",
+  "omni-2494": "heldout",
+  "omni-2498": "heldout",
+  "omni-2503": "heldout",
+  "omni-2527": "heldout",
+  "omni-2530": "heldout",
+  "omni-2541": "heldout",
+  "omni-2555": "heldout",
+  "omni-2573": "heldout",
+  "omni-2581": "heldout",
+  "omni-2592": "heldout",
+  "omni-2593": "heldout",
+  "omni-2595": "heldout",
+  "omni-2608": "heldout",
+  "omni-2618": "heldout",
+  "omni-2623": "heldout",
+  "omni-2627": "heldout",
+  "omni-2633": "heldout",
+  "omni-3188": "heldout",
+  "omni-3207": "heldout",
+  "omni-3224": "heldout",
+  "omni-3241": "heldout",
+  "omni-3250": "heldout",
+  "omni-3252": "heldout",
+  "omni-3347": "heldout",
+  "omni-3352": "heldout",
+  "omni-3551": "heldout",
+  "omni-3583": "heldout",
+  "omni-3607": "heldout",
+  "omni-3659": "heldout",
+  "omni-3678": "heldout",
+  "omni-3721": "heldout",
+  "omni-3727": "heldout",
+  "omni-3790": "heldout",
+  "omni-3808": "heldout",
+  "omni-3822": "heldout",
+  "omni-3839": "heldout",
+  "omni-3853": "heldout",
+  "omni-3855": "heldout",
+  "omni-3902": "heldout",
+  "omni-3936": "heldout",
+  "omni-3994": "heldout",
+  "omni-3995": "heldout",
+  "omni-4003": "heldout",
+  "omni-4052": "heldout",
+  "omni-4096": "heldout",
+  "omni-4170": "heldout"
+ },
+ "puzzles": {
+  "hpt-letter_jumble-L1-s5001-004": {
+   "role": "train",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: anneaxtnoi\n",
+   "answer": "annexation",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: anneaxtnoi\n",
+    "answer": "annexation",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 4,
+     "num_words": 1,
+     "corruption_level": 0.25131653580125346,
+     "scrambled_words": [
+      "anneaxtnoi"
+     ],
+     "original_words": [
+      "annexation"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "gen_seed": 5001
+  },
+  "hpt-letter_jumble-L1-s5001-037": {
+   "role": "train",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: slpmiy\n",
+   "answer": "simply",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: slpmiy\n",
+    "answer": "simply",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 37,
+     "num_words": 1,
+     "corruption_level": 0.4513385498728256,
+     "scrambled_words": [
+      "slpmiy"
+     ],
+     "original_words": [
+      "simply"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "gen_seed": 5001
+  },
+  "hpt-letter_jumble-L1-s5001-044": {
+   "role": "train",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: cearh\n",
+   "answer": "reach",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: cearh\n",
+    "answer": "reach",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 44,
+     "num_words": 1,
+     "corruption_level": 0.10461128820845432,
+     "scrambled_words": [
+      "cearh"
+     ],
+     "original_words": [
+      "reach"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "gen_seed": 5001
+  },
+  "hpt-letter_jumble-L1-s5001-054": {
+   "role": "train",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: rou bwseite\n",
+   "answer": "our website",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: rou bwseite\n",
+    "answer": "our website",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 54,
+     "num_words": 2,
+     "corruption_level": 0.8541654534229695,
+     "scrambled_words": [
+      "rou",
+      "bwseite"
+     ],
+     "original_words": [
+      "our",
+      "website"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "gen_seed": 5001
+  },
+  "hpt-letter_jumble-L1-s5001-057": {
+   "role": "train",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: ereh orf\n",
+   "answer": "here for",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: ereh orf\n",
+    "answer": "here for",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 57,
+     "num_words": 2,
+     "corruption_level": 0.7526013292698556,
+     "scrambled_words": [
+      "ereh",
+      "orf"
+     ],
+     "original_words": [
+      "here",
+      "for"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "gen_seed": 5001
+  },
+  "hpt-letter_jumble-L1-s5001-060": {
+   "role": "train",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: fo reproucding\n",
+   "answer": "of reproducing",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: fo reproucding\n",
+    "answer": "of reproducing",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 60,
+     "num_words": 2,
+     "corruption_level": 0.23177246790757727,
+     "scrambled_words": [
+      "fo",
+      "reproucding"
+     ],
+     "original_words": [
+      "of",
+      "reproducing"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "gen_seed": 5001
+  },
+  "hpt-letter_jumble-L1-s5001-110": {
+   "role": "train",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: poorf\n",
+   "answer": "proof",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: poorf\n",
+    "answer": "proof",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 110,
+     "num_words": 1,
+     "corruption_level": 0.11852956454144188,
+     "scrambled_words": [
+      "poorf"
+     ],
+     "original_words": [
+      "proof"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "gen_seed": 5001
+  },
+  "hpt-letter_jumble-L2-s5002-028": {
+   "role": "train",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: nedur eht wlas\n",
+   "answer": "under the laws",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: nedur eht wlas\n",
+    "answer": "under the laws",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 28,
+     "num_words": 3,
+     "corruption_level": 0.5701661281327095,
+     "scrambled_words": [
+      "nedur",
+      "eht",
+      "wlas"
+     ],
+     "original_words": [
+      "under",
+      "the",
+      "laws"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       2,
+       3
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 2,
+    "max_words": 3
+   },
+   "gen_seed": 5002
+  },
+  "hpt-letter_jumble-L2-s5002-051": {
+   "role": "train",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: tSatse ew\n",
+   "answer": "States we",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: tSatse ew\n",
+    "answer": "States we",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 51,
+     "num_words": 2,
+     "corruption_level": 0.596318750073358,
+     "scrambled_words": [
+      "tSatse",
+      "ew"
+     ],
+     "original_words": [
+      "States",
+      "we"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       2,
+       3
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 2,
+    "max_words": 3
+   },
+   "gen_seed": 5002
+  },
+  "hpt-letter_jumble-L3-s5003-019": {
+   "role": "train",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: Why corDto sa\n",
+   "answer": "Why Doctor as",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: Why corDto sa\n",
+    "answer": "Why Doctor as",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 19,
+     "num_words": 3,
+     "corruption_level": 0.881091283206969,
+     "scrambled_words": [
+      "Why",
+      "corDto",
+      "sa"
+     ],
+     "original_words": [
+      "Why",
+      "Doctor",
+      "as"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       3,
+       4
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 3,
+    "max_words": 4
+   },
+   "gen_seed": 5003
+  },
+  "hpt-letter_jumble-L3-s5003-027": {
+   "role": "train",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: nedur eht wlas fo\n",
+   "answer": "under the laws of",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: nedur eht wlas fo\n",
+    "answer": "under the laws of",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 27,
+     "num_words": 4,
+     "corruption_level": 0.5701661281327095,
+     "scrambled_words": [
+      "nedur",
+      "eht",
+      "wlas",
+      "fo"
+     ],
+     "original_words": [
+      "under",
+      "the",
+      "laws",
+      "of"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       3,
+       4
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 3,
+    "max_words": 4
+   },
+   "gen_seed": 5003
+  },
+  "hpt-letter_jumble-L3-s5003-041": {
+   "role": "train",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: ti awya ro\n",
+   "answer": "it away or",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: ti awya ro\n",
+    "answer": "it away or",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 41,
+     "num_words": 3,
+     "corruption_level": 0.88828513513671,
+     "scrambled_words": [
+      "ti",
+      "awya",
+      "ro"
+     ],
+     "original_words": [
+      "it",
+      "away",
+      "or"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       3,
+       4
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 3,
+    "max_words": 4
+   },
+   "gen_seed": 5003
+  },
+  "hpt-letter_jumble-L3-s5003-070": {
+   "role": "train",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: teem adn peek\n",
+   "answer": "meet and keep",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: teem adn peek\n",
+    "answer": "meet and keep",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 70,
+     "num_words": 3,
+     "corruption_level": 0.34208886605907085,
+     "scrambled_words": [
+      "teem",
+      "adn",
+      "peek"
+     ],
+     "original_words": [
+      "meet",
+      "and",
+      "keep"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       3,
+       4
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 3,
+    "max_words": 4
+   },
+   "gen_seed": 5003
+  },
+  "hpt-letter_jumble-L3-s5003-075": {
+   "role": "train",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: may tno eb esud\n",
+   "answer": "may not be used",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: may tno eb esud\n",
+    "answer": "may not be used",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 75,
+     "num_words": 4,
+     "corruption_level": 0.7927220139146911,
+     "scrambled_words": [
+      "may",
+      "tno",
+      "eb",
+      "esud"
+     ],
+     "original_words": [
+      "may",
+      "not",
+      "be",
+      "used"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       3,
+       4
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 3,
+    "max_words": 4
+   },
+   "gen_seed": 5003
+  },
+  "hpt-letter_jumble-L3-s5003-118": {
+   "role": "train",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: nlera all taht\n",
+   "answer": "learn all that",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: nlera all taht\n",
+    "answer": "learn all that",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 118,
+     "num_words": 3,
+     "corruption_level": 0.6749825866895992,
+     "scrambled_words": [
+      "nlera",
+      "all",
+      "taht"
+     ],
+     "original_words": [
+      "learn",
+      "all",
+      "that"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       3,
+       4
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 3,
+    "max_words": 4
+   },
+   "gen_seed": 5003
+  },
+  "hpt-letter_jumble-L3-s5003-135": {
+   "role": "train",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: rdae yb yruo\n",
+   "answer": "read by your",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: rdae yb yruo\n",
+    "answer": "read by your",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 135,
+     "num_words": 3,
+     "corruption_level": 0.449512212434233,
+     "scrambled_words": [
+      "rdae",
+      "yb",
+      "yruo"
+     ],
+     "original_words": [
+      "read",
+      "by",
+      "your"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       3,
+       4
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 3,
+    "max_words": 4
+   },
+   "gen_seed": 5003
+  },
+  "hpt-spell_backward-L1-s5001-011": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): garbell",
+   "answer": "llebrag",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): garbell",
+    "answer": "llebrag",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 11,
+     "word": "garbell",
+     "word_len": 7,
+     "difficulty": {
+      "word_len": [
+       7,
+       9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 7,
+    "max_word_len": 9
+   },
+   "gen_seed": 5001
+  },
+  "hpt-spell_backward-L1-s5001-020": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): responder",
+   "answer": "rednopser",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): responder",
+    "answer": "rednopser",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 20,
+     "word": "responder",
+     "word_len": 9,
+     "difficulty": {
+      "word_len": [
+       7,
+       9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 7,
+    "max_word_len": 9
+   },
+   "gen_seed": 5001
+  },
+  "hpt-spell_backward-L1-s5001-029": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): humidify",
+   "answer": "yfidimuh",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): humidify",
+    "answer": "yfidimuh",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 29,
+     "word": "humidify",
+     "word_len": 8,
+     "difficulty": {
+      "word_len": [
+       7,
+       9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 7,
+    "max_word_len": 9
+   },
+   "gen_seed": 5001
+  },
+  "hpt-spell_backward-L1-s5001-051": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): undenied",
+   "answer": "deinednu",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): undenied",
+    "answer": "deinednu",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 51,
+     "word": "undenied",
+     "word_len": 8,
+     "difficulty": {
+      "word_len": [
+       7,
+       9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 7,
+    "max_word_len": 9
+   },
+   "gen_seed": 5001
+  },
+  "hpt-spell_backward-L1-s5001-087": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): phycology",
+   "answer": "ygolocyhp",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): phycology",
+    "answer": "ygolocyhp",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 87,
+     "word": "phycology",
+     "word_len": 9,
+     "difficulty": {
+      "word_len": [
+       7,
+       9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 7,
+    "max_word_len": 9
+   },
+   "gen_seed": 5001
+  },
+  "hpt-spell_backward-L1-s5001-105": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): crookbill",
+   "answer": "llibkoorc",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): crookbill",
+    "answer": "llibkoorc",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 105,
+     "word": "crookbill",
+     "word_len": 9,
+     "difficulty": {
+      "word_len": [
+       7,
+       9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 7,
+    "max_word_len": 9
+   },
+   "gen_seed": 5001
+  },
+  "hpt-spell_backward-L1-s5001-119": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): stannite",
+   "answer": "etinnats",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): stannite",
+    "answer": "etinnats",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 119,
+     "word": "stannite",
+     "word_len": 8,
+     "difficulty": {
+      "word_len": [
+       7,
+       9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 7,
+    "max_word_len": 9
+   },
+   "gen_seed": 5001
+  },
+  "hpt-spell_backward-L1-s5001-125": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): banjoist",
+   "answer": "tsiojnab",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): banjoist",
+    "answer": "tsiojnab",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 125,
+     "word": "banjoist",
+     "word_len": 8,
+     "difficulty": {
+      "word_len": [
+       7,
+       9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 7,
+    "max_word_len": 9
+   },
+   "gen_seed": 5001
+  },
+  "hpt-spell_backward-L1-s5001-133": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): sphacel",
+   "answer": "lecahps",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): sphacel",
+    "answer": "lecahps",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 133,
+     "word": "sphacel",
+     "word_len": 7,
+     "difficulty": {
+      "word_len": [
+       7,
+       9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 7,
+    "max_word_len": 9
+   },
+   "gen_seed": 5001
+  },
+  "hpt-spell_backward-L1-s5001-134": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): hydatoid",
+   "answer": "diotadyh",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): hydatoid",
+    "answer": "diotadyh",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 134,
+     "word": "hydatoid",
+     "word_len": 8,
+     "difficulty": {
+      "word_len": [
+       7,
+       9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 7,
+    "max_word_len": 9
+   },
+   "gen_seed": 5001
+  },
+  "hpt-spell_backward-L2-s5002-023": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): moonshiny",
+   "answer": "ynihsnoom",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): moonshiny",
+    "answer": "ynihsnoom",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 23,
+     "word": "moonshiny",
+     "word_len": 9,
+     "difficulty": {
+      "word_len": [
+       8,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 8,
+    "max_word_len": 10
+   },
+   "gen_seed": 5002
+  },
+  "hpt-spell_backward-L2-s5002-027": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): siderose",
+   "answer": "esoredis",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): siderose",
+    "answer": "esoredis",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 27,
+     "word": "siderose",
+     "word_len": 8,
+     "difficulty": {
+      "word_len": [
+       8,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 8,
+    "max_word_len": 10
+   },
+   "gen_seed": 5002
+  },
+  "hpt-spell_backward-L2-s5002-089": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): Heritiera",
+   "answer": "areitireH",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): Heritiera",
+    "answer": "areitireH",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 89,
+     "word": "Heritiera",
+     "word_len": 9,
+     "difficulty": {
+      "word_len": [
+       8,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 8,
+    "max_word_len": 10
+   },
+   "gen_seed": 5002
+  },
+  "hpt-spell_backward-L2-s5002-093": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): bloodied",
+   "answer": "deidoolb",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): bloodied",
+    "answer": "deidoolb",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 93,
+     "word": "bloodied",
+     "word_len": 8,
+     "difficulty": {
+      "word_len": [
+       8,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 8,
+    "max_word_len": 10
+   },
+   "gen_seed": 5002
+  },
+  "hpt-spell_backward-L2-s5002-101": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): stomatomy",
+   "answer": "ymotamots",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): stomatomy",
+    "answer": "ymotamots",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 101,
+     "word": "stomatomy",
+     "word_len": 9,
+     "difficulty": {
+      "word_len": [
+       8,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 8,
+    "max_word_len": 10
+   },
+   "gen_seed": 5002
+  },
+  "hpt-spell_backward-L2-s5002-107": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): poundcake",
+   "answer": "ekacdnuop",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): poundcake",
+    "answer": "ekacdnuop",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 107,
+     "word": "poundcake",
+     "word_len": 9,
+     "difficulty": {
+      "word_len": [
+       8,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 8,
+    "max_word_len": 10
+   },
+   "gen_seed": 5002
+  },
+  "hpt-spell_backward-L2-s5002-114": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): Hippomedon",
+   "answer": "nodemoppiH",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): Hippomedon",
+    "answer": "nodemoppiH",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 114,
+     "word": "Hippomedon",
+     "word_len": 10,
+     "difficulty": {
+      "word_len": [
+       8,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 8,
+    "max_word_len": 10
+   },
+   "gen_seed": 5002
+  },
+  "hpt-spell_backward-L2-s5002-116": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): Chapacura",
+   "answer": "arucapahC",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): Chapacura",
+    "answer": "arucapahC",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 116,
+     "word": "Chapacura",
+     "word_len": 9,
+     "difficulty": {
+      "word_len": [
+       8,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 8,
+    "max_word_len": 10
+   },
+   "gen_seed": 5002
+  },
+  "hpt-spell_backward-L2-s5002-118": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): opiparous",
+   "answer": "suorapipo",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): opiparous",
+    "answer": "suorapipo",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 118,
+     "word": "opiparous",
+     "word_len": 9,
+     "difficulty": {
+      "word_len": [
+       8,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 8,
+    "max_word_len": 10
+   },
+   "gen_seed": 5002
+  },
+  "hpt-spell_backward-L2-s5002-126": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): unsilent",
+   "answer": "tnelisnu",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): unsilent",
+    "answer": "tnelisnu",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 126,
+     "word": "unsilent",
+     "word_len": 8,
+     "difficulty": {
+      "word_len": [
+       8,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 8,
+    "max_word_len": 10
+   },
+   "gen_seed": 5002
+  },
+  "hpt-spell_backward-L2-s5002-136": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): bisetous",
+   "answer": "suotesib",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): bisetous",
+    "answer": "suotesib",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 136,
+     "word": "bisetous",
+     "word_len": 8,
+     "difficulty": {
+      "word_len": [
+       8,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 8,
+    "max_word_len": 10
+   },
+   "gen_seed": 5002
+  },
+  "hpt-spell_backward-L2-s5002-138": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): denaturate",
+   "answer": "etarutaned",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): denaturate",
+    "answer": "etarutaned",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 138,
+     "word": "denaturate",
+     "word_len": 10,
+     "difficulty": {
+      "word_len": [
+       8,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 8,
+    "max_word_len": 10
+   },
+   "gen_seed": 5002
+  },
+  "hpt-spell_backward-L2-s5002-143": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): mataeology",
+   "answer": "ygoloeatam",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): mataeology",
+    "answer": "ygoloeatam",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 143,
+     "word": "mataeology",
+     "word_len": 10,
+     "difficulty": {
+      "word_len": [
+       8,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 8,
+    "max_word_len": 10
+   },
+   "gen_seed": 5002
+  },
+  "hpt-spell_backward-L3-s5003-033": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): Protodonta",
+   "answer": "atnodotorP",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): Protodonta",
+    "answer": "atnodotorP",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 33,
+     "word": "Protodonta",
+     "word_len": 10,
+     "difficulty": {
+      "word_len": [
+       10,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 10,
+    "max_word_len": 10
+   },
+   "gen_seed": 5003
+  },
+  "hpt-spell_backward-L3-s5003-039": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): digitately",
+   "answer": "yletatigid",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): digitately",
+    "answer": "yletatigid",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 39,
+     "word": "digitately",
+     "word_len": 10,
+     "difficulty": {
+      "word_len": [
+       10,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 10,
+    "max_word_len": 10
+   },
+   "gen_seed": 5003
+  },
+  "hpt-spell_backward-L3-s5003-044": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): subnitrate",
+   "answer": "etartinbus",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): subnitrate",
+    "answer": "etartinbus",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 44,
+     "word": "subnitrate",
+     "word_len": 10,
+     "difficulty": {
+      "word_len": [
+       10,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 10,
+    "max_word_len": 10
+   },
+   "gen_seed": 5003
+  },
+  "hpt-spell_backward-L3-s5003-053": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): Negrophobe",
+   "answer": "ebohporgeN",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): Negrophobe",
+    "answer": "ebohporgeN",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 53,
+     "word": "Negrophobe",
+     "word_len": 10,
+     "difficulty": {
+      "word_len": [
+       10,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 10,
+    "max_word_len": 10
+   },
+   "gen_seed": 5003
+  },
+  "hpt-spell_backward-L3-s5003-068": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): fructiform",
+   "answer": "mrofitcurf",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): fructiform",
+    "answer": "mrofitcurf",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 68,
+     "word": "fructiform",
+     "word_len": 10,
+     "difficulty": {
+      "word_len": [
+       10,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 10,
+    "max_word_len": 10
+   },
+   "gen_seed": 5003
+  },
+  "hpt-spell_backward-L3-s5003-073": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): gordiacean",
+   "answer": "naecaidrog",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): gordiacean",
+    "answer": "naecaidrog",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 73,
+     "word": "gordiacean",
+     "word_len": 10,
+     "difficulty": {
+      "word_len": [
+       10,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 10,
+    "max_word_len": 10
+   },
+   "gen_seed": 5003
+  },
+  "hpt-spell_backward-L3-s5003-076": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): antebridal",
+   "answer": "ladirbetna",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): antebridal",
+    "answer": "ladirbetna",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 76,
+     "word": "antebridal",
+     "word_len": 10,
+     "difficulty": {
+      "word_len": [
+       10,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 10,
+    "max_word_len": 10
+   },
+   "gen_seed": 5003
+  },
+  "hpt-spell_backward-L3-s5003-079": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): nongenetic",
+   "answer": "citenegnon",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): nongenetic",
+    "answer": "citenegnon",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 79,
+     "word": "nongenetic",
+     "word_len": 10,
+     "difficulty": {
+      "word_len": [
+       10,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 10,
+    "max_word_len": 10
+   },
+   "gen_seed": 5003
+  },
+  "hpt-spell_backward-L3-s5003-098": {
+   "role": "train",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): oversubtle",
+   "answer": "eltbusrevo",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): oversubtle",
+    "answer": "eltbusrevo",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 98,
+     "word": "oversubtle",
+     "word_len": 10,
+     "difficulty": {
+      "word_len": [
+       10,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 10,
+    "max_word_len": 10
+   },
+   "gen_seed": 5003
+  },
+  "hpt-word_sorting-L1-s5001-023": {
+   "role": "train",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: particular, refund, Oswald, Many, infinite\n",
+   "answer": "Many, Oswald, infinite, particular, refund",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: particular, refund, Oswald, Many, infinite\n",
+    "answer": "Many, Oswald, infinite, particular, refund",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 23,
+     "original_words": [
+      "particular",
+      "refund",
+      "Oswald",
+      "Many",
+      "infinite"
+     ],
+     "sorted_words": [
+      "Many",
+      "Oswald",
+      "infinite",
+      "particular",
+      "refund"
+     ],
+     "transformed_words": [
+      "particular",
+      "refund",
+      "Oswald",
+      "Many",
+      "infinite"
+     ],
+     "direction": "ascending",
+     "num_words": 5,
+     "word_length": 10,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "gen_seed": 5001
+  },
+  "hpt-word_sorting-L1-s5001-041": {
+   "role": "train",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: whence, Heat, awoke, abating\n",
+   "answer": "whence, awoke, abating, Heat",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: whence, Heat, awoke, abating\n",
+    "answer": "whence, awoke, abating, Heat",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 41,
+     "original_words": [
+      "whence",
+      "Heat",
+      "awoke",
+      "abating"
+     ],
+     "sorted_words": [
+      "whence",
+      "awoke",
+      "abating",
+      "Heat"
+     ],
+     "transformed_words": [
+      "whence",
+      "Heat",
+      "awoke",
+      "abating"
+     ],
+     "direction": "descending",
+     "num_words": 4,
+     "word_length": 7,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "gen_seed": 5001
+  },
+  "hpt-word_sorting-L1-s5001-042": {
+   "role": "train",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: star, 500, demand, These, please\n",
+   "answer": "500, These, demand, please, star",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: star, 500, demand, These, please\n",
+    "answer": "500, These, demand, please, star",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 42,
+     "original_words": [
+      "star",
+      "500",
+      "demand",
+      "These",
+      "please"
+     ],
+     "sorted_words": [
+      "500",
+      "These",
+      "demand",
+      "please",
+      "star"
+     ],
+     "transformed_words": [
+      "star",
+      "500",
+      "demand",
+      "These",
+      "please"
+     ],
+     "direction": "ascending",
+     "num_words": 5,
+     "word_length": 6,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "gen_seed": 5001
+  },
+  "hpt-word_sorting-L1-s5001-078": {
+   "role": "train",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: charitable, reporters, amounting, division\n",
+   "answer": "reporters, division, charitable, amounting",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: charitable, reporters, amounting, division\n",
+    "answer": "reporters, division, charitable, amounting",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 78,
+     "original_words": [
+      "charitable",
+      "reporters",
+      "amounting",
+      "division"
+     ],
+     "sorted_words": [
+      "reporters",
+      "division",
+      "charitable",
+      "amounting"
+     ],
+     "transformed_words": [
+      "charitable",
+      "reporters",
+      "amounting",
+      "division"
+     ],
+     "direction": "descending",
+     "num_words": 4,
+     "word_length": 10,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "gen_seed": 5001
+  },
+  "hpt-word_sorting-L1-s5001-117": {
+   "role": "train",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: noticed, unpatriotic, editors, something, business\n",
+   "answer": "unpatriotic, something, noticed, editors, business",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: noticed, unpatriotic, editors, something, business\n",
+    "answer": "unpatriotic, something, noticed, editors, business",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 117,
+     "original_words": [
+      "noticed",
+      "unpatriotic",
+      "editors",
+      "something",
+      "business"
+     ],
+     "sorted_words": [
+      "unpatriotic",
+      "something",
+      "noticed",
+      "editors",
+      "business"
+     ],
+     "transformed_words": [
+      "noticed",
+      "unpatriotic",
+      "editors",
+      "something",
+      "business"
+     ],
+     "direction": "descending",
+     "num_words": 5,
+     "word_length": 11,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "gen_seed": 5001
+  },
+  "hpt-word_sorting-L1-s5001-123": {
+   "role": "train",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: sensitive, research, son, Though\n",
+   "answer": "Though, research, sensitive, son",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: sensitive, research, son, Though\n",
+    "answer": "Though, research, sensitive, son",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 123,
+     "original_words": [
+      "sensitive",
+      "research",
+      "son",
+      "Though"
+     ],
+     "sorted_words": [
+      "Though",
+      "research",
+      "sensitive",
+      "son"
+     ],
+     "transformed_words": [
+      "sensitive",
+      "research",
+      "son",
+      "Though"
+     ],
+     "direction": "ascending",
+     "num_words": 4,
+     "word_length": 9,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "gen_seed": 5001
+  },
+  "hpt-word_sorting-L1-s5001-138": {
+   "role": "train",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: bold, within, keep, Come\n",
+   "answer": "within, keep, bold, Come",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: bold, within, keep, Come\n",
+    "answer": "within, keep, bold, Come",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 138,
+     "original_words": [
+      "bold",
+      "within",
+      "keep",
+      "Come"
+     ],
+     "sorted_words": [
+      "within",
+      "keep",
+      "bold",
+      "Come"
+     ],
+     "transformed_words": [
+      "bold",
+      "within",
+      "keep",
+      "Come"
+     ],
+     "direction": "descending",
+     "num_words": 4,
+     "word_length": 6,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "gen_seed": 5001
+  },
+  "hpt-word_sorting-L1-s5001-145": {
+   "role": "train",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: sky, anything, almost, estimate\n",
+   "answer": "almost, anything, estimate, sky",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: sky, anything, almost, estimate\n",
+    "answer": "almost, anything, estimate, sky",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 145,
+     "original_words": [
+      "sky",
+      "anything",
+      "almost",
+      "estimate"
+     ],
+     "sorted_words": [
+      "almost",
+      "anything",
+      "estimate",
+      "sky"
+     ],
+     "transformed_words": [
+      "sky",
+      "anything",
+      "almost",
+      "estimate"
+     ],
+     "direction": "ascending",
+     "num_words": 4,
+     "word_length": 8,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "gen_seed": 5001
+  },
+  "hpt-word_sorting-L2-s5002-031": {
+   "role": "train",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: infinite, year, blessings, high, yield, Another\n",
+   "answer": "Another, blessings, high, infinite, year, yield",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: infinite, year, blessings, high, yield, Another\n",
+    "answer": "Another, blessings, high, infinite, year, yield",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 31,
+     "original_words": [
+      "infinite",
+      "year",
+      "blessings",
+      "high",
+      "yield",
+      "Another"
+     ],
+     "sorted_words": [
+      "Another",
+      "blessings",
+      "high",
+      "infinite",
+      "year",
+      "yield"
+     ],
+     "transformed_words": [
+      "infinite",
+      "year",
+      "blessings",
+      "high",
+      "yield",
+      "Another"
+     ],
+     "direction": "ascending",
+     "num_words": 6,
+     "word_length": 9,
+     "difficulty": {
+      "num_words": [
+       5,
+       6
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 5,
+    "max_words": 6
+   },
+   "gen_seed": 5002
+  },
+  "hpt-word_sorting-L2-s5002-050": {
+   "role": "train",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: seemed, astonish, thing, gross, invention, chair\n",
+   "answer": "astonish, chair, gross, invention, seemed, thing",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: seemed, astonish, thing, gross, invention, chair\n",
+    "answer": "astonish, chair, gross, invention, seemed, thing",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 50,
+     "original_words": [
+      "seemed",
+      "astonish",
+      "thing",
+      "gross",
+      "invention",
+      "chair"
+     ],
+     "sorted_words": [
+      "astonish",
+      "chair",
+      "gross",
+      "invention",
+      "seemed",
+      "thing"
+     ],
+     "transformed_words": [
+      "seemed",
+      "astonish",
+      "thing",
+      "gross",
+      "invention",
+      "chair"
+     ],
+     "direction": "ascending",
+     "num_words": 6,
+     "word_length": 9,
+     "difficulty": {
+      "num_words": [
+       5,
+       6
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 5,
+    "max_words": 6
+   },
+   "gen_seed": 5002
+  },
+  "hpt-word_sorting-L2-s5002-070": {
+   "role": "train",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: unimaginable, cloudless, resounds, mood, hearers\n",
+   "answer": "unimaginable, resounds, mood, hearers, cloudless",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: unimaginable, cloudless, resounds, mood, hearers\n",
+    "answer": "unimaginable, resounds, mood, hearers, cloudless",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 70,
+     "original_words": [
+      "unimaginable",
+      "cloudless",
+      "resounds",
+      "mood",
+      "hearers"
+     ],
+     "sorted_words": [
+      "unimaginable",
+      "resounds",
+      "mood",
+      "hearers",
+      "cloudless"
+     ],
+     "transformed_words": [
+      "unimaginable",
+      "cloudless",
+      "resounds",
+      "mood",
+      "hearers"
+     ],
+     "direction": "descending",
+     "num_words": 5,
+     "word_length": 12,
+     "difficulty": {
+      "num_words": [
+       5,
+       6
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 5,
+    "max_words": 6
+   },
+   "gen_seed": 5002
+  },
+  "hpt-word_sorting-L2-s5002-117": {
+   "role": "train",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: read, place, BUT, government, determined, Samuel\n",
+   "answer": "BUT, Samuel, determined, government, place, read",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: read, place, BUT, government, determined, Samuel\n",
+    "answer": "BUT, Samuel, determined, government, place, read",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 117,
+     "original_words": [
+      "read",
+      "place",
+      "BUT",
+      "government",
+      "determined",
+      "Samuel"
+     ],
+     "sorted_words": [
+      "BUT",
+      "Samuel",
+      "determined",
+      "government",
+      "place",
+      "read"
+     ],
+     "transformed_words": [
+      "read",
+      "place",
+      "BUT",
+      "government",
+      "determined",
+      "Samuel"
+     ],
+     "direction": "ascending",
+     "num_words": 6,
+     "word_length": 10,
+     "difficulty": {
+      "num_words": [
+       5,
+       6
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 5,
+    "max_words": 6
+   },
+   "gen_seed": 5002
+  },
+  "hpt-word_sorting-L2-s5002-126": {
+   "role": "train",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: doctrine, complaints, abating, facility, invented\n",
+   "answer": "invented, facility, doctrine, complaints, abating",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: doctrine, complaints, abating, facility, invented\n",
+    "answer": "invented, facility, doctrine, complaints, abating",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 126,
+     "original_words": [
+      "doctrine",
+      "complaints",
+      "abating",
+      "facility",
+      "invented"
+     ],
+     "sorted_words": [
+      "invented",
+      "facility",
+      "doctrine",
+      "complaints",
+      "abating"
+     ],
+     "transformed_words": [
+      "doctrine",
+      "complaints",
+      "abating",
+      "facility",
+      "invented"
+     ],
+     "direction": "descending",
+     "num_words": 5,
+     "word_length": 10,
+     "difficulty": {
+      "num_words": [
+       5,
+       6
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 5,
+    "max_words": 6
+   },
+   "gen_seed": 5002
+  },
+  "hpt-word_sorting-L2-s5002-134": {
+   "role": "train",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: occupant, solicit, yield, having, tomb, vain\n",
+   "answer": "having, occupant, solicit, tomb, vain, yield",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: occupant, solicit, yield, having, tomb, vain\n",
+    "answer": "having, occupant, solicit, tomb, vain, yield",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 134,
+     "original_words": [
+      "occupant",
+      "solicit",
+      "yield",
+      "having",
+      "tomb",
+      "vain"
+     ],
+     "sorted_words": [
+      "having",
+      "occupant",
+      "solicit",
+      "tomb",
+      "vain",
+      "yield"
+     ],
+     "transformed_words": [
+      "occupant",
+      "solicit",
+      "yield",
+      "having",
+      "tomb",
+      "vain"
+     ],
+     "direction": "ascending",
+     "num_words": 6,
+     "word_length": 8,
+     "difficulty": {
+      "num_words": [
+       5,
+       6
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 5,
+    "max_words": 6
+   },
+   "gen_seed": 5002
+  },
+  "hpt-word_sorting-L3-s5003-131": {
+   "role": "train",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: falling, catarrh, installments, little, betokened, federal\n",
+   "answer": "betokened, catarrh, falling, federal, installments, little",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: falling, catarrh, installments, little, betokened, federal\n",
+    "answer": "betokened, catarrh, falling, federal, installments, little",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 131,
+     "original_words": [
+      "falling",
+      "catarrh",
+      "installments",
+      "little",
+      "betokened",
+      "federal"
+     ],
+     "sorted_words": [
+      "betokened",
+      "catarrh",
+      "falling",
+      "federal",
+      "installments",
+      "little"
+     ],
+     "transformed_words": [
+      "falling",
+      "catarrh",
+      "installments",
+      "little",
+      "betokened",
+      "federal"
+     ],
+     "direction": "ascending",
+     "num_words": 6,
+     "word_length": 12,
+     "difficulty": {
+      "num_words": [
+       6,
+       8
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 6,
+    "max_words": 8
+   },
+   "gen_seed": 5003
+  },
+  "hpt-word_sorting-L3-s5003-135": {
+   "role": "train",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: returned, some, danger, gathered, containing, character\n",
+   "answer": "character, containing, danger, gathered, returned, some",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: returned, some, danger, gathered, containing, character\n",
+    "answer": "character, containing, danger, gathered, returned, some",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 135,
+     "original_words": [
+      "returned",
+      "some",
+      "danger",
+      "gathered",
+      "containing",
+      "character"
+     ],
+     "sorted_words": [
+      "character",
+      "containing",
+      "danger",
+      "gathered",
+      "returned",
+      "some"
+     ],
+     "transformed_words": [
+      "returned",
+      "some",
+      "danger",
+      "gathered",
+      "containing",
+      "character"
+     ],
+     "direction": "ascending",
+     "num_words": 6,
+     "word_length": 10,
+     "difficulty": {
+      "num_words": [
+       6,
+       8
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 6,
+    "max_words": 8
+   },
+   "gen_seed": 5003
+  },
+  "hph-letter_jumble-L1-s6001-060": {
+   "role": "heldout",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: fo orPject\n",
+   "answer": "of Project",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: fo orPject\n",
+    "answer": "of Project",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 60,
+     "num_words": 2,
+     "corruption_level": 0.20769710069934855,
+     "scrambled_words": [
+      "fo",
+      "orPject"
+     ],
+     "original_words": [
+      "of",
+      "Project"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "gen_seed": 6001
+  },
+  "hph-letter_jumble-L1-s6001-062": {
+   "role": "heldout",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: nontiac a\n",
+   "answer": "contain a",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: nontiac a\n",
+    "answer": "contain a",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 62,
+     "num_words": 2,
+     "corruption_level": 0.3120598878583273,
+     "scrambled_words": [
+      "nontiac",
+      "a"
+     ],
+     "original_words": [
+      "contain",
+      "a"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "gen_seed": 6001
+  },
+  "hph-letter_jumble-L1-s6001-072": {
+   "role": "heldout",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: onte\n",
+   "answer": "note",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: onte\n",
+    "answer": "note",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 72,
+     "num_words": 1,
+     "corruption_level": 0.8336421228269414,
+     "scrambled_words": [
+      "onte"
+     ],
+     "original_words": [
+      "note"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "gen_seed": 6001
+  },
+  "hph-letter_jumble-L1-s6001-090": {
+   "role": "heldout",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: nlmtae\n",
+   "answer": "mental",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: nlmtae\n",
+    "answer": "mental",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 90,
+     "num_words": 1,
+     "corruption_level": 0.3851982940517551,
+     "scrambled_words": [
+      "nlmtae"
+     ],
+     "original_words": [
+      "mental"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "gen_seed": 6001
+  },
+  "hph-letter_jumble-L1-s6001-102": {
+   "role": "heldout",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: sayd rof\n",
+   "answer": "days for",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: sayd rof\n",
+    "answer": "days for",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 102,
+     "num_words": 2,
+     "corruption_level": 0.22338110781158438,
+     "scrambled_words": [
+      "sayd",
+      "rof"
+     ],
+     "original_words": [
+      "days",
+      "for"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "gen_seed": 6001
+  },
+  "hph-letter_jumble-L1-s6001-112": {
+   "role": "heldout",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: dya owt\n",
+   "answer": "day two",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: dya owt\n",
+    "answer": "day two",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 112,
+     "num_words": 2,
+     "corruption_level": 0.35611925905728714,
+     "scrambled_words": [
+      "dya",
+      "owt"
+     ],
+     "original_words": [
+      "day",
+      "two"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "gen_seed": 6001
+  },
+  "hph-letter_jumble-L1-s6001-120": {
+   "role": "heldout",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: the naoiP\n",
+   "answer": "the Piano",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: the naoiP\n",
+    "answer": "the Piano",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 120,
+     "num_words": 2,
+     "corruption_level": 0.8119746053837771,
+     "scrambled_words": [
+      "the",
+      "naoiP"
+     ],
+     "original_words": [
+      "the",
+      "Piano"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "gen_seed": 6001
+  },
+  "hph-letter_jumble-L1-s6001-127": {
+   "role": "heldout",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: hte cuorhs\n",
+   "answer": "the chorus",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: hte cuorhs\n",
+    "answer": "the chorus",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 127,
+     "num_words": 2,
+     "corruption_level": 0.11108675634168455,
+     "scrambled_words": [
+      "hte",
+      "cuorhs"
+     ],
+     "original_words": [
+      "the",
+      "chorus"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "gen_seed": 6001
+  },
+  "hph-letter_jumble-L1-s6001-131": {
+   "role": "heldout",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: rtsain\n",
+   "answer": "strain",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: rtsain\n",
+    "answer": "strain",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 131,
+     "num_words": 1,
+     "corruption_level": 0.128295668922961,
+     "scrambled_words": [
+      "rtsain"
+     ],
+     "original_words": [
+      "strain"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       1,
+       2
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 1,
+    "max_words": 2
+   },
+   "gen_seed": 6001
+  },
+  "hph-letter_jumble-L2-s6002-032": {
+   "role": "heldout",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: ahWt mero\n",
+   "answer": "What more",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: ahWt mero\n",
+    "answer": "What more",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 32,
+     "num_words": 2,
+     "corruption_level": 0.8827486614193604,
+     "scrambled_words": [
+      "ahWt",
+      "mero"
+     ],
+     "original_words": [
+      "What",
+      "more"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       2,
+       3
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 2,
+    "max_words": 3
+   },
+   "gen_seed": 6002
+  },
+  "hph-letter_jumble-L2-s6002-034": {
+   "role": "heldout",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: redive frmo teh\n",
+   "answer": "derive from the",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: redive frmo teh\n",
+    "answer": "derive from the",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 34,
+     "num_words": 3,
+     "corruption_level": 0.13301568757152282,
+     "scrambled_words": [
+      "redive",
+      "frmo",
+      "teh"
+     ],
+     "original_words": [
+      "derive",
+      "from",
+      "the"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       2,
+       3
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 2,
+    "max_words": 3
+   },
+   "gen_seed": 6002
+  },
+  "hph-letter_jumble-L2-s6002-087": {
+   "role": "heldout",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: a ctmpuoer\n",
+   "answer": "a computer",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: a ctmpuoer\n",
+    "answer": "a computer",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 87,
+     "num_words": 2,
+     "corruption_level": 0.2280122150193245,
+     "scrambled_words": [
+      "a",
+      "ctmpuoer"
+     ],
+     "original_words": [
+      "a",
+      "computer"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       2,
+       3
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 2,
+    "max_words": 3
+   },
+   "gen_seed": 6002
+  },
+  "hph-letter_jumble-L2-s6002-089": {
+   "role": "heldout",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: nlmtae adn\n",
+   "answer": "mental and",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: nlmtae adn\n",
+    "answer": "mental and",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 89,
+     "num_words": 2,
+     "corruption_level": 0.3851982940517551,
+     "scrambled_words": [
+      "nlmtae",
+      "adn"
+     ],
+     "original_words": [
+      "mental",
+      "and"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       2,
+       3
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 2,
+    "max_words": 3
+   },
+   "gen_seed": 6002
+  },
+  "hph-letter_jumble-L2-s6002-125": {
+   "role": "heldout",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: ewkes I\n",
+   "answer": "weeks I",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: ewkes I\n",
+    "answer": "weeks I",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 125,
+     "num_words": 2,
+     "corruption_level": 0.6216547142617739,
+     "scrambled_words": [
+      "ewkes",
+      "I"
+     ],
+     "original_words": [
+      "weeks",
+      "I"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       2,
+       3
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 2,
+    "max_words": 3
+   },
+   "gen_seed": 6002
+  },
+  "hph-letter_jumble-L2-s6002-126": {
+   "role": "heldout",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: hte cuorhs ni\n",
+   "answer": "the chorus in",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: hte cuorhs ni\n",
+    "answer": "the chorus in",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 126,
+     "num_words": 3,
+     "corruption_level": 0.11108675634168455,
+     "scrambled_words": [
+      "hte",
+      "cuorhs",
+      "ni"
+     ],
+     "original_words": [
+      "the",
+      "chorus",
+      "in"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       2,
+       3
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 2,
+    "max_words": 3
+   },
+   "gen_seed": 6002
+  },
+  "hph-letter_jumble-L3-s6003-031": {
+   "role": "heldout",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: ahWt mero od\n",
+   "answer": "What more do",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: ahWt mero od\n",
+    "answer": "What more do",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 31,
+     "num_words": 3,
+     "corruption_level": 0.8827486614193604,
+     "scrambled_words": [
+      "ahWt",
+      "mero",
+      "od"
+     ],
+     "original_words": [
+      "What",
+      "more",
+      "do"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       3,
+       4
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 3,
+    "max_words": 4
+   },
+   "gen_seed": 6003
+  },
+  "hph-letter_jumble-L3-s6003-048": {
+   "role": "heldout",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: lrobpem fo existecne\n",
+   "answer": "problem of existence",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: lrobpem fo existecne\n",
+    "answer": "problem of existence",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 48,
+     "num_words": 3,
+     "corruption_level": 0.17454149817431308,
+     "scrambled_words": [
+      "lrobpem",
+      "fo",
+      "existecne"
+     ],
+     "original_words": [
+      "problem",
+      "of",
+      "existence"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       3,
+       4
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 3,
+    "max_words": 4
+   },
+   "gen_seed": 6003
+  },
+  "hph-letter_jumble-L3-s6003-063": {
+   "role": "heldout",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: fo thsee asborb nad\n",
+   "answer": "of these absorb and",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: fo thsee asborb nad\n",
+    "answer": "of these absorb and",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 63,
+     "num_words": 4,
+     "corruption_level": 0.1291614570090882,
+     "scrambled_words": [
+      "fo",
+      "thsee",
+      "asborb",
+      "nad"
+     ],
+     "original_words": [
+      "of",
+      "these",
+      "absorb",
+      "and"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       3,
+       4
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 3,
+    "max_words": 4
+   },
+   "gen_seed": 6003
+  },
+  "hph-letter_jumble-L3-s6003-134": {
+   "role": "heldout",
+   "task": "letter_jumble",
+   "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: levle fo tis\n",
+   "answer": "level of its",
+   "entry": {
+    "question": "Your task is to unsramble words in a sentence.\n\nFor each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.\n\nThe order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).\n\nYour output should be a sentence with the words unscrambled.\n\nNow, unscramble these words: levle fo tis\n",
+    "answer": "level of its",
+    "metadata": {
+     "source_dataset": "letter_jumble",
+     "source_index": 134,
+     "num_words": 3,
+     "corruption_level": 0.62199517953353,
+     "scrambled_words": [
+      "levle",
+      "fo",
+      "tis"
+     ],
+     "original_words": [
+      "level",
+      "of",
+      "its"
+     ],
+     "difficulty": {
+      "word_len": [
+       1,
+       64
+      ],
+      "words": [
+       3,
+       4
+      ],
+      "corruption_level": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 3,
+    "max_words": 4
+   },
+   "gen_seed": 6003
+  },
+  "hph-spell_backward-L1-s6001-004": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): baudrons",
+   "answer": "snorduab",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): baudrons",
+    "answer": "snorduab",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 4,
+     "word": "baudrons",
+     "word_len": 8,
+     "difficulty": {
+      "word_len": [
+       7,
+       9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 7,
+    "max_word_len": 9
+   },
+   "gen_seed": 6001
+  },
+  "hph-spell_backward-L1-s6001-011": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): paedarchy",
+   "answer": "yhcradeap",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): paedarchy",
+    "answer": "yhcradeap",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 11,
+     "word": "paedarchy",
+     "word_len": 9,
+     "difficulty": {
+      "word_len": [
+       7,
+       9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 7,
+    "max_word_len": 9
+   },
+   "gen_seed": 6001
+  },
+  "hph-spell_backward-L1-s6001-029": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): loathly",
+   "answer": "ylhtaol",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): loathly",
+    "answer": "ylhtaol",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 29,
+     "word": "loathly",
+     "word_len": 7,
+     "difficulty": {
+      "word_len": [
+       7,
+       9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 7,
+    "max_word_len": 9
+   },
+   "gen_seed": 6001
+  },
+  "hph-spell_backward-L1-s6001-050": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): suavify",
+   "answer": "yfivaus",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): suavify",
+    "answer": "yfivaus",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 50,
+     "word": "suavify",
+     "word_len": 7,
+     "difficulty": {
+      "word_len": [
+       7,
+       9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 7,
+    "max_word_len": 9
+   },
+   "gen_seed": 6001
+  },
+  "hph-spell_backward-L1-s6001-098": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): drudgism",
+   "answer": "msigdurd",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): drudgism",
+    "answer": "msigdurd",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 98,
+     "word": "drudgism",
+     "word_len": 8,
+     "difficulty": {
+      "word_len": [
+       7,
+       9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 7,
+    "max_word_len": 9
+   },
+   "gen_seed": 6001
+  },
+  "hph-spell_backward-L1-s6001-146": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): planilla",
+   "answer": "allinalp",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): planilla",
+    "answer": "allinalp",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 146,
+     "word": "planilla",
+     "word_len": 8,
+     "difficulty": {
+      "word_len": [
+       7,
+       9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 7,
+    "max_word_len": 9
+   },
+   "gen_seed": 6001
+  },
+  "hph-spell_backward-L1-s6001-147": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): strontia",
+   "answer": "aitnorts",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): strontia",
+    "answer": "aitnorts",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 147,
+     "word": "strontia",
+     "word_len": 8,
+     "difficulty": {
+      "word_len": [
+       7,
+       9
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 7,
+    "max_word_len": 9
+   },
+   "gen_seed": 6001
+  },
+  "hph-spell_backward-L2-s6002-021": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): pepinella",
+   "answer": "allenipep",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): pepinella",
+    "answer": "allenipep",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 21,
+     "word": "pepinella",
+     "word_len": 9,
+     "difficulty": {
+      "word_len": [
+       8,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 8,
+    "max_word_len": 10
+   },
+   "gen_seed": 6002
+  },
+  "hph-spell_backward-L2-s6002-023": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): semicolon",
+   "answer": "nolocimes",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): semicolon",
+    "answer": "nolocimes",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 23,
+     "word": "semicolon",
+     "word_len": 9,
+     "difficulty": {
+      "word_len": [
+       8,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 8,
+    "max_word_len": 10
+   },
+   "gen_seed": 6002
+  },
+  "hph-spell_backward-L2-s6002-060": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): Necturidae",
+   "answer": "eadirutceN",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): Necturidae",
+    "answer": "eadirutceN",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 60,
+     "word": "Necturidae",
+     "word_len": 10,
+     "difficulty": {
+      "word_len": [
+       8,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 8,
+    "max_word_len": 10
+   },
+   "gen_seed": 6002
+  },
+  "hph-spell_backward-L2-s6002-063": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): biddable",
+   "answer": "elbaddib",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): biddable",
+    "answer": "elbaddib",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 63,
+     "word": "biddable",
+     "word_len": 8,
+     "difficulty": {
+      "word_len": [
+       8,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 8,
+    "max_word_len": 10
+   },
+   "gen_seed": 6002
+  },
+  "hph-spell_backward-L2-s6002-075": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): Kyphosidae",
+   "answer": "eadisohpyK",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): Kyphosidae",
+    "answer": "eadisohpyK",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 75,
+     "word": "Kyphosidae",
+     "word_len": 10,
+     "difficulty": {
+      "word_len": [
+       8,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 8,
+    "max_word_len": 10
+   },
+   "gen_seed": 6002
+  },
+  "hph-spell_backward-L2-s6002-095": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): palirrhea",
+   "answer": "aehrrilap",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): palirrhea",
+    "answer": "aehrrilap",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 95,
+     "word": "palirrhea",
+     "word_len": 9,
+     "difficulty": {
+      "word_len": [
+       8,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 8,
+    "max_word_len": 10
+   },
+   "gen_seed": 6002
+  },
+  "hph-spell_backward-L2-s6002-103": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): incitive",
+   "answer": "eviticni",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): incitive",
+    "answer": "eviticni",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 103,
+     "word": "incitive",
+     "word_len": 8,
+     "difficulty": {
+      "word_len": [
+       8,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 8,
+    "max_word_len": 10
+   },
+   "gen_seed": 6002
+  },
+  "hph-spell_backward-L2-s6002-119": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): hypothenal",
+   "answer": "lanehtopyh",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): hypothenal",
+    "answer": "lanehtopyh",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 119,
+     "word": "hypothenal",
+     "word_len": 10,
+     "difficulty": {
+      "word_len": [
+       8,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 8,
+    "max_word_len": 10
+   },
+   "gen_seed": 6002
+  },
+  "hph-spell_backward-L2-s6002-128": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): procellas",
+   "answer": "sallecorp",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): procellas",
+    "answer": "sallecorp",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 128,
+     "word": "procellas",
+     "word_len": 9,
+     "difficulty": {
+      "word_len": [
+       8,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 8,
+    "max_word_len": 10
+   },
+   "gen_seed": 6002
+  },
+  "hph-spell_backward-L2-s6002-148": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): imbecile",
+   "answer": "elicebmi",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): imbecile",
+    "answer": "elicebmi",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 148,
+     "word": "imbecile",
+     "word_len": 8,
+     "difficulty": {
+      "word_len": [
+       8,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 8,
+    "max_word_len": 10
+   },
+   "gen_seed": 6002
+  },
+  "hph-spell_backward-L3-s6003-045": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): Udolphoish",
+   "answer": "hsiohplodU",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): Udolphoish",
+    "answer": "hsiohplodU",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 45,
+     "word": "Udolphoish",
+     "word_len": 10,
+     "difficulty": {
+      "word_len": [
+       10,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 10,
+    "max_word_len": 10
+   },
+   "gen_seed": 6003
+  },
+  "hph-spell_backward-L3-s6003-049": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): unmemoried",
+   "answer": "deiromemnu",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): unmemoried",
+    "answer": "deiromemnu",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 49,
+     "word": "unmemoried",
+     "word_len": 10,
+     "difficulty": {
+      "word_len": [
+       10,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 10,
+    "max_word_len": 10
+   },
+   "gen_seed": 6003
+  },
+  "hph-spell_backward-L3-s6003-065": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): barenecked",
+   "answer": "dekcenerab",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): barenecked",
+    "answer": "dekcenerab",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 65,
+     "word": "barenecked",
+     "word_len": 10,
+     "difficulty": {
+      "word_len": [
+       10,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 10,
+    "max_word_len": 10
+   },
+   "gen_seed": 6003
+  },
+  "hph-spell_backward-L3-s6003-078": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): xenopteran",
+   "answer": "naretponex",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): xenopteran",
+    "answer": "naretponex",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 78,
+     "word": "xenopteran",
+     "word_len": 10,
+     "difficulty": {
+      "word_len": [
+       10,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 10,
+    "max_word_len": 10
+   },
+   "gen_seed": 6003
+  },
+  "hph-spell_backward-L3-s6003-082": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): tegumental",
+   "answer": "latnemuget",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): tegumental",
+    "answer": "latnemuget",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 82,
+     "word": "tegumental",
+     "word_len": 10,
+     "difficulty": {
+      "word_len": [
+       10,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 10,
+    "max_word_len": 10
+   },
+   "gen_seed": 6003
+  },
+  "hph-spell_backward-L3-s6003-095": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): presumedly",
+   "answer": "yldemuserp",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): presumedly",
+    "answer": "yldemuserp",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 95,
+     "word": "presumedly",
+     "word_len": 10,
+     "difficulty": {
+      "word_len": [
+       10,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 10,
+    "max_word_len": 10
+   },
+   "gen_seed": 6003
+  },
+  "hph-spell_backward-L3-s6003-103": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): studflower",
+   "answer": "rewolfduts",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): studflower",
+    "answer": "rewolfduts",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 103,
+     "word": "studflower",
+     "word_len": 10,
+     "difficulty": {
+      "word_len": [
+       10,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 10,
+    "max_word_len": 10
+   },
+   "gen_seed": 6003
+  },
+  "hph-spell_backward-L3-s6003-128": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): Praetorian",
+   "answer": "nairotearP",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): Praetorian",
+    "answer": "nairotearP",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 128,
+     "word": "Praetorian",
+     "word_len": 10,
+     "difficulty": {
+      "word_len": [
+       10,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 10,
+    "max_word_len": 10
+   },
+   "gen_seed": 6003
+  },
+  "hph-spell_backward-L3-s6003-134": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): amphibolia",
+   "answer": "ailobihpma",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): amphibolia",
+    "answer": "ailobihpma",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 134,
+     "word": "amphibolia",
+     "word_len": 10,
+     "difficulty": {
+      "word_len": [
+       10,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 10,
+    "max_word_len": 10
+   },
+   "gen_seed": 6003
+  },
+  "hph-spell_backward-L3-s6003-136": {
+   "role": "heldout",
+   "task": "spell_backward",
+   "question": "Spell this word backward (example: sun -> nus): diaphorite",
+   "answer": "etirohpaid",
+   "entry": {
+    "question": "Spell this word backward (example: sun -> nus): diaphorite",
+    "answer": "etirohpaid",
+    "metadata": {
+     "source_dataset": "spell_backward",
+     "source_index": 136,
+     "word": "diaphorite",
+     "word_len": 10,
+     "difficulty": {
+      "word_len": [
+       10,
+       10
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_word_len": 10,
+    "max_word_len": 10
+   },
+   "gen_seed": 6003
+  },
+  "hph-word_sorting-L1-s6001-001": {
+   "role": "heldout",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: apartments, vast, But, meanderings\n",
+   "answer": "vast, meanderings, apartments, But",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: apartments, vast, But, meanderings\n",
+    "answer": "vast, meanderings, apartments, But",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 1,
+     "original_words": [
+      "apartments",
+      "vast",
+      "But",
+      "meanderings"
+     ],
+     "sorted_words": [
+      "vast",
+      "meanderings",
+      "apartments",
+      "But"
+     ],
+     "transformed_words": [
+      "apartments",
+      "vast",
+      "But",
+      "meanderings"
+     ],
+     "direction": "descending",
+     "num_words": 4,
+     "word_length": 11,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "gen_seed": 6001
+  },
+  "hph-word_sorting-L1-s6001-027": {
+   "role": "heldout",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: fibers, death, rising, include\n",
+   "answer": "rising, include, fibers, death",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: fibers, death, rising, include\n",
+    "answer": "rising, include, fibers, death",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 27,
+     "original_words": [
+      "fibers",
+      "death",
+      "rising",
+      "include"
+     ],
+     "sorted_words": [
+      "rising",
+      "include",
+      "fibers",
+      "death"
+     ],
+     "transformed_words": [
+      "fibers",
+      "death",
+      "rising",
+      "include"
+     ],
+     "direction": "descending",
+     "num_words": 4,
+     "word_length": 7,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "gen_seed": 6001
+  },
+  "hph-word_sorting-L1-s6001-038": {
+   "role": "heldout",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: Chronicle, inventors, most, houses, while\n",
+   "answer": "Chronicle, houses, inventors, most, while",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: Chronicle, inventors, most, houses, while\n",
+    "answer": "Chronicle, houses, inventors, most, while",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 38,
+     "original_words": [
+      "Chronicle",
+      "inventors",
+      "most",
+      "houses",
+      "while"
+     ],
+     "sorted_words": [
+      "Chronicle",
+      "houses",
+      "inventors",
+      "most",
+      "while"
+     ],
+     "transformed_words": [
+      "Chronicle",
+      "inventors",
+      "most",
+      "houses",
+      "while"
+     ],
+     "direction": "ascending",
+     "num_words": 5,
+     "word_length": 9,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "gen_seed": 6001
+  },
+  "hph-word_sorting-L1-s6001-043": {
+   "role": "heldout",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: usual, Indies, corporation, upon\n",
+   "answer": "Indies, corporation, upon, usual",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: usual, Indies, corporation, upon\n",
+    "answer": "Indies, corporation, upon, usual",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 43,
+     "original_words": [
+      "usual",
+      "Indies",
+      "corporation",
+      "upon"
+     ],
+     "sorted_words": [
+      "Indies",
+      "corporation",
+      "upon",
+      "usual"
+     ],
+     "transformed_words": [
+      "usual",
+      "Indies",
+      "corporation",
+      "upon"
+     ],
+     "direction": "ascending",
+     "num_words": 4,
+     "word_length": 11,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "gen_seed": 6001
+  },
+  "hph-word_sorting-L1-s6001-061": {
+   "role": "heldout",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: EIN, family, twenty, complete\n",
+   "answer": "twenty, family, complete, EIN",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: EIN, family, twenty, complete\n",
+    "answer": "twenty, family, complete, EIN",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 61,
+     "original_words": [
+      "EIN",
+      "family",
+      "twenty",
+      "complete"
+     ],
+     "sorted_words": [
+      "twenty",
+      "family",
+      "complete",
+      "EIN"
+     ],
+     "transformed_words": [
+      "EIN",
+      "family",
+      "twenty",
+      "complete"
+     ],
+     "direction": "descending",
+     "num_words": 4,
+     "word_length": 8,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "gen_seed": 6001
+  },
+  "hph-word_sorting-L1-s6001-068": {
+   "role": "heldout",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: human, applications, Indian, kingdom\n",
+   "answer": "kingdom, human, applications, Indian",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: human, applications, Indian, kingdom\n",
+    "answer": "kingdom, human, applications, Indian",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 68,
+     "original_words": [
+      "human",
+      "applications",
+      "Indian",
+      "kingdom"
+     ],
+     "sorted_words": [
+      "kingdom",
+      "human",
+      "applications",
+      "Indian"
+     ],
+     "transformed_words": [
+      "human",
+      "applications",
+      "Indian",
+      "kingdom"
+     ],
+     "direction": "descending",
+     "num_words": 4,
+     "word_length": 12,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "gen_seed": 6001
+  },
+  "hph-word_sorting-L1-s6001-082": {
+   "role": "heldout",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: nearly, Sir, feeling, Two, shows\n",
+   "answer": "Sir, Two, feeling, nearly, shows",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: nearly, Sir, feeling, Two, shows\n",
+    "answer": "Sir, Two, feeling, nearly, shows",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 82,
+     "original_words": [
+      "nearly",
+      "Sir",
+      "feeling",
+      "Two",
+      "shows"
+     ],
+     "sorted_words": [
+      "Sir",
+      "Two",
+      "feeling",
+      "nearly",
+      "shows"
+     ],
+     "transformed_words": [
+      "nearly",
+      "Sir",
+      "feeling",
+      "Two",
+      "shows"
+     ],
+     "direction": "ascending",
+     "num_words": 5,
+     "word_length": 7,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "gen_seed": 6001
+  },
+  "hph-word_sorting-L1-s6001-083": {
+   "role": "heldout",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: wonders, needing, dressed, purpose\n",
+   "answer": "wonders, purpose, needing, dressed",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: wonders, needing, dressed, purpose\n",
+    "answer": "wonders, purpose, needing, dressed",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 83,
+     "original_words": [
+      "wonders",
+      "needing",
+      "dressed",
+      "purpose"
+     ],
+     "sorted_words": [
+      "wonders",
+      "purpose",
+      "needing",
+      "dressed"
+     ],
+     "transformed_words": [
+      "wonders",
+      "needing",
+      "dressed",
+      "purpose"
+     ],
+     "direction": "descending",
+     "num_words": 4,
+     "word_length": 7,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "gen_seed": 6001
+  },
+  "hph-word_sorting-L1-s6001-106": {
+   "role": "heldout",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: efforts, 799, states, answers, 2889\n",
+   "answer": "states, efforts, answers, 799, 2889",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: efforts, 799, states, answers, 2889\n",
+    "answer": "states, efforts, answers, 799, 2889",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 106,
+     "original_words": [
+      "efforts",
+      "799",
+      "states",
+      "answers",
+      "2889"
+     ],
+     "sorted_words": [
+      "states",
+      "efforts",
+      "answers",
+      "799",
+      "2889"
+     ],
+     "transformed_words": [
+      "efforts",
+      "799",
+      "states",
+      "answers",
+      "2889"
+     ],
+     "direction": "descending",
+     "num_words": 5,
+     "word_length": 7,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "gen_seed": 6001
+  },
+  "hph-word_sorting-L1-s6001-130": {
+   "role": "heldout",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: tomb, examined, picture, nations, wealth\n",
+   "answer": "wealth, tomb, picture, nations, examined",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: tomb, examined, picture, nations, wealth\n",
+    "answer": "wealth, tomb, picture, nations, examined",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 130,
+     "original_words": [
+      "tomb",
+      "examined",
+      "picture",
+      "nations",
+      "wealth"
+     ],
+     "sorted_words": [
+      "wealth",
+      "tomb",
+      "picture",
+      "nations",
+      "examined"
+     ],
+     "transformed_words": [
+      "tomb",
+      "examined",
+      "picture",
+      "nations",
+      "wealth"
+     ],
+     "direction": "descending",
+     "num_words": 5,
+     "word_length": 8,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "gen_seed": 6001
+  },
+  "hph-word_sorting-L1-s6001-131": {
+   "role": "heldout",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: Foundation, thing, Vain, PGLAF\n",
+   "answer": "thing, Vain, PGLAF, Foundation",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: Foundation, thing, Vain, PGLAF\n",
+    "answer": "thing, Vain, PGLAF, Foundation",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 131,
+     "original_words": [
+      "Foundation",
+      "thing",
+      "Vain",
+      "PGLAF"
+     ],
+     "sorted_words": [
+      "thing",
+      "Vain",
+      "PGLAF",
+      "Foundation"
+     ],
+     "transformed_words": [
+      "Foundation",
+      "thing",
+      "Vain",
+      "PGLAF"
+     ],
+     "direction": "descending",
+     "num_words": 4,
+     "word_length": 10,
+     "difficulty": {
+      "num_words": [
+       4,
+       5
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 4,
+    "max_words": 5
+   },
+   "gen_seed": 6001
+  },
+  "hph-word_sorting-L2-s6002-020": {
+   "role": "heldout",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: place, understands, agreement, statesmen, copying, Not\n",
+   "answer": "Not, agreement, copying, place, statesmen, understands",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: place, understands, agreement, statesmen, copying, Not\n",
+    "answer": "Not, agreement, copying, place, statesmen, understands",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 20,
+     "original_words": [
+      "place",
+      "understands",
+      "agreement",
+      "statesmen",
+      "copying",
+      "Not"
+     ],
+     "sorted_words": [
+      "Not",
+      "agreement",
+      "copying",
+      "place",
+      "statesmen",
+      "understands"
+     ],
+     "transformed_words": [
+      "place",
+      "understands",
+      "agreement",
+      "statesmen",
+      "copying",
+      "Not"
+     ],
+     "direction": "ascending",
+     "num_words": 6,
+     "word_length": 11,
+     "difficulty": {
+      "num_words": [
+       5,
+       6
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 5,
+    "max_words": 6
+   },
+   "gen_seed": 6002
+  },
+  "hph-word_sorting-L2-s6002-029": {
+   "role": "heldout",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: sun, upward, check, nearly, mood, ideas\n",
+   "answer": "upward, sun, nearly, mood, ideas, check",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: sun, upward, check, nearly, mood, ideas\n",
+    "answer": "upward, sun, nearly, mood, ideas, check",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 29,
+     "original_words": [
+      "sun",
+      "upward",
+      "check",
+      "nearly",
+      "mood",
+      "ideas"
+     ],
+     "sorted_words": [
+      "upward",
+      "sun",
+      "nearly",
+      "mood",
+      "ideas",
+      "check"
+     ],
+     "transformed_words": [
+      "sun",
+      "upward",
+      "check",
+      "nearly",
+      "mood",
+      "ideas"
+     ],
+     "direction": "descending",
+     "num_words": 6,
+     "word_length": 6,
+     "difficulty": {
+      "num_words": [
+       5,
+       6
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 5,
+    "max_words": 6
+   },
+   "gen_seed": 6002
+  },
+  "hph-word_sorting-L2-s6002-073": {
+   "role": "heldout",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: conveyance, Lake, every, identify, spoken\n",
+   "answer": "spoken, identify, every, conveyance, Lake",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in descending order (using ASCII/Unicode ordering) and return them as a comma-separated list: conveyance, Lake, every, identify, spoken\n",
+    "answer": "spoken, identify, every, conveyance, Lake",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 73,
+     "original_words": [
+      "conveyance",
+      "Lake",
+      "every",
+      "identify",
+      "spoken"
+     ],
+     "sorted_words": [
+      "spoken",
+      "identify",
+      "every",
+      "conveyance",
+      "Lake"
+     ],
+     "transformed_words": [
+      "conveyance",
+      "Lake",
+      "every",
+      "identify",
+      "spoken"
+     ],
+     "direction": "descending",
+     "num_words": 5,
+     "word_length": 10,
+     "difficulty": {
+      "num_words": [
+       5,
+       6
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 5,
+    "max_words": 6
+   },
+   "gen_seed": 6002
+  },
+  "hph-word_sorting-L2-s6002-146": {
+   "role": "heldout",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: paid, Hence, compare, promoting, suites, touching\n",
+   "answer": "Hence, compare, paid, promoting, suites, touching",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: paid, Hence, compare, promoting, suites, touching\n",
+    "answer": "Hence, compare, paid, promoting, suites, touching",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 146,
+     "original_words": [
+      "paid",
+      "Hence",
+      "compare",
+      "promoting",
+      "suites",
+      "touching"
+     ],
+     "sorted_words": [
+      "Hence",
+      "compare",
+      "paid",
+      "promoting",
+      "suites",
+      "touching"
+     ],
+     "transformed_words": [
+      "paid",
+      "Hence",
+      "compare",
+      "promoting",
+      "suites",
+      "touching"
+     ],
+     "direction": "ascending",
+     "num_words": 6,
+     "word_length": 9,
+     "difficulty": {
+      "num_words": [
+       5,
+       6
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 5,
+    "max_words": 6
+   },
+   "gen_seed": 6002
+  },
+  "hph-word_sorting-L3-s6003-038": {
+   "role": "heldout",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: utmost, residence, map, sorts, EXPRESS, progress\n",
+   "answer": "EXPRESS, map, progress, residence, sorts, utmost",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: utmost, residence, map, sorts, EXPRESS, progress\n",
+    "answer": "EXPRESS, map, progress, residence, sorts, utmost",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 38,
+     "original_words": [
+      "utmost",
+      "residence",
+      "map",
+      "sorts",
+      "EXPRESS",
+      "progress"
+     ],
+     "sorted_words": [
+      "EXPRESS",
+      "map",
+      "progress",
+      "residence",
+      "sorts",
+      "utmost"
+     ],
+     "transformed_words": [
+      "utmost",
+      "residence",
+      "map",
+      "sorts",
+      "EXPRESS",
+      "progress"
+     ],
+     "direction": "ascending",
+     "num_words": 6,
+     "word_length": 9,
+     "difficulty": {
+      "num_words": [
+       6,
+       8
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 6,
+    "max_words": 8
+   },
+   "gen_seed": 6003
+  },
+  "hph-word_sorting-L3-s6003-110": {
+   "role": "heldout",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: increasing, learn, inventors, floor, their, 294, _na\u00efvet\u00e9_, room\n",
+   "answer": "294, _na\u00efvet\u00e9_, floor, increasing, inventors, learn, room, their",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: increasing, learn, inventors, floor, their, 294, _na\u00efvet\u00e9_, room\n",
+    "answer": "294, _na\u00efvet\u00e9_, floor, increasing, inventors, learn, room, their",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 110,
+     "original_words": [
+      "increasing",
+      "learn",
+      "inventors",
+      "floor",
+      "their",
+      "294",
+      "_na\u00efvet\u00e9_",
+      "room"
+     ],
+     "sorted_words": [
+      "294",
+      "_na\u00efvet\u00e9_",
+      "floor",
+      "increasing",
+      "inventors",
+      "learn",
+      "room",
+      "their"
+     ],
+     "transformed_words": [
+      "increasing",
+      "learn",
+      "inventors",
+      "floor",
+      "their",
+      "294",
+      "_na\u00efvet\u00e9_",
+      "room"
+     ],
+     "direction": "ascending",
+     "num_words": 8,
+     "word_length": 10,
+     "difficulty": {
+      "num_words": [
+       6,
+       8
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 6,
+    "max_words": 8
+   },
+   "gen_seed": 6003
+  },
+  "hph-word_sorting-L3-s6003-116": {
+   "role": "heldout",
+   "task": "word_sorting",
+   "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: _entr\u00e9es_, days, involve, horses, stored, very\n",
+   "answer": "_entr\u00e9es_, days, horses, involve, stored, very",
+   "entry": {
+    "question": "Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.\n\nYour output should be a comma-separated list of words, e.g. word_1, word_2, word_3\n\nNow, sort these words in ascending order (using ASCII/Unicode ordering) and return them as a comma-separated list: _entr\u00e9es_, days, involve, horses, stored, very\n",
+    "answer": "_entr\u00e9es_, days, horses, involve, stored, very",
+    "metadata": {
+     "source_dataset": "word_sorting",
+     "source_index": 116,
+     "original_words": [
+      "_entr\u00e9es_",
+      "days",
+      "involve",
+      "horses",
+      "stored",
+      "very"
+     ],
+     "sorted_words": [
+      "_entr\u00e9es_",
+      "days",
+      "horses",
+      "involve",
+      "stored",
+      "very"
+     ],
+     "transformed_words": [
+      "_entr\u00e9es_",
+      "days",
+      "involve",
+      "horses",
+      "stored",
+      "very"
+     ],
+     "direction": "ascending",
+     "num_words": 6,
+     "word_length": 9,
+     "difficulty": {
+      "num_words": [
+       6,
+       8
+      ],
+      "word_length": [
+       3,
+       12
+      ]
+     }
+    }
+   },
+   "config": {
+    "min_words": 6,
+    "max_words": 8
+   },
+   "gen_seed": 6003
+  }
+ },
+ "math_quality_exclusions": {
+  "omni-0907": "drop: gold answer is wrong (the reference solution gives 97/3)",
+  "omni-3607": "drop: reference solution and attempts are both vague; gold answer unverifiable",
+  "omni-3855": "drop: reference solution and attempts are both vague; gold answer unverifiable"
+ }
+}

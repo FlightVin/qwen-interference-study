@@ -1,0 +1,419 @@
+"""One GRPO training run of the matrix (mandate sections 4, 6, 7, 8).
+
+python -m boi.run --phase A --rule adam --lr 2e-6 --cond HR --seed 0 --run-id A-adam-HR-s0 [--rounds 64]
+
+Per round r: freeze the behavior policy; sample 16 answers for each of 8 math problems (and 8 puzzles in HR);
+grade; trainer no-grad pass gives behavior log-probabilities of every answer in a group with signal; four
+sequential steps (step j: problems 2j-1, 2j of each task); refresh vLLM weights. Held-out evaluation after the
+updates of rounds 16, 32, 48, 64; the common panel after step 256. Checkpoints are atomic; a resumed run
+truncates its logs to the checkpoint round, so an interrupted round is replayed without double counting.
+"""
+
+from __future__ import annotations
+
+import argparse
+import gzip
+import json
+import math
+import os
+import shutil
+import signal
+import sys
+import time
+from pathlib import Path
+
+from boi import schedule as S
+from boi.common import PHASES, PROJ_DATA, load_json, module_hash, phase_record, save_json
+
+EVAL_ROUNDS = (16, 32, 48, 64)
+EVAL_DRAWS = 16
+PREEMPT = {"flag": False}
+
+
+def _on_usr1(signum, frame):
+    PREEMPT["flag"] = True
+
+
+def jl_append(path: Path, rec: dict):
+    with open(path, "a") as f:
+        f.write(json.dumps(rec, default=float) + "\n")
+
+
+def jl_truncate(path: Path, max_round: int):
+    if not path.exists():
+        return
+    keep = []
+    for l in path.read_text().splitlines():
+        try:
+            r = json.loads(l)
+        except Exception:
+            continue
+        if r.get("round", 0) <= max_round:
+            keep.append(l)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text("".join(x + "\n" for x in keep))
+    os.replace(tmp, path)
+
+
+# ------------------------------------------------------------------------------------------------
+# vLLM weight refresh (in-process engine)
+# ------------------------------------------------------------------------------------------------
+
+def vllm_model(llm):
+    ex = llm.llm_engine.model_executor
+    w = getattr(ex, "driver_worker", None)
+    w = getattr(w, "worker", w)
+    return w.model_runner.model
+
+
+def refresh_vllm(eng, trainer, check: bool = True) -> dict:
+    import torch
+    eng.llm.wake_up(tags=["weights"])
+    named = [(n, p.detach().to(torch.bfloat16)) for n, p in trainer.model.named_parameters()]
+    try:
+        m = vllm_model(eng.llm)
+        m.load_weights(iter(named))
+    except AttributeError:
+        eng.llm.apply_model(lambda m: m.load_weights(iter(named)))
+        m = None
+    torch.cuda.synchronize()
+    info = {}
+    if check and m is not None:   # exactness of the sync on two tensors
+        vp = dict(m.named_parameters())
+        for n, t in named[:1] + named[-1:]:
+            for k in (n, n.replace("model.", "", 1)):
+                if k in vp and vp[k].shape == t.shape:
+                    info[n] = bool(torch.equal(vp[k].to(t.device), t))
+                    break
+    eng.llm.wake_up(tags=["kv_cache"])
+    eng.llm.reset_prefix_cache()
+    return info
+
+
+# ------------------------------------------------------------------------------------------------
+# sampling and grading
+# ------------------------------------------------------------------------------------------------
+
+def sample_groups(eng, pool, items: list[dict], seeds_of, thinking: bool, want_logprobs: bool) -> list[dict]:
+    """items: [{id, prompt, grader, task}] -> groups [{id, task, answers:[...]}] (16 answers each)."""
+    from vllm import SamplingParams  # noqa: F401
+    reqs, keys = [], []
+    for it in items:
+        pid = eng.chat_ids(it["prompt"])
+        for d in range(S.GROUP):
+            reqs.append((pid, seeds_of(it, d)))
+            keys.append((it, d, pid))
+    if want_logprobs:
+        outs = eng.llm.generate([{"prompt_token_ids": p} for p, _ in reqs],
+                                [eng.params(seed=s, logprobs=0) for _, s in reqs], use_tqdm=False)
+        outs = [o.outputs[0] for o in outs]
+    else:
+        outs = eng.generate(reqs)
+    jobs = [(it["grader"], o.text, o.finish_reason == "length", thinking) for (it, d, _), o in zip(keys, outs)]
+    from boi.screen import _grade
+    grades = list(pool.map(_grade, jobs, chunksize=8))
+    groups = {}
+    for (it, d, pid), o, (ok, ans, status) in zip(keys, outs, grades):
+        rt, ft = eng.lengths(list(o.token_ids))
+        a = {"d": d, "prompt_token_ids": pid, "token_ids": list(o.token_ids), "correct": bool(ok), "status": status,
+             "tokens": len(o.token_ids), "rt": rt, "ft": ft, "truncated": o.finish_reason == "length",
+             "answer": (ans or "")[:120]}
+        if want_logprobs and o.logprobs is not None:
+            a["vllm_lp"] = [next(iter(x.values())).logprob if x else None for x in o.logprobs]
+        groups.setdefault(it["id"], {"id": it["id"], "task": it["task"], "answers": []})["answers"].append(a)
+    return [groups[it["id"]] for it in items]
+
+
+def evaluate(eng, pool, phase, sets: dict, thinking: bool) -> dict:
+    """sets: {name: [items]} -> {name: {per_item: {id: k}, draws, pass1, ...}} with EVAL_DRAWS draws per item."""
+    out = {}
+    for name, items in sets.items():
+        reqs, keys = [], []
+        for it in items:
+            pid = eng.chat_ids(it["prompt"])
+            for d in range(EVAL_DRAWS):
+                reqs.append((pid, S.eval_seed(phase, name, it["id"], d)))
+                keys.append((it, d))
+        outs = eng.generate(reqs)
+        from boi.screen import _grade
+        grades = list(pool.map(_grade, [(it["grader"], o.text, o.finish_reason == "length", thinking)
+                                        for (it, d), o in zip(keys, outs)], chunksize=8))
+        per, toks, trunc, stat = {}, 0, 0, {}
+        for (it, d), o, (ok, ans, s) in zip(keys, outs, grades):
+            per.setdefault(it["id"], 0)
+            per[it["id"]] += int(ok)
+            toks += len(o.token_ids)
+            trunc += int(o.finish_reason == "length")
+            stat[s] = stat.get(s, 0) + 1
+        n = len(keys)
+        out[name] = {"per_item": per, "draws": EVAL_DRAWS, "n_items": len(items), "pass1": sum(per.values()) / n,
+                     "mean_tokens": toks / n, "truncation": trunc / n, "status": stat}
+    return out
+
+
+# ------------------------------------------------------------------------------------------------
+# checkpoints
+# ------------------------------------------------------------------------------------------------
+
+def save_ckpt(run_dir: Path, trainer, rnd: int, extra: dict):
+    import torch
+    t0 = time.time()
+    tmp = run_dir / f"ckpt.tmp{os.getpid()}"
+    shutil.rmtree(tmp, ignore_errors=True)
+    tmp.mkdir(parents=True)
+    torch.save({n: p.detach().cpu() for n, p in trainer.named}, tmp / "weights.pt")
+    torch.save(trainer.opt.state_dict(), tmp / "opt.pt")
+    torch.save(trainer.diag.state_dict(), tmp / "diag.pt")
+    meta = {"round": rnd, "t": trainer.t, "ema": {k: (dict(v) if isinstance(v, dict) else v) for k, v in trainer.ema.items()},
+            "torch_rng": torch.get_rng_state().tolist(), "cuda_rng": [x.tolist() for x in torch.cuda.get_rng_state_all()] if torch.cuda.is_available() else [],
+            **extra}
+    save_json(tmp / "meta.json", meta)
+    os.sync() if hasattr(os, "sync") else None
+    final = run_dir / "ckpt"
+    old = run_dir / "ckpt.old"
+    shutil.rmtree(old, ignore_errors=True)
+    if final.exists():
+        os.replace(final, old)
+    os.replace(tmp, final)
+    shutil.rmtree(old, ignore_errors=True)
+    return time.time() - t0
+
+
+def load_ckpt(run_dir: Path, trainer) -> dict | None:
+    import torch
+    from collections import defaultdict
+    d = run_dir / "ckpt"
+    if not (d / "meta.json").exists():
+        return None
+    meta = load_json(d / "meta.json")
+    w = torch.load(d / "weights.pt", map_location="cpu")
+    with torch.no_grad():
+        for n, p in trainer.named:
+            p.copy_(w[n].to(p.device))
+    trainer.opt.load_state_dict(torch.load(d / "opt.pt", map_location="cpu"))
+    trainer.diag.load_state_dict(torch.load(d / "diag.pt", map_location="cpu"))
+    trainer.t = meta["t"]
+    e = meta["ema"]
+    trainer.ema = {"H": e["H"], "R": e["R"], "X": e["X"], "Hl": defaultdict(float, e["Hl"]), "Rl": defaultdict(float, e["Rl"])}
+    return meta
+
+
+# ------------------------------------------------------------------------------------------------
+# main
+# ------------------------------------------------------------------------------------------------
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--phase", required=True)
+    ap.add_argument("--rule", required=True, choices=["sgd", "adam", "soap", "muon"])
+    ap.add_argument("--lr", type=float, required=True)
+    ap.add_argument("--cond", required=True, choices=["H", "HR"])
+    ap.add_argument("--seed", type=int, required=True)
+    ap.add_argument("--run-id", required=True)
+    ap.add_argument("--rounds", type=int, default=S.ROUNDS)
+    ap.add_argument("--split-dir", default=None, help="dir with math_train.json etc. (default: phase selected/)")
+    ap.add_argument("--runs-dir", default=None)
+    ap.add_argument("--ckpt-every", type=int, default=4)
+    ap.add_argument("--resident", type=int, default=0)
+    ap.add_argument("--gpu-util", type=float, default=0.62)
+    ap.add_argument("--eval", type=int, default=1)
+    ap.add_argument("--opt-json", default="{}", help="extra OptConfig fields as JSON")
+    ap.add_argument("--max-steps", type=int, default=0, help="debug: stop after this many optimizer steps")
+    a = ap.parse_args()
+
+    signal.signal(signal.SIGUSR1, _on_usr1)
+    import torch
+    from transformers import AutoModelForCausalLM
+    from boi import optim as O
+    from boi.engine import Engine
+    from boi.trainer import Trainer, advantages
+
+    phase = PHASES[a.phase]
+    pdir = PROJ_DATA / f"phase{a.phase}"
+    split = Path(a.split_dir) if a.split_dir else pdir / "selected"
+    run_dir = Path(a.runs_dir or pdir / "runs") / a.run_id
+    run_dir.mkdir(parents=True, exist_ok=True)
+    mixed = a.cond == "HR"
+
+    def items(name):
+        return load_json(split / f"{name}.json")["items"]
+    math_tr = items("math_train")
+    pz_tr = items("puzzle_train")
+    sched = S.build(a.phase, a.seed, [x["id"] for x in math_tr], [x["id"] for x in pz_tr])
+    by_id = {x["id"]: x for x in math_tr + pz_tr}
+    save_json(run_dir / "schedule.json", sched)
+    heldout = {"math_heldout": items("math_heldout"), "puzzle_heldout": items("puzzle_heldout")}
+    panel = {"math_panel": items("math_panel"), "puzzle_panel": items("puzzle_panel")} if (split / "math_panel.json").exists() else {}
+
+    cfg = O.OptConfig(rule=a.rule, lr=a.lr, **json.loads(a.opt_json))
+    record = {"run_id": a.run_id, "phase": phase_record(phase), "rule": a.rule, "opt": cfg.record(), "cond": a.cond,
+              "seed": a.seed, "rounds": a.rounds, "git_sha": os.environ.get("AE_SHA"), "boi_hash": module_hash(),
+              "slurm_job": os.environ.get("SLURM_JOB_ID"), "host": os.uname().nodename,
+              "split_dir": str(split), "split_sha": {f.name: __import__("boi.common", fromlist=["x"]).sha256_file(f)
+                                                     for f in sorted(split.glob("*.json"))},
+              "loss": "per answer token-mean PPO-clip(0.2) surrogate; per task sum/32; L=L_H+L_R; clip global L2 1.0",
+              "adv": "(r-mean)/(std_pop+1e-6) within 16", "behavior": "round-start trainer no-grad log-probs"}
+
+    # vLLM first (it reserves its memory share), then the trainer
+    eng = Engine(phase, gpu_memory_utilization=a.gpu_util, enable_sleep_mode=True, max_num_seqs=256)
+    record["effective_decoding"] = eng.effective_config()
+    import multiprocessing as mp
+    from concurrent.futures import ProcessPoolExecutor
+    pool = ProcessPoolExecutor(max_workers=8, mp_context=mp.get_context("spawn"))
+    eng.llm.sleep(level=1)
+    model = AutoModelForCausalLM.from_pretrained(phase.model, revision=eng.revision, dtype=torch.float32)
+    trainer = Trainer(model, cfg, mixed=mixed, device="cuda", resident=bool(a.resident))
+    record["trainer_audit"] = trainer.audit()
+    meta = load_ckpt(run_dir, trainer)
+    start = meta["round"] if meta else 0
+    for f in ("rounds.jsonl", "groups.jsonl", "steps.jsonl", "evals.jsonl"):
+        jl_truncate(run_dir / f, start)
+    record["resumed_from_round"] = start
+    save_json(run_dir / f"run_start_{int(time.time())}.json", record)
+    print(f"[run] {a.run_id} start round {start + 1}; audit {record['trainer_audit']}", flush=True)
+    sync = refresh_vllm(eng, trainer)
+    print(f"[run] vLLM weight sync exact: {sync}", flush=True)
+
+    if start == 0 and a.eval and not (run_dir / "evals.jsonl").exists():
+        pass   # the round-0 baseline is shared per phase (boi.phase_eval); not repeated per run
+
+    steps_done = 0
+    for r in range(start + 1, a.rounds + 1):
+        t_round = time.time()
+        tm = {}
+        # ---------------- rollouts (behavior policy = current weights)
+        t0 = time.time()
+        m_ids = S.round_items(sched["math"], r)
+        p_ids = S.round_items(sched["puzzle"], r) if mixed else []
+        seeds_of = lambda it, d: S.train_seed(a.phase, a.seed, it["task"] if it["task"] == "math" else "puzzle", it["id"], r, d)
+        groups = sample_groups(eng, pool, [by_id[i] for i in m_ids + p_ids], seeds_of, phase.thinking, want_logprobs=True)
+        tm["rollout"] = time.time() - t0
+        eng.llm.sleep(level=1)
+        torch.cuda.empty_cache()
+        gm = [g for g in groups if g["task"] == "math"]
+        gp = [g for g in groups if g["task"] != "math"]
+        # ---------------- rewards, advantages, behavior log-probabilities
+        t0 = time.time()
+        for g in groups:
+            rw = [float(x["correct"]) for x in g["answers"]]
+            g["k"] = int(sum(rw))
+            g["adv"] = advantages(rw)
+            g["signal"] = 0 < g["k"] < S.GROUP
+            g["beh"] = [None] * S.GROUP
+            g["ent"] = [None] * S.GROUP
+            if g["signal"]:
+                lps, ents = trainer.behavior_logps(g["answers"])
+                g["beh"], g["ent"] = lps, ents
+                for x, lp in zip(g["answers"], lps):   # sampler/trainer mismatch on the sampled tokens
+                    if lp is not None and x.get("vllm_lp"):
+                        v = torch.tensor([y if y is not None else float("nan") for y in x["vllm_lp"]])
+                        dlt = (lp - v)
+                        x["mm_mean"] = float(torch.nanmean(dlt))
+                        x["mm_absmax"] = float(torch.nan_to_num(dlt.abs(), nan=0).max())
+        tm["behavior"] = time.time() - t0
+        # ---------------- group records
+        for j, g in enumerate(groups):
+            pos = (gm.index(g) if g["task"] == "math" else gp.index(g))
+            jl_append(run_dir / "groups.jsonl", {
+                "round": r, "step": pos // 2 + 1, "task": g["task"], "item": g["id"], "k": g["k"],
+                "rewards": [int(x["correct"]) for x in g["answers"]], "tokens": [x["tokens"] for x in g["answers"]],
+                "rt": [x["rt"] for x in g["answers"]], "status": [x["status"] for x in g["answers"]],
+                "ent": g["ent"], "mm_mean": [x.get("mm_mean") for x in g["answers"]],
+                "mm_absmax": [x.get("mm_absmax") for x in g["answers"]], "policy_version": trainer.t})
+        # ---------------- four sequential steps
+        t0 = time.time()
+        step_recs = []
+        for j in range(1, S.STEPS_PER_ROUND + 1):
+            ts = time.time()
+            mh = gm[2 * (j - 1):2 * j]
+            replay = (j == ((r - 1) % S.STEPS_PER_ROUND) + 1)
+            sH, canH = trainer.task_gradient([g["answers"] for g in mh], [g["adv"] for g in mh], [g["beh"] for g in mh])
+            sR = canR = None
+            if mixed:
+                trainer.stash_gH()
+                ph = gp[2 * (j - 1):2 * j]
+                sR, canR = trainer.task_gradient([g["answers"] for g in ph], [g["adv"] for g in ph], [g["beh"] for g in ph])
+            D = trainer.apply(replay=replay)
+            fin = None
+            if replay and sH["nonzero"]:
+                fin = finite_change(trainer, mh, sH)
+            rec = {"round": r, "step": j, "t": trainer.t, "replay": replay, "math": sH, "math_cancel": canH,
+                   "puzzle": sR, "puzzle_cancel": canR, "finite": fin, "seconds": time.time() - ts, **D}
+            jl_append(run_dir / "steps.jsonl", rec)
+            step_recs.append(rec)
+            steps_done += 1
+        tm["train"] = time.time() - t0
+        # ---------------- refresh the sampler
+        t0 = time.time()
+        sync = refresh_vllm(eng, trainer, check=(r % 8 == 1))
+        tm["sync"] = time.time() - t0
+        # ---------------- round record (success over the 128 math answers sampled before this round's updates)
+        def summ(gs):
+            ans = [x for g in gs for x in g["answers"]]
+            if not ans:
+                return None
+            st = {}
+            for x in ans:
+                st[x["status"]] = st.get(x["status"], 0) + 1
+            return {"success": sum(x["correct"] for x in ans) / len(ans), "n": len(ans),
+                    "all_wrong": sum(g["k"] == 0 for g in gs), "all_right": sum(g["k"] == S.GROUP for g in gs),
+                    "mixed": sum(g["signal"] for g in gs), "mean_tokens": sum(x["tokens"] for x in ans) / len(ans),
+                    "truncation": sum(x["truncated"] for x in ans) / len(ans), "status": st,
+                    "k": [g["k"] for g in gs], "items": [g["id"] for g in gs]}
+        rr = {"round": r, "math": summ(gm), "puzzle": summ(gp), "timing": tm, "seconds": time.time() - t_round,
+              "t": trainer.t, "sync_check": sync, "gen_tokens": sum(x["tokens"] for g in groups for x in g["answers"]),
+              "gpu_mem_max_gb": torch.cuda.max_memory_allocated() / 2**30}
+        # ---------------- held-out evaluation after this round's updates
+        if a.eval and r in EVAL_ROUNDS:
+            t0 = time.time()
+            ev = evaluate(eng, pool, a.phase, heldout, phase.thinking)
+            if r == a.rounds and panel:
+                ev.update(evaluate(eng, pool, a.phase, panel, phase.thinking))
+            jl_append(run_dir / "evals.jsonl", {"round": r, "t": trainer.t, "sets": ev, "seconds": time.time() - t0})
+            tm["eval"] = time.time() - t0
+        jl_append(run_dir / "rounds.jsonl", rr)
+        print(f"[run] r{r:02d} math={rr['math']['success']:.3f} "
+              + (f"pz={rr['puzzle']['success']:.3f} " if mixed else "")
+              + " ".join(f"{k}={v:.0f}s" for k, v in tm.items()), flush=True)
+        torch.cuda.reset_peak_memory_stats()
+        # ---------------- checkpoint
+        if r % a.ckpt_every == 0 or PREEMPT["flag"] or r == a.rounds:
+            if r < a.rounds:
+                eng.llm.sleep(level=1)
+                torch.cuda.empty_cache()
+                secs = save_ckpt(run_dir, trainer, r, {"run_id": a.run_id})
+                refresh_vllm(eng, trainer, check=False)
+                print(f"[run] checkpoint r{r} {secs:.0f}s", flush=True)
+            if PREEMPT["flag"]:
+                print("[run] preemption warning: exiting for requeue", flush=True)
+                sys.exit(143)
+        if a.max_steps and steps_done >= a.max_steps:
+            break
+    if (a.rounds == S.ROUNDS) and not a.max_steps:
+        # final bf16 weights (the final checkpoint, distinct from the round-64 training sample)
+        from safetensors.torch import save_file
+        save_file({n: p.detach().to(torch.bfloat16).cpu().contiguous() for n, p in trainer.model.named_parameters()}, str(run_dir / "final_bf16.safetensors"))
+        save_json(run_dir / "DONE.json", {"round": a.rounds, "t": trainer.t, "time": time.time()})
+        shutil.rmtree(run_dir / "ckpt", ignore_errors=True)
+    pool.shutdown()
+
+
+def finite_change(trainer, mh, sH) -> dict:
+    """Actual change of L_H on this step's math answers after the update vs the first-order prediction -g_H.u."""
+    import torch
+    from boi.trainer import CLIP_EPS, LOSS_DIVISOR
+    after = 0.0
+    with torch.no_grad():
+        for g in mh:
+            for x, A, b in zip(g["answers"], g["adv"], g["beh"]):
+                if abs(A) < 1e-12 or not x["token_ids"]:
+                    continue
+                lp = trainer.token_logps(x["prompt_token_ids"], x["token_ids"], grad=False)
+                ratio = torch.exp(lp - b.to(lp.device))
+                surr = torch.minimum(ratio * A, torch.clamp(ratio, 1 - CLIP_EPS, 1 + CLIP_EPS) * A)
+                after += float(-surr.mean() / LOSS_DIVISOR)
+    return {"L_before": sH["loss"], "L_after": after, "dL": after - sH["loss"]}
+
+
+if __name__ == "__main__":
+    main()
