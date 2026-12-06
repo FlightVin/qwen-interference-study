@@ -63,10 +63,11 @@ def main():
     ap.add_argument("--purpose", default=None)
     ap.add_argument("--ids", default=None, help="JSON list of item ids to restrict to")
     ap.add_argument("--levels", default=None)
+    ap.add_argument("--wave", default=None, help="'1' or '2': seeded half / complement of the candidates")
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--nshards", type=int, default=1)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--batch-items", type=int, default=96)
+    ap.add_argument("--batch-items", type=int, default=400)
     ap.add_argument("--max-tokens", type=int, default=None, help="pilot only: override the phase cap")
     ap.add_argument("--grade-workers", type=int, default=8)
     ap.add_argument("--keep-texts", type=int, default=1)
@@ -84,6 +85,10 @@ def main():
     assert draws, "--draws required for pilot"
 
     items = load_items(a.task, a.roles.split(","), a.ids, a.levels)
+    if a.wave:   # deterministic halves of the candidate list (screen more only when a bin is short)
+        from boi.common import stream_seed
+        half = lambda iid: stream_seed("screen-wave", a.task, iid) % 2 == 0
+        items = [it for it in items if half(it["id"]) == (a.wave == "1")]
     items = [it for i, it in enumerate(items) if i % a.nshards == a.shard]
     out = Path(a.out)
     (out / "texts").mkdir(parents=True, exist_ok=True)

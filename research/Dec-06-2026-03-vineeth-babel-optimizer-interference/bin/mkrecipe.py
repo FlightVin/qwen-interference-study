@@ -27,12 +27,15 @@ def screen(a):
     for s in range(a.nshards):
         out = f"\\$PROJ_DATA/phase{a.phase}/screen/{a.task}"
         lv = f" --levels '{a.levels}'" if a.levels else ""
+        wv = f" --wave {a.wave}" if a.wave else ""
+        if a.wave:
+            out = f"\\$PROJ_DATA/phase{a.phase}/screen/{a.task}/wave{a.wave}"
         body = (f'phase screen "test -f {out}/shard{s:03d}.done" "\n'
                 f"  mkdir -p {out} && cd \\$STUDY_CODE && \\$PY -m boi.screen --phase {a.phase} --task {a.task} "
-                f"--roles {a.roles} --mode screen --shard {s} --nshards {a.nshards} --out {out}{lv}\n"
+                f"--roles {a.roles} --mode screen --shard {s} --nshards {a.nshards} --out {out}{lv}{wv}\n"
                 f'"\nphase summary "test -s \\$AE_RESULTS/summary.json" "\n'
                 f"  cd \\$STUDY_CODE && \\$PY -m boi.summarize --dir {out} --shard {s} --out \\$AE_RESULTS/summary.json\n\"")
-        write(f"boi-{a.phase}-{a.task[:2]}scr-{s:02d}", f"gpus=1 cpus=10 time={a.hours:02d}:00:00 part={a.part} mem=96G",
+        write(f"boi-{a.phase}-{a.task[:2]}scr{('-w' + a.wave) if a.wave else ''}-{s:02d}", f"gpus=1 cpus=10 time={a.hours:02d}:00:00 part={a.part} mem=96G",
               f"none -- phase {a.phase} {a.task} screening shard {s}/{a.nshards} (64 draws, stop at 6th success)", body)
 
 
@@ -85,6 +88,7 @@ for name in ("screen", "pilot", "run", "job"):
         p.add_argument("--levels", default=None)
     if name == "screen":
         p.add_argument("--nshards", type=int, required=True)
+        p.add_argument("--wave", default=None)
     if name == "pilot":
         p.add_argument("--draws", type=int, required=True)
         p.add_argument("--purpose", required=True)

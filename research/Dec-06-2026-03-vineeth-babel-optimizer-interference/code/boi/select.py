@@ -31,7 +31,7 @@ SPLITS = {"train": "train", "heldout": "heldout"}
 
 def read_screen(d: Path) -> dict:
     out = {}
-    for f in sorted(d.glob("shard*.jsonl")):
+    for f in sorted(d.rglob("shard*.jsonl")):
         for l in f.read_text().splitlines():
             try:
                 r = json.loads(l)
