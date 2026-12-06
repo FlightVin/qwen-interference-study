@@ -1,0 +1,8 @@
+# IMPLEMENTATION-LOG — how the orchestration machinery behaves here
+
+<!-- Purpose: record how the machinery behaves in this project. Never record results here.
+     Record two kinds of entry, each with a date:
+     1. Harness changes (bin/, lib/, scripts/, templates/, selftest/, docs/, agent.md): symptom,
+        cause, change, harness commit, verification (tests + self-tests), rule that follows.
+     2. Operational lessons: Babel quirks, permission patterns, recovery procedures.
+     Write in the agent.md "Writing standard" (ASD-STE100 style). Example: examples/implementation-log-example.md -->

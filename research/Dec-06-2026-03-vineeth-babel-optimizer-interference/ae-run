@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Run one command with the study environment: ./ae-run ae status
+set -euo pipefail
+. "$(cd "$(dirname "$0")" && pwd)/env.sh"
+exec "$@"

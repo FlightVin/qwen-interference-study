@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Copy the git-excluded mutable records into artifacts/snapshots/ so a commit backs them up.
+# Excludes config.sh (private settings) and anything over 2 MB. Prints the snapshot path.
+set -euo pipefail
+. "$(cd "$(dirname "$0")/.." && pwd)/env.sh"
+dst="$AE_HOME/snapshots/latest"
+mkdir -p "$dst"
+for d in state log reviews inv; do
+  [ -d "$AE_HOME/$d" ] && rsync -a --delete --max-size=2m "$AE_HOME/$d/" "$dst/$d/"
+done
+[ -d "$AE_HOME/results" ] && rsync -a --delete --max-size=2m --exclude '.prev-*' "$AE_HOME/results/" "$dst/results/"
+date -u +%FT%TZ > "$dst/SNAPSHOT_TIME"
+echo "$dst"
