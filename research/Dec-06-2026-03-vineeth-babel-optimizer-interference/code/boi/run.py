@@ -387,7 +387,7 @@ def main():
               + " ".join(f"{k}={v:.0f}s" for k, v in tm.items()), flush=True)
         torch.cuda.reset_peak_memory_stats()
         # ---------------- checkpoint
-        if r % a.ckpt_every == 0 or PREEMPT["flag"] or r == a.rounds:
+        if r % a.ckpt_every == 0 or PREEMPT["flag"]:
             if r < S.ROUNDS:
                 eng.llm.sleep(level=1)
                 torch.cuda.empty_cache()
@@ -399,10 +399,12 @@ def main():
                 sys.exit(143)
         if a.max_steps and steps_done >= a.max_steps:
             break
-    if (a.rounds == S.ROUNDS) and not a.max_steps:
-        # final bf16 weights (the final checkpoint, distinct from the round-64 training sample)
-        from safetensors.torch import save_file
-        save_file({n: p.detach().to(torch.bfloat16).cpu().contiguous() for n, p in trainer.model.named_parameters()}, str(run_dir / "final_bf16.safetensors"))
+    if not a.max_steps:
+        if a.rounds == S.ROUNDS:
+            # final bf16 weights (the final checkpoint, distinct from the round-64 training sample)
+            from safetensors.torch import save_file
+            save_file({n: p.detach().to(torch.bfloat16).cpu().contiguous() for n, p in trainer.model.named_parameters()},
+                      str(run_dir / "final_bf16.safetensors"))
         save_json(run_dir / "DONE.json", {"round": a.rounds, "t": trainer.t, "time": time.time()})
         shutil.rmtree(run_dir / "ckpt", ignore_errors=True)
     pool.shutdown()
