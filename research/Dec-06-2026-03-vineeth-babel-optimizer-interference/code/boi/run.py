@@ -292,7 +292,11 @@ def main():
         m_ids = S.round_items(sched["math"], r)
         p_ids = S.round_items(sched["puzzle"], r) if mixed else []
         seeds_of = lambda it, d: S.train_seed(a.phase, a.seed, it["task"] if it["task"] == "math" else "puzzle", it["id"], r, d)
-        groups = sample_groups(eng, pool, [by_id[i] for i in m_ids + p_ids], seeds_of, phase.thinking, want_logprobs=True)
+        # math and puzzles in SEPARATE engine calls: vLLM is not batch-invariant, so a shared batch would make the
+        # math samples of H+R differ from H even at identical weights and seeds
+        groups = sample_groups(eng, pool, [by_id[i] for i in m_ids], seeds_of, phase.thinking, want_logprobs=True)
+        if p_ids:
+            groups += sample_groups(eng, pool, [by_id[i] for i in p_ids], seeds_of, phase.thinking, want_logprobs=True)
         tm["rollout"] = time.time() - t0
         eng.llm.sleep(level=1)
         torch.cuda.empty_cache()

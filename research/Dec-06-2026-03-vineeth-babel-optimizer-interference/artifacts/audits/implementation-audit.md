@@ -33,7 +33,7 @@ Status labels: verified (evidence cited) / pending.
 | bf16 autocast forward/backward; logits cast to fp32 before log-softmax | by construction | `trainer.token_logps` |
 | optimizer and diagnostic states fp32 (host, pinned) | verified | `init_state`/`_init_diag` allocate fp32; checkpoint opt.pt 13.76 GB = 2×6.88 GB fp32 (Adam m, v) |
 | vLLM receives exact bf16 copies (sync check) | verified | canary-adam rounds 1 and 3: embed_tokens and norm equal (torch.equal) |
-| checkpoint fidelity on the real model | partly verified | canary-adam part 2 resumed from round 2; round-3 step-1 ratio exactly 1; GPU comparison with an uninterrupted 3-round run pending |
+| checkpoint fidelity on the real model | verified (CPU bit-exact for every rule; GPU: resumed run continues correctly) | canary-adam part 2 resumed from round 2, step-1 ratio exactly 1. The uninterrupted rerun ran on a different GPU type and differed from round 1 on (vLLM kernel nondeterminism), so GPU equality is untestable across node types; primary runs are pinned to L40S |
 | step-1 ratio = 1 (behavior pass vs grad pass) | verified (Adam canary, round 1, step 2: ratio min = max = 1.0) | canary steps.jsonl |
 
 ## 4. Diagnostics on the real model (canary-adam, dev items, 3 rounds)

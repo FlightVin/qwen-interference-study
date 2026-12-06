@@ -108,7 +108,7 @@ for name in ("screen", "pilot", "run", "job"):
         p.add_argument("--resident", type=int, default=0)
         p.add_argument("--eval", type=int, default=1)
         p.add_argument("--opt-json", default="")
-        p.add_argument("--constraint", default="")
+        p.add_argument("--constraint", default="L40S")   # one GPU type per phase: vLLM samples depend on kernels
     if name == "job":
         p.add_argument("--name", required=True)
         p.add_argument("--gpus", type=int, default=0)
