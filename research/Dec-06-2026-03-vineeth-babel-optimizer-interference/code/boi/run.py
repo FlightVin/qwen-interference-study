@@ -219,6 +219,7 @@ def main():
     ap.add_argument("--eval", type=int, default=1)
     ap.add_argument("--opt-json", default="{}", help="extra OptConfig fields as JSON")
     ap.add_argument("--max-steps", type=int, default=0, help="debug: stop after this many optimizer steps")
+    ap.add_argument("--eval-rounds", default=",".join(map(str, EVAL_ROUNDS)))
     a = ap.parse_args()
 
     signal.signal(signal.SIGUSR1, _on_usr1)
@@ -364,10 +365,10 @@ def main():
               "t": trainer.t, "sync_check": sync, "gen_tokens": sum(x["tokens"] for g in groups for x in g["answers"]),
               "gpu_mem_max_gb": torch.cuda.max_memory_allocated() / 2**30}
         # ---------------- held-out evaluation after this round's updates
-        if a.eval and r in EVAL_ROUNDS:
+        if a.eval and r in {int(x) for x in a.eval_rounds.split(",") if x}:
             t0 = time.time()
             ev = evaluate(eng, pool, a.phase, heldout, phase.thinking)
-            if r == a.rounds and panel:
+            if r == S.ROUNDS and panel:
                 ev.update(evaluate(eng, pool, a.phase, panel, phase.thinking))
             jl_append(run_dir / "evals.jsonl", {"round": r, "t": trainer.t, "sets": ev, "seconds": time.time() - t0})
             tm["eval"] = time.time() - t0
@@ -378,7 +379,7 @@ def main():
         torch.cuda.reset_peak_memory_stats()
         # ---------------- checkpoint
         if r % a.ckpt_every == 0 or PREEMPT["flag"] or r == a.rounds:
-            if r < a.rounds:
+            if r < S.ROUNDS:
                 eng.llm.sleep(level=1)
                 torch.cuda.empty_cache()
                 secs = save_ckpt(run_dir, trainer, r, {"run_id": a.run_id})
