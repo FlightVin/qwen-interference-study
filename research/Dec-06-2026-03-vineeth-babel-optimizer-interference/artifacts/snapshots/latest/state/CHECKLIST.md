@@ -26,7 +26,7 @@
 - [x] Candidate universes + frozen roles (rebuilt once before screening; DECISIONS)
 - [x] Puzzle level pilot on dev items; levels chosen (DECISIONS)
 - [x] Math screen 12/12 complete; every bin of both splits filled from Omni-MATH alone
-- [ ] ACTIVE: AIME expansion screen (929 candidates; 1/4 shards done, 3 running); selection waits on it
+- [ ] ACTIVE: AIME expansion screen (929 candidates; 2/4 shards done, 2 running); selection waits on it
 - [x] Puzzle screen wave 1 complete; every bin of both splits filled (wave 2 not needed)
 - [ ] Grader audit: >= 24 answers per family; zero-success grader-defect checks; boundary tests k=5/6
 - [ ] Seeded balanced selection (10/11 per k), manifests with hashes; 128 baseline draws; panel; phase baseline eval

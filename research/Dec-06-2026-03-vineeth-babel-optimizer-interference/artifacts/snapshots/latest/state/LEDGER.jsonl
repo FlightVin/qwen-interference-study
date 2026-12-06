@@ -66,3 +66,4 @@
 {"expid":"boi-A-soap-HR-s100-pilot-lr4e-6","jobid":"11420306","sha":"6bd9bcd90f89f5b31ec6b6e01e44e5ca19cf16ba","expsha":"d06a0efa7614","submitted":"2026-12-06T21:44:19Z","deps":"boi-A-select"}
 {"expid":"boi-A-muon-HR-s100-pilot-lr1e-6","jobid":"11420307","sha":"6bd9bcd90f89f5b31ec6b6e01e44e5ca19cf16ba","expsha":"68ad791c01a3","submitted":"2026-12-06T21:44:29Z","deps":"boi-A-select"}
 {"expid":"boi-A-muon-HR-s100-pilot-lr4e-6","jobid":"11420308","sha":"6bd9bcd90f89f5b31ec6b6e01e44e5ca19cf16ba","expsha":"208409ac1fb6","submitted":"2026-12-06T21:44:39Z","deps":"boi-A-select"}
+{"expid":"boi-storage-usage","jobid":"11421439","sha":"aaafbe3c2d286aa5ee491fb94f11356c1ce57a0f","expsha":"079eaea40f73","submitted":"2026-12-06T23:27:23Z","deps":""}

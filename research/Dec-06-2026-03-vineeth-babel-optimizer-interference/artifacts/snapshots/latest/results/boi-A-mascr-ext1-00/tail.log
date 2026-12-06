@@ -1,0 +1,40 @@
+[2026-12-06 16:06:34] (MainProcess pid=1572890) INFO 12-06 16:06:34 [core.py:373] init engine (profile, create kv cache, warmup model) took 17.56 s (compilation: 0.17 s)
+[2026-12-06 16:06:35] (MainProcess pid=1572890) INFO 12-06 16:06:35 [hf.py:646] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+[2026-12-06 16:06:35] [screen] effective config: {"temperature": 1.0, "top_p": 1.0, "top_k": -1, "min_p": 0.0, "repetition_penalty": 1.0, "presence_penalty": 0.0, "frequency_penalty": 0.0, "max_tokens": 8192} | gen defaults: {}
+[2026-12-06 18:26:46] [screen] 233/233 items  3064 tok/s  140.2 min
+[2026-12-06 18:26:50] [+8450s] PHASE screen -- ok
+[2026-12-06 18:26:50] [+8450s] PHASE summary -- running
+[2026-12-06 18:26:50] {
+[2026-12-06 18:26:50]  "n_items": 233,
+[2026-12-06 18:26:50]  "status": {
+[2026-12-06 18:26:50]   "ok": 1069,
+[2026-12-06 18:26:50]   "wrong": 10124,
+[2026-12-06 18:26:50]   "truncated": 87
+[2026-12-06 18:26:50]  },
+[2026-12-06 18:26:50]  "draws": 11280,
+[2026-12-06 18:26:50]  "mean_tokens": 2284.5492907801417,
+[2026-12-06 18:26:50]  "max_tokens": 8192,
+[2026-12-06 18:26:50]  "mean_reasoning_tokens": 0.0,
+[2026-12-06 18:26:50]  "hist_role_k": {
+[2026-12-06 18:26:50]   "heldout|cens": 43,
+[2026-12-06 18:26:50]   "heldout|0": 46,
+[2026-12-06 18:26:50]   "heldout|1": 10,
+[2026-12-06 18:26:50]   "heldout|2": 9,
+[2026-12-06 18:26:50]   "heldout|3": 4,
+[2026-12-06 18:26:50]   "heldout|4": 4,
+[2026-12-06 18:26:50]   "heldout|6": 7,
+[2026-12-06 18:26:50]   "train|cens": 48,
+[2026-12-06 18:26:50]   "train|0": 36,
+[2026-12-06 18:26:50]   "train|1": 10,
+[2026-12-06 18:26:50]   "train|2": 7,
+[2026-12-06 18:26:50]   "train|3": 3,
+[2026-12-06 18:26:50]   "train|4": 4,
+[2026-12-06 18:26:50]   "train|6": 2
+[2026-12-06 18:26:50]  }
+[2026-12-06 18:26:50] }
+[2026-12-06 18:26:50] [+8450s] PHASE summary -- ok
+[2026-12-06 18:26:50] [+8450s] ===== AE JOB END  status=0  elapsed=8450s =====
+[2026-12-06 18:26:50] [+8450s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-A-mascr-ext1-00/13d7728-80e62d237b87:
+[2026-12-06 18:26:50] [+8450s]   drwxr-xr-x 2 vineethb vineethb     3 Dec  6 18:26 .
+[2026-12-06 18:26:50] [+8450s]   drwxr-xr-x 3 vineethb vineethb     3 Dec  6 16:06 ..
+[2026-12-06 18:26:50] [+8450s]   -rw-r--r-- 1 vineethb vineethb 37821 Dec  6 18:26 summary.json
