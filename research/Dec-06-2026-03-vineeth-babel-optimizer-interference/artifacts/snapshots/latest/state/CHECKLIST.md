@@ -7,25 +7,25 @@
 ## 1. Setup
 - [x] Branch, study folder, launcher (`env.sh`, `ae-run`), harness init, `config.sh`, `ae setup`/`doctor`
 - [x] Self-tests `ae-smoke`, `ae-smoke-dep`, `ae-smoke-gen` passed
-- [ ] ACTIVE: preemption-recovery test `boi-preempt-test` (preempt GPU queue slow; requeue it once `count` runs)
+- [ ] ACTIVE: preemption-recovery test `boi-preempt-test` — started 14:38 EST, requeued at 19:39Z mid-`count`; verify
 - [x] Storage deletion: target absent on verified mount; recorded (DECISIONS)
 - [x] Env build: venv + model and dataset pins
-- [ ] Register study in `research/README.md` on main
-- [ ] Hourly review scheduler: test wake verified; limitation (fires only when the session is idle) documented
+- [x] Register study in `research/README.md` on main (4eb3659)
+- [x] Hourly review scheduler: test wake fired 2026-12-06T19:24Z (late: fires only when idle); hourly job dc8c5b57 at :13 (+jitter) confirmed by CronList; limitation in reviews/README.md
 
 ## 2. Implementation and verification
-- [ ] ACTIVE: CPU tests (optimizer references; trainer invariants; resume) — `boi-cpu-tests`
-- [ ] ACTIVE: GPU smoke (driver, vLLM, effective decoding, templates, throughput) — `boi-gpu-smoke`
+- [x] CPU tests 37/37 (job 11419110, commit d42a604)
+- [x] GPU smoke (L40S, driver 610, decoding exact, templates OK, 8.8K tok/s)
 - [ ] Trainer GPU canary: 2 rounds × each rule × {H, HR} on real items; dtype audit; memory; timing
 - [ ] Precision audit file `audits/implementation-audit.md` (dtypes, optimizer internals, checkpoint fidelity)
 - [ ] Eight-round audit per arm: pairing, coverage, 32 steps
 - [ ] Interrupted vs uninterrupted resume on GPU (real model, 2 rounds)
 
 ## 3. Phase A data (blocks Phase A training only)
-- [ ] ACTIVE: candidate universes + frozen roles (`boi-cpu-tests` phase 2)
-- [ ] Puzzle level pilot on dev items (16 draws), choose levels to screen
-- [ ] Math screen (train, held-out pools), 64 draws, stop at 6th success
-- [ ] Puzzle screen (chosen levels)
+- [x] Candidate universes + frozen roles (rebuilt once before screening; DECISIONS)
+- [x] Puzzle level pilot on dev items; levels chosen (DECISIONS)
+- [ ] ACTIVE: Math screen (12 shards; 6 running)
+- [ ] ACTIVE: Puzzle screen wave 1 (4 shards queued)
 - [ ] Grader audit: >= 24 answers per family; zero-success grader-defect checks; boundary tests k=5/6
 - [ ] Seeded balanced selection (10/11 per k), manifests with hashes; 128 baseline draws; panel; phase baseline eval
 

@@ -31,3 +31,10 @@
 {"expid":"boi-B-pilot-cappilot-puzzle","jobid":"11419026","sha":"b891fa480a64682dad82970bed5493663bbe9218","expsha":"4e6a721bb60c","submitted":"2026-12-06T19:23:10Z","deps":""}
 {"expid":"boi-D-pilot-cappilot-math","jobid":"11419028","sha":"b891fa480a64682dad82970bed5493663bbe9218","expsha":"c16af6d55d68","submitted":"2026-12-06T19:23:20Z","deps":""}
 {"expid":"boi-D-pilot-cappilot-puzzle","jobid":"11419029","sha":"b891fa480a64682dad82970bed5493663bbe9218","expsha":"089dba500cf4","submitted":"2026-12-06T19:23:30Z","deps":""}
+{"expid":"boi-cpu-tests","jobid":"11419110","sha":"d42a6045988921e9453d792861941d1b0d314bc7","expsha":"2a2015df97b0","submitted":"2026-12-06T19:32:22Z","deps":""}
+{"expid":"boi-canary-soap","jobid":"11419111","sha":"d42a6045988921e9453d792861941d1b0d314bc7","expsha":"307c35ee883f","submitted":"2026-12-06T19:32:30Z","deps":"boi-cpu-tests"}
+{"expid":"boi-canary-muon","jobid":"11419116","sha":"d42a6045988921e9453d792861941d1b0d314bc7","expsha":"b95b828e7ff1","submitted":"2026-12-06T19:32:41Z","deps":"boi-cpu-tests"}
+{"expid":"boi-A-puscr-w1-00","jobid":"11419157","sha":"c4858bdff8b1f585cc3f46a61593a0beea123f53","expsha":"8bd2efa2f4dc","submitted":"2026-12-06T19:37:30Z","deps":""}
+{"expid":"boi-A-puscr-w1-01","jobid":"11419158","sha":"c4858bdff8b1f585cc3f46a61593a0beea123f53","expsha":"57cd450a3ae1","submitted":"2026-12-06T19:37:39Z","deps":""}
+{"expid":"boi-A-puscr-w1-02","jobid":"11419159","sha":"c4858bdff8b1f585cc3f46a61593a0beea123f53","expsha":"ead25465a5e5","submitted":"2026-12-06T19:37:49Z","deps":""}
+{"expid":"boi-A-puscr-w1-03","jobid":"11419160","sha":"c4858bdff8b1f585cc3f46a61593a0beea123f53","expsha":"02847d82e643","submitted":"2026-12-06T19:38:00Z","deps":""}

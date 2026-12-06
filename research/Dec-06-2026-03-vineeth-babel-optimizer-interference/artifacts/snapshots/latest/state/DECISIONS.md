@@ -47,3 +47,11 @@ screening had read the roles (math screens were held). Fix: split cross-pool dup
 hash of the cluster key. Rebuilt with `boi-roles-rebuild` (job 11419000); math.jsonl is byte-identical
 (SHA-256 123c8a2d…); puzzle pools now train 1950 / held-out 1971 (Caesar 97/109). v0 kept at
 `candidates.v0-superseded/`. The running dev-item level pilot is unaffected (dev roles unchanged).
+
+## 2026-12-06 — phase A puzzle levels to screen (chosen on development items only)
+Level pilot `boi-A-pilot-levelpilot-puzzle` (175 dev puzzles × 16 draws, thinking off, cap 8192): per-draw success
+word_sorting L0 4.5%, L1 5.7%, L2+ 0; letter_jumble L0 2.3%, L1 5.7%, L2 2.5%, L3+ 0; spell_backward L0 8.3%,
+L1 3.6%; caesar_cipher 0 at every level. 12% of answers had no box (counted as failures, as for math).
+Screen word_sorting L0–2, letter_jumble L0–2, spell_backward L0–1, caesar_cipher L0 (supplies k=0 items and
+diversity), plus the historical hard puzzles. Wave 1 = a seeded half of these candidates (train and held-out pools
+alike); wave 2 (the complement) only if a k bin of either split is short. Caesar may end up only in k=0 bins.

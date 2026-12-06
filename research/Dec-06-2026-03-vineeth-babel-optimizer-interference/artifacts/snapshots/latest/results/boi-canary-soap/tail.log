@@ -1,0 +1,10 @@
+[2026-12-06 14:21:16] [+0s] ===== AE JOB START =====
+[2026-12-06 14:21:16] [+0s] exp=boi-canary-soap  sha=ebfc29593ed0438afdae1b6b3cdf4a6310d999e9  job=11418888  node=babel-o5-28
+[2026-12-06 14:21:16] [+0s] restart=0  qos=normal  part=general
+[2026-12-06 14:21:16] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-canary-soap-ebfc295 git=ebfc295
+[2026-12-06 14:21:16] [+0s] PHASE devsplit -- already complete, skipping
+[2026-12-06 14:21:16] [+0s] PHASE part1 -- running
+[2026-12-06 14:26:55] [+339s] PHASE part1 -- FAILED (status 1)
+[2026-12-06 14:26:55] [+339s] ===== AE JOB END  status=1  elapsed=339s =====
+[2026-12-06 14:26:55] [+339s] NOT complete. If this was a preemption Slurm has already requeued the
+[2026-12-06 14:26:55] [+339s] same JobID; a dependent afterany job correctly stays PENDING.

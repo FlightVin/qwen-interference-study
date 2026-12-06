@@ -1,40 +1,12 @@
-[2026-12-06 14:16:42]   "train": 769,
-[2026-12-06 14:16:42]   "dev": 64,
-[2026-12-06 14:16:42]   "panel": 64
-[2026-12-06 14:16:42]  },
-[2026-12-06 14:16:42]  "puzzle_roles": {
-[2026-12-06 14:16:42]   "train": 1862,
-[2026-12-06 14:16:42]   "heldout": 2059,
-[2026-12-06 14:16:42]   "dev": 175,
-[2026-12-06 14:16:42]   "panel": 62
-[2026-12-06 14:16:42]  },
-[2026-12-06 14:16:42]  "math_exclusions": {
-[2026-12-06 14:16:42]   "answer_letters": 231,
-[2026-12-06 14:16:42]   "answer_guessable": 80,
-[2026-12-06 14:16:42]   "answer_latex_command": 190,
-[2026-12-06 14:16:42]   "proof_or_all": 613,
-[2026-12-06 14:16:42]   "answer_banned_char": 190,
-[2026-12-06 14:16:42]   "answer_length": 127,
-[2026-12-06 14:16:42]   "difficulty_lt4": 902,
-[2026-12-06 14:16:42]   "short_solution": 151,
-[2026-12-06 14:16:42]   "answer_complex": 1,
-[2026-12-06 14:16:42]   "answer_not_numeric": 8,
-[2026-12-06 14:16:42]   "quality_review_gold": 3
-[2026-12-06 14:16:42]  },
-[2026-12-06 14:16:42]  "puzzle_exclusions": {
-[2026-12-06 14:16:42]   "dup_within_train": 33,
-[2026-12-06 14:16:42]   "dup_cross_role_heldout": 163,
-[2026-12-06 14:16:42]   "dup_cross_role_train": 596,
-[2026-12-06 14:16:42]   "dup_cross_role_panel": 1,
-[2026-12-06 14:16:43]   "dup_within_panel": 1,
-[2026-12-06 14:16:43]   "dup_within_heldout": 283
-[2026-12-06 14:16:43]  }
-[2026-12-06 14:16:43] }
-[2026-12-06 14:16:43] [+105s] PHASE candidates -- ok
-[2026-12-06 14:16:43] [+105s] ===== AE JOB END  status=0  elapsed=105s =====
-[2026-12-06 14:16:43] [+105s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-cpu-tests/f6994fe-2a2015df97b0:
-[2026-12-06 14:16:43] [+105s]   drwxr-xr-x 2 vineethb vineethb      5 Dec  6 14:16 .
-[2026-12-06 14:16:43] [+105s]   drwxr-xr-x 5 vineethb vineethb      5 Dec  6 14:14 ..
-[2026-12-06 14:16:43] [+105s]   -rw-r--r-- 1 vineethb vineethb    824 Dec  6 14:16 pytest.txt
-[2026-12-06 14:16:43] [+105s]   -rw-r--r-- 1 vineethb vineethb 226148 Dec  6 14:16 roles_ids.json
-[2026-12-06 14:16:43] [+105s]   -rw-r--r-- 1 vineethb vineethb   4029 Dec  6 14:16 roles_manifest.json
+[2026-12-06 14:33:06] [+0s] ===== AE JOB START =====
+[2026-12-06 14:33:06] [+0s] exp=boi-cpu-tests  sha=d42a6045988921e9453d792861941d1b0d314bc7  job=11419110  node=babel-o9-32
+[2026-12-06 14:33:06] [+0s] restart=0  qos=preempt_cpu_qos  part=preempt
+[2026-12-06 14:33:06] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-cpu-tests-d42a604 git=d42a604
+[2026-12-06 14:33:06] [+0s] PHASE tests -- running
+[2026-12-06 14:34:19] [+73s] PHASE tests -- ok
+[2026-12-06 14:34:19] [+73s] PHASE candidates -- already complete, skipping
+[2026-12-06 14:34:19] [+73s] ===== AE JOB END  status=0  elapsed=73s =====
+[2026-12-06 14:34:19] [+73s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-cpu-tests/d42a604-2a2015df97b0:
+[2026-12-06 14:34:19] [+73s]   drwxr-xr-x 2 vineethb vineethb   3 Dec  6 14:34 .
+[2026-12-06 14:34:19] [+73s]   drwxr-xr-x 6 vineethb vineethb   6 Dec  6 14:33 ..
+[2026-12-06 14:34:19] [+73s]   -rw-r--r-- 1 vineethb vineethb 110 Dec  6 14:34 pytest.txt
