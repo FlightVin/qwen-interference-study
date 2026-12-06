@@ -40,6 +40,26 @@ MAX_NORM = 1.0
 ADV_EPS = 1e-6
 
 
+_CH = 1 << 22   # fp64 reductions run over chunks of 4M elements: no full-size fp64 temporaries
+
+
+def _red(fn, *xs) -> float:
+    """sum over chunks of fn(*chunks cast to fp64): exact-enough fp64 accumulation without fp64 copies."""
+    flat = [x.reshape(-1) for x in xs]
+    s = 0.0
+    for a in range(0, flat[0].numel(), _CH):
+        s += float(fn(*[f[a:a + _CH].double() for f in flat]))
+    return s
+
+
+def sq(x) -> float:
+    return _red(lambda a: (a * a).sum(), x)
+
+
+def dot(x, y) -> float:
+    return _red(lambda a, b: (a * b).sum(), x, y)
+
+
 def advantages(rewards):
     n = len(rewards)
     mu = sum(rewards) / n
@@ -96,7 +116,7 @@ class Store:
 
 class Trainer:
     def __init__(self, model, cfg: O.OptConfig, mixed: bool, device="cuda", resident: bool = False,
-                 vcross_layers=("L00", "L13", "L27", "embed")):
+                 vcross_layers=("L00", "L13", "L27")):
         self.model = model.to(device)
         self.model.gradient_checkpointing_enable()
         self.model.config.use_cache = False
@@ -233,17 +253,17 @@ class Trainer:
         if s1["nonzero"]:
             for i, p in enumerate(self.params):
                 if p.grad is not None:
-                    n1 += float(p.grad.double().pow(2).sum())
+                    n1 += sq(p.grad)
                     g1[i] = p.grad.detach().to("cpu", copy=True) if not self.opt.resident else p.grad.detach().clone()
             self.zero_grad()
         s2 = self.backward_problem(problems[1], adv[1], beh[1])
         n2 = d12 = 0.0
         for i, p in enumerate(self.params):
             if p.grad is not None:
-                n2 += float(p.grad.double().pow(2).sum())
+                n2 += sq(p.grad)
                 if i in g1:
                     gi = g1[i].to(self.device, non_blocking=True)
-                    d12 += float((p.grad.double() * gi.double()).sum())
+                    d12 += dot(p.grad, gi)
                     p.grad.add_(gi)
             elif i in g1:
                 p.grad = g1[i].to(self.device)
@@ -276,18 +296,18 @@ class Trainer:
         L = defaultdict(lambda: defaultdict(float))
         tot = defaultdict(float)
         for i in range(P):
-            gH = gH_raw(i).double()
-            hh = float(gH.pow(2).sum())
+            gH = gH_raw(i)
+            hh = sq(gH)
             tot["hh"] += hh
             L[self.layer[i]]["hh"] += hh
             if mixed:
-                gR = self._grad(i).double()
-                rr, hr = float(gR.pow(2).sum()), float((gH * gR).sum())
+                gR = self._grad(i)
+                rr, hr = sq(gR), dot(gH, gR)
                 tot["rr"] += rr
                 tot["hr"] += hr
-                tot["abs_hr"] += float((gH * gR).abs().sum())
-                tot["neg_coords"] += float(((gH * gR) < 0).sum())
-                tot["nz_coords"] += float(((gH * gR) != 0).sum())
+                tot["abs_hr"] += _red(lambda a, b: (a * b).abs().sum(), gH, gR)
+                tot["neg_coords"] += _red(lambda a, b: ((a * b) < 0).sum(), gH, gR)
+                tot["nz_coords"] += _red(lambda a, b: ((a * b) != 0).sum(), gH, gR)
                 L[self.layer[i]]["rr"] += rr
                 L[self.layer[i]]["hr"] += hr
         nH, nR = math.sqrt(tot["hh"]), math.sqrt(tot["rr"])
@@ -323,9 +343,10 @@ class Trainer:
         rep = defaultdict(float)
         for i in range(P):
             p, lay, grp = self.params[i], self.layer[i], self.group[i]
-            gH = gH_raw(i).mul(c)
-            gR = self._grad(i).mul(c) if mixed else None
-            g = gH + gR if mixed else gH
+            # raw (unclipped) task gradients; the clipped inputs are c*gH and c*gR. Only g is materialised.
+            gH = gH_raw(i)
+            gR = self._grad(i) if mixed else None
+            g = gH * c + gR * c if mixed else gH * c
             st = self.opt.get(i)
             if st is None:
                 st = O.init_state(p, grp, cfg, device=self.device)
@@ -347,7 +368,7 @@ class Trainer:
 
             Ufull = None
             if replay:
-                Ufull = self._replay(i, st, gH_raw(i), self._grad(i) if mixed else None, c, cH, cR, t, rep, p, grp)
+                Ufull = self._replay(i, st, gH, gR, c, cH, cR, t, rep, p, grp)
 
             # live update with the math momentum mapped through the same transform
             aux = None
@@ -357,13 +378,13 @@ class Trainer:
                 if ds is None:
                     ds = self._init_diag(i, p, grp)
                 if not soap_first:
-                    mh = O.task_momentum_update(ds, gH, cfg, grp)
+                    mh = O.task_momentum_update(ds, gH, cfg, grp, scale=c)
                     aux = {"H": mh} if mh is not None else None
                 if "vH" in ds:
-                    ds["vH"].mul_(b2).addcmul_(gH, gH, value=1 - b2)
-                    ds["vR"].mul_(b2).addcmul_(gR, gR, value=1 - b2)
+                    ds["vH"].mul_(b2).addcmul_(gH, gH, value=(1 - b2) * c * c)
+                    ds["vR"].mul_(b2).addcmul_(gR, gR, value=(1 - b2) * c * c)
                     if "vX" in ds:
-                        ds["vX"].mul_(b2).addcmul_(gH, gR, value=1 - b2)
+                        ds["vX"].mul_(b2).addcmul_(gH, gR, value=(1 - b2) * c * c)
             u, ua = O.update(st, g, t, cfg, grp, aux)
             if mixed:
                 if "vH" in ds:
@@ -371,42 +392,30 @@ class Trainer:
                 self.diag.put(i, ds)
             self.opt.put(i, st)
             if Ufull is not None:     # the replay of the full step must reproduce the live update
-                rep["live_resid_sq"] += float((u.double() - Ufull).pow(2).sum())
-                rep["live_sq"] += float(u.double().pow(2).sum())
+                rep["live_resid_sq"] += _red(lambda a, b: ((a - b) ** 2).sum(), u, Ufull)
+                rep["live_sq"] += sq(u)
+                del Ufull
             p.sub_(u)
 
             uH = ua.get("H") if mixed else u
-            ud = u.double()
-            gHd = gH.double()
-            pp = float(p.double().pow(2).sum())
-            for acc in (A, AL[lay], AG[grp]):
-                acc["uu"] += float(ud.pow(2).sum())
-                acc["pp"] += pp
-                acc["gH_u"] += float((gHd * ud).sum())
-                acc["n"] += p.numel()
+            del g
+            # dot products with the UNclipped task gradients (gradients of L_H and L_R)
+            vals = {"uu": sq(u), "pp": sq(p), "gH_u": dot(gH, u), "n": p.numel()}
             if mixed:
-                gRd = gR.double()
-                for acc in (A, AL[lay], AG[grp]):
-                    acc["gR_u"] += float((gRd * ud).sum())
+                vals["gR_u"] = dot(gR, u)
                 if uH is not None:
-                    uHd = uH.double()
-                    uRd = ud - uHd
-                    for acc in (A, AL[lay], AG[grp]):
-                        acc["uHuH"] += float(uHd.pow(2).sum())
-                        acc["uRuR"] += float(uRd.pow(2).sum())
-                        acc["uHuR"] += float((uHd * uRd).sum())
-                        acc["gH_uH"] += float((gHd * uHd).sum())
-                        acc["gH_uR"] += float((gHd * uRd).sum())
-                        acc["gR_uR"] += float((gRd * uRd).sum())
-                        acc["gR_uH"] += float((gRd * uHd).sum())
-                        acc["attr_n"] += p.numel()
+                    uR = u - uH
+                    vals.update({"uHuH": sq(uH), "uRuR": sq(uR), "uHuR": dot(uH, uR), "gH_uH": dot(gH, uH),
+                                 "gH_uR": dot(gH, uR), "gR_uR": dot(gR, uR), "gR_uH": dot(gR, uH), "attr_n": p.numel()})
+                    del uR
                 if ds is not None and "bH" in ds:   # sgd / muon matrices: math momentum energy share
-                    bH = ds["bH"].double()
-                    bR = st["b"].double() - bH
-                    for acc in (A, AL[lay], AG[grp]):
-                        acc["bHbH"] += float(bH.pow(2).sum())
-                        acc["bRbR"] += float(bR.pow(2).sum())
-                        acc["bHbR"] += float((bH * bR).sum())
+                    bR = st["b"] - ds["bH"]
+                    vals.update({"bHbH": sq(ds["bH"]), "bRbR": sq(bR), "bHbR": dot(ds["bH"], bR)})
+                    del bR
+            for acc in (A, AL[lay], AG[grp]):
+                for k, v in vals.items():
+                    acc[k] += v
+            del u, ua, uH, gH, gR, st, ds
         self.zero_grad()
         if mixed:
             self.gstore.d.clear()
@@ -414,15 +423,15 @@ class Trainer:
         # ---- step summary (dot products with the UNclipped task gradients: divide by c)
         D.update({"u_norm": math.sqrt(A["uu"]), "w_norm": math.sqrt(A["pp"]),
                   "rel_motion": math.sqrt(A["uu"] / A["pp"]) if A["pp"] > 0 else None,
-                  "gH_dot_u": A["gH_u"] / c})
+                  "gH_dot_u": A["gH_u"]})
         if mixed:
-            D["gR_dot_u"] = A["gR_u"] / c
+            D["gR_dot_u"] = A["gR_u"]
             if A["attr_n"]:
                 D.update({"uH_norm_attr": math.sqrt(A["uHuH"]), "uR_norm_attr": math.sqrt(A["uRuR"]),
                           "uH_dot_uR": A["uHuR"], "attr_coverage": A["attr_n"] / self.n_weights,
                           "cos_uH_uR": A["uHuR"] / math.sqrt(A["uHuH"] * A["uRuR"]) if A["uHuH"] > 0 and A["uRuR"] > 0 else None,
-                          "gH_dot_uH": A["gH_uH"] / c, "gH_dot_uR": A["gH_uR"] / c,
-                          "gR_dot_uR": A["gR_uR"] / c, "gR_dot_uH": A["gR_uH"] / c})
+                          "gH_dot_uH": A["gH_uH"], "gH_dot_uR": A["gH_uR"],
+                          "gR_dot_uR": A["gR_uR"], "gR_dot_uH": A["gR_uH"]})
             if A["pre_hh"] > 0 and A["pre_rr"] > 0:
                 D["pre_cos"] = A["pre_hr"] / math.sqrt(A["pre_hh"] * A["pre_rr"])
             if A["bHbH"] + A["bRbR"] > 0:
@@ -442,8 +451,7 @@ class Trainer:
 
     # ------------------------------------------------------------------ helpers
     def _acc_pair(self, A, AL, pre, x, y):
-        x, y = x.double(), y.double()
-        xx, yy, xy = float(x.pow(2).sum()), float(y.pow(2).sum()), float((x * y).sum())
+        xx, yy, xy = sq(x), sq(y), dot(x, y)
         for acc in (A, AL):
             acc[pre + "_hh"] += xx
             acc[pre + "_rr"] += yy
@@ -462,52 +470,58 @@ class Trainer:
         return d
 
     def _adam_v_diag(self, A, AL, grp, st, ds):
-        v, vH, vR = st["v"].double(), ds["vH"].double(), ds["vR"].double()
-        sv, sh, sr = float(v.sum()), float(vH.sum()), float(vR.sum())
-        xd = (v - vH - vR) / 2
+        v, vH, vR = st["v"], ds["vH"], ds["vR"]
+        sv, sh, sr = _red(lambda a: a.sum(), v), _red(lambda a: a.sum(), vH), _red(lambda a: a.sum(), vR)
+        xd_sum = _red(lambda a, b, c: ((a - b - c) / 2).sum(), v, vH, vR)
+        xd_abs = _red(lambda a, b, c: ((a - b - c) / 2).abs().sum(), v, vH, vR)
+        sub = {}
+        if "vX" in ds:
+            vX = ds["vX"]
+            sub = {"v_sum_sub": sv, "vX_sum_sub": _red(lambda a: a.sum(), vX), "vX_abs_sub": _red(lambda a: a.abs().sum(), vX),
+                   "vXd_sum_sub": xd_sum,
+                   "vid_resid_abs_sub": _red(lambda a, b, c, d: (a - b - c - 2 * d).abs().sum(), v, vH, vR, vX)}
         for acc in (A, AL):
             acc["v_sum"] += sv
             acc["vH_sum"] += sh
             acc["vR_sum"] += sr
-            acc["vX_derived_sum"] += float(xd.sum())
-            acc["vX_derived_abs"] += float(xd.abs().sum())
-            if "vX" in ds:
-                vX = ds["vX"].double()
-                acc["v_sum_sub"] += sv
-                acc["vX_sum_sub"] += float(vX.sum())
-                acc["vX_abs_sub"] += float(vX.abs().sum())
-                acc["vXd_sum_sub"] += float(xd.sum())
-                acc["vid_resid_abs_sub"] += float((v - vH - vR - 2 * vX).abs().sum())
+            acc["vX_derived_sum"] += xd_sum
+            acc["vX_derived_abs"] += xd_abs
+            for k, val in sub.items():
+                acc[k] += val
 
     def _replay(self, i, st, gH_raw, gR_raw, c, cH, cR, t, rep, p, grp):
-        """U(S) from cloned pre-step state. Live state is untouched (clones only)."""
+        """U(S) from cloned pre-step state (fp32; reductions in chunked fp64). Live state is untouched.
+        Returns U(HR) (or U(H) for single-task runs) for the live-update check."""
         cfg = self.cfg
-        U = lambda g: O.update(O.clone_state(st), g, t, cfg, grp)[0].double()
-        z = torch.zeros_like(gH_raw)
-        U0 = U(z)
-        gHd = gH_raw.double()
-        variants = {"fx": (c, c)} if gR_raw is None else {"fx": (c, c), "rc": (cH, cR)}
+        U = lambda g: O.update(O.clone_state(st), g, t, cfg, grp)[0]
+        U0 = U(torch.zeros_like(gH_raw))
         if gR_raw is None:
             UH = U(gH_raw * c)
             phiH = UH - U0
-            for k, v in (("carry_sq", U0.pow(2).sum()), ("UH_sq", UH.pow(2).sum()), ("phiH_sq", phiH.pow(2).sum()),
-                         ("gH_phiH", (gHd * phiH).sum()), ("gH_carry", (gHd * U0).sum()), ("phiH_carry", (phiH * U0).sum())):
-                rep["fx_" + k] += float(v)
+            for k, v in (("carry_sq", sq(U0)), ("UH_sq", sq(UH)), ("phiH_sq", sq(phiH)), ("gH_phiH", dot(gH_raw, phiH)),
+                         ("gH_carry", dot(gH_raw, U0)), ("phiH_carry", dot(phiH, U0))):
+                rep["fx_" + k] += v
             rep["n_tensors"] += 1
             return UH
-        gRd = gR_raw.double()
         UHR = U(gH_raw * c + gR_raw * c)      # same arithmetic as the live step
+        variants = {"fx": (c, c), "rc": (cH, cR)}
         for name, (kh, kr) in variants.items():
-            UH, UR = U(gH_raw * kh), U(gR_raw * kr)
+            UH = U(gH_raw * kh)
+            UR = U(gR_raw * kr)
+            vals = {"carry_sq": sq(U0), "UH_sq": sq(UH), "UR_sq": sq(UR), "UHR_sq": sq(UHR), "gH_carry": dot(gH_raw, U0)}
             I = UHR - UH - UR + U0
+            vals.update({"I_sq": sq(I), "gH_I": dot(gH_raw, I)})
+            del I
             phiH = (UH - U0 + UHR - UR) / 2
             phiR = (UR - U0 + UHR - UH) / 2
-            vals = {"carry_sq": U0.pow(2).sum(), "UH_sq": UH.pow(2).sum(), "UR_sq": UR.pow(2).sum(), "UHR_sq": UHR.pow(2).sum(),
-                    "I_sq": I.pow(2).sum(), "phiH_sq": phiH.pow(2).sum(), "phiR_sq": phiR.pow(2).sum(),
-                    "phiH_phiR": (phiH * phiR).sum(), "gH_phiH": (gHd * phiH).sum(), "gH_phiR": (gHd * phiR).sum(),
-                    "gR_phiR": (gRd * phiR).sum(), "gR_phiH": (gRd * phiH).sum(), "gH_carry": (gHd * U0).sum(),
-                    "gH_I": (gHd * I).sum(), "decomp_resid_sq": (U0 + phiH + phiR - UHR).pow(2).sum()}
+            del UH, UR
+            vals.update({"phiH_sq": sq(phiH), "phiR_sq": sq(phiR), "phiH_phiR": dot(phiH, phiR),
+                         "gH_phiH": dot(gH_raw, phiH), "gH_phiR": dot(gH_raw, phiR), "gR_phiR": dot(gR_raw, phiR),
+                         "gR_phiH": dot(gR_raw, phiH),
+                         "decomp_resid_sq": _red(lambda a, b, c_, d: ((a + b + c_ - d) ** 2).sum(), U0, phiH, phiR, UHR)})
+            del phiH, phiR
             for k, v in vals.items():
-                rep[f"{name}_{k}"] += float(v)
+                rep[f"{name}_{k}"] += v
         rep["n_tensors"] += 1
+        del U0
         return UHR

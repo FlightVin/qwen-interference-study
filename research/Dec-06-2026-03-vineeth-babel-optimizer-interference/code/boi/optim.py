@@ -214,15 +214,15 @@ def update(st: dict, g: torch.Tensor, t: int, cfg: OptConfig, group: str, aux: d
     raise ValueError(r)
 
 
-def task_momentum_update(ds: dict, gH: torch.Tensor, cfg: OptConfig, group: str):
-    """Advance the math-only momentum with the clipped math gradient, mirroring the live rule's momentum."""
+def task_momentum_update(ds: dict, gH: torch.Tensor, cfg: OptConfig, group: str, scale: float = 1.0):
+    """Advance the math-only momentum with the clipped math gradient scale*gH, mirroring the live rule."""
     if cfg.rule == "sgd":
-        ds["bH"].mul_(cfg.momentum).add_(gH)
+        ds["bH"].mul_(cfg.momentum).add_(gH, alpha=scale)
         return ds["bH"]
     if cfg.rule == "muon" and group == "matrix":
-        ds["bH"].lerp_(gH, 1 - cfg.muon_momentum)
+        ds["bH"].mul_(cfg.muon_momentum).add_(gH, alpha=(1 - cfg.muon_momentum) * scale)
         return None
-    ds["mH"].mul_(cfg.betas[0]).add_(gH, alpha=1 - cfg.betas[0])
+    ds["mH"].mul_(cfg.betas[0]).add_(gH, alpha=(1 - cfg.betas[0]) * scale)
     return ds["mH"]
 
 

@@ -158,6 +158,8 @@ def evaluate(eng, pool, phase, sets: dict, thinking: bool) -> dict:
 def save_ckpt(run_dir: Path, trainer, rnd: int, extra: dict):
     import torch
     t0 = time.time()
+    if torch.cuda.is_available():
+        torch.cuda.synchronize()          # pinned host state is written by non-blocking copies
     tmp = run_dir / f"ckpt.tmp{os.getpid()}"
     shutil.rmtree(tmp, ignore_errors=True)
     tmp.mkdir(parents=True)
