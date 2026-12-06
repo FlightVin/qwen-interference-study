@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#EXP gpus=1 cpus=10 time=10:00:00 part=general mem=96G
+#EXP gpus=1 cpus=10 time=10:00:00 part=general mem=96G exclude=babel-m5-32
 # HYPOTHESIS: none -- phase A puzzle screening shard 1/4 (64 draws, stop at 6th success)
 . research/Dec-06-2026-03-vineeth-babel-optimizer-interference/bin/boi-env.sh
 phase screen "test -f \$PROJ_DATA/phaseA/screen/puzzle/wave1/shard001.done" "

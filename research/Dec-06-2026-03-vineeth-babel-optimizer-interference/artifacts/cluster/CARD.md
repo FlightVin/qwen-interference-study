@@ -141,3 +141,7 @@ L40S 48 GB: ~51 nodes × 8. RTX_PRO_6000 96 GB: 24 × 8. A6000 48 GB: ~29 nodes.
 A100_80GB: 6 × 8 (+1 × 4). A100_40GB: 3 × 8. H100 80 GB: 3 × 8. 6000Ada 48 GB: ~7 nodes. H200 141 GB: 1 × 4.
 `srun` is refused on `preempt` ("Only sbatch jobs are allowed"); use jobs for compute-side inspection.
 Account (association): `msimchow`.
+
+## Bad nodes (dated)
+- babel-m5-32 (2026-12-06 15:15 EST): `torch._C._cuda_init()` → "CUDA unknown error" at process start (job 11419158).
+  Excluded in retries of this study.
