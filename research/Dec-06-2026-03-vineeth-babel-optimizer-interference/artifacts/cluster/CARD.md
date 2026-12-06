@@ -49,13 +49,13 @@ Mechanics (facts, not advice):
      Record the date and the command for each value. -->
 | item | `preempt` | `general` | `preempt_cpu_qos` | how / date |
 |---|---|---|---|---|
-| GPU limit per user (MaxTRESPU) | | | — | `sacctmgr show qos` |
-| CPU limit per job / per user | | | | `sacctmgr show qos`, `scontrol show partition` |
-| Running / submitted limit | | | | `sacctmgr show qos` |
-| Max / default walltime | | | — | `scontrol show partition` |
-| Pending jobs ahead (all users) | | | | `squeue -p <part> -t PD` |
-| `--test-only` start estimate, 1 GPU / 1 h | | | — | `sbatch --test-only` |
-| Self-test time to RUNNING | | | | ledger submit time vs `sacct` Start |
+| GPU limit per user (MaxTRESPU) | 24 | 8 | — | `sacctmgr show qos`, 2026-12-06 |
+| CPU limit per job / per user | 256 / — | 128 / — | 32 / 64 | `sacctmgr show qos`, 2026-12-06 |
+| Running / submitted limit | 24 / 100 | 10 / 50 | 20 / 50 | `sacctmgr show qos`, 2026-12-06 |
+| Max / default walltime | 31 d / 30 min | 2 d / 6 h | (preempt) | `scontrol show partition`, 2026-12-06 |
+| Pending jobs ahead (all users) | 638 PD / 277 R | 221 PD / 199 R | 66 PD / 72 R | `squeue`, 2026-12-06 13:45 EST |
+| `--test-only` start estimate, 1 GPU / 1 h | 2026-12-13 (7 d; not credible) | 2026-12-09 (3 d; not credible) | — | `sbatch --test-only`, 2026-12-06 |
+| Self-test time to RUNNING | (preempt-test pending) | 11 s (1 L40S) | 52 s, 102 s | `sacct`, 2026-12-06 |
 | Recent median / p90 wait (own jobs) | | | — | `bin/ae-capacity` |
 
 ## Traps that have bitten (handled by `ae`)
@@ -135,3 +135,9 @@ mismatch: experiments run in detached worktrees cut from freshly fetched refs.
 ## Project-specific notes
 <!-- Add facts this project has verified about Babel (bad nodes for its workload, data paths,
      measured throughput), each with a date. -->
+
+## GPU inventory (sinfo, 2026-12-06; nodes × GPUs per node, general ∪ preempt)
+L40S 48 GB: ~51 nodes × 8. RTX_PRO_6000 96 GB: 24 × 8. A6000 48 GB: ~29 nodes. L40 48 GB: 7 × 8.
+A100_80GB: 6 × 8 (+1 × 4). A100_40GB: 3 × 8. H100 80 GB: 3 × 8. 6000Ada 48 GB: ~7 nodes. H200 141 GB: 1 × 4.
+`srun` is refused on `preempt` ("Only sbatch jobs are allowed"); use jobs for compute-side inspection.
+Account (association): `msimchow`.
