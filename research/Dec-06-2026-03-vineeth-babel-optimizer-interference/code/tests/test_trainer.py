@@ -96,7 +96,7 @@ def test_silent_steps_advance_clock_and_carry(rule, lr):
     silent = [answers(rng, all_wrong=True), answers(rng, all_wrong=True)]
     d = one_step(tr, silent, silent)
     assert tr.t == 3 and d["gH_norm"] == 0.0
-    moved = sum(float((p - w).abs().sum()) for p, w in zip(tr.params, w0))
+    moved = sum(float((p.detach() - w).abs().sum()) for p, w in zip(tr.params, w0))
     assert moved > 0, "momentum carry must move the weights on a silent step"
 
 

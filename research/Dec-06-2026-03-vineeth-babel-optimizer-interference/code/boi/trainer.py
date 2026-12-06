@@ -496,7 +496,7 @@ class Trainer:
             rep["n_tensors"] += 1
             return UH
         gRd = gR_raw.double()
-        UHR = U((gH_raw + gR_raw) * c)
+        UHR = U(gH_raw * c + gR_raw * c)      # same arithmetic as the live step
         for name, (kh, kr) in variants.items():
             UH, UR = U(gH_raw * kh), U(gR_raw * kr)
             I = UHR - UH - UR + U0
