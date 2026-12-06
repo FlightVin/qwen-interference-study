@@ -14,12 +14,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXP = ROOT / "artifacts" / "exp"
+EXCLUDE = "babel-m5-32"   # bad nodes (cluster/CARD.md "Bad nodes")
 ENV = ". research/Dec-06-2026-03-vineeth-babel-optimizer-interference/bin/boi-env.sh"
 
 
 def write(expid, header, hyp, body):
     p = EXP / f"{expid}.sh"
-    p.write_text(f"#!/usr/bin/env bash\n#EXP {header}\n# HYPOTHESIS: {hyp}\n{ENV}\n{body}\n")
+    p.write_text(f"#!/usr/bin/env bash\n#EXP {header} exclude={EXCLUDE}\n# HYPOTHESIS: {hyp}\n{ENV}\n{body}\n")
     print(p.relative_to(ROOT))
 
 
