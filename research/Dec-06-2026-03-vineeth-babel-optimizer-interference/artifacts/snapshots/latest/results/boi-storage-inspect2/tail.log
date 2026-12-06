@@ -1,0 +1,12 @@
+[2026-12-06 13:54:04] [+0s] ===== AE JOB START =====
+[2026-12-06 13:54:04] [+0s] exp=boi-storage-inspect2  sha=f2c928a958a476a224bdd8db5d04e419938cb990  job=11418692  node=babel-n5-24
+[2026-12-06 13:54:04] [+0s] restart=0  qos=preempt_cpu_qos  part=preempt
+[2026-12-06 13:54:04] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-storage-inspect2-f2c928a git=f2c928a
+[2026-12-06 13:54:04] [+0s] PHASE inspect -- running
+[2026-12-06 14:01:42] [+458s] PHASE inspect -- ok
+[2026-12-06 14:01:42] [+458s] PHASE copy_small -- running
+[2026-12-06 14:01:42] bash: line 3: cd: /data/user_data/vineethb/arnav/deep_rl_project/data: No such file or directory
+[2026-12-06 14:01:42] [+458s] PHASE copy_small -- FAILED (status 1)
+[2026-12-06 14:01:42] [+458s] ===== AE JOB END  status=1  elapsed=458s =====
+[2026-12-06 14:01:42] [+458s] NOT complete. If this was a preemption Slurm has already requeued the
+[2026-12-06 14:01:42] [+458s] same JobID; a dependent afterany job correctly stays PENDING.

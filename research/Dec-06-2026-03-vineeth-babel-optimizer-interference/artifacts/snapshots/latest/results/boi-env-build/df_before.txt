@@ -1,0 +1,2 @@
+Filesystem                             Size  Used Avail Use% Mounted on
+nas5:/srv/nfs/data/user_data/vineethb  500G  177G  324G  36% /data/user_data/vineethb

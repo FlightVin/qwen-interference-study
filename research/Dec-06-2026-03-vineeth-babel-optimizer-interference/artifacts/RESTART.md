@@ -1,0 +1,12 @@
+# Restart instructions (study Dec-06-2026-03)
+
+1. `cd research/Dec-06-2026-03-vineeth-babel-optimizer-interference`. If `slurm-agentic-engineering/` is missing,
+   `git clone https://github.com/FlightVin/slurm-agentic-engineering.git slurm-agentic-engineering` and check out
+   the harness commit in `state/IMPLEMENTATION-LOG.md` (or `snapshots/latest/state/`).
+2. If `artifacts/config.sh` or `artifacts/state/` is missing, restore them from `artifacts/snapshots/latest/`
+   (config: copy `config.sh` values from `state/IMPLEMENTATION-LOG.md`).
+3. Read `OWNER-INSTRUCTIONS.md`, `CONTEXT-MEMO.md`, `state/STATE.md`, `state/CHECKLIST.md`, `cluster/CARD.md`, `PROJECT.md`.
+4. Run `./ae-run ae status`. Slurm is the truth for job state.
+5. Re-arm the watcher as a background task: `./ae-run ae-watch --suppress-done ae-smoke`.
+6. Recreate the hourly review (session-bound scheduler): CronCreate `13 * * * *` with the review prompt in
+   `reviews/README.md`. Log any missed reviews in `reviews/`.

@@ -1,26 +1,16 @@
-# STATE — keep under ~60 lines; rewrite in place
+# STATE — study Dec-06-2026-03 (2026-12-06)
 
-<!-- The compact current scientific state, written so a fresh orchestrator session can continue.
-     Verified facts only. Do NOT store derivable operational facts here (job states, node names,
-     queue positions, anything `ae status` / sacct can answer). Anything evicted from here must
-     already be in state/FINDINGS.md, log/, or state/IMPLEMENTATION-LOG.md. -->
+Objective: does adding hard puzzles slow GRPO math learning, and which mechanism (direction, clipping,
+optimizer state, sparse reward) explains it, across SGD/Adam/SOAP/Muon and four model/thinking phases.
 
-## Objective
-<!-- One or two lines; the current research objective or hypothesis under test. -->
+Established:
+- Harness works on Babel (self-tests passed). Environment built (vllm 0.31.0, torch 2.13.0).
+- Storage deletion target absent; nothing deleted. 305 GB free on /data/user_data/vineethb.
+- Prior studies: shared Adam state cut the math step ~√s with easy puzzles; corrected cosine ≈ 0.
 
-## Established
-<!-- What is known, with the evidence pointer (FINDINGS entry, result path). -->
+Uncertain / risks:
+- GPU memory: 48 GB GPUs dominate the general pool; trainer streams optimizer/diagnostic state from host memory.
+- Storage: rolling checkpoints of 16 concurrent runs may exceed free space (SOAP ~66 GB each). Measure first.
+- Preempt GPU queue is slow (RTX PRO 6000 nearly full).
 
-## Uncertain
-<!-- Open questions and what would resolve them. -->
-
-## Recent evidence
-<!-- The few most important new results. -->
-
-## Decisions (and why)
-<!-- Current decisions that constrain the next steps. -->
-
-## Blockers
-
-## Next actions
-<!-- Concrete enough to act on immediately. -->
+Next actions: tests + smoke results; candidate roles; puzzle level pilot; start Phase A math screen.

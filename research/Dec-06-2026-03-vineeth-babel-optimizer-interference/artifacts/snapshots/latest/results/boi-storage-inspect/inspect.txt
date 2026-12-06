@@ -1,0 +1,28 @@
+== whoami: uid=6010497(vineethb) gid=6010497(vineethb) groups=6010497(vineethb),500(hpcuser),60057(mld),60113(msimchow_group),60164(maxlab),60171(nas5_home),60185(nas5_usrdata)
+== host: babel-n5-24  date: 2026-12-06T18:46:04Z
+== exists:
+ls: cannot access '/data/user_data/arnav': No such file or directory
+ls: cannot access '/data/user_data/arnav/deep_rl_project': No such file or directory
+ls: cannot access '/data/user_data/arnav/deep_rl_project/data': No such file or directory
+== symlink check:
+not-symlink /data/user_data/arnav
+not-symlink /data/user_data/arnav/deep_rl_project
+not-symlink /data/user_data/arnav/deep_rl_project/data
+== realpath: realpath: /data/user_data/arnav/deep_rl_project/data: No such file or directory
+== findmnt target/parent/vineethb:
+TARGET          SOURCE                   FSTYPE OPTIONS
+/data/user_data /etc/auto.usrdata_lookup autofs rw,relatime,fd=9,pgrp=2236,timeout=90,minproto=5,maxproto=5,indirect,pipe_ino=91277
+== stat:
+stat: cannot statx '/data/user_data/arnav/deep_rl_project/data': No such file or directory
+stat: cannot statx '/data/user_data/arnav/deep_rl_project': No such file or directory
+== access: read=n write=n parentwrite=n
+== getfacl:
+getfacl: /data/user_data/arnav/deep_rl_project/data: No such file or directory
+getfacl: /data/user_data/arnav/deep_rl_project: No such file or directory
+== owner jobs (uid of target):
+owner=?
+squeue: error: Invalid user: ?
+
+JOBID PARTITION NAME STATE NODELIST START_TIME
+== top level:
+ls: cannot access '/data/user_data/arnav/deep_rl_project/data': No such file or directory

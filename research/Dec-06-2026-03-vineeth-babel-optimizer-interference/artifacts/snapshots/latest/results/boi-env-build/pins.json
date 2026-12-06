@@ -1,0 +1,46 @@
+{
+ "models": {
+  "Qwen/Qwen3-1.7B": {
+   "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+   "path": "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/cache/hf/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+   "files": [
+    "config.json",
+    "generation_config.json",
+    "merges.txt",
+    "model-00001-of-00002.safetensors",
+    "model-00002-of-00002.safetensors",
+    "model.safetensors.index.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.json"
+   ]
+  },
+  "Qwen/Qwen3-4B": {
+   "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+   "path": "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/cache/hf/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c",
+   "files": [
+    "config.json",
+    "generation_config.json",
+    "merges.txt",
+    "model-00001-of-00003.safetensors",
+    "model-00002-of-00003.safetensors",
+    "model-00003-of-00003.safetensors",
+    "model.safetensors.index.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.json"
+   ]
+  }
+ },
+ "datasets": {
+  "KbsdJames/Omni-MATH": {
+   "revision": "40ba231d8f16e29ecd40e6407e2c8640145a8f62",
+   "path": "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/cache/hf/hub/datasets--KbsdJames--Omni-MATH/snapshots/40ba231d8f16e29ecd40e6407e2c8640145a8f62",
+   "files": [
+    ".gitattributes",
+    "README.md",
+    "test.jsonl"
+   ]
+  }
+ }
+}
