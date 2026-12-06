@@ -17,7 +17,7 @@ from boi import candidates as C
 from boi.common import PROJ_DATA, model_revision, save_json, sha256_file
 
 HIST = Path(__file__).resolve().parents[2] / "data" / "historical" / "historical.json"
-N_DEV = {"math": 48, "puzzle": None}      # puzzle dev/panel come from their own generator seeds
+N_DEV = {"math": 64, "puzzle": None}      # puzzle dev/panel come from their own generator seeds
 N_PANEL = {"math": 64}
 PUZZLE_PANEL_PER_TASK = 16                # 4 tasks x 16 = 64 panel puzzles
 
