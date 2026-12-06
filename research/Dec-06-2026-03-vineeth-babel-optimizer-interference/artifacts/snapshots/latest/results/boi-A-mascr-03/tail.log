@@ -1,0 +1,40 @@
+[2026-12-06 15:10:05] [screen] 96/151 items  3801 tok/s  42.1 min
+[2026-12-06 15:29:29] Timeout during comparison
+[2026-12-06 15:34:31] Timeout during comparison
+[2026-12-06 15:34:32] [screen] 151/151 items  3722 tok/s  66.6 min
+[2026-12-06 15:34:38] [+4033s] PHASE screen -- ok
+[2026-12-06 15:34:38] [+4033s] PHASE summary -- running
+[2026-12-06 15:34:38] {
+[2026-12-06 15:34:38]  "n_items": 151,
+[2026-12-06 15:34:38]  "status": {
+[2026-12-06 15:34:38]   "wrong": 7772,
+[2026-12-06 15:34:38]   "ok": 460,
+[2026-12-06 15:34:38]   "truncated": 24
+[2026-12-06 15:34:38]  },
+[2026-12-06 15:34:38]  "draws": 8256,
+[2026-12-06 15:34:38]  "mean_tokens": 1801.4964874031007,
+[2026-12-06 15:34:38]  "max_tokens": 8192,
+[2026-12-06 15:34:38]  "mean_reasoning_tokens": 0.0,
+[2026-12-06 15:34:38]  "hist_role_k": {
+[2026-12-06 15:34:38]   "heldout|cens": 21,
+[2026-12-06 15:34:38]   "heldout|0": 44,
+[2026-12-06 15:34:38]   "heldout|1": 9,
+[2026-12-06 15:34:38]   "heldout|2": 5,
+[2026-12-06 15:34:38]   "heldout|3": 5,
+[2026-12-06 15:34:38]   "heldout|4": 3,
+[2026-12-06 15:34:38]   "heldout|5": 2,
+[2026-12-06 15:34:38]   "heldout|6": 5,
+[2026-12-06 15:34:38]   "train|cens": 17,
+[2026-12-06 15:34:38]   "train|0": 32,
+[2026-12-06 15:34:38]   "train|1": 5,
+[2026-12-06 15:34:38]   "train|3": 1,
+[2026-12-06 15:34:38]   "train|5": 1,
+[2026-12-06 15:34:38]   "train|6": 1
+[2026-12-06 15:34:38]  }
+[2026-12-06 15:34:38] }
+[2026-12-06 15:34:38] [+4033s] PHASE summary -- ok
+[2026-12-06 15:34:38] [+4033s] ===== AE JOB END  status=0  elapsed=4033s =====
+[2026-12-06 15:34:38] [+4033s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-A-mascr-03/b085ad7-ffb29ced17a8:
+[2026-12-06 15:34:38] [+4033s]   drwxr-xr-x 2 vineethb vineethb     3 Dec  6 15:34 .
+[2026-12-06 15:34:38] [+4033s]   drwxr-xr-x 3 vineethb vineethb     3 Dec  6 14:27 ..
+[2026-12-06 15:34:38] [+4033s]   -rw-r--r-- 1 vineethb vineethb 25171 Dec  6 15:34 summary.json

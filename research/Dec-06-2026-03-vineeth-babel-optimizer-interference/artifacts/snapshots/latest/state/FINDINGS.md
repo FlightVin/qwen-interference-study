@@ -29,3 +29,11 @@
 - 2026-12-06  **boi-A-mascr-04**  COMPLETED  sha=b085ad7690de4687cbed250ce67d159ac931da9a  job=11418967  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-mascr-04/
 - 2026-12-06  **boi-A-mascr-00**  COMPLETED  sha=b085ad7690de4687cbed250ce67d159ac931da9a  job=11418937  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-mascr-00/
 - 2026-12-06  **boi-expansion1**  COMPLETED  sha=13d772803103b8db14d1603f7a7c234704358e0e  job=11419645  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-expansion1/
+- 2026-12-06  **boi-A-mascr-03**  COMPLETED  sha=b085ad7690de4687cbed250ce67d159ac931da9a  job=11418948  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-mascr-03/
+- 2026-12-06  **boi-canary-adam-unint**  COMPLETED  sha=91976df8c4286d6e422855e1e867f556b9db669f  job=11419523  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-canary-adam-unint/
+- 2026-12-06  **boi-A-mascr-05**  COMPLETED  sha=b085ad7690de4687cbed250ce67d159ac931da9a  job=11418968  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-mascr-05/
+- 2026-12-06  **boi-A-mascr-09**  COMPLETED  sha=b085ad7690de4687cbed250ce67d159ac931da9a  job=11418975  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-mascr-09/
+- 2026-12-06  **boi-A-mascr-10**  COMPLETED  sha=b085ad7690de4687cbed250ce67d159ac931da9a  job=11418979  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-mascr-10/
+- 2026-12-06  **boi-A-puscr-w1-01**  COMPLETED  sha=82778d81558045c0dcc973e7f039487f72db60ac  job=11419490  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-puscr-w1-01/
+- 2026-12-06  **boi-A-puscr-w1-02**  COMPLETED  sha=c4858bdff8b1f585cc3f46a61593a0beea123f53  job=11419159  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-puscr-w1-02/
+- 2026-12-06  **boi-A-puscr-w1-03**  COMPLETED  sha=c4858bdff8b1f585cc3f46a61593a0beea123f53  job=11419160  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-puscr-w1-03/

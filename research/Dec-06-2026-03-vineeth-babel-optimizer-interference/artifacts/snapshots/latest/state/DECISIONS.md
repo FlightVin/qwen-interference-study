@@ -76,3 +76,13 @@ ample. The mandate requires expanding scarce bins before redistributing. Expansi
 train/held-out by seeded hash (both pools, so source mix stays symmetric), screened with the identical rule. The
 frozen Omni-MATH roles and manifest are unchanged; the expansion has its own manifest. Selection draws from
 frozen + expansion pools with family round-robin (AIME is one family).
+
+## 2026-12-06 — sampling pairing: one GPU type per phase, math sampled in its own engine call
+Evidence: canary-adam (A100 80GB) and canary-sgd (same node) drew identical round-1 samples; canary-adam-unint (same
+code, weights, seeds; L40S node) differed already in round 1 (omni-1217: 12 vs 10 correct of 16). vLLM's samples depend
+on GPU kernels and on batch composition (smoke test: a seeded draw alone ≠ the same draw inside a batch).
+Decisions: (1) all phase-A pilots and primary runs carry `constraint=L40S` (the general pool's majority type, 48 GB,
+memory verified by the SOAP/Muon/Adam canaries after the memory fix); (2) math and puzzle rollouts use separate
+engine calls, so H and H+R produce identical math samples whenever their weights are identical (round 1).
+Resume fidelity: bit-exact on CPU for every rule (tests); on GPU the comparison is confounded by kernel
+nondeterminism across node types, so it cannot be tested more tightly than "same distribution".
