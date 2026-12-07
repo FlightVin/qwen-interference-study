@@ -213,3 +213,14 @@ def test_probe_drift_zero_then_positive():
     lp_default = tr.token_logps(*probe[0], grad=False)
     lp_fp32 = tr.token_logps(*probe[0], grad=False, fp32=True)
     assert torch.equal(lp_default, lp_fp32)      # CPU tests run without autocast: both paths are fp32
+
+
+def test_ckpt_plan_storage_guard():
+    from boi.run import ckpt_plan
+    assert ckpt_plan(free_gb=300, existing_gb=0) == "write"          # first checkpoint, ample room
+    assert ckpt_plan(free_gb=100, existing_gb=0) == "skip"           # first checkpoint needs 70 + 40 reserve
+    assert ckpt_plan(free_gb=110, existing_gb=0) == "write"
+    assert ckpt_plan(free_gb=90, existing_gb=43) == "write"          # 43 + 40 <= 90
+    assert ckpt_plan(free_gb=60, existing_gb=43) == "replace"        # room only after deleting the old copy
+    assert ckpt_plan(free_gb=45, existing_gb=66) == "replace"        # 45 + 66 >= 106
+    assert ckpt_plan(free_gb=20, existing_gb=66) == "skip"           # 86 < 106

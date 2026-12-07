@@ -184,6 +184,27 @@ def save_ckpt(run_dir: Path, trainer, rnd: int, extra: dict):
     return time.time() - t0
 
 
+CKPT_DEFAULT_GB, CKPT_RESERVE_GB = 70.0, 40.0
+
+
+def ckpt_plan(free_gb: float, existing_gb: float, default_gb: float = CKPT_DEFAULT_GB,
+              reserve_gb: float = CKPT_RESERVE_GB) -> str:
+    """Storage guard for the rolling checkpoint (shared 500 GB volume, up to 8 concurrent runs).
+    'write': room for a second copy beside the old one (normal atomic replace);
+    'replace': room only once the old copy is deleted (delete first; the run is unprotected for one write);
+    'skip': no room even then (log it and continue; the next checkpoint round tries again)."""
+    need = existing_gb if existing_gb > 0 else default_gb
+    if free_gb >= need + reserve_gb:
+        return "write"
+    if existing_gb > 0 and free_gb + existing_gb >= need + reserve_gb:
+        return "replace"
+    return "skip"
+
+
+def dir_gb(d: Path) -> float:
+    return sum(f.stat().st_size for f in d.rglob("*") if f.is_file()) / 1e9 if d.exists() else 0.0
+
+
 def load_ckpt(run_dir: Path, trainer) -> dict | None:
     import torch
     from collections import defaultdict
@@ -409,9 +430,18 @@ def main():
             if r < S.ROUNDS:
                 eng.llm.sleep(level=1)
                 torch.cuda.empty_cache()
-                secs = save_ckpt(run_dir, trainer, r, {"run_id": a.run_id})
+                ex_gb, free_gb = dir_gb(run_dir / "ckpt"), shutil.disk_usage(run_dir).free / 1e9
+                plan = ckpt_plan(free_gb, ex_gb)
+                jl_append(run_dir / "ckpt_log.jsonl", {"round": r, "plan": plan, "free_gb": free_gb, "existing_gb": ex_gb,
+                                                       "preempt": PREEMPT["flag"], "time": time.time()})
+                if plan == "replace":
+                    shutil.rmtree(run_dir / "ckpt", ignore_errors=True)
+                if plan != "skip":
+                    secs = save_ckpt(run_dir, trainer, r, {"run_id": a.run_id})
+                    print(f"[run] checkpoint r{r} {secs:.0f}s ({plan}, free {free_gb:.0f} GB)", flush=True)
+                else:
+                    print(f"[run] checkpoint r{r} SKIPPED: free {free_gb:.0f} GB", flush=True)
                 refresh_vllm(eng, trainer, check=False)
-                print(f"[run] checkpoint r{r} {secs:.0f}s", flush=True)
             if PREEMPT["flag"]:
                 print("[run] preemption warning: exiting for requeue", flush=True)
                 sys.exit(143)
