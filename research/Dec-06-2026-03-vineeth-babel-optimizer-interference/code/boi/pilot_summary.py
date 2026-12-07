@@ -4,7 +4,8 @@ python -m boi.pilot_summary RESULTS_DIR [--out FILE]
 
 Per pilot (harvested distillate boi-A-<rule>-HR-s100-pilot-lr<lr>):
   drift     median over rounds of the fp32 probe k3 drift across the round's 4 steps (math probe): THE statistic
-  drift_max max of the same (gate: <= 10x the Adam 2e-6 median)
+  drift_max max of the same (reported); dabs/dabs_max median/max of mean |dlogp| per round (gate: dabs_max <= 10x
+            the Adam 2e-6 dabs median, amendment 4)
   kl24      (bf16, floor-limited; reported only) median over steps at positions 2-4 of the per-token k3 KL(behavior||current) on math answers
   kl4       median of the same at position 4 only (stability gate: <= 4x the Adam 2e-6 reference)
   rel_med / rel_max   median / max per-step relative motion ||u||/||theta|| (gate: max <= 10x Adam reference median)
@@ -43,6 +44,7 @@ def summarize(d: Path) -> dict:
     k4 = [kl(s) for s in st if s.get("step") == 4 and kl(s) is not None]
     rel = [s["rel_motion"] for s in st if s.get("rel_motion") is not None]
     dr = [r["drift_fp32"]["math"]["round"]["k3"] for r in rd if r.get("drift_fp32")]
+    da = [r["drift_fp32"]["math"]["round"]["abs_lr"] for r in rd if r.get("drift_fp32")]
     finite = all(fin(s.get(k)) for s in st for k in ("u_norm", "g_norm_preclip", "rel_motion", "w_norm")) and \
         all(fin(r[t]["success"]) for r in rd for t in ("math", "puzzle") if r.get(t))
     rd = sorted(rd, key=lambda r: r["round"])
@@ -51,6 +53,7 @@ def summarize(d: Path) -> dict:
     return {"steps": len(st), "rounds": len(rd), "finite": finite,
             "kl24": S.median(k24) if k24 else None, "kl4": S.median(k4) if k4 else None,
             "drift": S.median(dr) if dr else None, "drift_max": max(dr) if dr else None,
+            "dabs": S.median(da) if da else None, "dabs_max": max(da) if da else None,
             "drift_cum16": rd[-1]["drift_fp32"]["math"]["cum"]["k3"] if rd and rd[-1].get("drift_fp32") else None,
             "rel_med": S.median(rel) if rel else None, "rel_max": max(rel) if rel else None,
             "clip_frac": S.mean(s["clip_coef"] < 1 for s in st) if st else None,
@@ -78,10 +81,13 @@ def main():
             is_ref = (r, lr) == ("adam", "2e-6")  # amendment 3: the reference defines the relative gates; exempt from them
             gates = {"finite": v["finite"], "complete": v["steps"] == 64,
                      "rel_max": is_ref or (v["rel_max"] is not None and v["rel_max"] <= 10 * ref["rel_med"]),
-                     "drift_max": is_ref or (v["drift_max"] is not None and v["drift_max"] <= 10 * ref["drift"]),
+                     # amendment 4: the max-round gate uses mean |dlogp| (k3's exponential tail makes its max a
+                     # single-token statistic); the choice statistic stays the median k3
+                     "drift_max": is_ref or (v["dabs_max"] is not None and v["dabs_max"] <= 10 * ref["dabs"]),
                      "learn": all(x is not None and x >= -10 for x in v["learn_pts"].values())}
             v["gates"], v["stable"] = gates, all(gates.values())
             v["log_kl_dist"] = abs(math.log(v["drift"] / ref["drift"])) if v["drift"] else None
+            v["log_abs_dist"] = abs(math.log(v["dabs"] / ref["dabs"])) if v["dabs"] else None  # sensitivity only
         for rule in sorted({r for r, _ in P}):
             grid = sorted((float(lr), lr) for r, lr in P if r == rule)
             ok = [(P[(rule, lr)]["log_kl_dist"], f, lr) for f, lr in grid if P[(rule, lr)].get("stable")]
@@ -92,13 +98,15 @@ def main():
             lrs = [lr for _, lr in grid]
             out["choice"][rule] = {"lr": pick, "grid": lrs, "complete_grid": len(lrs) == 3,
                                    "edge": pick is not None and rule != "adam" and pick in (lrs[0], lrs[-1]),
-                                   "none_stable": not ok}
+                                   "none_stable": not ok,
+                                   "pick_by_abs": (min((P[(rule, lr)]["log_abs_dist"], f, lr) for f, lr in grid
+                                                       if P[(rule, lr)].get("stable"))[2] if ok else None)}
     js = json.dumps(out, indent=1)
     if a.out:
         Path(a.out).write_text(js)
     for k, v in out["pilots"].items():
         print(f"{k:16s} steps={v['steps']:2d} finite={v['finite']} drift32={v['drift'] or 0:.2e} max={v['drift_max'] or 0:.2e} "
-              f"cum16={v['drift_cum16'] or 0:.2e} kl24_bf16={v['kl24']:.2e} "
+              f"abs={v['dabs'] or 0:.2e} absmax={v['dabs_max'] or 0:.2e} cum16={v['drift_cum16'] or 0:.2e} kl24_bf16={v['kl24']:.2e} "
               f"rel_med={v['rel_med']:.2e} rel_max={v['rel_max']:.2e} clip={v['clip_frac']:.2f} "
               f"learn={ {t: (round(x, 1) if x is not None else None) for t, x in v['learn_pts'].items()} } "
               f"stable={v.get('stable')} dist={v.get('log_kl_dist')}")
