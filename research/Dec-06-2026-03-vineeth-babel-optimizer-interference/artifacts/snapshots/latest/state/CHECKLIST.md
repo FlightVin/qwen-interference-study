@@ -42,6 +42,6 @@
 - [ ] Note for report: learning gate cannot fire at Phase A base rates (~4–6%); stability rests on drift and step gates
 
 ## 5. Phase A primary matrix (16 runs) and analysis; reviewed initial report
-- [ ] ACTIVE: all 16 Phase A primary runs submitted: seed 0 (8) on general, seed 1 (8) on preempt
+- [ ] ACTIVE: all 16 Phase A primary runs: seed 0 (8) running on general; seed 1 (8) pending on general (moved from preempt 06:45Z)
 ## 6. Phases B–D: cap pilots (thinking), mining, calibration, matrices; final report
 ## 7. Close-out: reconcile 64 trajectories with ledger; clean-checkout reproduction; stop reviews
