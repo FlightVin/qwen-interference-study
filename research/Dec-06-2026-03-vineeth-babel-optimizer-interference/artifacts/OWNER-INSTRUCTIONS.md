@@ -182,3 +182,175 @@ You may modify the implementation, develop new datasets and diagnostics, optimiz
 Preserve the core research objectives, experimental controls and resource constraints specified above. Document consequential decisions and deviations. Challenge your own assumptions, investigate unexpected results and prioritize scientific validity over confirming any hypothesis.
 
 Do not stop at planning, implementation, job submission or preliminary findings. Continue through execution, verification, independent review and final reporting. Escalate only genuinely unavoidable blockers requiring my intervention, and continue all independent work in the meantime.  
+
+---
+
+# Owner amendment 1 — received 2026-12-07 ~13:10Z (chat), recorded verbatim
+
+## Owner amendment — Separate optimizer states and independent gradient clipping
+
+Extend the ongoing study to investigate whether separating optimizer states and independently clipping task gradients mitigates interference across all four optimizers.
+
+Record this instruction verbatim as a dated owner amendment. Update PROJECT.md, the experiment matrix, acceptance criteria, execution plan and reporting requirements. Preserve all valid existing experiments and continue execution without interruption.
+
+### 1\. Additional experiments
+
+For each phase, train a new mixed-task condition with separate optimizer states and independent gradient clipping.
+
+| Phase | Model | Thinking | Additional runs |
+| :---- | :---- | :---- | ----: |
+| A | Qwen3-1.7B | Off | 8 |
+| B | Qwen3-1.7B | On | 8 |
+| C | Qwen3-4B | Off | 8 |
+| D | Qwen3-4B | On | 8 |
+
+For each phase, run SGD with momentum, Adam, SOAP and Muon with seeds 0 and 1\.
+
+This adds 32 trajectories, bringing the total to 96\. Each optimizer now has three conditions:
+
+1. Hard math alone.  
+2. Hard math \+ reasoning, with shared optimizer state and shared clipping.  
+3. Hard math \+ reasoning, with separate optimizer states and independent clipping.
+
+Reuse the existing valid baselines. Start every additional trajectory from the original model checkpoint with freshly initialized optimizer states.
+
+### 2\. Preserve experimental comparability
+
+Match the corresponding shared-state run in every respect except optimizer-state separation and gradient clipping.
+
+Preserve dataset manifests, prompt ordering, sampling seeds, decoding configuration, loss normalization, optimizer hyperparameters, learning-rate schedules, numerical precision and evaluation procedures.
+
+Do not independently tune or rescale the learning rates for the separate-state condition.
+
+### 3\. Exact GRPO procedure
+
+Maintain one shared policy network and two independent optimizer states, one for hard math (H) and one for reasoning (R).
+
+Each round must follow the existing protocol:
+
+- Sample eight math problems and eight reasoning problems.  
+- Generate 16 responses per problem using the same frozen round-start policy.  
+- Compute GRPO advantages independently within each problem's group of 16 responses.  
+- Perform four sequential optimizer steps, each consuming two math groups and two reasoning groups.
+
+At each optimizer step, compute the two task losses independently. Each loss retains its fixed denominator of 32 responses.
+
+Compute both gradients at the same current model weights:
+
+g\_H \= ∇θ L\_H            g\_R \= ∇θ L\_R
+
+Independently clip each task gradient to a global L2 norm of 1.0:
+
+g'\_H \= g\_H / max(1, \|\|g\_H\|\|₂)              g'\_R \= g\_R / max(1, \|\|g\_R\|\|₂)
+
+Pass each clipped gradient through its own optimizer state:
+
+(u\_H, S\_H) \= OptimizerStep(g'\_H, S\_H)                (u\_R, S\_R) \= OptimizerStep(g'\_R, S\_R)
+
+Apply the resulting updates additively to the shared network:
+
+θ ← θ − u\_H − u\_R
+
+The following requirements are non-negotiable:
+
+- Compute both gradients before modifying the model weights.  
+- Never combine gradients before optimizer correction.  
+- Do not average the two updates or halve either learning rate.  
+- Do not apply additional clipping to the combined update.  
+- Advance both optimizer states at every scheduled step, including zero-signal steps. Preserve momentum decay, bias correction and zero-gradient semantics.  
+- Apply one combined parameter update per scheduled position.  
+- Refresh the rollout policy only after completing all four positions.
+
+Each trajectory must contain 64 GRPO rounds, 256 combined parameter updates, 8,192 math rollouts and 8,192 reasoning rollouts.
+
+### 4\. Optimizer-specific implementation
+
+Maintain independent copies of every persistent gradient-dependent optimizer state.
+
+- SGD with momentum: separate momentum buffers.  
+- Adam: separate first and second moments.  
+- SOAP: separate covariance estimates, preconditioners, eigenbases, projected moments and associated state.  
+- Muon: separate momentum buffers and independent orthogonalization of each task's update.
+
+Separate all fallback optimizer states, including those used for embeddings, normalization parameters and output heads.
+
+Maintain zero weight decay throughout.
+
+Consult the earlier implementation in `src/ri/grpo.py`, particularly the `separate=True` branch, which implements this intervention for Adam. Verify its behavior against the current training protocol before adapting it.
+
+### 5\. Numerical precision and verification
+
+Preserve the existing non-negotiable precision requirements. Maintain FP32 network weights, accumulated gradients, optimizer states and parameter updates. Use BF16 mixed precision for eligible forward and backward computation.
+
+Before scaling up, verify:
+
+- The two optimizer states are independently initialized and share no mutable buffers.  
+- Each task receives the same clipped gradient it would receive in isolation at identical model weights.  
+- Each optimizer state matches an independent reference implementation supplied with the same gradient history.  
+- The sum of the task updates reconstructs the applied parameter displacement.  
+- Zero-gradient steps, momentum carry, optimizer clocks, distributed reductions and checkpoint restoration behave correctly.  
+- Diagnostics do not alter the training trajectory.
+
+For momentum SGD, verify an important theoretical control. Given identical gradient streams and identical clipping coefficients, separate and shared momentum produce equivalent combined updates, up to numerical error. Independent clipping breaks this equivalence. Use deterministic replay to quantify the resulting difference.
+
+### 6\. Distinguish clipping effects from optimizer-state effects
+
+The new intervention changes two mechanisms simultaneously. Explicitly distinguish their contributions in the analysis.
+
+Where computationally feasible, maintain or reconstruct the following four counterfactual updates using identical recorded gradient streams:
+
+| Optimizer state | Gradient clipping |
+| :---- | :---- |
+| Shared | Shared |
+| Shared | Independent |
+| Separate | Shared |
+| Separate | Independent |
+
+Preserve the corresponding state histories when replaying these configurations. A single-step comparison from identical current states cannot capture accumulated optimizer-state effects.
+
+Quantify the immediate and cumulative contributions of clipping, optimizer-state separation and their interaction. Clearly distinguish fixed-gradient replay from actual training trajectories.
+
+If the replay reveals an important unresolved ambiguity, conduct targeted supplementary training controls. Prioritize completion of the 96 required trajectories.
+
+### 7\. Diagnostics
+
+Retain all diagnostics required by the existing mandate. Additionally, track:
+
+- Raw and independently clipped task gradient norms.  
+- Actual independent clipping coefficients and counterfactual shared clipping coefficients.  
+- Gradient shares before and after clipping.  
+- Per-task optimizer-state norms and relevant internal statistics.  
+- Exact task update norms, cosine similarities and signed cross-task projections.  
+- Relative parameter movement, combined update magnitude and policy KL divergence.  
+- Math update attenuation or amplification relative to math-only training.  
+- Changes in informative-group frequency, learning speed, stall duration and recovery.  
+- Reasoning-task performance and any trade-offs.  
+- Additional memory consumption, runtime and GPU-hour costs.
+
+For Adam, revisit the square-root prediction and quantify how much effective math movement is recovered.
+
+For SOAP and Muon, investigate whether task-specific preconditioning and orthogonalization change update direction, magnitude or both. For momentum SGD, assess how much of the observed effect can be explained by independent clipping.
+
+### 8\. Analysis and reporting
+
+For every phase and optimizer, show all three training conditions together, including individual seeds and their mean.
+
+Report the following paired contrasts using the existing primary endpoint:
+
+- Interference \= shared mixed − math alone.  
+- Intervention effect \= separate mixed − shared mixed.  
+- Residual interference \= separate mixed − math alone.
+
+Investigate whether recovering the math update restores learning, whether the intervention improves held-out performance, and whether recovery comes at the expense of reasoning performance.
+
+Examine cases where separation fails, causes instability or amplifies interference. Avoid attributing improvements exclusively to optimizer-state separation when independent clipping also contributes.
+
+Integrate these findings into the Phase A report and the final consolidated report. Preserve all existing writing and independent-review requirements. If the initial report has already been delivered, preserve that version and issue an expanded revision.
+
+### 9\. Execution
+
+Begin implementing and scheduling this extension immediately. Incorporate it into the existing hourly reviews, resource forecasts and scientific acceptance checks.
+
+Make efficient use of both general and preempt GPU pools. Account for the additional optimizer-state memory, particularly for SOAP. Resolve memory constraints through precision-preserving engineering.
+
+You are explicitly authorized to autonomously implement, test, schedule, monitor and complete this extension. Preserve valid ongoing work, resolve blockers independently and exercise sound scientific judgment throughout.
