@@ -273,3 +273,12 @@ imbalance. Note: `reasoning_gym.__version__` prints 0.1.19, but the frozen envir
 Screen size (seeded waves, as in Phase A) is set with the B screening plan once the throughput probe reports.
 Phase D: word_sorting has no hard items at L0–L4, so D needs new levels (word_sorting 16–20 and 20–25 words are
 valid generator settings); decided with the D cap.
+
+## 2026-12-07 17:05Z — Phase D cap = 30,720, same as Phase B (owner decision)
+Owner instruction (chat): "Keep phase B and D at the same budget, just like we've kept phases A and C at the same
+8,192 cap." Phase D (Qwen3-4B, thinking on) now uses max_tokens 30,720 and max_model_len 32,768
+(`code/boi/common.py`, frozen), so each thinking/non-thinking pair shares one cap and model size is the only
+difference within a pair. This replaces the planned data-driven D cap choice. The running D math pilot
+(`boi-D-pilot-cappilot-math`, already at 30,720) is kept: it now reports D truncation and success at this cap, which the
+report must state. The D puzzle pilot (also 30,720) stands as the level evidence. Qwen3-4B's native context is 32,768,
+so the cap fits without rope scaling.

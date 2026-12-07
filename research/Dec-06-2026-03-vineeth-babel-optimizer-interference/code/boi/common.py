@@ -51,7 +51,7 @@ PHASES = {
     # Thinking caps are provisional until the cap pilot on development items (mandate section 5).
     "B": Phase("B", "Qwen/Qwen3-1.7B", True, Decoding(max_tokens=30720, max_model_len=30720 + 2048), frozen=True),  # DECISIONS 2026-12-07
     "C": Phase("C", "Qwen/Qwen3-4B", False, Decoding(max_tokens=8192, max_model_len=8192 + 2048)),
-    "D": Phase("D", "Qwen/Qwen3-4B", True, Decoding(max_tokens=16384, max_model_len=16384 + 2048)),
+    "D": Phase("D", "Qwen/Qwen3-4B", True, Decoding(max_tokens=30720, max_model_len=30720 + 2048), frozen=True),  # owner, DECISIONS 2026-12-07 17:05Z
 }
 
 
