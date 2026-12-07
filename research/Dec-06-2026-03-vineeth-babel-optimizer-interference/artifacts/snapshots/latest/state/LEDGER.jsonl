@@ -105,3 +105,7 @@
 {"expid":"boi-A-soap-HR-s100-pilot2-lr1e-6","jobid":"11422707","sha":"54b2444f29937b581f6533ddbba38cfeafe6f9ca","expsha":"ebba83d0e482","submitted":"2026-12-07T01:32:27Z","deps":"boi-cpu-tests2,boi-A-adam-HR-s100-pilotcanary"}
 {"expid":"boi-A-soap-HR-s100-pilot2-lr2e-6","jobid":"11422708","sha":"54b2444f29937b581f6533ddbba38cfeafe6f9ca","expsha":"2f4ab0ef732d","submitted":"2026-12-07T01:32:38Z","deps":"boi-cpu-tests2,boi-A-adam-HR-s100-pilotcanary"}
 {"expid":"boi-A-soap-HR-s100-pilot2-lr4e-6","jobid":"11422709","sha":"54b2444f29937b581f6533ddbba38cfeafe6f9ca","expsha":"db231dc11035","submitted":"2026-12-07T01:32:48Z","deps":"boi-cpu-tests2,boi-A-adam-HR-s100-pilotcanary"}
+{"expid":"boi-A-muon-HR-s100-pilot2-lr1.2e-5","jobid":"11423524","sha":"7fd67f5761a6a76afc6269f20ce8635626bcab69","expsha":"6719703c63e2","submitted":"2026-12-07T02:52:56Z","deps":""}
+{"expid":"boi-A-sgd-HR-s100-pilot2-lr8.3e-4","jobid":"11423525","sha":"7fd67f5761a6a76afc6269f20ce8635626bcab69","expsha":"7fce6283a74e","submitted":"2026-12-07T02:53:05Z","deps":""}
+{"expid":"boi-A-muon-HR-s100-pilot2-lr3.6e-5","jobid":"11423542","sha":"7ecee8f13ddc9706f26b8ac8ac8413bb9f1596d2","expsha":"916750660f71","submitted":"2026-12-07T02:55:15Z","deps":""}
+{"expid":"boi-A-sgd-HR-s100-pilot2-lr2.5e-2-partial","jobid":"11423930","sha":"e829d02d18f76dab49a60c8c0e987a9c5c4676e5","expsha":"b6b45259fa10","submitted":"2026-12-07T03:40:07Z","deps":"boi-A-sgd-HR-s100-pilot2-lr2.5e-2"}

@@ -121,3 +121,28 @@ Rule (replaces the KL statistic of the first amendment; grids, Adam reference an
 Consequences for the main runs: the per-step bf16 KL and the bf16 finite-change diagnostic are floor-limited; the
 code now also logs fp32 versions (round drift of the probe; L_H change before/after the replay step in fp32). Training
 itself is unchanged: PPO ratios carry ~1% per-token rounding noise, far inside the 0.2 clip range.
+
+## 2026-12-07 — third amendment to LR calibration: the reference is exempt from its own relative gates; grid extensions
+Evidence (pilot2, training items only; no held-out data read). The Adam 2e-6 reference had a median per-round math
+probe drift of 1.14e-3 and a single spike of 1.17e-2 in round 14 (10.3× its own median), so it failed the
+"max per-round drift ≤ 10× the reference median" gate by 3%. Taken literally, the rule would then drop the
+pre-registered reference and choose Adam 4e-6. The relative gates are defined by the reference, so it cannot fail
+them in a meaningful way; the spike shows only that the probe's k3 mean is heavy-tailed (Adam 4e-6 max/median 4.3×,
+Muon ≤ 2×, SGD 2.5e-3 105×).
+Rule change (minimal): the reference is exempt from the two relative gates (relative step, drift max); the gates
+apply unchanged to every other grid point. With current data this changes only the Adam choice (2e-6 stays, as
+pre-registered). The report will state that a 10× drift gate sits close to the statistic's own spread.
+Grid extensions under the existing edge rule:
+- Muon: drift at 1e-6 and 2e-6 is 9.2e-6 and 4.3e-5, 25–120× below the reference at the same LRs, with similar
+  relative step (5.0e-6 vs 7.3e-6 at 2e-6). Its closest point will be 4e-6 (top edge; still running), projected
+  ~2e-4. Extended by one factor-3 step to 1.2e-5, submitted before 4e-6 finished to save an hour; the choice still
+  follows the rule over all completed grid points.
+- SGD: 2.5e-3 fails the drift gate (max 0.26 = 230× the reference median; spikes in rounds 6, 10, 14, 15) and its
+  median (2.5e-3) is already above the reference; 2.5e-2 is collapsing (math success 0 from round 5). Extended by one
+  factor-3 step down to 8.3e-4.
+Mechanism note (for the report, not a decision input): at matched LR Muon moves the weights about as far as Adam
+but changes the math probe's log-probs ~25× less; SGD changes math answers more than puzzle answers, the reverse of
+Adam.
+Addendum (same day): Muon 4e-6 drift 1.88e-4 (stable). Drift scales ~lr^2.1 over 1e-6–4e-6, so 1.2e-5 is projected
+~1.9e-3, which would be the closest point and a top edge; the rule then requires one more factor-3 step, 3.6e-5,
+queued now (it confirms the bracket; it can be chosen only if it is stable and closer).

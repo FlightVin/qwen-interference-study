@@ -35,7 +35,7 @@
 ## 4. Phase A optimizer calibration (training-only pilots, seeds 100/101)
 - [x] KL measurement check: bf16 floor ~4e-4 (boi-A-klfloor); calibration amendment 2 (fp32 probe drift)
 - [x] Canary of the fp32 probe code (2 rounds): drift and fp32 finite-change fields present, finite, nonzero
-- [ ] ACTIVE: 12 pilot2 runs (1/12 complete: adam 4e-6; 7 running; sgd 2.5e-2 collapsing); then choose LRs, freeze configs
+- [ ] ACTIVE: pilot2 runs: 7 complete (adam ×3, muon 1/2/4e-6, sgd 2.5e-3); sgd 2.5e-2 cancelled (collapse); running soap ×3, sgd 7.5e-3; extensions muon 1.2e-5, 3.6e-5, sgd 8.3e-4 (amendment 3); then choose LRs, freeze configs
 - [ ] Note for report: learning gate cannot fire at Phase A base rates (~4–6%); stability rests on drift and step gates
 
 ## 5. Phase A primary matrix (16 runs) and analysis; reviewed initial report
