@@ -135,7 +135,8 @@ def test_isolated_gradients_and_reference_states(rule, lr, clip, monkeypatch):
                     else:
                         assert torch.allclose(st["m"], s["exp_avg"], rtol=1e-5, atol=1e-12)
                         assert torch.allclose(st["v"], s["exp_avg_sq"], rtol=1e-5, atol=1e-16)
-        assert D["disp_resid_rel"] is not None and math.isfinite(D["disp_resid_rel"])
+        if D["u_norm"] > 0:                     # zero on SOAP's set-up call
+            assert D["disp_resid_rel"] is not None and math.isfinite(D["disp_resid_rel"])
     assert clipped_any == clip
 
 
