@@ -1,4 +1,7 @@
-"""Training schedules (mandate section 6): eight independently shuffled passes per task and seed.
+"""Training schedules (mandate section 6): independently shuffled passes per task and seed, eight rounds each.
+
+Owner amendment 2 (2026-12-07): 128 rounds = 16 passes. Pass p uses stream_seed(phase, "perm", task, seed, p), so passes
+0-7 (rounds 1-64) are exactly the original 64-round schedule and passes 8-15 extend it.
 
 Round r (1-based) of a run uses pass (r-1)//8, positions 8*((r-1)%8) .. +7 of that pass's permutation.
 Step j (1..4) of the round uses the round's problems 2j-1 and 2j (1-based). Math and puzzle permutations use
@@ -12,16 +15,16 @@ import random
 
 from boi.common import stream_seed, vllm_seed
 
-ROUNDS = 64
+ROUNDS = 128           # owner amendment 2 (was 64)
 PER_ROUND = 8
-PASSES = 8
+PASSES = 16            # eight rounds per pass, unchanged
 STEPS_PER_ROUND = 4
 GROUP = 16
 
 
 def passes(phase: str, task: str, seed: int, ids: list[str]) -> list[list[str]]:
     ids = sorted(ids)
-    assert len(ids) == PER_ROUND * (ROUNDS // PASSES), f"{task}: {len(ids)} training items, need 64"
+    assert len(ids) == PER_ROUND * (ROUNDS // PASSES), f"{task}: {len(ids)} training items, need {PER_ROUND * (ROUNDS // PASSES)}"
     out = []
     for p in range(PASSES):
         perm = list(ids)

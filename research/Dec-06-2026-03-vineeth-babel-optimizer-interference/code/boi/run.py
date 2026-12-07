@@ -1,6 +1,6 @@
 """One GRPO training run of the matrix (mandate sections 4, 6, 7, 8).
 
-python -m boi.run --phase A --rule adam --lr 2e-6 --cond HR --seed 0 --run-id A-adam-HR-s0 [--rounds 64]
+python -m boi.run --phase A --rule adam --lr 2e-6 --cond HR --seed 0 --run-id A-adam-HR-s0 [--rounds 128]
 cond: H (math alone), HR (math + puzzles, shared state and clipping), HRsep (math + puzzles, separate optimizer
 states and independent clipping; owner amendment 1). HRsep samples exactly as HR (same schedule, seeds, engine calls).
 
@@ -27,7 +27,8 @@ from pathlib import Path
 from boi import schedule as S
 from boi.common import PHASES, PROJ_DATA, load_json, module_hash, phase_record, save_json
 
-EVAL_ROUNDS = (16, 32, 48, 64)
+EVAL_ROUNDS = tuple(range(16, 129, 16))   # every 16 rounds through 128 (owner amendment 2)
+PANEL_ROUNDS = (64, 128)                  # common panel at step 256 (mandate) and at the final step 512
 EVAL_DRAWS = 16
 PREEMPT = {"flag": False}
 
@@ -435,7 +436,7 @@ def main():
         if a.eval and r in {int(x) for x in a.eval_rounds.split(",") if x}:
             t0 = time.time()
             ev = evaluate(eng, pool, a.phase, heldout, phase.thinking)
-            if r == S.ROUNDS and panel:
+            if r in PANEL_ROUNDS and panel:
                 ev.update(evaluate(eng, pool, a.phase, panel, phase.thinking))
             jl_append(run_dir / "evals.jsonl", {"round": r, "t": trainer.t, "sets": ev, "seconds": time.time() - t0})
             tm["eval"] = time.time() - t0
@@ -468,11 +469,7 @@ def main():
         if a.max_steps and steps_done >= a.max_steps:
             break
     if not a.max_steps:
-        if a.rounds == S.ROUNDS:
-            # final bf16 weights (the final checkpoint, distinct from the round-64 training sample)
-            from safetensors.torch import save_file
-            save_file({n: p.detach().to(torch.bfloat16).cpu().contiguous() for n, p in trainer.model.named_parameters()},
-                      str(run_dir / "final_bf16.safetensors"))
+        # owner amendment 2: no final model weights or optimizer states are kept; the rolling checkpoint is removed
         save_json(run_dir / "DONE.json", {"round": a.rounds, "t": trainer.t, "time": time.time()})
         shutil.rmtree(run_dir / "ckpt", ignore_errors=True)
     pool.shutdown()
