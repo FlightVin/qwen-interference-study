@@ -3,12 +3,14 @@
 python -m boi.pilot_summary RESULTS_DIR [--out FILE]
 
 Per pilot (harvested distillate boi-A-<rule>-HR-s100-pilot-lr<lr>):
-  kl24      median over steps at positions 2-4 of the per-token k3 KL(behavior||current) on math answers
+  drift     median over rounds of the fp32 probe k3 drift across the round's 4 steps (math probe): THE statistic
+  drift_max max of the same (gate: <= 10x the Adam 2e-6 median)
+  kl24      (bf16, floor-limited; reported only) median over steps at positions 2-4 of the per-token k3 KL(behavior||current) on math answers
   kl4       median of the same at position 4 only (stability gate: <= 4x the Adam 2e-6 reference)
   rel_med / rel_max   median / max per-step relative motion ||u||/||theta|| (gate: max <= 10x Adam reference median)
   finite    every logged step norm and round metric is finite
   learn     math and puzzle training success, rounds 13-16 minus rounds 1-4 (gate: not below -10 points)
-Choice per rule: among stable grid points, the LR whose kl24 is closest on a log scale to the Adam 2e-6 kl24.
+Choice per rule: among stable grid points, the LR whose drift is closest on a log scale to the Adam 2e-6 kl24.
 Flags an edge choice (grid must be extended by one factor-3 step in that direction).
 """
 
@@ -39,6 +41,7 @@ def summarize(d: Path) -> dict:
     k24 = [kl(s) for s in st if s.get("step") in (2, 3, 4) and kl(s) is not None]
     k4 = [kl(s) for s in st if s.get("step") == 4 and kl(s) is not None]
     rel = [s["rel_motion"] for s in st if s.get("rel_motion") is not None]
+    dr = [r["drift_fp32"]["math"]["round"]["k3"] for r in rd if r.get("drift_fp32")]
     finite = all(fin(s.get(k)) for s in st for k in ("u_norm", "g_norm_preclip", "rel_motion", "w_norm")) and \
         all(fin(r[t]["success"]) for r in rd for t in ("math", "puzzle") if r.get(t))
     rd = sorted(rd, key=lambda r: r["round"])
@@ -46,6 +49,8 @@ def summarize(d: Path) -> dict:
     learn = {t: (None if succ(t, 13, 16) is None else 100 * (succ(t, 13, 16) - succ(t, 1, 4))) for t in ("math", "puzzle")}
     return {"steps": len(st), "rounds": len(rd), "finite": finite,
             "kl24": S.median(k24) if k24 else None, "kl4": S.median(k4) if k4 else None,
+            "drift": S.median(dr) if dr else None, "drift_max": max(dr) if dr else None,
+            "drift_cum16": rd[-1]["drift_fp32"]["math"]["cum"]["k3"] if rd and rd[-1].get("drift_fp32") else None,
             "rel_med": S.median(rel) if rel else None, "rel_max": max(rel) if rel else None,
             "clip_frac": S.mean(s["clip_coef"] < 1 for s in st) if st else None,
             "math_success": [round(r["math"]["success"], 3) for r in rd],
@@ -57,8 +62,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("results")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--tag", default="pilot2")
     a = ap.parse_args()
-    pat = re.compile(r"boi-A-(\w+)-HR-s100-pilot-lr([0-9.e-]+)$")
+    pat = re.compile(rf"boi-A-(\w+)-HR-s100-{a.tag}-lr([0-9.e-]+)$")
     P = {}
     for d in sorted(Path(a.results).iterdir()):
         m = pat.match(d.name)
@@ -70,10 +76,10 @@ def main():
         for (r, lr), v in P.items():
             gates = {"finite": v["finite"], "complete": v["steps"] == 64,
                      "rel_max": v["rel_max"] is not None and v["rel_max"] <= 10 * ref["rel_med"],
-                     "kl4": v["kl4"] is not None and v["kl4"] <= 4 * ref["kl4"],
+                     "drift_max": v["drift_max"] is not None and v["drift_max"] <= 10 * ref["drift"],
                      "learn": all(x is not None and x >= -10 for x in v["learn_pts"].values())}
             v["gates"], v["stable"] = gates, all(gates.values())
-            v["log_kl_dist"] = abs(math.log(v["kl24"] / ref["kl24"])) if v["kl24"] else None
+            v["log_kl_dist"] = abs(math.log(v["drift"] / ref["drift"])) if v["drift"] else None
         for rule in sorted({r for r, _ in P}):
             grid = sorted((float(lr), lr) for r, lr in P if r == rule)
             ok = [(P[(rule, lr)]["log_kl_dist"], f, lr) for f, lr in grid if P[(rule, lr)].get("stable")]
@@ -89,7 +95,8 @@ def main():
     if a.out:
         Path(a.out).write_text(js)
     for k, v in out["pilots"].items():
-        print(f"{k:16s} steps={v['steps']:2d} finite={v['finite']} kl24={v['kl24']:.2e} kl4={v['kl4']:.2e} "
+        print(f"{k:16s} steps={v['steps']:2d} finite={v['finite']} drift32={v['drift'] or 0:.2e} max={v['drift_max'] or 0:.2e} "
+              f"cum16={v['drift_cum16'] or 0:.2e} kl24_bf16={v['kl24']:.2e} "
               f"rel_med={v['rel_med']:.2e} rel_max={v['rel_max']:.2e} clip={v['clip_frac']:.2f} "
               f"learn={ {t: (round(x, 1) if x is not None else None) for t, x in v['learn_pts'].items()} } "
               f"stable={v.get('stable')} dist={v.get('log_kl_dist')}")

@@ -232,7 +232,7 @@ def main():
     from transformers import AutoModelForCausalLM
     from boi import optim as O
     from boi.engine import Engine
-    from boi.trainer import Trainer, advantages
+    from boi.trainer import Trainer, advantages, drift_stats
 
     phase = PHASES[a.phase]
     pdir = PROJ_DATA / f"phase{a.phase}"
@@ -275,10 +275,20 @@ def main():
     for f in ("rounds.jsonl", "groups.jsonl", "steps.jsonl", "evals.jsonl"):
         jl_truncate(run_dir / f, start)
     record["resumed_from_round"] = start
-    save_json(run_dir / f"run_start_{int(time.time())}.json", record)
     print(f"[run] {a.run_id} start round {start + 1}; audit {record['trainer_audit']}", flush=True)
     sync = refresh_vllm(eng, trainer)
     print(f"[run] vLLM weight sync exact: {sync}", flush=True)
+    # fp32 drift probe (DECISIONS 2026-12-07): fixed sequences, log-probs at round boundaries, no autocast, no TF32
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+    probe = build_probe(a.phase, eng.tok, phase.thinking, math_tr, pz_tr)
+    record["probe"] = {t: {"ids": v["ids"], "tokens": sum(len(c) for _, c in v["seqs"])} for t, v in probe.items()}
+    save_json(run_dir / f"run_start_{int(time.time())}.json", record)
+    p0_file = run_dir / "probe0.pt"
+    probe_prev = {t: trainer.probe_logps(v["seqs"]) for t, v in probe.items()}
+    if start == 0 or not p0_file.exists():
+        torch.save(probe_prev, p0_file)
+    probe0 = torch.load(p0_file)
 
     if start == 0 and a.eval and not (run_dir / "evals.jsonl").exists():
         pass   # the round-0 baseline is shared per phase (boi.phase_eval); not repeated per run
@@ -343,16 +353,24 @@ def main():
                 trainer.stash_gH()
                 ph = gp[2 * (j - 1):2 * j]
                 sR, canR = trainer.task_gradient([g["answers"] for g in ph], [g["adv"] for g in ph], [g["beh"] for g in ph])
+            b32 = surrogate_loss(trainer, mh, fp32=True) if (replay and sH["nonzero"]) else None
             D = trainer.apply(replay=replay)
             fin = None
             if replay and sH["nonzero"]:
-                fin = finite_change(trainer, mh, sH)
+                fin = finite_change(trainer, mh, sH, before_fp32=b32)
             rec = {"round": r, "step": j, "t": trainer.t, "replay": replay, "math": sH, "math_cancel": canH,
                    "puzzle": sR, "puzzle_cancel": canR, "finite": fin, "seconds": time.time() - ts, **D}
             jl_append(run_dir / "steps.jsonl", rec)
             step_recs.append(rec)
             steps_done += 1
         tm["train"] = time.time() - t0
+        # ---------------- fp32 drift of the probe over this round's four steps, and since round 0
+        t0 = time.time()
+        probe_cur = {t: trainer.probe_logps(v["seqs"]) for t, v in probe.items()}
+        drift = {t: {"round": drift_stats(probe_prev[t], probe_cur[t]), "cum": drift_stats(probe0[t], probe_cur[t])}
+                 for t in probe}
+        probe_prev = probe_cur
+        tm["probe"] = time.time() - t0
         # ---------------- refresh the sampler
         t0 = time.time()
         sync = refresh_vllm(eng, trainer, check=(r % 8 == 1))
@@ -370,7 +388,7 @@ def main():
                     "mixed": sum(g["signal"] for g in gs), "mean_tokens": sum(x["tokens"] for x in ans) / len(ans),
                     "truncation": sum(x["truncated"] for x in ans) / len(ans), "status": st,
                     "k": [g["k"] for g in gs], "items": [g["id"] for g in gs]}
-        rr = {"round": r, "math": summ(gm), "puzzle": summ(gp), "timing": tm, "seconds": time.time() - t_round,
+        rr = {"round": r, "math": summ(gm), "puzzle": summ(gp), "drift_fp32": drift, "timing": tm, "seconds": time.time() - t_round,
               "t": trainer.t, "sync_check": sync, "gen_tokens": sum(x["tokens"] for g in groups for x in g["answers"]),
               "gpu_mem_max_gb": torch.cuda.max_memory_allocated() / 2**30}
         # ---------------- held-out evaluation after this round's updates
@@ -410,21 +428,63 @@ def main():
     pool.shutdown()
 
 
-def finite_change(trainer, mh, sH) -> dict:
-    """Actual change of L_H on this step's math answers after the update vs the first-order prediction -g_H.u."""
+PROBE_N, PROBE_CUT = 16, 1024
+
+
+def build_probe(phase_name, tok, thinking, math_tr, pz_tr) -> dict:
+    """Fixed drift probe, identical for every run of a phase: 16 math + 16 puzzle TRAINING items chosen by a seeded
+    hash, each with the first of its 128 baseline answers (original model), completion cut to 1024 tokens."""
+    from boi.common import stream_seed
+    out = {}
+    for task, its in (("math", math_tr), ("puzzle", pz_tr)):
+        pick = sorted(its, key=lambda x: stream_seed(phase_name, "probe", task, x["id"]))[:PROBE_N]
+        want = {x["id"]: x for x in pick}
+        texts = {}
+        for gz in sorted((PROJ_DATA / f"phase{phase_name}" / "baseline" / task / "texts").glob("*.jsonl.gz")):
+            for l in gzip.open(gz, "rt"):
+                if not any(f'"{i}"' in l[:200] for i in want):
+                    continue
+                r = json.loads(l)
+                if r["id"] in want:
+                    texts[r["id"]] = min(r["texts"], key=lambda t: t["d"])["text"]
+        assert len(texts) == len(want), f"probe: missing baseline texts for {set(want) - set(texts)}"
+        seqs = []
+        for iid in sorted(want):
+            p = tok(tok.apply_chat_template([{"role": "user", "content": want[iid]["prompt"]}], tokenize=False,
+                                            add_generation_prompt=True, enable_thinking=thinking),
+                    add_special_tokens=False)["input_ids"]
+            c = tok(texts[iid], add_special_tokens=False)["input_ids"][:PROBE_CUT]
+            seqs.append((p, c))
+        out[task] = {"ids": sorted(want), "seqs": seqs}
+    return out
+
+
+def surrogate_loss(trainer, mh, fp32: bool) -> float:
+    """L_H on this step's math answers at the current weights (same reference log-probs as training)."""
     import torch
     from boi.trainer import CLIP_EPS, LOSS_DIVISOR
-    after = 0.0
+    tot = 0.0
     with torch.no_grad():
         for g in mh:
             for x, A, b in zip(g["answers"], g["adv"], g["beh"]):
                 if abs(A) < 1e-12 or not x["token_ids"]:
                     continue
-                lp = trainer.token_logps(x["prompt_token_ids"], x["token_ids"], grad=False)
+                lp = trainer.token_logps(x["prompt_token_ids"], x["token_ids"], grad=False, fp32=fp32)
                 ratio = torch.exp(lp - b.to(lp.device))
                 surr = torch.minimum(ratio * A, torch.clamp(ratio, 1 - CLIP_EPS, 1 + CLIP_EPS) * A)
-                after += float(-surr.mean() / LOSS_DIVISOR)
-    return {"L_before": sH["loss"], "L_after": after, "dL": after - sH["loss"]}
+                tot += float(-surr.mean() / LOSS_DIVISOR)
+    return tot
+
+
+def finite_change(trainer, mh, sH, before_fp32=None) -> dict:
+    """Actual change of L_H on this step's math answers after the update vs the first-order prediction -g_H.u.
+    bf16 (training forward; floor-limited) and fp32 (measurement forward; both sides fp32)."""
+    after = surrogate_loss(trainer, mh, fp32=False)
+    out = {"L_before": sH["loss"], "L_after": after, "dL": after - sH["loss"]}
+    if before_fp32 is not None:
+        a32 = surrogate_loss(trainer, mh, fp32=True)
+        out.update({"L_before_fp32": before_fp32, "L_after_fp32": a32, "dL_fp32": a32 - before_fp32})
+    return out
 
 
 if __name__ == "__main__":

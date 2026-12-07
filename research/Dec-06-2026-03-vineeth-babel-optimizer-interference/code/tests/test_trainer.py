@@ -197,3 +197,19 @@ def test_resume_equals_uninterrupted(rule, lr, tmp_path):
         one_step(c, mp, pz)
     for p, q in zip(a.params, c.params):
         assert torch.equal(p, q)
+
+
+def test_probe_drift_zero_then_positive():
+    """fp32 probe log-probs are unchanged by a silent step and change after a real update; drift_stats >= 0."""
+    from boi.trainer import drift_stats
+    rng = random.Random(3)
+    tr = make("adam", 1e-3, mixed=False)
+    probe = [(list(range(1, 6)), [rng.randrange(1, 50) for _ in range(8)]) for _ in range(3)]
+    p0 = tr.probe_logps(probe)
+    assert drift_stats(p0, tr.probe_logps(probe))["k3"] == 0.0
+    one_step(tr, [answers(rng), answers(rng)], [])
+    d = drift_stats(p0, tr.probe_logps(probe))
+    assert d["k3"] > 0 and d["abs_lr"] > 0 and d["tokens"] == 24
+    lp_default = tr.token_logps(*probe[0], grad=False)
+    lp_fp32 = tr.token_logps(*probe[0], grad=False, fp32=True)
+    assert torch.equal(lp_default, lp_fp32)      # CPU tests run without autocast: both paths are fp32

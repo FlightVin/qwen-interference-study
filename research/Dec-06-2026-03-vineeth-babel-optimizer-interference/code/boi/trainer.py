@@ -60,6 +60,13 @@ def dot(x, y) -> float:
     return _red(lambda a, b: (a * b).sum(), x, y)
 
 
+def drift_stats(prev, cur) -> dict:
+    """Per-token divergence of fixed probe sequences between two weight states (lists of fp32 log-prob tensors):
+    k3 = mean(exp(d) - 1 - d) with d = cur - prev (>= 0 per token), and mean |d|."""
+    d = torch.cat([c - p for p, c in zip(prev, cur)]).double()
+    return {"k3": float((torch.exp(d) - 1 - d).mean()), "abs_lr": float(d.abs().mean()), "tokens": int(d.numel())}
+
+
 def advantages(rewards):
     n = len(rewards)
     mu = sum(rewards) / n
@@ -154,15 +161,19 @@ class Trainer:
                 "resident": self.opt.resident}
 
     # ------------------------------------------------------------------ log-probabilities
-    def _ctx(self):
+    def _ctx(self, fp32: bool = False):
+        if fp32:     # measurement forward: no autocast and no TF32 (bf16 rounding of activations sets a KL floor)
+            return contextlib.ExitStack() if not self.autocast else torch.autocast("cuda", enabled=False)
         return torch.autocast("cuda", dtype=torch.bfloat16) if self.autocast else contextlib.nullcontext()
 
-    def token_logps(self, prompt_ids, comp_ids, grad: bool, entropy: bool = False):
+    def token_logps(self, prompt_ids, comp_ids, grad: bool, entropy: bool = False, fp32: bool = False):
         from torch.utils.checkpoint import checkpoint
         ids = torch.tensor([list(prompt_ids) + list(comp_ids)], device=self.device)
         tgt = ids[0, len(prompt_ids):]
         P = len(prompt_ids)
-        with torch.set_grad_enabled(grad), self._ctx():
+        if fp32 and torch.cuda.is_available():
+            assert not torch.backends.cuda.matmul.allow_tf32, "TF32 must be off for the fp32 measurement forward"
+        with torch.set_grad_enabled(grad), self._ctx(fp32):
             hidden = self.model.model(input_ids=ids).last_hidden_state[0, P - 1:-1]
 
             def part(h, t):
@@ -193,6 +204,11 @@ class Trainer:
             lps.append(lp.float().cpu())
             ents.append(e / len(a["token_ids"]))
         return lps, ents
+
+    @torch.no_grad()
+    def probe_logps(self, probe):
+        """fp32 per-token log-probs of fixed probe sequences [(prompt_ids, comp_ids)] (drift measurement)."""
+        return [self.token_logps(p, c, grad=False, fp32=True).float().cpu() for p, c in probe]
 
     # ------------------------------------------------------------------ one task's backward
     def backward_problem(self, answers, adv, beh) -> dict:
