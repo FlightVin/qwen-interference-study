@@ -1,0 +1,40 @@
+[2026-12-07 09:38:56]   "math:Applied Mathematics|LNone": {
+[2026-12-07 09:38:56]    "items": 12,
+[2026-12-07 09:38:56]    "p": 0.2708333333333333
+[2026-12-07 09:38:56]   },
+[2026-12-07 09:38:56]   "math:Calculus|LNone": {
+[2026-12-07 09:38:56]    "items": 1,
+[2026-12-07 09:38:56]    "p": 0.5625
+[2026-12-07 09:38:56]   },
+[2026-12-07 09:38:56]   "math:Discrete Mathematics|LNone": {
+[2026-12-07 09:38:56]    "items": 10,
+[2026-12-07 09:38:56]    "p": 0.325
+[2026-12-07 09:38:56]   },
+[2026-12-07 09:38:56]   "math:Geometry|LNone": {
+[2026-12-07 09:38:56]    "items": 12,
+[2026-12-07 09:38:56]    "p": 0.5208333333333334
+[2026-12-07 09:38:56]   },
+[2026-12-07 09:38:56]   "math:Number Theory|LNone": {
+[2026-12-07 09:38:56]    "items": 11,
+[2026-12-07 09:38:56]    "p": 0.45454545454545453
+[2026-12-07 09:38:56]   }
+[2026-12-07 09:38:56]  }
+[2026-12-07 09:38:56] }
+[2026-12-07 09:38:56] [+20163s] PHASE summary -- ok
+[2026-12-07 09:38:56] [+20163s] ===== AE JOB END  status=0  elapsed=20163s =====
+[2026-12-07 09:38:56] [+20163s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-B-pilot-cappilot-math/b891fa4-b035464e460d:
+[2026-12-07 09:38:56] [+20163s]   drwxr-xr-x 2 vineethb vineethb     3 Dec  7 09:38 .
+[2026-12-07 09:38:56] [+20163s]   drwxr-xr-x 3 vineethb vineethb     3 Dec  7 02:00 ..
+[2026-12-07 09:38:56] [+20163s]   -rw-r--r-- 1 vineethb vineethb 10976 Dec  7 09:38 summary.json
+[2026-12-07 09:42:02] [+0s] ===== AE JOB START =====
+[2026-12-07 09:42:02] [+0s] exp=boi-B-pilot-cappilot-math  sha=b891fa480a64682dad82970bed5493663bbe9218  job=11419023  node=babel-u9-28
+[2026-12-07 09:42:02] [+0s] restart=2  qos=preempt_qos  part=preempt
+[2026-12-07 09:42:02] [+0s] *** REQUEUE ATTEMPT #2 (appending to same log) ***
+[2026-12-07 09:42:02] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-B-pilot-cappilot-math-b891fa4 git=b891fa4
+[2026-12-07 09:42:03] [+1s] PHASE pilot -- already complete, skipping
+[2026-12-07 09:42:03] [+1s] PHASE summary -- already complete, skipping
+[2026-12-07 09:42:03] [+1s] ===== AE JOB END  status=0  elapsed=1s =====
+[2026-12-07 09:42:03] [+1s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-B-pilot-cappilot-math/b891fa4-b035464e460d:
+[2026-12-07 09:42:03] [+1s]   drwxr-xr-x 2 vineethb vineethb     3 Dec  7 09:38 .
+[2026-12-07 09:42:03] [+1s]   drwxr-xr-x 3 vineethb vineethb     3 Dec  7 02:00 ..
+[2026-12-07 09:42:03] [+1s]   -rw-r--r-- 1 vineethb vineethb 10976 Dec  7 09:38 summary.json

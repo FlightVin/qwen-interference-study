@@ -151,3 +151,10 @@
 {"expid":"boi-canary-sep-sgd","jobid":"11429001","sha":"85d33d8d0f68a4cc2fc43a5debd92c13cef96c05","expsha":"ebb72b59fbb7","submitted":"2026-12-07T13:27:51Z","deps":""}
 {"expid":"boi-canary-sep-muon","jobid":"11429002","sha":"85d33d8d0f68a4cc2fc43a5debd92c13cef96c05","expsha":"fb5276807035","submitted":"2026-12-07T13:28:01Z","deps":""}
 {"expid":"boi-canary-sep-soap","jobid":"11429003","sha":"85d33d8d0f68a4cc2fc43a5debd92c13cef96c05","expsha":"f743b5e4ee94","submitted":"2026-12-07T13:28:10Z","deps":""}
+{"expid":"boi-A-adam-HRsep-s0","jobid":"11429383","sha":"5b78f4ed346e6447c29b8d9ae790d23f9013ff89","expsha":"293eeae55935","submitted":"2026-12-07T14:07:36Z","deps":""}
+{"expid":"boi-A-adam-HRsep-s1","jobid":"11429386","sha":"5b78f4ed346e6447c29b8d9ae790d23f9013ff89","expsha":"0d61c9cee59f","submitted":"2026-12-07T14:07:45Z","deps":""}
+{"expid":"boi-A-sgd-HRsep-s0","jobid":"11429387","sha":"5b78f4ed346e6447c29b8d9ae790d23f9013ff89","expsha":"aeecd11e9b6c","submitted":"2026-12-07T14:07:55Z","deps":""}
+{"expid":"boi-A-sgd-HRsep-s1","jobid":"11429388","sha":"5b78f4ed346e6447c29b8d9ae790d23f9013ff89","expsha":"d8ad12d9f9a9","submitted":"2026-12-07T14:08:04Z","deps":""}
+{"expid":"boi-A-muon-HRsep-s0","jobid":"11429591","sha":"5b78f4ed346e6447c29b8d9ae790d23f9013ff89","expsha":"dafa90668e1c","submitted":"2026-12-07T14:26:44Z","deps":""}
+{"expid":"boi-A-muon-HRsep-s1","jobid":"11429592","sha":"5b78f4ed346e6447c29b8d9ae790d23f9013ff89","expsha":"6bf492f06c71","submitted":"2026-12-07T14:26:55Z","deps":""}
+{"expid":"boi-B-capcurve","jobid":"11429713","sha":"5672cf3c43a216eb9e1fddea5d2954238bd47bfe","expsha":"83f25a7f3e32","submitted":"2026-12-07T14:43:33Z","deps":""}

@@ -1,0 +1,23 @@
+[2026-12-07 09:04:45] [+0s] ===== AE JOB START =====
+[2026-12-07 09:04:45] [+0s] exp=boi-canary-sep-muon  sha=85d33d8d0f68a4cc2fc43a5debd92c13cef96c05  job=11429002  node=babel-o9-24
+[2026-12-07 09:04:45] [+0s] restart=0  qos=normal  part=general
+[2026-12-07 09:04:45] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-canary-sep-muon-85d33d8 git=85d33d8
+[2026-12-07 09:04:46] [+1s] PHASE part1 -- running
+[2026-12-07 09:17:29] [+764s] PHASE part1 -- ok
+[2026-12-07 09:17:29] [+764s] PHASE part2 -- running
+[2026-12-07 09:23:23] [+1118s] PHASE part2 -- ok
+[2026-12-07 09:23:23] [+1118s] PHASE distill -- running
+[2026-12-07 09:23:24] [+1119s] PHASE distill -- ok
+[2026-12-07 09:23:24] [+1119s] ===== AE JOB END  status=0  elapsed=1119s =====
+[2026-12-07 09:23:24] [+1119s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-canary-sep-muon/85d33d8-fb5276807035:
+[2026-12-07 09:23:24] [+1119s]   drwxr-xr-x 2 vineethb vineethb    11 Dec  7 09:23 .
+[2026-12-07 09:23:24] [+1119s]   drwxr-xr-x 3 vineethb vineethb     3 Dec  7 09:04 ..
+[2026-12-07 09:23:24] [+1119s]   -rw-r--r-- 1 vineethb vineethb 10871 Dec  7 09:23 groups.jsonl.gz
+[2026-12-07 09:23:24] [+1119s]   -rw-r--r-- 1 vineethb vineethb 87248 Dec  7 09:23 layers.jsonl.gz
+[2026-12-07 09:23:24] [+1119s]   -rw-r--r-- 1 vineethb vineethb 12128 Dec  7 09:17 part1.log
+[2026-12-07 09:23:24] [+1119s]   -rw-r--r-- 1 vineethb vineethb  8607 Dec  7 09:23 part2.log
+[2026-12-07 09:23:24] [+1119s]   -rw-r--r-- 1 vineethb vineethb  4850 Dec  7 09:23 rounds.jsonl
+[2026-12-07 09:23:24] [+1119s]   -rw-r--r-- 1 vineethb vineethb  4537 Dec  7 09:23 run_start_1796652427.json
+[2026-12-07 09:23:24] [+1119s]   -rw-r--r-- 1 vineethb vineethb  4537 Dec  7 09:23 run_start_1796653117.json
+[2026-12-07 09:23:24] [+1119s]   -rw-r--r-- 1 vineethb vineethb 27701 Dec  7 09:23 schedule.json
+[2026-12-07 09:23:24] [+1119s]   -rw-r--r-- 1 vineethb vineethb 16778 Dec  7 09:23 steps.jsonl.gz

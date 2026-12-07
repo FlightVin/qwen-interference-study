@@ -238,3 +238,20 @@ optimizer states and independent clipping, for every phase, optimizer and seed (
   run's actual stores. SOAP HRsep checkpoints need ~170 GB free for an atomic write; the guard replaces or skips when
   space is short, so a skip costs only resume ability. Qwen3-4B SOAP (phases C/D) needs its own plan.
 - Phase A report: waits for the HRsep runs and covers all three conditions (amendment section 8).
+
+## 2026-12-07 — Phase B (Qwen3-1.7B, thinking on) generation cap: 30,720 tokens (frozen before any Phase B screen)
+Evidence: cap pilots on development items only (boi-B-pilot-cappilot-{math,puzzle}; 64 math × 16 and 175 puzzles ×
+16 draws at a 30,720 cap), reduced per cap by boi.cap_curve (boi-B-capcurve):
+
+| cap | math trunc | math success | math success kept | math mean tokens | puzzle trunc | puzzle success |
+|---|---|---|---|---|---|---|
+| 16,384 | 44% | 36.8% | 82% | 12.8k | 7.5% | 20.0% |
+| 20,480 | 29% | 40.8% | 91% | 14.3k | 2.1% | 20.1% |
+| 24,576 | 14% | 43.8% | 98% | 15.2k | 1.3% | 20.1% |
+| 30,720 | 4.2% | 44.8% | 100% | 15.6k | 1.2% | 20.1% |
+
+Choice: 30,720 (max_model_len 32,768 = Qwen3's native context; prompts ≤ 2,048 tokens). Mean cost rises only 3% from
+24,576 to 30,720 while math truncation falls from 14% to 4%; at 16,384 (the provisional value) 44% of math answers
+would be cut and items would be mis-screened. One cap for both tasks (one decoding config per phase). Consequence:
+Phase B math answers average ~15.6k tokens, ~8× Phase A, so Phase B rollouts and training steps cost several times
+Phase A per round. Phase D (4B) is decided separately when its pilots finish.
