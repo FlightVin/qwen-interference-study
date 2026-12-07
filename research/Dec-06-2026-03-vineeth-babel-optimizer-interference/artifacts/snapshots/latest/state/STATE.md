@@ -20,5 +20,5 @@ Uncertain / risks:
 - One NFS write error (adam-HR-s0 r32 checkpoint); retry queued from r16. A second failure → exclude node.
 - Storage 237 GB free (12:51Z, after the owner-confirmed pdc-study deletion; 10:42Z: 282 GB in 10 rolling checkpoints); completed runs remove theirs; seed-1 peak fits; guard in place.
 
-Next actions: finish 16 primary runs + replicate (~02:00Z 8 Dec; rounds slowed; replicate held behind the adam-HR-s0 retry) → pairing audit, paired effects, stall/reach, sqrt test
+Next actions: finish 16 primary runs (~04:00Z 8 Dec), 8 HRsep runs (20 h each; ~late 8 Dec) + replicate ( rounds slowed; replicate held behind the adam-HR-s0 retry) → pairing audit, paired effects, stall/reach, sqrt test
 (code/boi/analysis.py) → reviewed Phase A report → Phases B–D.
