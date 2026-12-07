@@ -1,0 +1,95 @@
+== host babel-p5-24 2026-12-07T10:42:29Z
+nas5:/srv/nfs/data/user_data/vineethb  500G  336G  165G  68% /data/user_data/vineethb
+nas5:/srv/nfs/data/user_data/vineethb 345437050 159484 345277566    1% /data/user_data/vineethb
+== quota
+quota: Cannot resolve mountpoint path /root/dvosler: Permission denied
+quota: Cannot resolve mountpoint path /data/group_data/katefgroup/language_grounding: Permission denied
+quota: Cannot resolve mountpoint path /data/group_data/katefgroup-ssd/vlm: Permission denied
+== runs dir
+total 780
+drwxr-xr-x 12 vineethb vineethb 12 Dec  7 04:04 .
+drwxr-xr-x 10 vineethb vineethb 11 Dec  6 23:18 ..
+drwxr-xr-x  4 vineethb vineethb 12 Dec  7 03:40 A-adam-HR-s0
+drwxr-xr-x  3 vineethb vineethb 11 Dec  7 05:27 A-adam-HR-s1
+drwxr-xr-x  3 vineethb vineethb 11 Dec  7 05:15 A-adam-H-s0
+drwxr-xr-x  3 vineethb vineethb 11 Dec  7 04:43 A-adam-H-s1
+drwxr-xr-x  3 vineethb vineethb 11 Dec  7 03:44 A-muon-HR-s0
+drwxr-xr-x  2 vineethb vineethb 12 Dec  7 04:03 A-muon-H-s0
+drwxr-xr-x  3 vineethb vineethb 11 Dec  7 03:17 A-sgd-HR-s0
+drwxr-xr-x  3 vineethb vineethb 11 Dec  7 03:34 A-sgd-H-s0
+drwxr-xr-x  3 vineethb vineethb 11 Dec  7 04:19 A-soap-HR-s0
+drwxr-xr-x  3 vineethb vineethb 11 Dec  7 04:39 A-soap-H-s0
+== /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HR-s0
+drwxr-xr-x  2 vineethb vineethb       6 2026-12-07T00:56:04 ckpt
+-rw-r--r--  1 vineethb vineethb     255 2026-12-07T03:22:27 ckpt_log.jsonl
+39G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HR-s0/ckpt
+33K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HR-s0/ckpt_log.jsonl
+{"round": 16, "plan": "write", "free_gb": 423.753678848, "existing_gb": 0.0, "preempt": false, "time": 1796622751.0450187}
+{"round": 32, "plan": "write", "free_gb": 227.636412416, "existing_gb": 41.898401545, "preempt": false, "time": 1796631747.0811896}
+== /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HR-s1
+drwxr-xr-x  2 vineethb vineethb       6 2026-12-07T05:27:18 ckpt
+-rw-r--r--  1 vineethb vineethb     122 2026-12-07T05:23:36 ckpt_log.jsonl
+39G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HR-s1/ckpt
+33K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HR-s1/ckpt_log.jsonl
+{"round": 16, "plan": "write", "free_gb": 218.55469568, "existing_gb": 0.0, "preempt": false, "time": 1796639016.1992242}
+== /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-H-s0
+drwxr-xr-x  2 vineethb vineethb       6 2026-12-07T05:15:27 ckpt
+-rw-r--r--  1 vineethb vineethb     386 2026-12-07T05:13:46 ckpt_log.jsonl
+20G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-H-s0/ckpt
+33K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-H-s0/ckpt_log.jsonl
+{"round": 16, "plan": "write", "free_gb": 479.409995776, "existing_gb": 0.0, "preempt": false, "time": 1796621526.1768339}
+{"round": 32, "plan": "write", "free_gb": 227.704569856, "existing_gb": 20.64720016, "preempt": false, "time": 1796629301.9939504}
+{"round": 48, "plan": "write", "free_gb": 218.573570048, "existing_gb": 20.647200156, "preempt": false, "time": 1796638426.2238448}
+== /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-H-s1
+drwxr-xr-x  2 vineethb vineethb      6 2026-12-07T04:43:09 ckpt
+-rw-r--r--  1 vineethb vineethb    123 2026-12-07T04:41:32 ckpt_log.jsonl
+20G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-H-s1/ckpt
+33K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-H-s1/ckpt_log.jsonl
+{"round": 16, "plan": "write", "free_gb": 239.039676416, "existing_gb": 0.0, "preempt": false, "time": 1796636492.8921516}
+== /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-muon-HR-s0
+drwxr-xr-x  2 vineethb vineethb       6 2026-12-07T03:44:07 ckpt
+-rw-r--r--  1 vineethb vineethb     255 2026-12-07T03:42:07 ckpt_log.jsonl
+23G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-muon-HR-s0/ckpt
+33K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-muon-HR-s0/ckpt_log.jsonl
+{"round": 16, "plan": "write", "free_gb": 368.518889472, "existing_gb": 0.0, "preempt": false, "time": 1796624064.5668142}
+{"round": 32, "plan": "write", "free_gb": 227.631169536, "existing_gb": 24.382811568, "preempt": false, "time": 1796632927.4319973}
+== /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-muon-H-s0
+-rw-r--r--  1 vineethb vineethb        387 2026-12-07T02:44:30 ckpt_log.jsonl
+-rw-r--r--  1 vineethb vineethb         56 2026-12-07T04:03:44 DONE.json
+-rw-------  1 vineethb vineethb 3441185576 2026-12-07T04:03:44 final_bf16.safetensors
+33K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-muon-H-s0/ckpt_log.jsonl
+{"round": 16, "plan": "write", "free_gb": 458.973249536, "existing_gb": 0.0, "preempt": false, "time": 1796622523.0963542}
+{"round": 32, "plan": "write", "free_gb": 344.177246208, "existing_gb": 15.009997932, "preempt": false, "time": 1796625806.6677177}
+{"round": 48, "plan": "write", "free_gb": 227.674161152, "existing_gb": 15.009997923, "preempt": false, "time": 1796629470.0497384}
+== /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-sgd-HR-s0
+drwxr-xr-x  2 vineethb vineethb       6 2026-12-07T03:17:38 ckpt
+-rw-r--r--  1 vineethb vineethb     255 2026-12-07T03:15:37 ckpt_log.jsonl
+19G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-sgd-HR-s0/ckpt
+33K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-sgd-HR-s0/ckpt_log.jsonl
+{"round": 16, "plan": "write", "free_gb": 449.264484352, "existing_gb": 0.0, "preempt": false, "time": 1796622567.8815377}
+{"round": 32, "plan": "write", "free_gb": 227.639558144, "existing_gb": 20.647184981, "preempt": false, "time": 1796631337.0344584}
+== /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-sgd-H-s0
+drwxr-xr-x  2 vineethb vineethb       6 2026-12-07T03:34:15 ckpt
+-rw-r--r--  1 vineethb vineethb     254 2026-12-07T03:32:59 ckpt_log.jsonl
+13G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-sgd-H-s0/ckpt
+33K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-sgd-H-s0/ckpt_log.jsonl
+{"round": 16, "plan": "write", "free_gb": 381.972119552, "existing_gb": 0.0, "preempt": false, "time": 1796623051.221552}
+{"round": 32, "plan": "write", "free_gb": 185.825492992, "existing_gb": 13.764808584, "preempt": false, "time": 1796632379.0754166}
+== /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-soap-HR-s0
+drwxr-xr-x  2 vineethb vineethb       6 2026-12-07T04:19:40 ckpt
+-rw-r--r--  1 vineethb vineethb     254 2026-12-07T04:14:20 ckpt_log.jsonl
+58G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-soap-HR-s0/ckpt
+33K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-soap-HR-s0/ckpt_log.jsonl
+{"round": 16, "plan": "write", "free_gb": 289.414316032, "existing_gb": 0.0, "preempt": false, "time": 1796628504.6232789}
+{"round": 32, "plan": "write", "free_gb": 239.08581376, "existing_gb": 61.856074559, "preempt": false, "time": 1796634860.5498807}
+== /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-soap-H-s0
+drwxr-xr-x  2 vineethb vineethb       6 2026-12-07T04:39:03 ckpt
+-rw-r--r--  1 vineethb vineethb     386 2026-12-07T04:33:52 ckpt_log.jsonl
+52G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-soap-H-s0/ckpt
+33K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-soap-H-s0/ckpt_log.jsonl
+{"round": 16, "plan": "write", "free_gb": 344.159420416, "existing_gb": 0.0, "preempt": false, "time": 1796626502.1494665}
+{"round": 32, "plan": "write", "free_gb": 227.668918272, "existing_gb": 54.973698166, "preempt": false, "time": 1796631003.5818257}
+{"round": 48, "plan": "write", "free_gb": 239.05435648, "existing_gb": 54.973698166, "preempt": false, "time": 1796636031.9738448}
+== totals
+282G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs
+32M	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/pilots

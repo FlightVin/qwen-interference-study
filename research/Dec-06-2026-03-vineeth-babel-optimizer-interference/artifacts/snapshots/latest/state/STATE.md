@@ -18,7 +18,7 @@ Uncertain / risks:
 - Whether H vs H+R differences exceed GPU run-to-run noise (same-seed replicate and adam-HR attempt-1 vs retry
   will measure it).
 - One NFS write error (adam-HR-s0 r32 checkpoint); retry queued from r16. A second failure → exclude node.
-- Storage ~174–213 GB free with 8 rolling checkpoints; guard in place.
+- Storage 165 GB free (10:42Z; 282 GB in 10 rolling checkpoints); completed runs remove theirs; seed-1 peak fits; guard in place.
 
-Next actions: finish 16 primary runs + replicate (~20:00Z) → pairing audit, paired effects, stall/reach, sqrt test
+Next actions: finish 16 primary runs + replicate (~02:00Z 8 Dec; rounds slowed; replicate held behind the adam-HR-s0 retry) → pairing audit, paired effects, stall/reach, sqrt test
 (code/boi/analysis.py) → reviewed Phase A report → Phases B–D.

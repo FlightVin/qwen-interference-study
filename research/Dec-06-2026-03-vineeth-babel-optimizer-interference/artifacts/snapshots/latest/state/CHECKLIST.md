@@ -46,6 +46,10 @@
 - [ ] ACTIVE: all 16 Phase A primary runs: seed 0 (8) running on general; seed 1 (8) pending on general (moved from preempt 06:45Z)
 - [ ] adam-HR-s0 retry (r32 checkpoint NFS write error; resume from r16; attempt-1 logs kept in attempt1/; recovery job done)
 - [x] Muon H s0 complete (held-out decline noted; descriptive)
+- [ ] Replicate adam-H-s0-rep HELD 10:45Z so the adam-HR-s0 retry starts first; release when the retry runs
+- [x] Storage forecast (check5, 10:42Z): 165 GB free; completed runs remove their checkpoints; seed-1 peak fits; no deletion
+- [ ] Seed-1 Muon pair: does the s0 reversal (H+R learns math faster than H) repeat? Check rel_motion/update rank
+- [ ] Phase A end re-estimated ~02:00Z 8 Dec (slower rounds); milestone update when the report is reviewed
 ## 6. Phases B–D: cap pilots (thinking), mining, calibration, matrices; final report
 - [ ] Before B–D code freeze: full-tensor vLLM sync assert at r1; SOAP fp64 eigh fallback; load_ckpt falls back to ckpt.old and refuses to truncate logs without a checkpoint; clean stale ckpt.tmp*
 ## 7. Close-out: reconcile 64 trajectories with ledger; clean-checkout reproduction; stop reviews
