@@ -354,3 +354,17 @@ Begin implementing and scheduling this extension immediately. Incorporate it int
 Make efficient use of both general and preempt GPU pools. Account for the additional optimizer-state memory, particularly for SOAP. Resolve memory constraints through precision-preserving engineering.
 
 You are explicitly authorized to autonomously implement, test, schedule, monitor and complete this extension. Preserve valid ongoing work, resolve blockers independently and exercise sound scientific judgment throughout.
+
+# Owner amendment 2 — received 2026-12-07 ~23:55Z (chat), recorded verbatim
+
+## Owner amendment — Extend all experiments to 128 rounds
+
+Extend all 96 primary trajectories across all phases to 128 GRPO rounds. Preserve every other experimental setting.
+
+- Restart all previously completed 64-round runs from the original pretrained weights using the same seeds and configurations. Discard their previous experimental results. Never resume from BF16 checkpoints or reset optimizer states midway. This is non-negotiable.
+- Extend running jobs only if full training-state continuity is guaranteed. Otherwise restart them from scratch.
+- Delete obsolete study checkpoints. Retain temporary rolling checkpoints only for preemption recovery. Delete them upon successful completion. Do not save final model weights or optimizer states.
+- Preserve all experimental results, diagnostics, configurations and reproducibility records.
+- Continue held-out evaluations every 16 rounds through round 128. Update analysis, reports, completion criteria and resource forecasts accordingly.
+
+Record this amendment and execute immediately. Preserve unrelated files and continue autonomously.
