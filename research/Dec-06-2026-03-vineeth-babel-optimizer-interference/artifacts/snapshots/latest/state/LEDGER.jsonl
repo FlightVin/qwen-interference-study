@@ -109,3 +109,11 @@
 {"expid":"boi-A-sgd-HR-s100-pilot2-lr8.3e-4","jobid":"11423525","sha":"7fd67f5761a6a76afc6269f20ce8635626bcab69","expsha":"7fce6283a74e","submitted":"2026-12-07T02:53:05Z","deps":""}
 {"expid":"boi-A-muon-HR-s100-pilot2-lr3.6e-5","jobid":"11423542","sha":"7ecee8f13ddc9706f26b8ac8ac8413bb9f1596d2","expsha":"916750660f71","submitted":"2026-12-07T02:55:15Z","deps":""}
 {"expid":"boi-A-sgd-HR-s100-pilot2-lr2.5e-2-partial","jobid":"11423930","sha":"e829d02d18f76dab49a60c8c0e987a9c5c4676e5","expsha":"b6b45259fa10","submitted":"2026-12-07T03:40:07Z","deps":"boi-A-sgd-HR-s100-pilot2-lr2.5e-2"}
+{"expid":"boi-cpu-tests3","jobid":"11424012","sha":"e9abf6d6691d097db518e2730235e0451d4041e8","expsha":"35ab0748a71e","submitted":"2026-12-07T03:56:12Z","deps":""}
+{"expid":"boi-A-soap-HR-s100-pilotckpt","jobid":"11424016","sha":"e9abf6d6691d097db518e2730235e0451d4041e8","expsha":"c057bf0fd6b3","submitted":"2026-12-07T03:56:22Z","deps":""}
+{"expid":"boi-A-soap-HR-s100-pilot2-lr1.2e-5","jobid":"11424115","sha":"b7ae5cf5b31e85723637417f2392358afcfcb46f","expsha":"26546b75bc8a","submitted":"2026-12-07T04:08:08Z","deps":""}
+{"expid":"boi-A-soap-HR-s100-pilot2-lr3.6e-5","jobid":"11424116","sha":"b7ae5cf5b31e85723637417f2392358afcfcb46f","expsha":"e102b3fb1c89","submitted":"2026-12-07T04:08:17Z","deps":""}
+{"expid":"boi-A-adam-H-s0","jobid":"11424205","sha":"1bdfb117730bdb7bf780eafc05be59684d7a178c","expsha":"9f7d8260f488","submitted":"2026-12-07T04:17:24Z","deps":""}
+{"expid":"boi-A-adam-HR-s0","jobid":"11424206","sha":"1bdfb117730bdb7bf780eafc05be59684d7a178c","expsha":"a9675c5a9da2","submitted":"2026-12-07T04:17:33Z","deps":""}
+{"expid":"boi-A-sgd-H-s0","jobid":"11424208","sha":"1bdfb117730bdb7bf780eafc05be59684d7a178c","expsha":"ad2ef9bf0917","submitted":"2026-12-07T04:17:43Z","deps":""}
+{"expid":"boi-A-sgd-HR-s0","jobid":"11424214","sha":"1bdfb117730bdb7bf780eafc05be59684d7a178c","expsha":"f669651e2c6a","submitted":"2026-12-07T04:17:54Z","deps":""}

@@ -146,3 +146,39 @@ Adam.
 Addendum (same day): Muon 4e-6 drift 1.88e-4 (stable). Drift scales ~lr^2.1 over 1e-6–4e-6, so 1.2e-5 is projected
 ~1.9e-3, which would be the closest point and a top edge; the rule then requires one more factor-3 step, 3.6e-5,
 queued now (it confirms the bracket; it can be chosen only if it is stable and closer).
+
+## 2026-12-07 — fourth amendment to LR calibration: the max-round stability gate uses mean |Δ log p|, not k3 (before any LR choice)
+Evidence (training-item probe only). The per-token k3 term exp(d)−1−d, with d = log p_cur − log p_prev on fixed
+probe text, grows exponentially when a probe token that the previous round made unlikely becomes likely again, so a
+round's k3 mean can be set by one token. The cancelled SGD 2.5e-2 pilot shows it directly: round-2 k3 = 307 while
+its cumulative k3 from the original model was 0.08 before and after that round. Max/median of per-round k3 vs of the
+symmetric mean |d| per round: Adam 2e-6 10.3 vs 1.8; Adam 4e-6 4.3 vs 2.4; Muon 4e-6 3.8 vs 1.4; SGD 2.5e-3 105 vs
+1.4; SGD 2.5e-2 (collapsed) 2,860 vs 1.4. The k3 max therefore measures single tokens, not instability; the
+"reference fails its own gate" problem of amendment 3 is a symptom of the same defect.
+Medians are regular: median k3 ≈ (4.7–7.1)·(median |d|)² across all completed pilots, so the median k3 remains a
+valid choice statistic. Unchanged: the choice statistic (median k3 per round, math probe), the reference, the grids,
+the edge rule, the other gates.
+Rule change: the max-round drift gate becomes "max over rounds of mean |Δ log p| (math probe) ≤ 10× the Adam 2e-6
+reference's median" (reference 1.30e-2, threshold 0.13). The choice under a matched-|Δ log p| criterion is reported
+beside the k3 choice as a sensitivity check (`pick_by_abs`); so far they agree for every rule.
+Effect on current data: SGD 2.5e-3 passes (max 3.2e-2); SGD 2.5e-2 still fails (median 0.16, collapsed, also
+incomplete). SGD 2.5e-3 is still a bottom-edge choice, so the 8.3e-4 extension stays required. Muon's choice is not
+affected (all Muon points pass either gate).
+Addendum (same day): SOAP 1e-6 / 2e-6 median drift 7.7e-6 / 3.2e-5 (stable), far below the reference, like Muon.
+SOAP's drift is concentrated in rounds 1–3 (mean |Δ log p| 1–2e-2 in round 1, then ~1–2e-3), while its eigenbasis
+settles; afterwards its drift is ~100× below Adam's at the same LR. Extended to 1.2e-5 and 3.6e-5 (as for Muon;
+submitted before 4e-6 finished). The round-1 burst scales with LR, so the max-round gate may reject the upper
+points; the rule decides. SGD: 8.3e-4 median 3.95e-4 (stable), so 2.5e-3 (2.51e-3) is the closest point and now
+interior. The |Δ log p|-matched sensitivity would pick 8.3e-4 for SGD (the k3 and |Δ log p| targets differ for SGD
+because its per-token changes have lighter tails: k3/|Δ log p|² ≈ 4.7 vs 6.7 for Adam); the pre-registered k3
+statistic decides, and the report shows both.
+
+## 2026-12-07 — Phase A configurations frozen: Adam and SGD (Muon and SOAP pending their grid extensions)
+By the calibration rule as amended (amendments 2–4; `python -m boi.pilot_summary artifacts/results`):
+- Adam: lr 2e-6 (reference; stable).
+- SGD: lr 2.5e-3 (median drift 2.51e-3 vs reference 1.14e-3, log distance 0.79; neighbours 8.3e-4 at 1.06 and 7.5e-3
+  at 2.63; interior; stable). Sensitivity (|Δ log p| matching) would choose 8.3e-4; reported, not used.
+Other settings as fixed on 2026-12-06 (momentum, betas, clip 1.0, weight decay 0, constant LR). Primary runs: 64
+rounds, held-out evaluation after rounds 16/32/48/64, checkpoint every 16 rounds (general pool) with the storage
+guard, L40S, 16 h wall. Adam and SGD start now (seed 0 first); Muon and SOAP join when frozen. Start order does not
+affect any run (same code, items, seeds and GPU type).
