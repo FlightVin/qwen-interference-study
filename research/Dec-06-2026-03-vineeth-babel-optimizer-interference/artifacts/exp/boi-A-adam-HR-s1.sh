@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-#EXP gpus=1 cpus=10 time=16:00:00 part=general mem=180G constraint=L40S exclude=babel-m5-32
+#EXP gpus=1 cpus=10 time=24:00:00 part=preempt mem=180G constraint=L40S exclude=babel-m5-32
 # HYPOTHESIS: primary run A-adam-HR-s1: adam lr=2e-6 cond=HR seed=1
 . research/Dec-06-2026-03-vineeth-babel-optimizer-interference/bin/boi-env.sh
 phase train "test -f \$PROJ_DATA/phaseA/runs/A-adam-HR-s1/DONE.json" "
-  cd \$STUDY_CODE && rc=0; \$PY -m boi.run --phase A --rule adam --lr 2e-6 --cond HR --seed 1 --run-id A-adam-HR-s1 --runs-dir \$PROJ_DATA/phaseA/runs --rounds 64 --ckpt-every 16 --resident 0 --eval 1 || rc=\$?
+  cd \$STUDY_CODE && rc=0; \$PY -m boi.run --phase A --rule adam --lr 2e-6 --cond HR --seed 1 --run-id A-adam-HR-s1 --runs-dir \$PROJ_DATA/phaseA/runs --rounds 64 --ckpt-every 8 --resident 0 --eval 1 || rc=\$?
   if [ \$rc -eq 143 ]; then scontrol requeue \$SLURM_JOB_ID; sleep 900; fi
   exit \$rc
 "
