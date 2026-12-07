@@ -46,6 +46,7 @@
 - [ ] ACTIVE: all 16 Phase A primary runs: seed 0 (8) running on general; seed 1 (8) pending on general (moved from preempt 06:45Z)
 - [ ] adam-HR-s0 retry (r32 checkpoint NFS write error; resume from r16; attempt-1 logs kept in attempt1/; recovery job done)
 - [x] Muon H s0 complete (held-out decline noted; descriptive)
+- [x] Adam H s0 and SOAP H+R s0 complete; SOAP s0 paired effect −4.1 pts (first complete pair)
 - [x] SOAP H s0 complete (learns 4.7→25.8%; held-out up; drift 7× below Muon H; descriptive)
 - [ ] Check Muon H+R s0 r48 evaluation completes (no round logged 11:33–12:40Z; grading reached 12:31Z)
 - [ ] Report limitation: drift matched on H+R pilots; H-only drift is 3–4× higher per rule (Muon H 4.8e-3)
@@ -58,7 +59,7 @@
 - [x] Implementation: Trainer(separate=True), cond HRsep; counterfactual shadows SS/SI/PS/PI on layers 0/13/27
 - [x] CPU suite incl. tests/test_separate.py passes (boi-cpu-tests6: 78/78 at 3c10438)
 - [x] Independent code review: no blocking defect; 11 findings fixed or dispositioned (audits/separate-state-review.md)
-- [ ] ACTIVE: GPU canaries HRsep, all four rules (boi-canary-sep-*: 2 rounds + checkpoint, resume to round 3; MaxRSS, time per step); 6 queued shared jobs held until the canaries start, then released
+- [ ] ACTIVE: GPU canaries HRsep (SGD passed 14:00Z: resume ok, ckpt 27 GB, MaxRSS 80 GiB, SGD control on GPU ok), all four rules (boi-canary-sep-*: 2 rounds + checkpoint, resume to round 3; MaxRSS, time per step); 6 queued shared jobs held until the canaries start, then released
 - [ ] Memory/storage plan per rule from canary MaxRSS (DECISIONS entry written; host request pending canaries)
 - [ ] Phase A: 8 HRsep runs (adam/sgd/muon/soap × s0/s1) submitted ahead of the replicate
 - [ ] Phase A analysis and initial report cover all three conditions (contrasts, replay decomposition)

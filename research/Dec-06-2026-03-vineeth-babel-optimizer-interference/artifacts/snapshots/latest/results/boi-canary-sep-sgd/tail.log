@@ -1,0 +1,23 @@
+[2026-12-07 08:46:02] [+0s] ===== AE JOB START =====
+[2026-12-07 08:46:02] [+0s] exp=boi-canary-sep-sgd  sha=85d33d8d0f68a4cc2fc43a5debd92c13cef96c05  job=11429001  node=babel-o9-16
+[2026-12-07 08:46:02] [+0s] restart=0  qos=normal  part=general
+[2026-12-07 08:46:02] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-canary-sep-sgd-85d33d8 git=85d33d8
+[2026-12-07 08:46:02] [+0s] PHASE part1 -- running
+[2026-12-07 08:57:37] [+695s] PHASE part1 -- ok
+[2026-12-07 08:57:37] [+695s] PHASE part2 -- running
+[2026-12-07 09:04:19] [+1097s] PHASE part2 -- ok
+[2026-12-07 09:04:19] [+1097s] PHASE distill -- running
+[2026-12-07 09:04:19] [+1097s] PHASE distill -- ok
+[2026-12-07 09:04:19] [+1097s] ===== AE JOB END  status=0  elapsed=1097s =====
+[2026-12-07 09:04:19] [+1097s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-canary-sep-sgd/85d33d8-ebb72b59fbb7:
+[2026-12-07 09:04:19] [+1097s]   drwxr-xr-x 2 vineethb vineethb    11 Dec  7 09:04 .
+[2026-12-07 09:04:19] [+1097s]   drwxr-xr-x 3 vineethb vineethb     3 Dec  7 08:46 ..
+[2026-12-07 09:04:19] [+1097s]   -rw-r--r-- 1 vineethb vineethb 13349 Dec  7 09:04 groups.jsonl.gz
+[2026-12-07 09:04:19] [+1097s]   -rw-r--r-- 1 vineethb vineethb 64371 Dec  7 09:04 layers.jsonl.gz
+[2026-12-07 09:04:19] [+1097s]   -rw-r--r-- 1 vineethb vineethb 12165 Dec  7 08:57 part1.log
+[2026-12-07 09:04:19] [+1097s]   -rw-r--r-- 1 vineethb vineethb  8635 Dec  7 09:04 part2.log
+[2026-12-07 09:04:19] [+1097s]   -rw-r--r-- 1 vineethb vineethb  4901 Dec  7 09:04 rounds.jsonl
+[2026-12-07 09:04:19] [+1097s]   -rw-r--r-- 1 vineethb vineethb  4528 Dec  7 09:04 run_start_1796651194.json
+[2026-12-07 09:04:19] [+1097s]   -rw-r--r-- 1 vineethb vineethb  4528 Dec  7 09:04 run_start_1796651936.json
+[2026-12-07 09:04:19] [+1097s]   -rw-r--r-- 1 vineethb vineethb 27701 Dec  7 09:04 schedule.json
+[2026-12-07 09:04:19] [+1097s]   -rw-r--r-- 1 vineethb vineethb 16633 Dec  7 09:04 steps.jsonl.gz
