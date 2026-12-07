@@ -11,8 +11,10 @@ slowdown comes from gradient direction, gradient clipping, optimizer state, or s
 optimizers (momentum SGD, Adam, SOAP, Muon) in four phases: Qwen3-1.7B and Qwen3-4B, each with thinking off and on.
 
 ## Success criteria
-1. All 64 trajectories finish 64 rounds (4 phases × 4 optimizers × {H, H+R} × seeds {0, 1}), with every step
-   logged, or each gap is disclosed with its cause.
+1. All 96 trajectories finish 64 rounds (4 phases × 4 optimizers × {H, H+R shared, H+R separate} × seeds {0, 1};
+   the separate-state condition added by owner amendment 1 on 2026-12-07), with every step logged, or each gap is
+   disclosed with its cause. Each trajectory has 256 combined updates, 8,192 math rollouts and (mixed conditions)
+   8,192 puzzle rollouts.
 2. Per phase, four verified data manifests (math/puzzle × train/held-out, 64 items each) that follow the
    eligibility rule exactly, and 128 fresh baseline draws per selected item.
 3. Every diagnostic in "Endpoints and diagnostics" exists for every run, with its coverage reported.
@@ -36,7 +38,18 @@ optimizers (momentum SGD, Adam, SOAP, Muon) in four phases: Qwen3-1.7B and Qwen3
 - **H4 (signal).** Puzzles with few successes produce few mixed groups. The puzzle share of the optimizer
   state is therefore smaller with hard puzzles than with the easy puzzles of study 01, and the math slowdown
   is smaller.
-- **H0.** Each of H1–H4 can fail. A null or reversed effect is reported in the same way as a positive one.
+- **H5 (intervention; pre-registered 2026-12-07 ~14:00Z, before any separate-state run).** Separate optimizer
+  states with independent clipping (condition H+R-sep):
+  - Adam and SOAP: the math update is no longer scaled by a shared second moment, so ||u_H|| (H+R-sep) is close
+    to ||u|| (H) per block (ratio near 1, against √s in shared H+R). The intervention effect (sep − shared) is
+    positive, and the residual interference (sep − H) is closer to 0 than the shared interference.
+  - SGD: separation alone changes nothing (identical gradient stream and coefficients give the same combined
+    update), so any SGD effect comes from independent clipping. Expected small where clipping rarely binds.
+  - Muon: each task is orthogonalised on its own, so the math update keeps full scale and the combined update
+    is roughly the sum of two full-scale updates (larger movement than shared H+R). Effect on learning is
+    exploratory; instability is possible and is reported as such.
+  - Puzzle learning in H+R-sep is not worse than in shared H+R.
+- **H0.** Each of H1–H5 can fail. A null or reversed effect is reported in the same way as a positive one.
 
 ## Endpoints and diagnostics (definitions fixed before training)
 - **Primary outcome.** Round r math success is the fraction correct over all 128 math answers sampled at the
@@ -112,6 +125,36 @@ optimizers (momentum SGD, Adam, SOAP, Muon) in four phases: Qwen3-1.7B and Qwen3
   and after step 256. Where feasible, a sensitivity check covers the part of the 301-item set that is
   disjoint from training.
 
+## Separate-state condition (owner amendment 1, 2026-12-07)
+- **Procedure.** One network, two optimizer states S_H, S_R initialised independently (fresh at round 1, original
+  weights). Per step: g_H and g_R at the same weights (separate backward passes, fixed divisor 32 each);
+  g'_T = g_T / max(1, ||g_T||); (u_T, S_T) = OptimizerStep(g'_T, S_T) for both tasks at every scheduled step (zeros
+  for a silent task); θ ← θ − u_H − u_R. No combined clipping, no averaging or halving. Every gradient-dependent
+  buffer is per task, including Muon's AdamW fallback (embedding/LM head, 1-D) and SOAP's GG/Q/m/v. Code:
+  `boi.trainer.Trainer(separate=True)`, run with `--cond HRsep`.
+- **Comparability.** Identical to the shared H+R run of the same phase, optimizer and seed: manifests, schedule,
+  sampling seeds and engine calls, decoding, loss, frozen learning rate (not retuned or rescaled), precision,
+  evaluation. Only state separation and clipping differ.
+- **Counterfactual replay (fixed-gradient).** Within each separate-state run, persistent shadow states on a tensor
+  subset (layers 0, 13, 27; coverage logged) receive the run's own gradient stream under four configurations:
+  SS (shared state, shared clip), SI (shared state, independent clip), PS (separate states, shared clip), PI (live).
+  Per step: each configuration's update, its projection on g_H and g_R, its math part (linear rules), and the
+  effects clip|shared = SI − SS, clip|separate = PI − PS, separation|shared clip = PS − SS, separation|independent
+  clip = PI − SI, interaction = PI − PS − SI + SS; cumulative versions from the summed updates. This is replay
+  along the separate-state trajectory, not a training trajectory; it is reported apart from the training contrasts.
+- **Diagnostics added** (steps.jsonl): raw and clipped task norms; actual coefficients c_H, c_R and the
+  counterfactual shared coefficient; shares before and after clipping; per-task state norms (m, v, b), v sums and
+  s_coord; exact u_H, u_R norms, cos(u_H, u_R), g·u cross terms and signed cross projections; displacement residual
+  ||Δθ − (u_H + u_R)||; relative motion; KL; memory and time per step.
+- **Contrasts** (primary endpoint, paired by phase, optimizer and seed): interference = shared − H; intervention
+  effect = separate − shared; residual interference = separate − H. Also held-out (both tasks), puzzle learning,
+  stalls and recovery, and the Adam √s test with the recovered math movement.
+- **Acceptance before scaling.** CPU suite `tests/test_separate.py` (independence of buffers; isolated gradients;
+  states equal independent references incl. torch.optim for SGD/Adam; u_H + u_R = Δθ; silent-task semantics;
+  resume and host streaming bit-exact; shadows do not alter the trajectory; SGD replay control) passes; GPU canary
+  (3 rounds on development items incl. checkpoint/resume) passes for all four rules with memory and time recorded;
+  an independent code review finds no blocking defect.
+
 ## Controls and fairness
 - Within a phase and seed, math item IDs, order, step positions and sampling seeds are identical across H,
   H+R and every optimizer. Seeds are derived from (phase, purpose, seed, task, item, round, draw).
@@ -149,5 +192,21 @@ optimizers (momentum SGD, Adam, SOAP, Muon) in four phases: Qwen3-1.7B and Qwen3
 - Training: `rounds.jsonl`, `groups.jsonl`, `steps.jsonl` (without per-layer detail when large), `evals.jsonl`,
   and the `run_start_*.json` record.
 
+## Execution plan (updated 2026-12-07 for amendment 1)
+1. Phase A: finish the 16 shared runs (H, H+R) and the replicate; implement and verify H+R-sep (CPU suite,
+   independent review, GPU canaries); run 8 H+R-sep trajectories at the frozen Phase A rates, queued after the
+   primary runs and ahead of the replicate.
+2. Phase A analysis and the reviewed initial report cover all three conditions.
+3. Phases B–D: cap pilots, mining, calibration as before; 24 runs per phase (8 per condition).
+4. Hourly reviews, resource forecasts and acceptance checks include the separate-state runs.
+
+## Reporting
+- Per phase and optimizer: the three conditions together (both seeds and their mean); interference, intervention
+  effect and residual interference; held-out and puzzle trade-offs; replay decomposition of clipping, separation
+  and interaction (immediate and cumulative), kept apart from training contrasts; failures, instability or
+  amplification under separation; extra memory, runtime and GPU-hours.
+
 ## Amendments
 - A0 (owner, 2026-12-06): the full mandate, saved verbatim in `OWNER-INSTRUCTIONS.md`.
+- A1 (owner, 2026-12-07): separate optimizer states with independent clipping as a third condition (32 more
+  trajectories, 96 in total); recorded verbatim at the end of `OWNER-INSTRUCTIONS.md`.
