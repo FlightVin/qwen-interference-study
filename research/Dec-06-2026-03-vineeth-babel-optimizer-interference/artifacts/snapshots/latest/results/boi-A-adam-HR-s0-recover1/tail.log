@@ -1,0 +1,11 @@
+[2026-12-07 03:40:33] [+0s] ===== AE JOB START =====
+[2026-12-07 03:40:33] [+0s] exp=boi-A-adam-HR-s0-recover1  sha=5b2f1e0d74f9ccc36dd518d1d96a2f87953ecfca  job=11426673  node=babel-p5-16
+[2026-12-07 03:40:33] [+0s] restart=0  qos=preempt_cpu_qos  part=preempt
+[2026-12-07 03:40:33] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-A-adam-HR-s0-recover1-5b2f1e0 git=5b2f1e0
+[2026-12-07 03:40:33] [+0s] PHASE recover -- running
+[2026-12-07 03:40:34] [+1s] PHASE recover -- ok
+[2026-12-07 03:40:34] [+1s] ===== AE JOB END  status=0  elapsed=1s =====
+[2026-12-07 03:40:34] [+1s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-A-adam-HR-s0-recover1/5b2f1e0-595d0eb8efed:
+[2026-12-07 03:40:34] [+1s]   drwxr-xr-x 2 vineethb vineethb    3 Dec  7 03:40 .
+[2026-12-07 03:40:34] [+1s]   drwxr-xr-x 3 vineethb vineethb    3 Dec  7 03:40 ..
+[2026-12-07 03:40:34] [+1s]   -rw-r--r-- 1 vineethb vineethb 3075 Dec  7 03:40 recover.txt

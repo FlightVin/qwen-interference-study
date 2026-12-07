@@ -96,3 +96,5 @@
 - 2026-12-07  **boi-A-soap-HR-s100-pilot2-lr3.6e-5-partial**  COMPLETED  sha=c91bb70c21d565780d334634352196a005f60552  job=11425082  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-soap-HR-s100-pilot2-lr3.6e-5-partial/
 - 2026-12-07  **boi-A-adam-HR-s0**  FAILED  sha=1bdfb117730bdb7bf780eafc05be59684d7a178c  job=11424206  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-adam-HR-s0/
 - 2026-12-07  **boi-storage-check4**  FAILED  sha=5ccdc6a25b76a99b470b238d7b1b43437555aecb  job=11426618  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-storage-check4/
+- 2026-12-07  **boi-A-muon-H-s0**  COMPLETED  sha=9738ee5207143e09ec9eff44e53c30a530f2362b  job=11424395  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-muon-H-s0/
+- 2026-12-07  **boi-A-adam-HR-s0-recover1**  COMPLETED  sha=5b2f1e0d74f9ccc36dd518d1d96a2f87953ecfca  job=11426673  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-adam-HR-s0-recover1/

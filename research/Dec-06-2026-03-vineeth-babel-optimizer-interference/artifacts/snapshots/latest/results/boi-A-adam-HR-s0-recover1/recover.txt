@@ -1,0 +1,56 @@
+== 2026-12-07T08:40:34Z babel-p5-16
+{
+ "round": 16,
+ "t": 64,
+ "ema": {
+  "H": 0.006326008160372218,
+  "R": 0.047661942669875466,
+  "X": -1.0059040231152951e-05,
+  "Hl": {
+   "embed": 0.00041252520461654784,
+   "L00": 6.220394976910225e-05,
+   "L01": 7.76314424742719e-05,
+   "L02": 0.0027110747451255385,
+   "L03": 9.878302776123994e-0
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HR-s0:
+total 2955
+drwxr-xr-x  5 vineethb vineethb      13 Dec  7 03:40 .
+drwxr-xr-x 11 vineethb vineethb      11 Dec  7 03:29 ..
+drwxr-xr-x  2 vineethb vineethb       8 Dec  7 03:40 attempt1
+drwxr-xr-x  2 vineethb vineethb       6 Dec  7 00:56 ckpt
+-rw-r--r--  1 vineethb vineethb     255 Dec  7 03:22 ckpt_log.jsonl
+drwxr-xr-x  2 vineethb vineethb       5 Dec  7 03:22 ckpt.tmp1142777
+-rw-r--r--  1 vineethb vineethb    7847 Dec  7 03:22 evals.jsonl
+-rw-r--r--  1 vineethb vineethb  631611 Dec  7 02:43 groups.jsonl
+-rw-r--r--  1 vineethb vineethb   92317 Dec  6 23:21 probe0.pt
+-rw-r--r--  1 vineethb vineethb   48618 Dec  7 03:22 rounds.jsonl
+-rw-r--r--  1 vineethb vineethb    4290 Dec  6 23:21 run_start_1796617292.json
+-rw-r--r--  1 vineethb vineethb   27699 Dec  6 23:20 schedule.json
+-rw-r--r--  1 vineethb vineethb 3179755 Dec  7 02:47 steps.jsonl
+
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HR-s0/attempt1:
+total 72
+drwxr-xr-x 2 vineethb vineethb       8 Dec  7 03:40 .
+drwxr-xr-x 5 vineethb vineethb      13 Dec  7 03:40 ..
+-rw-r--r-- 1 vineethb vineethb     255 Dec  7 03:22 ckpt_log.jsonl
+-rw-r--r-- 1 vineethb vineethb    7847 Dec  7 03:22 evals.jsonl
+-rw-r--r-- 1 vineethb vineethb  631611 Dec  7 02:43 groups.jsonl
+-rw-r--r-- 1 vineethb vineethb   48618 Dec  7 03:22 rounds.jsonl
+-rw-r--r-- 1 vineethb vineethb    4290 Dec  6 23:21 run_start_1796617292.json
+-rw-r--r-- 1 vineethb vineethb 3179755 Dec  7 02:47 steps.jsonl
+39G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HR-s0/ckpt.tmp1142777
+removed /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HR-s0/ckpt.tmp1142777
+total 2954
+drwxr-xr-x  4 vineethb vineethb      12 Dec  7 03:40 .
+drwxr-xr-x 11 vineethb vineethb      11 Dec  7 03:29 ..
+drwxr-xr-x  2 vineethb vineethb       8 Dec  7 03:40 attempt1
+drwxr-xr-x  2 vineethb vineethb       6 Dec  7 00:56 ckpt
+-rw-r--r--  1 vineethb vineethb     255 Dec  7 03:22 ckpt_log.jsonl
+-rw-r--r--  1 vineethb vineethb    7847 Dec  7 03:22 evals.jsonl
+-rw-r--r--  1 vineethb vineethb  631611 Dec  7 02:43 groups.jsonl
+-rw-r--r--  1 vineethb vineethb   92317 Dec  6 23:21 probe0.pt
+-rw-r--r--  1 vineethb vineethb   48618 Dec  7 03:22 rounds.jsonl
+-rw-r--r--  1 vineethb vineethb    4290 Dec  6 23:21 run_start_1796617292.json
+-rw-r--r--  1 vineethb vineethb   27699 Dec  6 23:20 schedule.json
+-rw-r--r--  1 vineethb vineethb 3179755 Dec  7 02:47 steps.jsonl
+nas5:/srv/nfs/data/user_data/vineethb  500G  327G  174G  66% /data/user_data/vineethb
