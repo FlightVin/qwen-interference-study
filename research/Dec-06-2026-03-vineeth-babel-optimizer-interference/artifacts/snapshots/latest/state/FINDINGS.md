@@ -118,3 +118,4 @@
 - 2026-12-07  **boi-D-pilot-cappilot-puzzle**  COMPLETED  sha=b891fa480a64682dad82970bed5493663bbe9218  job=11419029  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-D-pilot-cappilot-puzzle/
 - 2026-12-07  **boi-A-sgd-HR-s0**  COMPLETED  sha=1bdfb117730bdb7bf780eafc05be59684d7a178c  job=11424214  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-sgd-HR-s0/
 - 2026-12-07  **boi-storage-canaryclean**  COMPLETED  sha=963024b73e8b71fa1c82bee733c8504e85292d28  job=11430339  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-storage-canaryclean/
+- 2026-12-07  **boi-pz-ext-inspect**  COMPLETED  sha=5db43b483520819c736eec8f31288f6bc46e4330  job=11430949  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-pz-ext-inspect/

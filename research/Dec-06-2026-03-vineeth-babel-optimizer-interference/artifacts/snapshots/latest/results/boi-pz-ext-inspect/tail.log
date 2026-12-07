@@ -1,0 +1,11 @@
+[2026-12-07 11:46:24] [+0s] ===== AE JOB START =====
+[2026-12-07 11:46:24] [+0s] exp=boi-pz-ext-inspect  sha=5db43b483520819c736eec8f31288f6bc46e4330  job=11430949  node=babel-q9-20
+[2026-12-07 11:46:24] [+0s] restart=0  qos=preempt_cpu_qos  part=preempt
+[2026-12-07 11:46:24] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-pz-ext-inspect-5db43b4 git=5db43b4
+[2026-12-07 11:46:24] [+0s] PHASE main -- running
+[2026-12-07 11:46:26] [+2s] PHASE main -- ok
+[2026-12-07 11:46:26] [+2s] ===== AE JOB END  status=0  elapsed=2s =====
+[2026-12-07 11:46:26] [+2s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-pz-ext-inspect/5db43b4-259e449bae6b:
+[2026-12-07 11:46:26] [+2s]   drwxr-xr-x 2 vineethb vineethb    3 Dec  7 11:46 .
+[2026-12-07 11:46:26] [+2s]   drwxr-xr-x 3 vineethb vineethb    3 Dec  7 11:46 ..
+[2026-12-07 11:46:26] [+2s]   -rw-r--r-- 1 vineethb vineethb 8384 Dec  7 11:46 inspect.txt

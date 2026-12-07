@@ -66,7 +66,8 @@
 - [ ] Phase A analysis and initial report cover all three conditions (contrasts, replay decomposition)
 ## 6. Phases B–D: cap pilots (thinking), mining, calibration, matrices (24 runs per phase incl. HRsep); final report
 - [x] Phase B cap frozen: 30,720 tokens (cap pilots on dev items; DECISIONS)
-- [ ] Phase B puzzle levels (from the B puzzle pilot by level) and screening on preempt
+- [x] Phase B puzzle levels decided (DECISIONS 16:55Z: caesar L0–2, letter_jumble L1–3, word_sorting L3–4, spell_backward L0–1, historical)
+- [ ] Phase B screening plan and wave size (after the RTX PRO throughput probe)
 - [ ] Phase D cap (D math pilot running on preempt; one 64-item batch, ~9.7 h in at 16:45Z, limit ~19:05Z; on TIMEOUT resubmit resumable with --batch-items 8)
 - [ ] Lesson for B–D screens/pilots: use small --batch-items so progress survives time limits and preemption
 - [ ] Before B–D code freeze: full-tensor vLLM sync assert at r1; SOAP fp64 eigh fallback; load_ckpt falls back to ckpt.old and refuses to truncate logs without a checkpoint; clean stale ckpt.tmp*

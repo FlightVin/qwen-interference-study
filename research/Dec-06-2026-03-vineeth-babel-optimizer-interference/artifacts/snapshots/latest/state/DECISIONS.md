@@ -255,3 +255,21 @@ Choice: 30,720 (max_model_len 32,768 = Qwen3's native context; prompts ≤ 2,048
 would be cut and items would be mis-screened. One cap for both tasks (one decoding config per phase). Consequence:
 Phase B math answers average ~15.6k tokens, ~8× Phase A, so Phase B rollouts and training steps cost several times
 Phase A per round. Phase D (4B) is decided separately when its pilots finish.
+
+## 2026-12-07 16:55Z — Phase B puzzle levels to screen (development items only)
+Evidence: B puzzle pilot (`boi-B-pilot-cappilot-puzzle`, 175 dev puzzles × 16 draws, thinking on, cap 30,720).
+Per-draw success by level, and the estimated share of items with 0–5 successes in 64 (beta-binomial predictive,
+Jeffreys prior): caesar L0 4.7% / 67%, L1 4.0% / 70%, L2 1.0% / 85% (12 truncations), L3 0% / 90% (18 truncations);
+letter_jumble L0 18.2% / 47%, L1 15.9% / 61%, L2 5.6% / 75%, L3–L4 0%; spell_backward L0 27.6% / 25%,
+L1 43.8% / 10%; word_sorting L0–L2 ≥ 34.7% / ≤ 10%, L3 26.9% / 26%, L4 4.4% / 78%.
+Decision: screen caesar_cipher L0–L2, letter_jumble L1–L3, word_sorting L3–L4, spell_backward L0–L1, plus the
+historical hard puzzles. Excluded: caesar L3 and letter_jumble L4 (only k = 0 supply, already plentiful; caesar L3
+is truncation-heavy), word_sorting L0–L2 (≤ 10% eligible).
+Limitation: Reasoning Gym's spell_backward draws from a 3–10-letter word list (`words3to10.txt`; lengths 11+ raise
+an empty-sequence error, checked by `boi-pz-ext-inspect`), so it cannot be made harder. With thinking on, it
+supplies few hard items (B) and almost none (D, 0–3%). It stays in the B screen for diversity; the report states the
+imbalance. Note: `reasoning_gym.__version__` prints 0.1.19, but the frozen environment has reasoning-gym==0.1.25
+(venv-freeze); the module string is stale.
+Screen size (seeded waves, as in Phase A) is set with the B screening plan once the throughput probe reports.
+Phase D: word_sorting has no hard items at L0–L4, so D needs new levels (word_sorting 16–20 and 20–25 words are
+valid generator settings); decided with the D cap.
