@@ -1,6 +1,8 @@
 """One GRPO training run of the matrix (mandate sections 4, 6, 7, 8).
 
 python -m boi.run --phase A --rule adam --lr 2e-6 --cond HR --seed 0 --run-id A-adam-HR-s0 [--rounds 64]
+cond: H (math alone), HR (math + puzzles, shared state and clipping), HRsep (math + puzzles, separate optimizer
+states and independent clipping; owner amendment 1). HRsep samples exactly as HR (same schedule, seeds, engine calls).
 
 Per round r: freeze the behavior policy; sample 16 answers for each of 8 math problems (and 8 puzzles in HR);
 grade; trainer no-grad pass gives behavior log-probabilities of every answer in a group with signal; four
@@ -166,7 +168,9 @@ def save_ckpt(run_dir: Path, trainer, rnd: int, extra: dict):
     from concurrent.futures import ThreadPoolExecutor
     parts = {"weights.pt": {n: p.detach().cpu() for n, p in trainer.named},
              "opt.pt": trainer.opt.state_dict(), "diag.pt": trainer.diag.state_dict()}
-    with ThreadPoolExecutor(3) as ex:          # three files written concurrently (NFS bandwidth per stream)
+    if trainer.separate:
+        parts.update({"optR.pt": trainer.optR.state_dict(), "cf.pt": trainer.cf.state_dict()})
+    with ThreadPoolExecutor(len(parts)) as ex:          # three files written concurrently (NFS bandwidth per stream)
         list(ex.map(lambda kv: torch.save(kv[1], tmp / kv[0]), parts.items()))
     del parts
     meta = {"round": rnd, "t": trainer.t, "ema": {k: (dict(v) if isinstance(v, dict) else v) for k, v in trainer.ema.items()},
@@ -218,6 +222,9 @@ def load_ckpt(run_dir: Path, trainer) -> dict | None:
             p.copy_(w[n].to(p.device))
     trainer.opt.load_state_dict(torch.load(d / "opt.pt", map_location="cpu"))
     trainer.diag.load_state_dict(torch.load(d / "diag.pt", map_location="cpu"))
+    if trainer.separate:
+        trainer.optR.load_state_dict(torch.load(d / "optR.pt", map_location="cpu"))
+        trainer.cf.load_state_dict(torch.load(d / "cf.pt", map_location="cpu"))
     trainer.t = meta["t"]
     e = meta["ema"]
     trainer.ema = {"H": e["H"], "R": e["R"], "X": e["X"], "Hl": defaultdict(float, e["Hl"]), "Rl": defaultdict(float, e["Rl"])}
@@ -233,7 +240,7 @@ def main():
     ap.add_argument("--phase", required=True)
     ap.add_argument("--rule", required=True, choices=["sgd", "adam", "soap", "muon"])
     ap.add_argument("--lr", type=float, required=True)
-    ap.add_argument("--cond", required=True, choices=["H", "HR"])
+    ap.add_argument("--cond", required=True, choices=["H", "HR", "HRsep"])
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--run-id", required=True)
     ap.add_argument("--rounds", type=int, default=S.ROUNDS)
@@ -260,7 +267,8 @@ def main():
     split = Path(a.split_dir) if a.split_dir else pdir / "selected"
     run_dir = Path(a.runs_dir or pdir / "runs") / a.run_id
     run_dir.mkdir(parents=True, exist_ok=True)
-    mixed = a.cond == "HR"
+    mixed = a.cond in ("HR", "HRsep")
+    separate = a.cond == "HRsep"
 
     def items(name):
         return load_json(split / f"{name}.json")["items"]
@@ -278,7 +286,9 @@ def main():
               "slurm_job": os.environ.get("SLURM_JOB_ID"), "host": os.uname().nodename,
               "split_dir": str(split), "split_sha": {f.name: __import__("boi.common", fromlist=["x"]).sha256_file(f)
                                                      for f in sorted(split.glob("*.json"))},
-              "loss": "per answer token-mean PPO-clip(0.2) surrogate; per task sum/32; L=L_H+L_R; clip global L2 1.0",
+              "loss": ("per answer token-mean PPO-clip(0.2) surrogate; per task sum/32; L_H and L_R; each task clipped "
+                       "on its own (g/max(1,||g||)); separate optimizer states; theta -= u_H + u_R") if separate else
+                      "per answer token-mean PPO-clip(0.2) surrogate; per task sum/32; L=L_H+L_R; clip global L2 1.0",
               "adv": "(r-mean)/(std_pop+1e-6) within 16", "behavior": "round-start trainer no-grad log-probs"}
 
     # vLLM first (it reserves its memory share), then the trainer
@@ -289,7 +299,7 @@ def main():
     pool = ProcessPoolExecutor(max_workers=8, mp_context=mp.get_context("spawn"))
     eng.llm.sleep(level=1)
     model = AutoModelForCausalLM.from_pretrained(phase.model, revision=eng.revision, dtype=torch.float32)
-    trainer = Trainer(model, cfg, mixed=mixed, device="cuda", resident=bool(a.resident))
+    trainer = Trainer(model, cfg, mixed=mixed, device="cuda", resident=bool(a.resident), separate=separate)
     record["trainer_audit"] = trainer.audit()
     meta = load_ckpt(run_dir, trainer)
     start = meta["round"] if meta else 0
