@@ -53,3 +53,6 @@
 - 2026-12-07  **boi-storage-delete3**  COMPLETED  sha=50335e9cb87e157b08bce17af5179539014468f4  job=11421714  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-storage-delete3/
 - 2026-12-07  **boi-A-grader-audit2**  COMPLETED  sha=624427930534ede5c47463afc375489c9422f00b  job=11421739  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-grader-audit2/
 - 2026-12-07  **boi-A-select2**  COMPLETED  sha=4514bca81faedf2451e4cab0520584215c5fb36c  job=11421790  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-select2/
+- 2026-12-07  **boi-A-base-puzzle-00**  COMPLETED  sha=4514bca81faedf2451e4cab0520584215c5fb36c  job=11421798  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-base-puzzle-00/
+- 2026-12-07  **boi-A-base-puzzle-01**  COMPLETED  sha=4514bca81faedf2451e4cab0520584215c5fb36c  job=11421799  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-base-puzzle-01/
+- 2026-12-07  **boi-A-phase-eval**  COMPLETED  sha=4514bca81faedf2451e4cab0520584215c5fb36c  job=11421800  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-phase-eval/

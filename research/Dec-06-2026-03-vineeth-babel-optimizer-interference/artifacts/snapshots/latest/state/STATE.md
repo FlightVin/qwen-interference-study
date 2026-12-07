@@ -5,9 +5,10 @@ optimizer state, sparse reward) explains it, across SGD/Adam/SOAP/Muon and four 
 
 Established:
 - Harness works on Babel (self-tests passed). Environment built (vllm 0.31.0, torch 2.13.0).
-- Storage deletion target absent; nothing deleted. 304 GB free on /data/user_data/vineethb (23:28Z; this study uses 20 GB).
+- Storage deletion target absent; nothing deleted. 447 GB free on /data/user_data/vineethb (owner-authorised cleanup, 2026-12-07).
 - All four rules pass GPU canaries; matched-KL LR calibration rule (DECISIONS); runs pinned to L40S.
-- Mining (Phase A): Omni-MATH screen complete and fills every bin; puzzles fill every bin; AIME expansion 1/4 done.
+- Phase A data final: selection v2 after grader audit (audits/phaseA-grader-audit.md); puzzle baselines and round-0
+  eval done (math held-out 4.1%, puzzle held-out 3.2%); math baselines running.
 - Prior studies: shared Adam state cut the math step ~√s with easy puzzles; corrected cosine ≈ 0.
 
 Uncertain / risks:
@@ -15,5 +16,5 @@ Uncertain / risks:
 - Storage: rolling checkpoints of 16 concurrent runs may exceed free space (SOAP ~66 GB each). Measure first.
 - Preempt GPU queue is slow (RTX PRO 6000 nearly full).
 
-Next actions: selection (waits on 3 AIME shards, ETA ~23:30Z) → grader audit → chained baselines, phase eval and
-12 LR pilots → freeze configs → Phase A primary matrix (16 runs).
+Next actions: LR pilots (12, running/queued, ETA ~03:00Z) → matched-KL choice per rule → freeze configs →
+Phase A primary matrix (16 runs, two waves of 8 on general L40S).

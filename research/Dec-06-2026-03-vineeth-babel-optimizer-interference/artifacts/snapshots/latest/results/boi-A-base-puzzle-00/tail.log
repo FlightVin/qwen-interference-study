@@ -1,0 +1,40 @@
+[2026-12-06 19:06:02] (MainProcess pid=2629460) INFO 12-06 19:06:02 [gpu_worker.py:692] Available KV cache memory: 34.66 GiB
+[2026-12-06 19:06:02] (MainProcess pid=2629460) INFO 12-06 19:06:02 [gpu_worker.py:707] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.8800 is equivalent to --gpu-memory-utilization=0.8720 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.8880. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+[2026-12-06 19:06:02] (MainProcess pid=2629460) INFO 12-06 19:06:02 [kv_cache_utils.py:2464] GPU KV cache size: 324,496 tokens, Maximum concurrency for 10,240 tokens per request: 31.69x
+[2026-12-06 19:06:02] (MainProcess pid=2629460) INFO 12-06 19:06:02 [kernel_warmup.py:172] JIT kernel warmup starting.
+[2026-12-06 19:06:02] (MainProcess pid=2629460) INFO 12-06 19:06:02 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+[2026-12-06 19:06:05] Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:00<00:01, 24.67it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:00<00:01, 26.12it/s]Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:00<00:01, 26.98it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:00<00:01, 27.46it/s]Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 15/51 [00:00<00:01, 27.79it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:00<00:01, 27.25it/s]Capturing CUDA graphs (PIECEWISE):  41%|████      | 21/51 [00:00<00:01, 27.48it/s]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:00<00:00, 27.58it/s]Capturing CUDA graphs (PIECEWISE):  53%|█████▎    | 27/51 [00:00<00:00, 27.57it/s]Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:01<00:00, 27.64it/s]Capturing CUDA graphs (PIECEWISE):  65%|██████▍   | 33/51 [00:01<00:00, 27.73it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████   | 36/51 [00:01<00:00, 27.80it/s]Capturing CUDA graphs (PIECEWISE):  76%|███████▋  | 39/51 [00:01<00:00, 27.86it/s]Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 42/51 [00:01<00:00, 27.96it/s]Capturing CUDA graphs (PIECEWISE):  88%|████████▊ | 45/51 [00:01<00:00, 28.03it/s]Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 48/51 [00:01<00:00, 28.15it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:01<00:00, 28.32it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:01<00:00, 27.70it/s]
+[2026-12-06 19:06:06] Capturing CUDA graphs (FULL):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  10%|▉         | 5/51 [00:00<00:01, 42.91it/s]Capturing CUDA graphs (FULL):  20%|█▉        | 10/51 [00:00<00:00, 42.90it/s]Capturing CUDA graphs (FULL):  29%|██▉       | 15/51 [00:00<00:00, 43.42it/s]Capturing CUDA graphs (FULL):  39%|███▉      | 20/51 [00:00<00:00, 43.40it/s]Capturing CUDA graphs (FULL):  49%|████▉     | 25/51 [00:00<00:00, 43.53it/s]Capturing CUDA graphs (FULL):  59%|█████▉    | 30/51 [00:00<00:00, 43.65it/s]Capturing CUDA graphs (FULL):  69%|██████▊   | 35/51 [00:00<00:00, 44.22it/s]Capturing CUDA graphs (FULL):  78%|███████▊  | 40/51 [00:00<00:00, 44.82it/s]Capturing CUDA graphs (FULL):  88%|████████▊ | 45/51 [00:01<00:00, 45.60it/s]Capturing CUDA graphs (FULL):  98%|█████████▊| 50/51 [00:01<00:00, 45.05it/s]Capturing CUDA graphs (FULL): 100%|██████████| 51/51 [00:01<00:00, 44.41it/s]
+[2026-12-06 19:06:06] (MainProcess pid=2629460) INFO 12-06 19:06:06 [model_runner.py:1087] Graph capturing finished in 4 secs, took 0.26 GiB
+[2026-12-06 19:06:06] (MainProcess pid=2629460) INFO 12-06 19:06:06 [gpu_worker.py:892] CUDA graph pool memory: 0.26 GiB (actual), 0.36 GiB (estimated), difference: 0.1 GiB (36.6%).
+[2026-12-06 19:06:06] (MainProcess pid=2629460) INFO 12-06 19:06:06 [gpu_worker.py:955] Free memory on device (44.0/44.42 GiB) on startup. Desired GPU memory utilization is (0.88, 39.09 GiB). Actual usage is 3.7 GiB for consumed memory (weights + non-torch), 0.73 GiB for peak activation, and 0.26 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=36777756406` (34.25 GiB) to fit into requested memory, or `--kv-cache-memory=42045922816` (39.16 GiB) to fully utilize gpu memory. Current kv cache memory in use is 34.66 GiB.
+[2026-12-06 19:06:07] (MainProcess pid=2629460) INFO 12-06 19:06:07 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+[2026-12-06 19:06:08] (MainProcess pid=2629460) INFO 12-06 19:06:08 [core.py:373] init engine (profile, create kv cache, warmup model) took 12.33 s (compilation: 0.18 s)
+[2026-12-06 19:06:08] (MainProcess pid=2629460) INFO 12-06 19:06:08 [hf.py:646] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+[2026-12-06 19:06:08] [screen] effective config: {"temperature": 1.0, "top_p": 1.0, "top_k": -1, "min_p": 0.0, "repetition_penalty": 1.0, "presence_penalty": 0.0, "frequency_penalty": 0.0, "max_tokens": 8192} | gen defaults: {}
+[2026-12-06 19:15:20] [screen] 64/64 items  5952 tok/s  9.2 min
+[2026-12-06 19:15:25] [+588s] PHASE base -- ok
+[2026-12-06 19:15:25] [+588s] PHASE summary -- running
+[2026-12-06 19:15:25] {
+[2026-12-06 19:15:25]  "n_items": 64,
+[2026-12-06 19:15:25]  "status": {
+[2026-12-06 19:15:25]   "wrong": 7179,
+[2026-12-06 19:15:25]   "ok": 303,
+[2026-12-06 19:15:25]   "no_box": 690,
+[2026-12-06 19:15:25]   "truncated": 20
+[2026-12-06 19:15:25]  },
+[2026-12-06 19:15:25]  "draws": 8192,
+[2026-12-06 19:15:25]  "mean_tokens": 400.9552001953125,
+[2026-12-06 19:15:25]  "max_tokens": 8192,
+[2026-12-06 19:15:25]  "mean_reasoning_tokens": 0.0,
+[2026-12-06 19:15:25]  "hist_role_k": {
+[2026-12-06 19:15:25]   "heldout|cens": 31,
+[2026-12-06 19:15:25]   "train|cens": 33
+[2026-12-06 19:15:25]  }
+[2026-12-06 19:15:25] }
+[2026-12-06 19:15:25] [+588s] PHASE summary -- ok
+[2026-12-06 19:15:25] [+588s] ===== AE JOB END  status=0  elapsed=588s =====
+[2026-12-06 19:15:25] [+588s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-A-base-puzzle-00/4514bca-93b03cf75253:
+[2026-12-06 19:15:25] [+588s]   drwxr-xr-x 2 vineethb vineethb     3 Dec  6 19:15 .
+[2026-12-06 19:15:25] [+588s]   drwxr-xr-x 3 vineethb vineethb     3 Dec  6 19:05 ..
+[2026-12-06 19:15:25] [+588s]   -rw-r--r-- 1 vineethb vineethb 12175 Dec  6 19:15 summary.json
