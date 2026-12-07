@@ -214,3 +214,27 @@ mid-matrix (all 16 runs share revision e9abf6d); fixes go into Phases B–D. New
 identical same-seed replicate of Adam H seed 0, queued behind the 16 primary runs, to measure divergence caused by
 GPU kernel nondeterminism alone (sampling seeds derive from phase, purpose, seed, task, item, round and draw, not
 from the run id). H vs H+R differences are read against this floor.
+
+## 2026-12-07 — owner amendment 1: separate optimizer states and independent clipping (implementation and schedule)
+Owner instruction (chat, ~13:10Z; verbatim at the end of OWNER-INSTRUCTIONS.md): a third condition, H+R with separate
+optimizer states and independent clipping, for every phase, optimizer and seed (+32 runs, 96 in total).
+- Implementation: `Trainer(separate=True)`, `--cond HRsep`. The shared H and H+R code paths are unchanged; running and
+  queued shared runs use their submitted revisions. HRsep samples exactly as HR (same schedule, seeds and separate
+  engine calls per task), so round-1 math samples are identical across H, HR and HRsep.
+- Clipping: g/max(1, ‖g‖) per task, the amendment's formula. The shared runs use min(1, 1/(‖g‖+1e-6)); the relative
+  difference is ≤ 1e-6 when clipping binds. The counterfactual shared coefficient uses the shared runs' formula.
+- Learning rates: the frozen Phase A rates (Adam 2e-6, SGD 2.5e-3, Muon 1.2e-5, SOAP 4e-6); not retuned or rescaled.
+- Counterfactual replay: persistent shadow states SS, SI, PS beside the live PI on the first, middle and last decoder
+  layer and the final norm (Qwen3-1.7B: L00, L14, L27, norm; ~151M weights, ~9%; embedding excluded for host and GPU
+  memory). Fixed-gradient replay along the HRsep trajectory; reported apart from training contrasts.
+- Verification: CPU suite 78/78 (boi-cpu-tests6, rev 3c10438), including the amendment's section-5 checks and the SGD
+  replay control; independent review with no blocking defect (audits/separate-state-review.md, all should-fix items
+  fixed). GPU canaries on training items, seed 900, no held-out evaluation: boi-canary-sep-{adam,sgd,muon,soap}.
+- Schedule: the 8 Phase A HRsep runs follow the queued shared runs and precede the replicate control (held). The
+  canaries were given the next free general GPUs by holding the 6 queued shared jobs until all canaries started (start
+  order only). Preempt GPUs are saturated (551 pending GPU jobs at 13:25Z).
+- Memory and storage: HRsep roughly doubles optimizer state (review estimate for SOAP: ~119 GB host, ~126 GB
+  checkpoint). Host memory requests are set from the canaries' MaxRSS. The first checkpoint write is now sized from the
+  run's actual stores. SOAP HRsep checkpoints need ~170 GB free for an atomic write; the guard replaces or skips when
+  space is short, so a skip costs only resume ability. Qwen3-4B SOAP (phases C/D) needs its own plan.
+- Phase A report: waits for the HRsep runs and covers all three conditions (amendment section 8).

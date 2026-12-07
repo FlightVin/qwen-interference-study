@@ -144,3 +144,10 @@
 {"expid":"boi-A-adam-HR-s0","jobid":"11426675","sha":"5b2f1e0d74f9ccc36dd518d1d96a2f87953ecfca","expsha":"a9675c5a9da2","submitted":"2026-12-07T08:39:58Z","deps":"boi-A-adam-HR-s0-recover1"}
 {"expid":"boi-storage-check5","jobid":"11427632","sha":"f8f258b01533b50d02d66c9155f6e805c2745ad9","expsha":"8ad1ea3b4428","submitted":"2026-12-07T10:41:20Z","deps":""}
 {"expid":"boi-storage-delete4","jobid":"11428570","sha":"616434b1257c226225274a828a3cede262b73320","expsha":"b348c410ab74","submitted":"2026-12-07T12:50:37Z","deps":""}
+{"expid":"boi-cpu-tests4","jobid":"11428803","sha":"8ea2ea34e7f59939f5dd6b7500d2bdea1ec72099","expsha":"fb76eacba1b2","submitted":"2026-12-07T13:11:43Z","deps":""}
+{"expid":"boi-cpu-tests5","jobid":"11428861","sha":"55f6feda5701fe4c2057493c4ab2925851ac1ea3","expsha":"0a099e8841dc","submitted":"2026-12-07T13:17:00Z","deps":""}
+{"expid":"boi-cpu-tests6","jobid":"11428930","sha":"3c104386a6dbebe4d8036e31d810e9ce776e62c4","expsha":"36049705c05c","submitted":"2026-12-07T13:21:51Z","deps":""}
+{"expid":"boi-canary-sep-adam","jobid":"11429000","sha":"85d33d8d0f68a4cc2fc43a5debd92c13cef96c05","expsha":"89257fdb6cb8","submitted":"2026-12-07T13:27:40Z","deps":""}
+{"expid":"boi-canary-sep-sgd","jobid":"11429001","sha":"85d33d8d0f68a4cc2fc43a5debd92c13cef96c05","expsha":"ebb72b59fbb7","submitted":"2026-12-07T13:27:51Z","deps":""}
+{"expid":"boi-canary-sep-muon","jobid":"11429002","sha":"85d33d8d0f68a4cc2fc43a5debd92c13cef96c05","expsha":"fb5276807035","submitted":"2026-12-07T13:28:01Z","deps":""}
+{"expid":"boi-canary-sep-soap","jobid":"11429003","sha":"85d33d8d0f68a4cc2fc43a5debd92c13cef96c05","expsha":"f743b5e4ee94","submitted":"2026-12-07T13:28:10Z","deps":""}

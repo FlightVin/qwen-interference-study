@@ -1,0 +1,9 @@
+......F......................                                            [100%]
+=================================== FAILURES ===================================
+E   assert False
+     +  where False = <built-in method allclose of type object at 0x149b752c2f20>(tensor([[ 1.0298e-05, -3.3450e-06, -2.4859e-06,  ...,  6.2333e-05,\n          2.7708e-07, -2.2998e-05],\n        [ 1.646..., -2.3430e-05],\n        [ 1.0191e-05, -4.7716e-06,  7.8658e-06,  ...,  5.6504e-05,\n          3.0892e-06, -2.3236e-05]]), tensor([[ 1.0298e-05, -3.3450e-06, -2.4859e-06,  ...,  6.2333e-05,\n          2.7708e-07, -2.2998e-05],\n        [ 1.646..., -2.3430e-05],\n        [ 1.0191e-05, -4.7716e-06,  7.8658e-06,  ...,  5.6504e-05,\n          3.0892e-06, -2.3236e-05]]), rtol=1e-05, atol=1e-12)
+     +    where <built-in method allclose of type object at 0x149b752c2f20> = torch.allclose
+/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-cpu-tests5-55f6fed/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/code/tests/test_separate.py:136: assert False
+=========================== short test summary info ============================
+FAILED tests/test_separate.py::test_isolated_gradients_and_reference_states[adam-0.001-False]
+1 failed, 28 passed in 126.43s (0:02:06)

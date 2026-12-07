@@ -1,0 +1,80 @@
+                        if rule == "sgd":
+                            assert torch.allclose(st["b"], s["momentum_buffer"], rtol=1e-6, atol=1e-12)
+                        else:
+                            assert torch.allclose(st["m"], s["exp_avg"], rtol=1e-5, atol=1e-12)
+                            assert torch.allclose(st["v"], s["exp_avg_sq"], rtol=1e-5, atol=1e-16)
+>           assert D["disp_resid_rel"] is not None and math.isfinite(D["disp_resid_rel"])
+E           assert (None is not None)
+
+tests/test_separate.py:138: AssertionError
+________ test_isolated_gradients_and_reference_states[soap-0.001-True] _________
+
+rule = 'soap', lr = 0.001, clip = True
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x14f6de3ffdd0>
+
+    @pytest.mark.parametrize("clip", [False, True])
+    @pytest.mark.parametrize("rule,lr", RULES)
+    def test_isolated_gradients_and_reference_states(rule, lr, clip, monkeypatch):
+        max_norm = 1e-3 if clip else 1.0
+        monkeypatch.setattr(T, "MAX_NORM", max_norm)
+        tr = make_sep(rule, lr, cf_layers=())
+        cfg = tr.cfg
+        refH = [O.init_state(p, g, cfg, device=DEV) for p, g in zip(tr.params, tr.group)]
+        refR = [O.init_state(p, g, cfg, device=DEV) for p, g in zip(tr.params, tr.group)]
+        torch_ref = None
+        if rule in ("sgd", "adam"):
+            mk = (lambda ps: torch.optim.SGD(ps, lr=lr, momentum=cfg.momentum)) if rule == "sgd" else \
+                 (lambda ps: torch.optim.Adam(ps, lr=lr, betas=cfg.betas, eps=cfg.eps, weight_decay=0.0))
+            tpH = [torch.zeros_like(p, requires_grad=True) for p in tr.params]
+            tpR = [torch.zeros_like(p, requires_grad=True) for p in tr.params]
+            torch_ref = (tpH, mk(tpH), tpR, mk(tpR))
+        clipped_any = False
+        for k, (mp, pz) in enumerate(batches(2, 5)):
+            # isolation: an independent single-task trainer at identical weights gives the same raw gradients
+            iso = Trainer(copy.deepcopy(tr.model), O.OptConfig(rule=rule, lr=lr), mixed=False, device=DEV, resident=True)
+            advm, behm = problem_inputs(iso, mp)
+            iso.task_gradient(mp, advm, behm)
+            isoH = [iso._grad(i).clone() for i in range(len(iso.params))]
+            advp, behp = problem_inputs(iso, pz)
+            iso.task_gradient(pz, advp, behp)
+            isoR = [iso._grad(i).clone() for i in range(len(iso.params))]
+            gH, gR = grads(tr, mp, pz)
+            for a, b in zip(gH + gR, isoH + isoR):
+                assert torch.equal(a, b)
+            cH, cR = max_norm / max(max_norm, norm(gH)), max_norm / max(max_norm, norm(gR))
+            clipped_any |= cH < 1 or cR < 1
+            before = [p.detach().clone() for p in tr.params]
+            D = tr.apply(replay=False)
+            assert D["clip_coef_H"] == pytest.approx(cH, rel=1e-12) and D["clip_coef_R"] == pytest.approx(cR, rel=1e-12)
+            assert D["g_norm_postclip"] == pytest.approx(norm([cH * a + cR * b for a, b in zip(gH, gR)]), rel=1e-6)
+            for i, p in enumerate(tr.params):
+                uh, _ = O.update(refH[i], gH[i] * cH, k + 1, cfg, tr.group[i])
+                ur, _ = O.update(refR[i], gR[i] * cR, k + 1, cfg, tr.group[i])
+                ulp = 4 * torch.finfo(torch.float32).eps * float(before[i].abs().max() + 1e-30)
+                assert torch.allclose(before[i] - p.detach(), uh + ur, rtol=1e-5, atol=ulp)   # fp32 rounding of p only
+                for st, ref in ((tr.opt.d[i], refH[i]), (tr.optR.d[i], refR[i])):
+                    for key in ref:
+                        assert torch.equal(st[key], ref[key]), (rule, i, key)
+            if torch_ref is not None:
+                tpH, oH, tpR, oR = torch_ref
+                for tp, o, gs, cc in ((tpH, oH, gH, cH), (tpR, oR, gR, cR)):
+                    for x, g in zip(tp, gs):
+                        x.grad = g * cc
+                    o.step()
+                for i in range(len(tr.params)):
+                    for tp, o, st in ((tpH, oH, tr.opt.d[i]), (tpR, oR, tr.optR.d[i])):
+                        s = o.state[tp[i]]
+                        if rule == "sgd":
+                            assert torch.allclose(st["b"], s["momentum_buffer"], rtol=1e-6, atol=1e-12)
+                        else:
+                            assert torch.allclose(st["m"], s["exp_avg"], rtol=1e-5, atol=1e-12)
+                            assert torch.allclose(st["v"], s["exp_avg_sq"], rtol=1e-5, atol=1e-16)
+>           assert D["disp_resid_rel"] is not None and math.isfinite(D["disp_resid_rel"])
+E           assert (None is not None)
+
+tests/test_separate.py:138: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_separate.py::test_isolated_gradients_and_reference_states[adam-0.001-False]
+FAILED tests/test_separate.py::test_isolated_gradients_and_reference_states[soap-0.001-False]
+FAILED tests/test_separate.py::test_isolated_gradients_and_reference_states[soap-0.001-True]
+3 failed, 66 passed in 182.41s (0:03:02)

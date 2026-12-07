@@ -53,6 +53,15 @@
 - [x] Storage forecast (check5, 10:42Z): 165 GB free; completed runs remove their checkpoints; seed-1 peak fits; no deletion
 - [ ] Seed-1 Muon pair (muon-H-s1 running since 11:22Z): does the s0 reversal (H+R learns math faster than H) repeat? Check rel_motion/update rank
 - [ ] Phase A end re-estimated ~02:00Z 8 Dec (slower rounds); milestone update when the report is reviewed
-## 6. Phases B–D: cap pilots (thinking), mining, calibration, matrices; final report
+## 5a. Owner amendment 1: separate optimizer states + independent clipping (third condition, +32 runs)
+- [x] Amendment recorded verbatim (OWNER-INSTRUCTIONS.md, end); PROJECT.md updated (criteria, H5, condition, plan, reporting)
+- [x] Implementation: Trainer(separate=True), cond HRsep; counterfactual shadows SS/SI/PS/PI on layers 0/13/27
+- [x] CPU suite incl. tests/test_separate.py passes (boi-cpu-tests6: 78/78 at 3c10438)
+- [x] Independent code review: no blocking defect; 11 findings fixed or dispositioned (audits/separate-state-review.md)
+- [ ] ACTIVE: GPU canaries HRsep, all four rules (boi-canary-sep-*: 2 rounds + checkpoint, resume to round 3; MaxRSS, time per step); 6 queued shared jobs held until the canaries start, then released
+- [ ] Memory/storage plan per rule from canary MaxRSS (DECISIONS entry written; host request pending canaries)
+- [ ] Phase A: 8 HRsep runs (adam/sgd/muon/soap × s0/s1) submitted ahead of the replicate
+- [ ] Phase A analysis and initial report cover all three conditions (contrasts, replay decomposition)
+## 6. Phases B–D: cap pilots (thinking), mining, calibration, matrices (24 runs per phase incl. HRsep); final report
 - [ ] Before B–D code freeze: full-tensor vLLM sync assert at r1; SOAP fp64 eigh fallback; load_ckpt falls back to ckpt.old and refuses to truncate logs without a checkpoint; clean stale ckpt.tmp*
 ## 7. Close-out: reconcile 64 trajectories with ledger; clean-checkout reproduction; stop reviews
