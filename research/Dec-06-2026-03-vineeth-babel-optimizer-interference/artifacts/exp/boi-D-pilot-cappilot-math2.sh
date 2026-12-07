@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#EXP gpus=1 cpus=10 time=12:00:00 part=preempt mem=96G
+#EXP gpus=1 cpus=10 time=12:00:00 part=preempt mem=96G exclude=babel-m5-32
 # HYPOTHESIS: none -- resume of the D math cap pilot (dev items, 16 draws, cap 30720) in batches of 8 after the first attempt timed out
 . research/Dec-06-2026-03-vineeth-babel-optimizer-interference/bin/boi-env.sh
 phase pilot "test -f \$PROJ_DATA/phaseD/pilot/cappilot-math/shard000.done" "
