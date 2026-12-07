@@ -10,7 +10,8 @@ Per pilot (harvested distillate boi-A-<rule>-HR-s100-pilot-lr<lr>):
   rel_med / rel_max   median / max per-step relative motion ||u||/||theta|| (gate: max <= 10x Adam reference median)
   finite    every logged step norm and round metric is finite
   learn     math and puzzle training success, rounds 13-16 minus rounds 1-4 (gate: not below -10 points)
-Choice per rule: among stable grid points, the LR whose drift is closest on a log scale to the Adam 2e-6 kl24.
+Choice per rule: among stable grid points, the LR whose drift is closest on a log scale to the Adam 2e-6 drift.
+The reference (Adam 2e-6) is exempt from the relative gates it defines (amendment 3).
 Flags an edge choice (grid must be extended by one factor-3 step in that direction).
 """
 
@@ -74,9 +75,10 @@ def main():
     out = {"pilots": {f"{r}@{lr}": v for (r, lr), v in P.items()}, "reference": "adam@2e-6", "choice": {}}
     if ref and ref["steps"] == 64:
         for (r, lr), v in P.items():
+            is_ref = (r, lr) == ("adam", "2e-6")  # amendment 3: the reference defines the relative gates; exempt from them
             gates = {"finite": v["finite"], "complete": v["steps"] == 64,
-                     "rel_max": v["rel_max"] is not None and v["rel_max"] <= 10 * ref["rel_med"],
-                     "drift_max": v["drift_max"] is not None and v["drift_max"] <= 10 * ref["drift"],
+                     "rel_max": is_ref or (v["rel_max"] is not None and v["rel_max"] <= 10 * ref["rel_med"]),
+                     "drift_max": is_ref or (v["drift_max"] is not None and v["drift_max"] <= 10 * ref["drift"]),
                      "learn": all(x is not None and x >= -10 for x in v["learn_pts"].values())}
             v["gates"], v["stable"] = gates, all(gates.values())
             v["log_kl_dist"] = abs(math.log(v["drift"] / ref["drift"])) if v["drift"] else None
