@@ -47,13 +47,13 @@
 - [ ] adam-HR-s0 retry (r32 checkpoint NFS write error; resume from r16; attempt-1 logs kept in attempt1/; recovery job done)
 - [x] Muon H s0 complete (held-out decline noted; descriptive)
 - [x] Adam H s0, SOAP H+R s0, SGD H+R s0 complete; SOAP s0 −4.1 pts, SGD s0 −4.6 (63 rounds)
-- [x] Storage: HRsep canary checkpoints removed (209 GB; 15:40Z). [ ] confirm reclaimed space from checkpoint logs
+- [x] Storage: HRsep canary checkpoints removed (209 GB; 15:40Z). [x] reclaimed space confirmed (checkpoints 16:13–16:16Z: 318–332 GB free)
 - [x] SOAP H s0 complete (learns 4.7→25.8%; held-out up; drift 7× below Muon H; descriptive)
-- [ ] Check Muon H+R s0 r48 evaluation completes (no round logged 11:33–12:40Z; grading reached 12:31Z)
+- [x] Check Muon H+R s0 r48 evaluation completes (r49–r63 logged) (no round logged 11:33–12:40Z; grading reached 12:31Z)
 - [ ] Report limitation: drift matched on H+R pilots; H-only drift is 3–4× higher per rule (Muon H 4.8e-3)
 - [ ] Replicate adam-H-s0-rep HELD 10:45Z so the adam-HR-s0 retry starts first; release when the retry runs
 - [x] Storage forecast (check5, 10:42Z): 165 GB free; completed runs remove their checkpoints; seed-1 peak fits; no deletion
-- [ ] Seed-1 Muon pair (muon-H-s1 running since 11:22Z): does the s0 reversal (H+R learns math faster than H) repeat? Check rel_motion/update rank
+- [ ] Seed-1 Muon pair (muon-H-s1 running since 11:22Z): does the s0 reversal (H+R learns math faster than H) repeat? Check rel_motion/update rank. 16:45Z: so far yes (r1–20: H 7.5% vs H+R 11.0%)
 - [ ] Phase A end re-estimated ~02:00Z 8 Dec (slower rounds); milestone update when the report is reviewed
 ## 5a. Owner amendment 1: separate optimizer states + independent clipping (third condition, +32 runs)
 - [x] Amendment recorded verbatim (OWNER-INSTRUCTIONS.md, end); PROJECT.md updated (criteria, H5, condition, plan, reporting)
@@ -67,6 +67,7 @@
 ## 6. Phases B–D: cap pilots (thinking), mining, calibration, matrices (24 runs per phase incl. HRsep); final report
 - [x] Phase B cap frozen: 30,720 tokens (cap pilots on dev items; DECISIONS)
 - [ ] Phase B puzzle levels (from the B puzzle pilot by level) and screening on preempt
-- [ ] Phase D cap (D pilots running on preempt)
+- [ ] Phase D cap (D math pilot running on preempt; one 64-item batch, ~9.7 h in at 16:45Z, limit ~19:05Z; on TIMEOUT resubmit resumable with --batch-items 8)
+- [ ] Lesson for B–D screens/pilots: use small --batch-items so progress survives time limits and preemption
 - [ ] Before B–D code freeze: full-tensor vLLM sync assert at r1; SOAP fp64 eigh fallback; load_ckpt falls back to ckpt.old and refuses to truncate logs without a checkpoint; clean stale ckpt.tmp*
 ## 7. Close-out: reconcile 64 trajectories with ledger; clean-checkout reproduction; stop reviews
