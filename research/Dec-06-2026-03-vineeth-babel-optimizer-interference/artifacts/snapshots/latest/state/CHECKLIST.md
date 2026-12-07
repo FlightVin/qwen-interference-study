@@ -44,7 +44,7 @@
 
 ## 5. Phase A primary matrix (16 runs) and analysis; reviewed initial report
 - [ ] ACTIVE: all 16 Phase A primary runs: seed 0 (8) running on general; seed 1 (8) pending on general (moved from preempt 06:45Z)
-- [ ] adam-HR-s0 retry RUNNING since 18:29Z (babel-m5-20) (r32 checkpoint NFS write error; resume from r16; attempt-1 logs kept in attempt1/; recovery job done)
+- [x] adam-HR-s0 retry resumed correctly at r17 (19:45Z check) — RUNNING since 18:29Z (babel-m5-20) (r32 checkpoint NFS write error; resume from r16; attempt-1 logs kept in attempt1/; recovery job done)
 - [x] Muon H s0 complete (held-out decline noted; descriptive)
 - [x] Adam H s0, SOAP H+R s0, SGD H+R s0 complete; SOAP s0 −4.1 pts, SGD s0 −4.6 (63 rounds)
 - [x] Storage: HRsep canary checkpoints removed (209 GB; 15:40Z). [x] reclaimed space confirmed (checkpoints 16:13–16:16Z: 318–332 GB free)
@@ -62,7 +62,7 @@
 - [x] Independent code review: no blocking defect; 11 findings fixed or dispositioned (audits/separate-state-review.md)
 - [x] GPU canaries HRsep, all four rules passed (resume ok). MaxRSS GiB / checkpoint GB: SGD 80/27, Adam 124/40, Muon 87/~30, SOAP 320 (at limit, survived)/118
 - [x] Host requests: SGD/Adam/Muon 180G, SOAP 360G; first checkpoint sized from the stores; storage guard
-- [ ] ACTIVE: Phase A 8 HRsep runs submitted 14:20–15:05Z (queued behind 6 shared runs; replicate held last)
+- [ ] ACTIVE: Phase A 8 HRsep runs submitted 14:20–15:05Z; first (adam s0) started ~19:30Z (queued behind 6 shared runs; replicate held last)
 - [ ] Phase A analysis and initial report cover all three conditions (contrasts, replay decomposition)
 - [ ] Analysis: zero-gradient-step share and group mix (all-wrong/mixed) per run and block; motion on zero-gradient steps (carry); test whether Muon H s0's signal starvation (zero-grad steps 33→75%) repeats in Muon H s1
 ## 6. Phases B–D: cap pilots (thinking), mining, calibration, matrices (24 runs per phase incl. HRsep); final report

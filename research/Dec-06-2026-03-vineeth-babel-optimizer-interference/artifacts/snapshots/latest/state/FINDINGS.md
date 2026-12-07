@@ -123,3 +123,4 @@
 - 2026-12-07  **boi-A-adam-H-s1**  COMPLETED  sha=27821da879a75b6b833bc86602d119bb91b0a01e  job=11425638  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-adam-H-s1/
 - 2026-12-07  **boi-A-muon-HR-s0**  COMPLETED  sha=9738ee5207143e09ec9eff44e53c30a530f2362b  job=11424407  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-muon-HR-s0/
 - 2026-12-07  **boi-A-adam-HR-s1**  COMPLETED  sha=27821da879a75b6b833bc86602d119bb91b0a01e  job=11425639  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-adam-HR-s1/
+- 2026-12-07  **boi-D-pilot-cappilot-math**  CANCELLED by 6010497  sha=b891fa480a64682dad82970bed5493663bbe9218  job=11419028  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-D-pilot-cappilot-math/
