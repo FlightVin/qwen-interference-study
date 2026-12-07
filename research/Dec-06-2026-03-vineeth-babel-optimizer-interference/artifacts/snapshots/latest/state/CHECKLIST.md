@@ -75,3 +75,5 @@
 ## 7. Close-out: reconcile 64 trajectories with ledger; clean-checkout reproduction; stop reviews
 - [ ] Standing (owner, 18:55Z): every review/update reports puzzle success (H+R training by block; held-out H vs H+R) next to math
 - [ ] SOAP HRsep s0/s1 HELD 21:50Z (free 201 GB); release when free ≥ ~250 GB
+- [ ] Owner decision pending (23:40Z): final weights precision — keep bf16 only / add bf16 Δθ / add fp32 final (completed runs: bf16 only, fp32 deleted)
+- [ ] Exclude babel-m5-32 from GPU recipes (CUDA init failure 23:38Z; also excluded in cpu-tests)
