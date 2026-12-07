@@ -1,0 +1,40 @@
+[2026-12-06 20:17:14] (MainProcess pid=2834707) WARNING 12-06 20:17:14 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _topk_log_softmax_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+[2026-12-06 20:19:18] (MainProcess pid=2834707) INFO 12-06 20:19:18 [scheduler.py:2691] setting pause state to PAUSED_NEW
+[2026-12-06 20:19:18] (MainProcess pid=2834707) INFO 12-06 20:19:18 [block_pool.py:864] Successfully reset prefix cache
+[2026-12-06 20:19:18] (MainProcess pid=2834707) INFO 12-06 20:19:18 [cumem.py:282] CuMemAllocator: sleep freed 26.69 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.26 GiB is discarded directly.
+[2026-12-06 20:19:18] (MainProcess pid=2834707) INFO 12-06 20:19:18 [gpu_worker.py:303] Sleep mode freed 29.79 GiB memory, 7.59 GiB memory is still in use.
+[2026-12-06 20:19:18] (MainProcess pid=2834707) INFO 12-06 20:19:18 [abstract.py:355] It took 0.314904 seconds to fall asleep.
+[2026-12-06 20:19:18] (MainProcess pid=2834707) WARNING 12-06 20:19:18 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _bmm_outer_product_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+[2026-12-06 20:20:47] (MainProcess pid=2834707) INFO 12-06 20:20:47 [abstract.py:373] It took 0.572896 seconds to wake up tags ['weights'].
+[2026-12-06 20:20:47] (MainProcess pid=2834707) INFO 12-06 20:20:47 [abstract.py:373] It took 0.511554 seconds to wake up tags ['kv_cache'].
+[2026-12-06 20:20:47] (MainProcess pid=2834707) INFO 12-06 20:20:47 [scheduler.py:2691] setting pause state to UNPAUSED
+[2026-12-06 20:20:47] (MainProcess pid=2834707) INFO 12-06 20:20:47 [block_pool.py:864] Successfully reset prefix cache
+[2026-12-06 20:20:47] [run] r01 math=0.031 pz=0.039 rollout=124s behavior=10s train=78s sync=1s
+[2026-12-06 20:23:34] (MainProcess pid=2834707) INFO 12-06 20:23:34 [scheduler.py:2691] setting pause state to PAUSED_NEW
+[2026-12-06 20:23:34] (MainProcess pid=2834707) INFO 12-06 20:23:34 [block_pool.py:864] Successfully reset prefix cache
+[2026-12-06 20:23:35] (MainProcess pid=2834707) INFO 12-06 20:23:35 [cumem.py:282] CuMemAllocator: sleep freed 26.69 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.26 GiB is discarded directly.
+[2026-12-06 20:23:35] (MainProcess pid=2834707) INFO 12-06 20:23:35 [gpu_worker.py:303] Sleep mode freed 29.81 GiB memory, 7.65 GiB memory is still in use.
+[2026-12-06 20:23:35] (MainProcess pid=2834707) INFO 12-06 20:23:35 [abstract.py:355] It took 0.331603 seconds to fall asleep.
+[2026-12-06 20:25:01] (MainProcess pid=2834707) INFO 12-06 20:25:01 [abstract.py:373] It took 0.992057 seconds to wake up tags ['weights'].
+[2026-12-06 20:25:01] (MainProcess pid=2834707) INFO 12-06 20:25:01 [abstract.py:373] It took 0.507686 seconds to wake up tags ['kv_cache'].
+[2026-12-06 20:25:01] (MainProcess pid=2834707) INFO 12-06 20:25:01 [scheduler.py:2691] setting pause state to UNPAUSED
+[2026-12-06 20:25:01] (MainProcess pid=2834707) INFO 12-06 20:25:01 [block_pool.py:864] Successfully reset prefix cache
+[2026-12-06 20:25:01] [run] r02 math=0.062 pz=0.031 rollout=167s behavior=12s train=72s sync=2s
+[2026-12-06 20:26:54] Timeout during comparison
+[2026-12-06 20:26:54] Timeout during comparison
+[2026-12-06 20:27:02] (MainProcess pid=2834707) INFO 12-06 20:27:02 [scheduler.py:2691] setting pause state to PAUSED_NEW
+[2026-12-06 20:27:02] (MainProcess pid=2834707) INFO 12-06 20:27:02 [block_pool.py:864] Successfully reset prefix cache
+[2026-12-06 20:27:02] (MainProcess pid=2834707) INFO 12-06 20:27:02 [cumem.py:282] CuMemAllocator: sleep freed 26.69 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.26 GiB is discarded directly.
+[2026-12-06 20:27:02] (MainProcess pid=2834707) INFO 12-06 20:27:02 [gpu_worker.py:303] Sleep mode freed 29.81 GiB memory, 7.65 GiB memory is still in use.
+[2026-12-06 20:27:02] (MainProcess pid=2834707) INFO 12-06 20:27:02 [abstract.py:355] It took 0.330271 seconds to fall asleep.
+[2026-12-06 20:27:58] (MainProcess pid=2834707) INFO 12-06 20:27:58 [abstract.py:373] It took 0.586920 seconds to wake up tags ['weights'].
+[2026-12-06 20:27:58] (MainProcess pid=2834707) INFO 12-06 20:27:58 [abstract.py:373] It took 0.506703 seconds to wake up tags ['kv_cache'].
+[2026-12-06 20:27:58] (MainProcess pid=2834707) INFO 12-06 20:27:58 [scheduler.py:2691] setting pause state to UNPAUSED
+[2026-12-06 20:27:58] (MainProcess pid=2834707) INFO 12-06 20:27:58 [block_pool.py:864] Successfully reset prefix cache
+[2026-12-06 20:27:58] [run] r03 math=0.023 pz=0.094 rollout=121s behavior=6s train=49s sync=1s
+[2026-12-06 20:29:28] (MainProcess pid=2834707) INFO 12-06 20:29:28 [scheduler.py:2691] setting pause state to PAUSED_NEW
+[2026-12-06 20:29:28] (MainProcess pid=2834707) INFO 12-06 20:29:28 [block_pool.py:864] Successfully reset prefix cache
+[2026-12-06 20:29:29] (MainProcess pid=2834707) INFO 12-06 20:29:29 [cumem.py:282] CuMemAllocator: sleep freed 26.69 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.26 GiB is discarded directly.
+[2026-12-06 20:29:29] (MainProcess pid=2834707) INFO 12-06 20:29:29 [gpu_worker.py:303] Sleep mode freed 29.81 GiB memory, 7.65 GiB memory is still in use.
+[2026-12-06 20:29:29] (MainProcess pid=2834707) INFO 12-06 20:29:29 [abstract.py:355] It took 0.990510 seconds to fall asleep.
+[2026-12-06T20:30:17.044] error: *** JOB 11421819 ON babel-n5-24 CANCELLED AT 2026-12-06T20:30:17 DUE to SIGNAL Terminated ***
