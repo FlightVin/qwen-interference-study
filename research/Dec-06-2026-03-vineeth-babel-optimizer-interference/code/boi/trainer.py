@@ -117,7 +117,7 @@ class Store:
         st = self.d.get(i)
         if st is None or self.resident:
             return st
-        return {k: v.to(self.device, non_blocking=True) for k, v in st.items()}
+        return {k: v.to(self.device, non_blocking=True, copy=True) for k, v in st.items()}
 
     def state_dict(self):
         return {i: {k: v.cpu() for k, v in st.items()} for i, st in self.d.items()}
@@ -133,7 +133,7 @@ class Store:
 
 class Trainer:
     def __init__(self, model, cfg: O.OptConfig, mixed: bool, device="cuda", resident: bool = False,
-                 vcross_layers=("L00", "L13", "L27"), separate: bool = False, cf_layers=("L00", "L13", "L27")):
+                 vcross_layers=("L00", "L13", "L27"), separate: bool = False, cf_layers=None):
         self.model = model.to(device)
         self.model.gradient_checkpointing_enable()
         self.model.config.use_cache = False
@@ -161,6 +161,9 @@ class Trainer:
         self.separate = separate
         self.optR = Store(device, resident)                 # S_R (separate-state condition only)
         self.cf = Store(device, resident)                   # counterfactual shadow states (separate condition)
+        if cf_layers is None:      # first, middle and last decoder layer + final norm (any depth)
+            nl = 1 + max([int(L[1:]) for L in self.layer if L.startswith("L")] or [0])
+            cf_layers = (f"L{0:02d}", f"L{nl // 2:02d}", f"L{nl - 1:02d}", "norm")
         self.cf_idx = {i for i, L in enumerate(self.layer) if L in set(cf_layers)} if separate else set()
         self.autocast = device == "cuda"
         # scalar EMAs of task energies (all optimizers): fp64 host
@@ -318,7 +321,7 @@ class Trainer:
         replay=True also evaluates U(S) for S in {none, H, R, HR} from cloned pre-step state, with the fixed joint
         clip coefficient (fx_) and with each subset's own clip coefficient (rc_)."""
         if self.separate:
-            return self._apply_sep()
+            return self._apply_sep(replay)
         cfg, mixed = self.cfg, self.mixed
         self.t += 1
         t = self.t
@@ -565,7 +568,7 @@ class Trainer:
 
     # ------------------------------------------------------------------ separate states (owner amendment 1)
     @torch.no_grad()
-    def _apply_sep(self) -> dict:
+    def _apply_sep(self, replay: bool = False) -> dict:
         """Before the call: g_H in gstore and g_R in .grad (both raw, at the same pre-step weights)."""
         cfg = self.cfg
         self.t += 1
@@ -632,13 +635,19 @@ class Trainer:
                 dR = O.adam_denominator(stR, t, b2, cfg.eps, pre_step=True)
                 if dH is not None and dR is not None:
                     self._acc_pair(A, AL[lay], "pre", gH / dH, gR / dR)
+                del dH, dR
             elif cfg.rule == "soap":
                 th, tr_ = O.soap_transform(stH, gH, cfg.eps), O.soap_transform(stR, gR, cfg.eps)
                 if th is not None and tr_ is not None:
                     self._acc_pair(A, AL[lay], "pre", th, tr_)
+                del th, tr_
             elif cfg.rule == "sgd":
                 self._acc_pair(A, AL[lay], "pre", gH, gR)
             cfo = self._cf_step(i, p, grp, gH, gR, c, cH, cR, t) if i in self.cf_idx else None
+            carry = None
+            if replay:     # momentum carry U_T(0) of each task's own state (mandate: contribution after removing carry)
+                carry = (O.update(O.clone_state(stH), torch.zeros_like(gH), t, cfg, grp)[0],
+                         O.update(O.clone_state(stR), torch.zeros_like(gR), t, cfg, grp)[0])
             uH, _ = O.update(stH, gH * cH, t, cfg, grp)
             uR, _ = O.update(stR, gR * cR, t, cfg, grp)
             u = uH + uR                                          # one combined update
@@ -655,19 +664,31 @@ class Trainer:
                 vals["mHmR"] = dot(stH["m"], stR["m"])
             self.opt.put(i, stH)
             self.optR.put(i, stR)
-            p0 = p.detach().clone()
-            p.sub_(u)
-            vals["disp_resid_sq"] = _red(lambda a, b, d: ((a - b - d) ** 2).sum(), p0, p, u)
-            del p0
+            pf, uf, res = p.data.view(-1), u.view(-1), 0.0
+            for a_ in range(0, pf.numel(), _CH):
+                p0 = pf[a_:a_ + _CH].clone()
+                pf[a_:a_ + _CH].sub_(uf[a_:a_ + _CH])
+                res += float((((p0 - pf[a_:a_ + _CH]) - uf[a_:a_ + _CH]).double() ** 2).sum())
+                del p0
+            vals["disp_resid_sq"] = res
             vals.update({"uu": sq(u), "pp": sq(p), "n": p.numel(), "uHuH": sq(uH), "uRuR": sq(uR), "uHuR": dot(uH, uR),
                          "gH_u": dot(gH, u), "gR_u": dot(gR, u), "gH_uH": dot(gH, uH), "gH_uR": dot(gH, uR),
                          "gR_uR": dot(gR, uR), "gR_uH": dot(gR, uH)})
             for acc in (A, AL[lay], AG[grp]):
                 for k, v in vals.items():
                     acc[k] += v
+            if carry is not None:
+                for nm, cr_, ut, gt in (("H", carry[0], uH, gH), ("R", carry[1], uR, gR)):
+                    phi = ut - cr_
+                    for k, v in ((f"carry{nm}_sq", sq(cr_)), (f"g{nm}_carry{nm}", dot(gt, cr_)),
+                                 (f"phi{nm}_sq", sq(phi)), (f"g{nm}_phi{nm}", dot(gt, phi)),
+                                 (f"gH_phi{nm}" if nm == "R" else "gR_phiH", dot(gH if nm == "R" else gR, phi))):
+                        A["rep_" + k] += v
+                    del phi
+                A["rep_n"] += 1
             if cfo is not None:
                 self._cf_compare(i, cfo, u, uH, gH, gR, C)
-            del u, uH, uR, gH, gR, stH, stR, cfo
+            del u, uH, uR, gH, gR, stH, stR, cfo, carry
         self.zero_grad()
         self.gstore.d.clear()
 
@@ -702,6 +723,8 @@ class Trainer:
         D["layers"] = {k: {**dict(L.get(k, {})), **dict(AL.get(k, {}))} for k in sorted(set(L) | set(AL))}
         if C:
             D["cf"] = dict(C)
+        if replay:
+            D["replay"] = {k[4:]: v for k, v in A.items() if k.startswith("rep_")}
         return D
 
     # counterfactual shadows: keys "<cfg>.<state key>" in one per-tensor dict
@@ -761,6 +784,7 @@ class Trainer:
             if x is not None:
                 C[f"{name}_H_sq"] += sq(x)
                 C[f"{name}_H_gH"] += dot(gH, x)
+                C[f"{name}_H_n"] += x.numel()     # Muon matrices have no linear math part in SS/SI
         # effects: clipping (state fixed), separation (clip fixed), interaction; immediate and cumulative
         eff = {"clip_shared": ("SI", "SS"), "clip_separate": ("PI", "PS"),
                "sep_sharedclip": ("PS", "SS"), "sep_indepclip": ("PI", "SI")}

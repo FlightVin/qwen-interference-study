@@ -205,6 +205,13 @@ def ckpt_plan(free_gb: float, existing_gb: float, default_gb: float = CKPT_DEFAU
     return "skip"
 
 
+def store_gb(trainer) -> float:
+    """Bytes a checkpoint will hold: fp32 weights + every optimizer/diagnostic store (+5%)."""
+    b = sum(p.numel() * p.element_size() for p in trainer.params)
+    b += sum(st.nbytes() for st in (trainer.opt, trainer.diag, trainer.optR, trainer.cf))
+    return 1.05 * b / 1e9
+
+
 def dir_gb(d: Path) -> float:
     return sum(f.stat().st_size for f in d.rglob("*") if f.is_file()) / 1e9 if d.exists() else 0.0
 
@@ -422,6 +429,8 @@ def main():
         rr = {"round": r, "math": summ(gm), "puzzle": summ(gp), "drift_fp32": drift, "timing": tm, "seconds": time.time() - t_round,
               "t": trainer.t, "sync_check": sync, "gen_tokens": sum(x["tokens"] for g in groups for x in g["answers"]),
               "gpu_mem_max_gb": torch.cuda.max_memory_allocated() / 2**30}
+        if trainer.separate or r == start + 1:   # added memory (amendment 1, section 7): store sizes after the steps
+            rr["store_gb"] = {k: getattr(trainer, k).nbytes() / 1e9 for k in ("opt", "optR", "cf", "diag", "gstore")}
         # ---------------- held-out evaluation after this round's updates
         if a.eval and r in {int(x) for x in a.eval_rounds.split(",") if x}:
             t0 = time.time()
@@ -441,7 +450,8 @@ def main():
                 eng.llm.sleep(level=1)
                 torch.cuda.empty_cache()
                 ex_gb, free_gb = dir_gb(run_dir / "ckpt"), shutil.disk_usage(run_dir).free / 1e9
-                plan = ckpt_plan(free_gb, ex_gb)
+                est_gb = store_gb(trainer) if trainer.separate else CKPT_DEFAULT_GB   # first write: sized from the state
+                plan = ckpt_plan(free_gb, ex_gb, default_gb=est_gb)
                 jl_append(run_dir / "ckpt_log.jsonl", {"round": r, "plan": plan, "free_gb": free_gb, "existing_gb": ex_gb,
                                                        "preempt": PREEMPT["flag"], "time": time.time()})
                 if plan == "replace":

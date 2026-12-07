@@ -28,8 +28,8 @@ from test_trainer import DEV, RULES, answers, problem_inputs, tiny_model
 ALL_LAYERS = ("L00", "L01", "embed", "norm")
 
 
-def make_sep(rule, lr, seed=0, resident=True, cf_layers=ALL_LAYERS):
-    return Trainer(tiny_model(seed), O.OptConfig(rule=rule, lr=lr), mixed=True, device=DEV, resident=resident,
+def make_sep(rule, lr, seed=0, resident=True, cf_layers=ALL_LAYERS, **opt):
+    return Trainer(tiny_model(seed), O.OptConfig(rule=rule, lr=lr, **opt), mixed=True, device=DEV, resident=resident,
                    separate=True, cf_layers=cf_layers)
 
 
@@ -133,8 +133,10 @@ def test_isolated_gradients_and_reference_states(rule, lr, clip, monkeypatch):
                     if rule == "sgd":
                         assert torch.allclose(st["b"], s["momentum_buffer"], rtol=1e-6, atol=1e-12)
                     else:
-                        assert torch.allclose(st["m"], s["exp_avg"], rtol=1e-5, atol=1e-12)
-                        assert torch.allclose(st["v"], s["exp_avg_sq"], rtol=1e-5, atol=1e-16)
+                        # torch updates m with lerp_: fp32 rounding differs where b1*m and (1-b1)*g nearly cancel
+                        tol = lambda x: 1e-6 * float(x.abs().max()) + 1e-30
+                        assert torch.allclose(st["m"], s["exp_avg"], rtol=1e-5, atol=tol(st["m"]))
+                        assert torch.allclose(st["v"], s["exp_avg_sq"], rtol=1e-5, atol=tol(st["v"]))
         if D["u_norm"] > 0:                     # zero on SOAP's set-up call
             assert D["disp_resid_rel"] is not None and math.isfinite(D["disp_resid_rel"])
     assert clipped_any == clip
@@ -259,3 +261,83 @@ def test_sgd_replay_control(small_clip):
     ref = norm(sh_same)
     assert d_equal <= 1e-6 * ref
     assert d_clip > 1e-3 * ref
+
+
+def _replay_cf(tr, stream, cfg):
+    """Independent fixed-gradient replay of SS, SI and PS: cumulative updates per tensor."""
+    P = len(tr.params)
+    st = {k: [O.init_state(p, g, cfg, device=DEV) for p, g in zip(tr.params, tr.group)] for k in ("SS", "SI", "PSH", "PSR")}
+    cum = {k: [torch.zeros_like(p) for p in tr.params] for k in ("SS", "SI", "PS")}
+    for t, (gH, gR, c, cH, cR) in enumerate(stream, 1):
+        for i in range(P):
+            grp = tr.group[i]
+            cum["SS"][i] += O.update(st["SS"][i], gH[i] * c + gR[i] * c, t, cfg, grp)[0]
+            cum["SI"][i] += O.update(st["SI"][i], gH[i] * cH + gR[i] * cR, t, cfg, grp)[0]
+            cum["PS"][i] += O.update(st["PSH"][i], gH[i] * c, t, cfg, grp)[0] + O.update(st["PSR"][i], gR[i] * c, t, cfg, grp)[0]
+    return cum
+
+
+@pytest.mark.parametrize("rule,lr", RULES)
+def test_shadows_equal_independent_replay(rule, lr, small_clip):
+    """SS, SI and PS shadows (persistent histories) equal a replay of the recorded gradient stream; SOAP refreshes
+    its eigenbasis every 2 steps here so the refresh path (Q, v reassignment through the store) is exercised."""
+    opt = {"soap_freq": 2} if rule == "soap" else {}
+    tr = make_sep(rule, lr, resident=False, **opt)
+    stream = []
+    for mp, pz in batches(11, 9):
+        gH, gR = grads(tr, mp, pz)
+        D = tr.apply(replay=False)
+        stream.append((gH, gR, D["clip_coef_shared_cf"], D["clip_coef_H"], D["clip_coef_R"]))
+    cum = _replay_cf(tr, stream, tr.cfg)
+    for i in range(len(tr.params)):
+        flat = tr.cf.d[i]
+        for k in ("SS", "SI", "PS"):
+            ref = cum[k][i]
+            atol = 1e-6 * float(ref.abs().max()) + 1e-30
+            assert torch.allclose(flat[f"D.{k}"], ref, rtol=1e-5, atol=atol), (rule, i, k)
+
+
+@pytest.mark.parametrize("rule,lr", [r for r in RULES if r[0] == "soap"])
+def test_soap_refresh_resume_and_streaming(rule, lr, tmp_path, small_clip):
+    from boi.run import load_ckpt, save_ckpt
+    bs = batches(12, 9)
+    a = make_sep(rule, lr, soap_freq=2)
+    for mp, pz in bs:
+        grads(a, mp, pz)
+        a.apply(replay=False)
+    b = make_sep(rule, lr, soap_freq=2, resident=False)
+    for mp, pz in bs[:5]:
+        grads(b, mp, pz)
+        b.apply(replay=False)
+    save_ckpt(tmp_path, b, 5, {})
+    c = make_sep(rule, lr, seed=123, soap_freq=2, resident=False)
+    load_ckpt(tmp_path, c)
+    for mp, pz in bs[5:]:
+        grads(c, mp, pz)
+        c.apply(replay=False)
+    for p, q in zip(a.params, c.params):
+        assert torch.equal(p, q)
+
+
+@pytest.mark.parametrize("rule,lr", RULES)
+def test_carry_records(rule, lr, small_clip):
+    """On replay steps each task's momentum carry U_T(0) is recorded; a silent task's update is pure carry."""
+    tr = make_sep(rule, lr, cf_layers=())
+    for mp, pz in batches(13, 2):
+        grads(tr, mp, pz)
+        tr.apply(replay=False)
+    for mp, pz in batches(14, 2, silent_pz=True):
+        grads(tr, mp, pz)
+        D = tr.apply(replay=True)
+        r = D["replay"]
+        assert r["n"] == len(tr.params)
+        assert r["phiR_sq"] == 0.0                       # silent puzzle task: update equals its carry exactly
+        assert r["carryR_sq"] == pytest.approx(D["uR_norm_attr"] ** 2, rel=1e-9)
+        assert r["carryH_sq"] > 0.0 and r["phiH_sq"] > 0.0
+    a, b = make_sep(rule, lr, cf_layers=()), make_sep(rule, lr, cf_layers=())
+    for (mp, pz), rep in zip(batches(15, 3), (False, True, True)):
+        for tr_, rp in ((a, rep), (b, False)):
+            grads(tr_, mp, pz)
+            tr_.apply(replay=rp)
+    for p, q in zip(a.params, b.params):
+        assert torch.equal(p, q)                         # the carry replay does not alter the trajectory

@@ -56,7 +56,7 @@ def summarize(d: Path) -> dict:
             "dabs": S.median(da) if da else None, "dabs_max": max(da) if da else None,
             "drift_cum16": rd[-1]["drift_fp32"]["math"]["cum"]["k3"] if rd and rd[-1].get("drift_fp32") else None,
             "rel_med": S.median(rel) if rel else None, "rel_max": max(rel) if rel else None,
-            "clip_frac": S.mean(s["clip_coef"] < 1 for s in st) if st else None,
+            "clip_frac": S.mean(s.get("clip_coef", min(s.get("clip_coef_H", 1.0), s.get("clip_coef_R", 1.0))) < 1 for s in st) if st else None,
             "math_success": [round(r["math"]["success"], 3) for r in rd],
             "puzzle_success": [round(r["puzzle"]["success"], 3) for r in rd],
             "learn_pts": learn}
