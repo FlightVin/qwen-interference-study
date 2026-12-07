@@ -1,6 +1,6 @@
 """Eligibility and balanced selection (mandate section 5, "Eligibility"). CPU.
 
-python -m boi.select --phase A [--audit-clear FILE] --results DIR
+python -m boi.select --phase A [--audit-clear FILE] [--audit-exclude FILE] --results DIR
 
 Rule (identical for the four splits math/puzzle x train/held-out):
   eligible  <=> exactly 64 scored draws and 0 <= k <= 5 (invalid/truncated answers count as failures), the item
@@ -58,11 +58,15 @@ def lenient_match(gold: str, ans: str) -> bool:
     return a is not None and b is not None and abs(a - b) <= 1e-9 * max(1, abs(a))
 
 
-def select_split(items: dict, screen: dict, task: str, split: str, phase: str, cleared: set) -> tuple[list, dict]:
+def select_split(items: dict, screen: dict, task: str, split: str, phase: str, cleared: set,
+                 excluded: set = frozenset()) -> tuple[list, dict]:
     elig, flags, excl = defaultdict(list), [], Counter()
     for iid, r in screen.items():
         it = items.get(iid)
         if it is None or it["role"] != split:
+            continue
+        if iid in excluded:              # quality rule: the grader audit found the item cannot be graded reliably
+            excl["audit_excluded"] += 1
             continue
         if r["n"] != 64:
             excl["censored_or_incomplete" if r.get("censored") else "incomplete"] += 1
@@ -124,10 +128,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--phase", required=True)
     ap.add_argument("--audit-clear", default=None, help="JSON list of flagged ids cleared by the grader audit")
+    ap.add_argument("--audit-exclude", default=None, help="JSON list of ids the grader audit excludes (quality)")
     ap.add_argument("--results", default=None)
     a = ap.parse_args()
     pdir = PROJ_DATA / f"phase{a.phase}"
     cleared = set(json.loads(Path(a.audit_clear).read_text())) if a.audit_clear else set()
+    excluded = set(json.loads(Path(a.audit_exclude).read_text())) if a.audit_exclude else set()
     out = pdir / "selected"
     out.mkdir(parents=True, exist_ok=True)
     summary = {}
@@ -140,7 +146,7 @@ def main():
                     cand[x["id"]] = x
         screen = read_screen(pdir / "screen" / task)
         for split in ("train", "heldout"):
-            sel, rep = select_split(cand, screen, task, split, a.phase, cleared)
+            sel, rep = select_split(cand, screen, task, split, a.phase, cleared, excluded)
             items = []
             for iid in sel:
                 it = dict(cand[iid])
@@ -158,10 +164,11 @@ def main():
         pan = [cand[i] for i in sorted(cand) if cand[i]["role"] == "panel"]
         save_json(out / f"{task}_panel.json", {"task": task, "split": "panel", "items": pan})
         summary[f"{task}_panel"] = {"n": len(pan), "sha256": sha256_file(out / f"{task}_panel.json")}
+    summary["audit"] = {"cleared": sorted(cleared), "excluded": sorted(excluded)}
     save_json(out / "selection_report.json", summary)
     if a.results:
         save_json(Path(a.results) / "selection_report.json", summary)
-    print(json.dumps({k: {kk: v.get(kk) for kk in ("eligible_per_k", "selected_per_k", "complete", "n")} for k, v in summary.items()}, indent=1))
+    print(json.dumps({k: {kk: v.get(kk) for kk in ("eligible_per_k", "selected_per_k", "complete", "n")} for k, v in summary.items() if k != "audit"}, indent=1))
 
 
 if __name__ == "__main__":

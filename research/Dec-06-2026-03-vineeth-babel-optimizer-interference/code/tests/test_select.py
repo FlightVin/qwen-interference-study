@@ -57,3 +57,10 @@ def test_selection_is_seeded():
 
 def test_lenient():
     assert lenient_match("42", "42.0") and lenient_match("\\frac{1}{2}", "\\dfrac{1}{2}") and not lenient_match("3", "4")
+
+
+def test_audit_exclude():
+    it = items(["a", "b"])
+    scr = {"a": rec("a", 2), "b": rec("b", 2)}
+    sel, rep = select_split(it, scr, "math", "train", "A", set(), {"a"})
+    assert sel == ["b"] and rep["exclusions"] == {"audit_excluded": 1}
