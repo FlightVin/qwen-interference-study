@@ -47,6 +47,7 @@
 - [ ] adam-HR-s0 retry (r32 checkpoint NFS write error; resume from r16; attempt-1 logs kept in attempt1/; recovery job done)
 - [x] Muon H s0 complete (held-out decline noted; descriptive)
 - [x] SOAP H s0 complete (learns 4.7→25.8%; held-out up; drift 7× below Muon H; descriptive)
+- [ ] Check Muon H+R s0 r48 evaluation completes (no round logged 11:33–12:40Z; grading reached 12:31Z)
 - [ ] Report limitation: drift matched on H+R pilots; H-only drift is 3–4× higher per rule (Muon H 4.8e-3)
 - [ ] Replicate adam-H-s0-rep HELD 10:45Z so the adam-HR-s0 retry starts first; release when the retry runs
 - [x] Storage forecast (check5, 10:42Z): 165 GB free; completed runs remove their checkpoints; seed-1 peak fits; no deletion
