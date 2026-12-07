@@ -74,3 +74,4 @@
 - [ ] Before B–D code freeze: full-tensor vLLM sync assert at r1; SOAP fp64 eigh fallback; load_ckpt falls back to ckpt.old and refuses to truncate logs without a checkpoint; clean stale ckpt.tmp*
 ## 7. Close-out: reconcile 64 trajectories with ledger; clean-checkout reproduction; stop reviews
 - [ ] Standing (owner, 18:55Z): every review/update reports puzzle success (H+R training by block; held-out H vs H+R) next to math
+- [ ] Before SOAP HRsep s0/s1 start: free space ≥ ~250 GB, else hold them (21:45Z: 201 GB)
