@@ -47,7 +47,7 @@
 - [ ] adam-HR-s0 retry (r32 checkpoint NFS write error; resume from r16; attempt-1 logs kept in attempt1/; recovery job done)
 - [x] Muon H s0 complete (held-out decline noted; descriptive)
 - [x] Adam H s0, SOAP H+R s0, SGD H+R s0 complete; SOAP s0 −4.1 pts, SGD s0 −4.6 (63 rounds)
-- [ ] Storage: remove HRsep canary checkpoints (boi-storage-canaryclean; 92 GB free at 15:20Z)
+- [x] Storage: HRsep canary checkpoints removed (209 GB; 15:40Z). [ ] confirm reclaimed space from checkpoint logs
 - [x] SOAP H s0 complete (learns 4.7→25.8%; held-out up; drift 7× below Muon H; descriptive)
 - [ ] Check Muon H+R s0 r48 evaluation completes (no round logged 11:33–12:40Z; grading reached 12:31Z)
 - [ ] Report limitation: drift matched on H+R pilots; H-only drift is 3–4× higher per rule (Muon H 4.8e-3)

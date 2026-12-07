@@ -1,0 +1,29 @@
+== 2026-12-07T15:40:28Z
+nas5:/srv/nfs/data/user_data/vineethb  500G  399G  102G  80% /data/user_data/vineethb
+== before
+425K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/canary/canary-adam-HR
+554K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/canary/canary-muon-HR
+40G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/canary/canary-sep-adam
+26G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/canary/canary-sep-muon
+25G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/canary/canary-sep-sgd
+118G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/canary/canary-sep-soap
+393K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/canary/canary-sgd-HR
+458K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/canary/canary-soap-HR
+32M	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/pilots
+163G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs
+22M	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseB
+12M	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseD
+remove /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/canary/canary-sep-sgd/ckpt (25G)
+remove /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/canary/canary-sep-adam/ckpt (40G)
+remove /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/canary/canary-sep-muon/ckpt (26G)
+remove /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/canary/canary-sep-soap/ckpt (118G)
+== after
+425K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/canary/canary-adam-HR
+554K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/canary/canary-muon-HR
+618K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/canary/canary-sep-adam
+586K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/canary/canary-sep-muon
+554K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/canary/canary-sep-sgd
+586K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/canary/canary-sep-soap
+393K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/canary/canary-sgd-HR
+458K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/canary/canary-soap-HR
+nas5:/srv/nfs/data/user_data/vineethb  500G  341G  160G  69% /data/user_data/vineethb
