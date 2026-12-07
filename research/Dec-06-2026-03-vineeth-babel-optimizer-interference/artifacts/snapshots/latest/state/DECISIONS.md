@@ -190,3 +190,16 @@ fell to ~0 with lengthening answers). Choice 1.2e-5 (log distance 0.32 to the re
 |Δ log p| sensitivity agrees. Muon seed 0 on general now; seed 1 on preempt (8-round checkpoints) with Adam/SGD seed 1.
 Mechanism note: the matched-drift Muon LR is 6× Adam's; Muon's hidden-matrix update moves weights ~4× as far
 (relative step 3.1e-5 vs 7.3e-6) for the same probe drift.
+
+## 2026-12-07 — Phase A SOAP configuration frozen: lr 4e-6 (below matched drift; recorded limitation)
+Grid 1e-6, 2e-6, 4e-6, 1.2e-5, 3.6e-5. Median drift 7.7e-6, 3.2e-5, 1.70e-4, 4.27e-3, (3.6e-5: cancelled at r05
+after collapse; partial record: mean |Δ log p| 0.3 in round 1). 1.2e-5 is unstable: max relative step 1.51e-4 >
+7.25e-5 (10× the reference median), from SOAP's large early steps while its eigenbasis settles (round-1 mean
+|Δ log p| 0.09, falling to 0.01 by round 14); its training success also fell (math 3.1% → 0.8–1.6% by r15–16).
+Choice by the rule: 4e-6 (stable, log distance 1.91; the |Δ log p| sensitivity agrees).
+Limitation: SOAP runs at ~7× less probe drift than the reference (1.7e-4 vs 1.14e-3), so its comparison is not at
+matched movement. A finer grid point between 4e-6 and 1.2e-5 is not allowed by the pre-registered rule (factor-3
+steps only, edge-triggered), and adding one after seeing these pilots would be selection on observed results; the
+report states the mismatch and treats SOAP's H vs H+R contrast (the within-optimizer interference effect, which the
+study targets) as the primary SOAP result, not cross-optimizer levels.
+Seed 0 on general; seed 1 on preempt with the other seed-1 runs.

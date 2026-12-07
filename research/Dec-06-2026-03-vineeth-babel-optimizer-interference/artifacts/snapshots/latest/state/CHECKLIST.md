@@ -38,10 +38,10 @@
 - [x] Calibration amendments 3 (reference exempt) and 4 (max-round gate on mean |Δ log p|); checkpoint storage guard (tests 40/40; GPU canary)
 - [x] Frozen: Adam 2e-6, SGD 2.5e-3
 - [x] Frozen: Muon 1.2e-5 (3.6e-5 unstable)
-- [ ] ACTIVE: SOAP choice (1.2e-5 finishing; 3.6e-5 cancelled as collapsed)
+- [x] Frozen: SOAP 4e-6 (1.2e-5 unstable; 3.6e-5 collapsed). Limitation: SOAP drift ~7× below reference (report)
 - [ ] Note for report: learning gate cannot fire at Phase A base rates (~4–6%); stability rests on drift and step gates
 
 ## 5. Phase A primary matrix (16 runs) and analysis; reviewed initial report
-- [ ] ACTIVE: seed 0 Adam/SGD/Muon × {H, HR} running on general; seed 1 Adam/SGD/Muon queued on preempt; SOAP when frozen
+- [ ] ACTIVE: all 16 Phase A primary runs submitted: seed 0 (8) on general, seed 1 (8) on preempt
 ## 6. Phases B–D: cap pilots (thinking), mining, calibration, matrices; final report
 ## 7. Close-out: reconcile 64 trajectories with ledger; clean-checkout reproduction; stop reviews

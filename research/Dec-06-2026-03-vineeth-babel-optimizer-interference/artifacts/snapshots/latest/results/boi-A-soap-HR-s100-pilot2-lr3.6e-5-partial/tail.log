@@ -1,0 +1,16 @@
+[2026-12-07 00:41:48] [+0s] ===== AE JOB START =====
+[2026-12-07 00:41:48] [+0s] exp=boi-A-soap-HR-s100-pilot2-lr3.6e-5-partial  sha=c91bb70c21d565780d334634352196a005f60552  job=11425082  node=babel-p9-32
+[2026-12-07 00:41:48] [+0s] restart=0  qos=preempt_cpu_qos  part=preempt
+[2026-12-07 00:41:48] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-A-soap-HR-s100-pilot2-lr3.6e-5-partial-c91bb70 git=c91bb70
+[2026-12-07 00:41:48] [+0s] PHASE distill -- running
+[2026-12-07 00:41:57] [+9s] PHASE distill -- ok
+[2026-12-07 00:41:57] [+9s] ===== AE JOB END  status=0  elapsed=9s =====
+[2026-12-07 00:41:57] [+9s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-A-soap-HR-s100-pilot2-lr3.6e-5-partial/c91bb70-f4e41591d21b:
+[2026-12-07 00:41:57] [+9s]   drwxr-xr-x 2 vineethb vineethb     8 Dec  7 00:41 .
+[2026-12-07 00:41:57] [+9s]   drwxr-xr-x 3 vineethb vineethb     3 Dec  7 00:41 ..
+[2026-12-07 00:41:57] [+9s]   -rw-r--r-- 1 vineethb vineethb 15400 Dec  7 00:41 groups.jsonl.gz
+[2026-12-07 00:41:57] [+9s]   -rw-r--r-- 1 vineethb vineethb 67182 Dec  7 00:41 layers.jsonl.gz
+[2026-12-07 00:41:57] [+9s]   -rw-r--r-- 1 vineethb vineethb  7535 Dec  7 00:41 rounds.jsonl
+[2026-12-07 00:41:57] [+9s]   -rw-r--r-- 1 vineethb vineethb  4312 Dec  7 00:41 run_start_1796616810.json
+[2026-12-07 00:41:57] [+9s]   -rw-r--r-- 1 vineethb vineethb 27701 Dec  7 00:41 schedule.json
+[2026-12-07 00:41:57] [+9s]   -rw-r--r-- 1 vineethb vineethb 11138 Dec  7 00:41 steps.jsonl.gz
