@@ -64,6 +64,7 @@
 - [x] Host requests: SGD/Adam/Muon 180G, SOAP 360G; first checkpoint sized from the stores; storage guard
 - [ ] ACTIVE: Phase A 8 HRsep runs submitted 14:20–15:05Z (queued behind 6 shared runs; replicate held last)
 - [ ] Phase A analysis and initial report cover all three conditions (contrasts, replay decomposition)
+- [ ] Analysis: zero-gradient-step share and group mix (all-wrong/mixed) per run and block; motion on zero-gradient steps (carry); test whether Muon H s0's signal starvation (zero-grad steps 33→75%) repeats in Muon H s1
 ## 6. Phases B–D: cap pilots (thinking), mining, calibration, matrices (24 runs per phase incl. HRsep); final report
 - [x] Phase B cap frozen: 30,720 tokens (cap pilots on dev items; DECISIONS)
 - [x] Phase B puzzle levels decided (DECISIONS 16:55Z: caesar L0–2, letter_jumble L1–3, word_sorting L3–4, spell_backward L0–1, historical)
