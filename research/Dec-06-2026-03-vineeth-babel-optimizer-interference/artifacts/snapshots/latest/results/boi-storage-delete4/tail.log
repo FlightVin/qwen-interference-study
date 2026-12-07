@@ -1,0 +1,13 @@
+[2026-12-07 07:51:22] [+0s] ===== AE JOB START =====
+[2026-12-07 07:51:22] [+0s] exp=boi-storage-delete4  sha=616434b1257c226225274a828a3cede262b73320  job=11428570  node=babel-p9-32
+[2026-12-07 07:51:22] [+0s] restart=0  qos=preempt_cpu_qos  part=preempt
+[2026-12-07 07:51:22] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-storage-delete4-616434b git=616434b
+[2026-12-07 07:51:22] [+0s] PHASE delete -- running
+[2026-12-07 07:52:12] [+50s] PHASE delete -- ok
+[2026-12-07 07:52:12] [+50s] ===== AE JOB END  status=0  elapsed=50s =====
+[2026-12-07 07:52:12] [+50s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-storage-delete4/616434b-b348c410ab74:
+[2026-12-07 07:52:12] [+50s]   drwxr-xr-x 2 vineethb vineethb    5 Dec  7 07:51 .
+[2026-12-07 07:52:12] [+50s]   drwxr-xr-x 3 vineethb vineethb    3 Dec  7 07:51 ..
+[2026-12-07 07:52:12] [+50s]   -rw-r--r-- 1 vineethb vineethb    0 Dec  7 07:51 chmod_errors.txt
+[2026-12-07 07:52:12] [+50s]   -rw-r--r-- 1 vineethb vineethb 1099 Dec  7 07:52 delete.txt
+[2026-12-07 07:52:12] [+50s]   -rw-r--r-- 1 vineethb vineethb    0 Dec  7 07:51 rm_errors.txt

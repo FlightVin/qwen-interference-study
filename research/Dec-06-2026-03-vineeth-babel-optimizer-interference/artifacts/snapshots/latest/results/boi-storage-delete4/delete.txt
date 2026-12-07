@@ -1,0 +1,27 @@
+== host babel-p9-32 2026-12-07T12:51:22Z
+nas5:/srv/nfs/data/user_data/vineethb  500G  288G  213G  58% /data/user_data/vineethb
+== /data/user_data/vineethb/pdc-study
+top level:
+total 67
+drwxr-xr-x 3 vineethb vineethb 3 Dec  6 18:54 .
+drwx------ 7 vineethb vineethb 8 Dec  6 13:49 ..
+drwxr-x--- 3 vineethb vineethb 3 Dec  6 18:46 ars
+total 67
+drwxr-x---  3 vineethb vineethb  3 Dec  6 18:46 .
+drwxr-xr-x  3 vineethb vineethb  3 Dec  6 18:54 ..
+dr-xr-xr-x 21 vineethb vineethb 21 Nov 28 00:49 runs
+size before: 25G; files: 3532
+not owned by vineethb: 0
+chmod errors: 0
+rm errors: 0
+DELETED
+== after
+nas5:/srv/nfs/data/user_data/vineethb  500G  264G  237G  53% /data/user_data/vineethb
+total 486
+drwx------ 6 vineethb vineethb      7 Dec  7 07:51 .
+drwxr-xr-x 6 root     root          0 Dec  7 07:51 ..
+drwxr-xr-x 4 vineethb vineethb      4 Oct 21 17:43 .cache
+drwxr-x--- 4 vineethb vineethb      4 Dec  6 19:00 envs
+drwxr-xr-x 3 vineethb vineethb      3 Dec  6 13:49 research
+drwxr-xr-x 7 vineethb vineethb      7 Oct 20 21:52 robomimic
+-rw-r--r-- 1 vineethb vineethb 135959 Oct 20 21:27 wllms-runs.md

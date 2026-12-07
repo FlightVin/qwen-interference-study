@@ -8,7 +8,7 @@
 - [x] Branch, study folder, launcher (`env.sh`, `ae-run`), harness init, `config.sh`, `ae setup`/`doctor`
 - [x] Self-tests `ae-smoke`, `ae-smoke-dep`, `ae-smoke-gen` passed
 - [x] Preemption recovery (job 11418650): requeued mid-phase; `once` ran once; `count` resumed from 60 on another node; final 240
-- [x] Storage deletion: target absent on verified mount; recorded (DECISIONS)
+- [x] Storage deletion: target absent on verified mount; recorded (DECISIONS); pdc-study read-only remainder deleted 12:51Z 7 Dec after owner confirmation (delete4)
 - [x] Env build: venv + model and dataset pins
 - [x] Register study in `research/README.md` on main (4eb3659)
 - [x] Hourly review scheduler: test wake fired 2026-12-06T19:24Z (late: fires only when idle); hourly job dc8c5b57 at :13 (+jitter) confirmed by CronList; limitation in reviews/README.md

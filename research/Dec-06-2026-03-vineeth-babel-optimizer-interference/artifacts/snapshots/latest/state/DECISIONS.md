@@ -100,6 +100,9 @@ discrete-critics,wllms}. Done by boi-storage-delete2/3 with path, symlink and ow
 (19.3 GB); pdc-study reduced from 153 GB to 25 GB. The remainder, pdc-study/ars/runs (3,532 files, mode 444, folders
 555, set read-only on Nov 28), was not deleted: removing it requires restoring write permission first, which I asked
 the owner to confirm. Free space now 447 GB.
+Addendum (2026-12-07 12:51Z): the owner confirmed in chat ("You may delete it"). boi-storage-delete4 restored
+owner-write permission inside /data/user_data/$USER/pdc-study only (find -xdev, no symlink following; 0 files owned by
+others; 0 chmod errors) and removed it: 25 GB, 3,532 files, 0 rm errors. pdc-study is gone. Free space 213 → 237 GB.
 
 ## 2026-12-07 — second amendment to LR calibration: drift measured in fp32 on a fixed probe (before any LR choice)
 Evidence. (1) The first five pilots (Adam 1/2/4e-6, Muon 1/2e-6) gave per-token k3 KL(behavior‖current) of
