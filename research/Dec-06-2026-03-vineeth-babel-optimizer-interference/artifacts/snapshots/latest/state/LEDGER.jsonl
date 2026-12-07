@@ -161,3 +161,4 @@
 {"expid":"boi-A-soap-HRsep-s0","jobid":"11429958","sha":"4942ad391aa3743c9c29d79bda87af01e76458e0","expsha":"81416ccdd163","submitted":"2026-12-07T15:01:46Z","deps":""}
 {"expid":"boi-A-soap-HRsep-s1","jobid":"11429968","sha":"4942ad391aa3743c9c29d79bda87af01e76458e0","expsha":"22783a4b6f02","submitted":"2026-12-07T15:01:55Z","deps":""}
 {"expid":"boi-B-tputprobe-rtxpro","jobid":"11430244","sha":"5cb60d27834d27ad65bd7f55c02ac9f69a3c1b49","expsha":"f4bcf4a91a40","submitted":"2026-12-07T15:31:48Z","deps":""}
+{"expid":"boi-storage-canaryclean","jobid":"11430339","sha":"963024b73e8b71fa1c82bee733c8504e85292d28","expsha":"899fbe6bea2b","submitted":"2026-12-07T15:39:51Z","deps":""}
