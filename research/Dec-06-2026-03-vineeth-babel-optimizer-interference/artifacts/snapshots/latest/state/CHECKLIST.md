@@ -37,10 +37,11 @@
 - [x] Canary of the fp32 probe code (2 rounds): drift and fp32 finite-change fields present, finite, nonzero
 - [x] Calibration amendments 3 (reference exempt) and 4 (max-round gate on mean |Δ log p|); checkpoint storage guard (tests 40/40; GPU canary)
 - [x] Frozen: Adam 2e-6, SGD 2.5e-3
-- [ ] ACTIVE: Muon (1.2e-5 closest; 3.6e-5 bracket finishing) and SOAP (1.2e-5, 3.6e-5 running) choices
+- [x] Frozen: Muon 1.2e-5 (3.6e-5 unstable)
+- [ ] ACTIVE: SOAP choice (1.2e-5 finishing; 3.6e-5 cancelled as collapsed)
 - [ ] Note for report: learning gate cannot fire at Phase A base rates (~4–6%); stability rests on drift and step gates
 
 ## 5. Phase A primary matrix (16 runs) and analysis; reviewed initial report
-- [ ] ACTIVE: seed 0 Adam/SGD × {H, HR} running (started 04:10–04:30Z); Muon, SOAP seed 0 when frozen; seed 1 next
+- [ ] ACTIVE: seed 0 Adam/SGD/Muon × {H, HR} running on general; seed 1 Adam/SGD/Muon queued on preempt; SOAP when frozen
 ## 6. Phases B–D: cap pilots (thinking), mining, calibration, matrices; final report
 ## 7. Close-out: reconcile 64 trajectories with ledger; clean-checkout reproduction; stop reviews

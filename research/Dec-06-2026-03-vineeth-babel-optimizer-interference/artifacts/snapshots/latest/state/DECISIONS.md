@@ -182,3 +182,11 @@ Other settings as fixed on 2026-12-06 (momentum, betas, clip 1.0, weight decay 0
 rounds, held-out evaluation after rounds 16/32/48/64, checkpoint every 16 rounds (general pool) with the storage
 guard, L40S, 16 h wall. Adam and SGD start now (seed 0 first); Muon and SOAP join when frozen. Start order does not
 affect any run (same code, items, seeds and GPU type).
+
+## 2026-12-07 — Phase A Muon configuration frozen: lr 1.2e-5
+Grid 1e-6, 2e-6, 4e-6, 1.2e-5, 3.6e-5 (amendment 3 extensions). Median drift 9.2e-6, 4.3e-5, 1.9e-4, 1.57e-3,
+1.43e-2. 3.6e-5 is unstable (max relative step 9.46e-5 > 10× reference median 7.25e-5; puzzle training success
+fell to ~0 with lengthening answers). Choice 1.2e-5 (log distance 0.32 to the reference; interior; stable); the
+|Δ log p| sensitivity agrees. Muon seed 0 on general now; seed 1 on preempt (8-round checkpoints) with Adam/SGD seed 1.
+Mechanism note: the matched-drift Muon LR is 6× Adam's; Muon's hidden-matrix update moves weights ~4× as far
+(relative step 3.1e-5 vs 7.3e-6) for the same probe drift.

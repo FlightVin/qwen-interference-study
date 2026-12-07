@@ -117,3 +117,12 @@
 {"expid":"boi-A-adam-HR-s0","jobid":"11424206","sha":"1bdfb117730bdb7bf780eafc05be59684d7a178c","expsha":"a9675c5a9da2","submitted":"2026-12-07T04:17:33Z","deps":""}
 {"expid":"boi-A-sgd-H-s0","jobid":"11424208","sha":"1bdfb117730bdb7bf780eafc05be59684d7a178c","expsha":"ad2ef9bf0917","submitted":"2026-12-07T04:17:43Z","deps":""}
 {"expid":"boi-A-sgd-HR-s0","jobid":"11424214","sha":"1bdfb117730bdb7bf780eafc05be59684d7a178c","expsha":"f669651e2c6a","submitted":"2026-12-07T04:17:54Z","deps":""}
+{"expid":"boi-A-adam-H-s1","jobid":"11424383","sha":"8aea7d128d0b6b5d7ed3b05f4235fda974f328cc","expsha":"67febd5a09ce","submitted":"2026-12-07T04:40:29Z","deps":""}
+{"expid":"boi-A-adam-HR-s1","jobid":"11424385","sha":"8aea7d128d0b6b5d7ed3b05f4235fda974f328cc","expsha":"975a18f6e811","submitted":"2026-12-07T04:40:39Z","deps":""}
+{"expid":"boi-A-sgd-H-s1","jobid":"11424388","sha":"8aea7d128d0b6b5d7ed3b05f4235fda974f328cc","expsha":"cc60c830e13e","submitted":"2026-12-07T04:40:50Z","deps":""}
+{"expid":"boi-A-sgd-HR-s1","jobid":"11424389","sha":"8aea7d128d0b6b5d7ed3b05f4235fda974f328cc","expsha":"d642112dbf8a","submitted":"2026-12-07T04:41:01Z","deps":""}
+{"expid":"boi-A-muon-H-s0","jobid":"11424395","sha":"9738ee5207143e09ec9eff44e53c30a530f2362b","expsha":"330686a5cadd","submitted":"2026-12-07T04:42:32Z","deps":""}
+{"expid":"boi-A-muon-HR-s0","jobid":"11424407","sha":"9738ee5207143e09ec9eff44e53c30a530f2362b","expsha":"383ee60f31f6","submitted":"2026-12-07T04:42:41Z","deps":""}
+{"expid":"boi-A-muon-H-s1","jobid":"11424409","sha":"9738ee5207143e09ec9eff44e53c30a530f2362b","expsha":"e8101735e41d","submitted":"2026-12-07T04:42:53Z","deps":""}
+{"expid":"boi-A-muon-HR-s1","jobid":"11424410","sha":"9738ee5207143e09ec9eff44e53c30a530f2362b","expsha":"69c9e1b272f7","submitted":"2026-12-07T04:43:04Z","deps":""}
+{"expid":"boi-A-soap-HR-s100-pilot2-lr3.6e-5-partial","jobid":"11425082","sha":"c91bb70c21d565780d334634352196a005f60552","expsha":"f4e41591d21b","submitted":"2026-12-07T05:40:37Z","deps":"boi-A-soap-HR-s100-pilot2-lr3.6e-5"}
