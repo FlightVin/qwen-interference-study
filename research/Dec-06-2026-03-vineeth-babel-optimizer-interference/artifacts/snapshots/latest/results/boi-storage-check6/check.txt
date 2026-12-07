@@ -1,0 +1,20 @@
+== host babel-m5-32 2026-12-07T23:37:48Z
+nas5:/srv/nfs/data/user_data/vineethb  500G  305G  196G  61% /data/user_data/vineethb
+A-adam-HR-s0 running final=MISSING ckpt=39G
+A-adam-HR-s1 DONE final=3.3G 2026-12-07T19:23:53Z 310 tensors ['BF16']
+A-adam-HRsep-s0 running final=MISSING ckpt=40G
+A-adam-HRsep-s1 running final=MISSING ckpt=
+A-adam-H-s0 DONE final=3.3G 2026-12-07T13:40:12Z 310 tensors ['BF16']
+A-adam-H-s1 DONE final=3.3G 2026-12-07T17:45:30Z 310 tensors ['BF16']
+A-muon-HR-s0 DONE final=3.3G 2026-12-07T18:28:16Z 310 tensors ['BF16']
+A-muon-HR-s1 running final=MISSING ckpt=23G
+A-muon-H-s0 DONE final=3.3G 2026-12-07T09:03:44Z 310 tensors ['BF16']
+A-muon-H-s1 running final=MISSING ckpt=14G
+A-sgd-HR-s0 DONE final=3.3G 2026-12-07T15:31:44Z 310 tensors ['BF16']
+A-sgd-HR-s1 running final=MISSING ckpt=19G
+A-sgd-H-s0 DONE final=3.3G 2026-12-07T17:10:38Z 310 tensors ['BF16']
+A-sgd-H-s1 DONE final=3.3G 2026-12-07T23:15:09Z 310 tensors ['BF16']
+A-soap-HR-s0 DONE final=3.3G 2026-12-07T13:45:01Z 310 tensors ['BF16']
+A-soap-HR-s1 running final=MISSING ckpt=58G
+A-soap-H-s0 DONE final=3.3G 2026-12-07T11:22:13Z 310 tensors ['BF16']
+A-soap-H-s1 running final=MISSING ckpt=52G
