@@ -59,10 +59,13 @@
 - [x] Implementation: Trainer(separate=True), cond HRsep; counterfactual shadows SS/SI/PS/PI on layers 0/13/27
 - [x] CPU suite incl. tests/test_separate.py passes (boi-cpu-tests6: 78/78 at 3c10438)
 - [x] Independent code review: no blocking defect; 11 findings fixed or dispositioned (audits/separate-state-review.md)
-- [ ] ACTIVE: GPU canaries HRsep (SGD passed 14:00Z: resume ok, ckpt 27 GB, MaxRSS 80 GiB, SGD control on GPU ok), all four rules (boi-canary-sep-*: 2 rounds + checkpoint, resume to round 3; MaxRSS, time per step); 6 queued shared jobs held until the canaries start, then released
-- [ ] Memory/storage plan per rule from canary MaxRSS (DECISIONS entry written; host request pending canaries)
-- [ ] Phase A: 8 HRsep runs (adam/sgd/muon/soap × s0/s1) submitted ahead of the replicate
+- [x] GPU canaries HRsep, all four rules passed (resume ok). MaxRSS GiB / checkpoint GB: SGD 80/27, Adam 124/40, Muon 87/~30, SOAP 320 (at limit, survived)/118
+- [x] Host requests: SGD/Adam/Muon 180G, SOAP 360G; first checkpoint sized from the stores; storage guard
+- [ ] ACTIVE: Phase A 8 HRsep runs submitted 14:20–15:05Z (queued behind 6 shared runs; replicate held last)
 - [ ] Phase A analysis and initial report cover all three conditions (contrasts, replay decomposition)
 ## 6. Phases B–D: cap pilots (thinking), mining, calibration, matrices (24 runs per phase incl. HRsep); final report
+- [x] Phase B cap frozen: 30,720 tokens (cap pilots on dev items; DECISIONS)
+- [ ] Phase B puzzle levels (from the B puzzle pilot by level) and screening on preempt
+- [ ] Phase D cap (D pilots running on preempt)
 - [ ] Before B–D code freeze: full-tensor vLLM sync assert at r1; SOAP fp64 eigh fallback; load_ckpt falls back to ckpt.old and refuses to truncate logs without a checkpoint; clean stale ckpt.tmp*
 ## 7. Close-out: reconcile 64 trajectories with ledger; clean-checkout reproduction; stop reviews

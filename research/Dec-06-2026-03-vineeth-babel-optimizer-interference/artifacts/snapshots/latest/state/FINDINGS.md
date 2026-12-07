@@ -114,3 +114,4 @@
 - 2026-12-07  **boi-canary-sep-muon**  COMPLETED  sha=85d33d8d0f68a4cc2fc43a5debd92c13cef96c05  job=11429002  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-canary-sep-muon/
 - 2026-12-07  **boi-B-pilot-cappilot-math**  COMPLETED  sha=b891fa480a64682dad82970bed5493663bbe9218  job=11419023  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-B-pilot-cappilot-math/
 - 2026-12-07  **boi-B-capcurve**  COMPLETED  sha=5672cf3c43a216eb9e1fddea5d2954238bd47bfe  job=11429713  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-B-capcurve/
+- 2026-12-07  **boi-canary-sep-soap**  COMPLETED  sha=85d33d8d0f68a4cc2fc43a5debd92c13cef96c05  job=11429003  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-canary-sep-soap/

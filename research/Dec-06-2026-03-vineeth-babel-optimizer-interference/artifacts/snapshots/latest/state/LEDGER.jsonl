@@ -158,3 +158,5 @@
 {"expid":"boi-A-muon-HRsep-s0","jobid":"11429591","sha":"5b78f4ed346e6447c29b8d9ae790d23f9013ff89","expsha":"dafa90668e1c","submitted":"2026-12-07T14:26:44Z","deps":""}
 {"expid":"boi-A-muon-HRsep-s1","jobid":"11429592","sha":"5b78f4ed346e6447c29b8d9ae790d23f9013ff89","expsha":"6bf492f06c71","submitted":"2026-12-07T14:26:55Z","deps":""}
 {"expid":"boi-B-capcurve","jobid":"11429713","sha":"5672cf3c43a216eb9e1fddea5d2954238bd47bfe","expsha":"83f25a7f3e32","submitted":"2026-12-07T14:43:33Z","deps":""}
+{"expid":"boi-A-soap-HRsep-s0","jobid":"11429958","sha":"4942ad391aa3743c9c29d79bda87af01e76458e0","expsha":"81416ccdd163","submitted":"2026-12-07T15:01:46Z","deps":""}
+{"expid":"boi-A-soap-HRsep-s1","jobid":"11429968","sha":"4942ad391aa3743c9c29d79bda87af01e76458e0","expsha":"22783a4b6f02","submitted":"2026-12-07T15:01:55Z","deps":""}
