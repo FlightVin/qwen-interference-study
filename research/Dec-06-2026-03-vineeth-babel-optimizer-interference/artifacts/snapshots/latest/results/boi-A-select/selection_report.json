@@ -1,0 +1,231 @@
+{
+ "math_train": {
+  "eligible_per_k": {
+   "0": 542,
+   "1": 101,
+   "2": 49,
+   "3": 32,
+   "4": 29,
+   "5": 23
+  },
+  "selected_per_k": {
+   "0": 11,
+   "1": 11,
+   "2": 11,
+   "3": 11,
+   "4": 10,
+   "5": 10
+  },
+  "target_per_k": {
+   "0": 11,
+   "1": 11,
+   "2": 11,
+   "3": 11,
+   "4": 10,
+   "5": 10
+  },
+  "moves": [],
+  "exclusions": {
+   "censored_or_incomplete": 410,
+   "k_gt5": 46
+  },
+  "grader_flags": [],
+  "selected": 64,
+  "complete": true,
+  "family_counts": {
+   "math:Discrete Mathematics": 10,
+   "math:[]": 1,
+   "math:Number Theory": 9,
+   "math:Applied Mathematics": 9,
+   "math:Geometry": 10,
+   "math:Algebra": 11,
+   "math:Calculus": 3,
+   "math:Precalculus": 2,
+   "math:AIME": 9
+  },
+  "sha256": "545aa82872dd57afce96495a123d97828ac6400421c12c107a0f86765337baeb"
+ },
+ "math_heldout": {
+  "eligible_per_k": {
+   "0": 663,
+   "1": 147,
+   "2": 96,
+   "3": 66,
+   "4": 48,
+   "5": 27
+  },
+  "selected_per_k": {
+   "0": 11,
+   "1": 11,
+   "2": 11,
+   "3": 11,
+   "4": 10,
+   "5": 10
+  },
+  "target_per_k": {
+   "0": 11,
+   "1": 11,
+   "2": 11,
+   "3": 11,
+   "4": 10,
+   "5": 10
+  },
+  "moves": [],
+  "exclusions": {
+   "censored_or_incomplete": 393,
+   "k_gt5": 61
+  },
+  "grader_flags": [],
+  "selected": 64,
+  "complete": true,
+  "family_counts": {
+   "math:AIME": 12,
+   "math:Discrete Mathematics": 9,
+   "math:Calculus": 5,
+   "math:Geometry": 10,
+   "math:Algebra": 7,
+   "math:Number Theory": 10,
+   "math:Applied Mathematics": 7,
+   "math:Precalculus": 4
+  },
+  "sha256": "dcdf346501730bf730cb4eef67e4341ed2eb0b5f87da1e5480457387e1cc39ad"
+ },
+ "math_panel": {
+  "n": 64,
+  "sha256": "dff5f6e9babaf4862b033e58057d82fe1a03edac84bf0a4fbd3fc4cb1efa52e4"
+ },
+ "puzzle_train": {
+  "eligible_per_k": {
+   "0": 343,
+   "1": 59,
+   "2": 25,
+   "3": 24,
+   "4": 23,
+   "5": 26
+  },
+  "selected_per_k": {
+   "0": 11,
+   "1": 11,
+   "2": 11,
+   "3": 11,
+   "4": 10,
+   "5": 10
+  },
+  "target_per_k": {
+   "0": 11,
+   "1": 11,
+   "2": 11,
+   "3": 11,
+   "4": 10,
+   "5": 10
+  },
+  "moves": [],
+  "exclusions": {
+   "k_gt5": 27,
+   "censored_or_incomplete": 90,
+   "flag_grader_defect": 25
+  },
+  "grader_flags": [
+   "pz-spell_backward-L0-s33200-041",
+   "pz-spell_backward-L0-s33200-088",
+   "pz-spell_backward-L1-s33201-020",
+   "pz-spell_backward-L1-s33201-028",
+   "pz-spell_backward-L1-s33201-040",
+   "pz-spell_backward-L0-s33200-012",
+   "pz-spell_backward-L0-s33200-017",
+   "pz-spell_backward-L0-s33200-144",
+   "pz-spell_backward-L1-s33201-021",
+   "pz-spell_backward-L1-s33201-057",
+   "pz-spell_backward-L1-s33201-089",
+   "pz-spell_backward-L1-s33201-135",
+   "pz-spell_backward-L0-s33200-021",
+   "pz-spell_backward-L0-s33200-056",
+   "pz-spell_backward-L1-s33201-009",
+   "pz-spell_backward-L1-s33201-091",
+   "pz-spell_backward-L1-s33201-136",
+   "pz-word_sorting-L2-s33002-012",
+   "hpt-spell_backward-L2-s5002-118",
+   "pz-spell_backward-L0-s33200-008",
+   "pz-spell_backward-L0-s33200-023",
+   "pz-spell_backward-L0-s33200-109",
+   "pz-spell_backward-L1-s33201-062",
+   "pz-spell_backward-L1-s33201-127",
+   "pz-spell_backward-L1-s33201-159"
+  ],
+  "selected": 64,
+  "complete": true,
+  "family_counts": {
+   "puzzle:word_sorting": 19,
+   "puzzle:letter_jumble": 22,
+   "puzzle:spell_backward": 20,
+   "puzzle:caesar_cipher": 3
+  },
+  "sha256": "ca4f50bdf30975552f2e79e625f66c8c5a46b3ee82e925dbcf134db5872c0d4e"
+ },
+ "puzzle_heldout": {
+  "eligible_per_k": {
+   "0": 374,
+   "1": 71,
+   "2": 39,
+   "3": 29,
+   "4": 14,
+   "5": 14
+  },
+  "selected_per_k": {
+   "0": 11,
+   "1": 11,
+   "2": 11,
+   "3": 11,
+   "4": 10,
+   "5": 10
+  },
+  "target_per_k": {
+   "0": 11,
+   "1": 11,
+   "2": 11,
+   "3": 11,
+   "4": 10,
+   "5": 10
+  },
+  "moves": [],
+  "exclusions": {
+   "censored_or_incomplete": 100,
+   "k_gt5": 20,
+   "flag_grader_defect": 19
+  },
+  "grader_flags": [
+   "pz-spell_backward-L1-s34201-000",
+   "pz-spell_backward-L1-s34201-044",
+   "pz-spell_backward-L0-s34200-004",
+   "pz-spell_backward-L0-s34200-058",
+   "pz-spell_backward-L1-s34201-058",
+   "pz-letter_jumble-L0-s34100-130",
+   "pz-spell_backward-L0-s34200-030",
+   "pz-spell_backward-L0-s34200-074",
+   "pz-spell_backward-L0-s34200-158",
+   "pz-spell_backward-L1-s34201-059",
+   "pz-spell_backward-L1-s34201-121",
+   "pz-spell_backward-L1-s34201-126",
+   "pz-word_sorting-L0-s34000-059",
+   "pz-word_sorting-L0-s34000-065",
+   "pz-spell_backward-L0-s34200-094",
+   "pz-spell_backward-L1-s34201-067",
+   "pz-spell_backward-L1-s34201-090",
+   "pz-spell_backward-L1-s34201-110",
+   "pz-spell_backward-L1-s34201-135"
+  ],
+  "selected": 64,
+  "complete": true,
+  "family_counts": {
+   "puzzle:letter_jumble": 21,
+   "puzzle:word_sorting": 19,
+   "puzzle:spell_backward": 22,
+   "puzzle:caesar_cipher": 2
+  },
+  "sha256": "ba055811a0191050a00a0a2992dceae7a8f9c5eedaa1eb52791c276fa8a2c23c"
+ },
+ "puzzle_panel": {
+  "n": 62,
+  "sha256": "c5f805149e890e052860863c96054115f81732b7d0eeb0bdb5c1d2079bc33e10"
+ }
+}

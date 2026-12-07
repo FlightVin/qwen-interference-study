@@ -1,0 +1,21 @@
+== host babel-m5-28 2026-12-06T23:58:52Z
+nas5:/srv/nfs/data/user_data/vineethb  500G   68G  433G  14% /data/user_data/vineethb
+== /data/user_data/vineethb/envs/ogpo-cu12
+size before: 7.1G
+rm errors: 0
+DELETED
+== /data/user_data/vineethb/envs/discrete-critics
+size before: 6.1G
+rm errors: 0
+DELETED
+== /data/user_data/vineethb/envs/wllms
+size before: 6.1G
+rm errors: 0
+DELETED
+== after
+nas5:/srv/nfs/data/user_data/vineethb  500G   54G  447G  11% /data/user_data/vineethb
+total 196
+drwxr-x---  4 vineethb vineethb  4 Dec  6 19:00 .
+drwx------  7 vineethb vineethb  8 Dec  6 13:49 ..
+drwxr-x--- 29 vineethb vineethb 31 Sep 30 12:21 plotextra
+drwxr-xr-x 24 vineethb vineethb 25 Sep 24 22:31 v6extra

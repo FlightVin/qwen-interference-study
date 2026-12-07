@@ -1,0 +1,15 @@
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA:
+total 198
+drwxr-xr-x  6 vineethb vineethb  6 Dec  6 19:04 .
+drwxr-xr-x 13 vineethb vineethb 14 Dec  6 14:38 ..
+drwxr-xr-x  3 vineethb vineethb  3 Dec  6 14:18 pilot
+drwxr-xr-x  4 vineethb vineethb  4 Dec  6 15:00 screen
+drwxr-xr-x  2 vineethb vineethb  9 Dec  6 18:51 selected.v1-superseded
+drwxr-xr-x  4 vineethb vineethb  4 Dec  6 19:04 superseded-v1
+
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/superseded-v1:
+total 132
+drwxr-xr-x 4 vineethb vineethb 4 Dec  6 19:04 .
+drwxr-xr-x 6 vineethb vineethb 6 Dec  6 19:04 ..
+drwxr-xr-x 3 vineethb vineethb 3 Dec  6 18:53 baseline
+drwxr-xr-x 5 vineethb vineethb 5 Dec  6 18:53 pilots

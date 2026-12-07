@@ -1,0 +1,40 @@
+[2026-12-06 16:35:15] [screen] effective config: {"temperature": 1.0, "top_p": 1.0, "top_k": -1, "min_p": 0.0, "repetition_penalty": 1.0, "presence_penalty": 0.0, "frequency_penalty": 0.0, "max_tokens": 8192} | gen defaults: {}
+[2026-12-06 18:50:10] [screen] 232/232 items  3152 tok/s  134.9 min
+[2026-12-06 18:50:15] [+8132s] PHASE screen -- ok
+[2026-12-06 18:50:15] [+8132s] PHASE summary -- running
+[2026-12-06 18:50:15] {
+[2026-12-06 18:50:15]  "n_items": 232,
+[2026-12-06 18:50:15]  "status": {
+[2026-12-06 18:50:15]   "wrong": 10613,
+[2026-12-06 18:50:15]   "ok": 987,
+[2026-12-06 18:50:15]   "truncated": 16
+[2026-12-06 18:50:15]  },
+[2026-12-06 18:50:15]  "draws": 11616,
+[2026-12-06 18:50:15]  "mean_tokens": 2196.3612258953167,
+[2026-12-06 18:50:15]  "max_tokens": 8192,
+[2026-12-06 18:50:15]  "mean_reasoning_tokens": 0.0,
+[2026-12-06 18:50:15]  "hist_role_k": {
+[2026-12-06 18:50:15]   "heldout|cens": 42,
+[2026-12-06 18:50:15]   "heldout|0": 37,
+[2026-12-06 18:50:15]   "heldout|1": 12,
+[2026-12-06 18:50:15]   "heldout|2": 9,
+[2026-12-06 18:50:15]   "heldout|3": 1,
+[2026-12-06 18:50:15]   "heldout|4": 1,
+[2026-12-06 18:50:15]   "heldout|5": 5,
+[2026-12-06 18:50:15]   "heldout|6": 7,
+[2026-12-06 18:50:15]   "train|cens": 40,
+[2026-12-06 18:50:15]   "train|0": 45,
+[2026-12-06 18:50:15]   "train|1": 13,
+[2026-12-06 18:50:15]   "train|2": 7,
+[2026-12-06 18:50:15]   "train|3": 3,
+[2026-12-06 18:50:15]   "train|4": 2,
+[2026-12-06 18:50:15]   "train|5": 2,
+[2026-12-06 18:50:15]   "train|6": 6
+[2026-12-06 18:50:15]  }
+[2026-12-06 18:50:15] }
+[2026-12-06 18:50:15] [+8132s] PHASE summary -- ok
+[2026-12-06 18:50:15] [+8132s] ===== AE JOB END  status=0  elapsed=8132s =====
+[2026-12-06 18:50:15] [+8132s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-A-mascr-ext1-03/13d7728-d26f21272b5c:
+[2026-12-06 18:50:15] [+8132s]   drwxr-xr-x 2 vineethb vineethb     3 Dec  6 18:50 .
+[2026-12-06 18:50:15] [+8132s]   drwxr-xr-x 3 vineethb vineethb     3 Dec  6 16:34 ..
+[2026-12-06 18:50:15] [+8132s]   -rw-r--r-- 1 vineethb vineethb 37687 Dec  6 18:50 summary.json

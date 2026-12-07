@@ -86,3 +86,17 @@ memory verified by the SOAP/Muon/Adam canaries after the memory fix); (2) math a
 engine calls, so H and H+R produce identical math samples whenever their weights are identical (round 1).
 Resume fidelity: bit-exact on CPU for every rule (tests); on GPU the comparison is confounded by kernel
 nondeterminism across node types, so it cannot be tested more tightly than "same distribution".
+
+## 2026-12-07 — grader audit outcome and re-selection (before any primary run)
+Audit (`audits/phaseA-grader-audit.md`): the 44 puzzle zero-success flags are true failures under Reasoning Gym's
+checker → cleared; omni-1244 is a Math-Verify false positive (1 of 312 successes) → excluded as not reliably gradable.
+The grader stays frozen (it is also the training reward); LaTeX-space answers (0.015% of puzzle answers) stay wrong.
+Selection v2 replaces v1; v1 outputs are archived, not deleted. The pilots and baselines that had started on v1 were
+cancelled and re-run on v2 so all calibration runs share one item set. No held-out outcome informed this decision.
+
+## 2026-12-07 — storage cleanup authorised by the owner (outside this study's folder)
+Owner instruction (chat, 2026-12-06): delete /data/user_data/$USER/pdc-study in full and envs/{ogpo-cu12,
+discrete-critics,wllms}. Done by boi-storage-delete2/3 with path, symlink and owner checks: the three envs deleted
+(19.3 GB); pdc-study reduced from 153 GB to 25 GB. The remainder, pdc-study/ars/runs (3,532 files, mode 444, folders
+555, set read-only on Nov 28), was not deleted: removing it requires restoring write permission first, which I asked
+the owner to confirm. Free space now 447 GB.

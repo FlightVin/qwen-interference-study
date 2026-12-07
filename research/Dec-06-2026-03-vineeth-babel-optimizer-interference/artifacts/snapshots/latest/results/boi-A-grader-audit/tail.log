@@ -1,0 +1,12 @@
+[2026-12-06 18:57:50] [+0s] ===== AE JOB START =====
+[2026-12-06 18:57:50] [+0s] exp=boi-A-grader-audit  sha=295595ace98f2122c31474ecad73dbf27a900d83  job=11421698  node=babel-n5-20
+[2026-12-06 18:57:50] [+0s] restart=0  qos=preempt_cpu_qos  part=preempt
+[2026-12-06 18:57:50] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-A-grader-audit-295595a git=295595a
+[2026-12-06 18:57:50] [+0s] PHASE main -- running
+[2026-12-06 18:57:58] {"flagged_draws": 114, "families": {"math:AIME": 24, "math:Algebra": 24, "math:Applied Mathematics": 24, "math:Calculus": 24, "math:Discrete Mathematics": 24, "math:Geometry": 24, "math:Number Theory": 24, "math:Precalculus": 24, "math:[]": 24, "puzzle:caesar_cipher": 24, "puzzle:letter_jumble": 24, "puzzle:spell_backward": 24, "puzzle:word_sorting": 24}}
+[2026-12-06 18:57:58] [+8s] PHASE main -- ok
+[2026-12-06 18:57:58] [+8s] ===== AE JOB END  status=0  elapsed=8s =====
+[2026-12-06 18:57:58] [+8s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-A-grader-audit/295595a-c6c7e38d29c5:
+[2026-12-06 18:57:58] [+8s]   drwxr-xr-x 2 vineethb vineethb      3 Dec  6 18:57 .
+[2026-12-06 18:57:58] [+8s]   drwxr-xr-x 3 vineethb vineethb      3 Dec  6 18:57 ..
+[2026-12-06 18:57:58] [+8s]   -rw-r--r-- 1 vineethb vineethb 265760 Dec  6 18:57 grader_audit.json

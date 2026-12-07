@@ -1,0 +1,64 @@
+== babel-u5-16 2026-12-06T23:56:46Z
+nas5:/srv/nfs/data/user_data/vineethb  500G   68G  433G  14% /data/user_data/vineethb
+== remaining
+25G	/data/user_data/vineethb/pdc-study
+/data/user_data/vineethb/pdc-study
+/data/user_data/vineethb/pdc-study/ars
+/data/user_data/vineethb/pdc-study/ars/runs
+/data/user_data/vineethb/pdc-study/ars/runs/system
+/data/user_data/vineethb/pdc-study/ars/runs/ars-c51-seaquest-s1
+/data/user_data/vineethb/pdc-study/ars/runs/ars-c51-asterix-s2
+/data/user_data/vineethb/pdc-study/ars/runs/ars-hlgauss-qbert-s2
+/data/user_data/vineethb/pdc-study/ars/runs/ars-c51-breakout-s1
+/data/user_data/vineethb/pdc-study/ars/runs/logs
+/data/user_data/vineethb/pdc-study/ars/runs/ars-c51-seaquest-s2
+/data/user_data/vineethb/pdc-study/ars/runs/ars-hlgauss-qbert-s1
+/data/user_data/vineethb/pdc-study/ars/runs/ars-c51-asterix-s1
+/data/user_data/vineethb/pdc-study/ars/runs/ars-c51-breakout-s2
+/data/user_data/vineethb/pdc-study/ars/runs/ars-hlgauss-asterix-s1
+/data/user_data/vineethb/pdc-study/ars/runs/probes
+/data/user_data/vineethb/pdc-study/ars/runs/ars-c51-qbert-s1
+/data/user_data/vineethb/pdc-study/ars/runs/ars-hlgauss-breakout-s2
+/data/user_data/vineethb/pdc-study/ars/runs/ars-hlgauss-seaquest-s2
+/data/user_data/vineethb/pdc-study/ars/runs/ars-c51-qbert-s2
+/data/user_data/vineethb/pdc-study/ars/runs/ars-hlgauss-asterix-s2
+/data/user_data/vineethb/pdc-study/ars/runs/ars-hlgauss-breakout-s1
+/data/user_data/vineethb/pdc-study/ars/runs/ars-hlgauss-seaquest-s1
+== owners/modes of directories
+    148 vineethb vineethb 555
+      1 vineethb vineethb 750
+      1 vineethb vineethb 755
+== owners/modes of files
+   3532 vineethb vineethb 444
+== sample
+drwxr-xr-x  3 vineethb vineethb  3 Dec  6 18:54 /data/user_data/vineethb/pdc-study
+drwxr-x---  3 vineethb vineethb  3 Dec  6 18:46 /data/user_data/vineethb/pdc-study/ars
+dr-xr-xr-x 21 vineethb vineethb 21 Nov 28 00:49 /data/user_data/vineethb/pdc-study/ars/runs
+dr-xr-xr-x  7 vineethb vineethb 11 Nov 28 04:03 /data/user_data/vineethb/pdc-study/ars/runs/ars-c51-asterix-s1
+dr-xr-xr-x  7 vineethb vineethb 11 Nov 28 04:03 /data/user_data/vineethb/pdc-study/ars/runs/ars-c51-asterix-s2
+dr-xr-xr-x  7 vineethb vineethb 11 Nov 28 05:03 /data/user_data/vineethb/pdc-study/ars/runs/ars-c51-breakout-s1
+dr-xr-xr-x  7 vineethb vineethb 11 Nov 28 04:26 /data/user_data/vineethb/pdc-study/ars/runs/ars-c51-breakout-s2
+dr-xr-xr-x  7 vineethb vineethb 11 Nov 28 04:18 /data/user_data/vineethb/pdc-study/ars/runs/ars-c51-qbert-s1
+dr-xr-xr-x  7 vineethb vineethb 11 Nov 28 04:07 /data/user_data/vineethb/pdc-study/ars/runs/ars-c51-qbert-s2
+dr-xr-xr-x  7 vineethb vineethb 11 Nov 28 04:09 /data/user_data/vineethb/pdc-study/ars/runs/ars-c51-seaquest-s1
+dr-xr-xr-x  7 vineethb vineethb 11 Nov 28 04:23 /data/user_data/vineethb/pdc-study/ars/runs/ars-c51-seaquest-s2
+dr-xr-xr-x  7 vineethb vineethb 11 Nov 28 04:03 /data/user_data/vineethb/pdc-study/ars/runs/ars-hlgauss-asterix-s1
+dr-xr-xr-x  7 vineethb vineethb 11 Nov 28 04:03 /data/user_data/vineethb/pdc-study/ars/runs/ars-hlgauss-asterix-s2
+dr-xr-xr-x  7 vineethb vineethb 11 Nov 28 04:56 /data/user_data/vineethb/pdc-study/ars/runs/ars-hlgauss-breakout-s1
+dr-xr-xr-x  7 vineethb vineethb 11 Nov 28 04:14 /data/user_data/vineethb/pdc-study/ars/runs/ars-hlgauss-breakout-s2
+dr-xr-xr-x  7 vineethb vineethb 11 Nov 28 04:14 /data/user_data/vineethb/pdc-study/ars/runs/ars-hlgauss-qbert-s1
+dr-xr-xr-x  7 vineethb vineethb 11 Nov 28 04:08 /data/user_data/vineethb/pdc-study/ars/runs/ars-hlgauss-qbert-s2
+dr-xr-xr-x  7 vineethb vineethb 11 Nov 28 04:10 /data/user_data/vineethb/pdc-study/ars/runs/ars-hlgauss-seaquest-s1
+dr-xr-xr-x  7 vineethb vineethb 11 Nov 28 04:12 /data/user_data/vineethb/pdc-study/ars/runs/ars-hlgauss-seaquest-s2
+dr-xr-xr-x  2 vineethb vineethb 34 Nov 28 00:48 /data/user_data/vineethb/pdc-study/ars/runs/logs
+== lsattr
+lsattr: Operation not supported While reading flags on /data/user_data/vineethb/pdc-study/ars/runs
+lsattr: Operation not supported While reading flags on /data/user_data/vineethb/pdc-study/ars/runs/ars-c51-asterix-s1
+lsattr: Operation not supported While reading flags on /data/user_data/vineethb/pdc-study/ars/runs/ars-c51-asterix-s2
+lsattr: Operation not supported While reading flags on /data/user_data/vineethb/pdc-study/ars/runs/ars-c51-breakout-s1
+lsattr: Operation not supported While reading flags on /data/user_data/vineethb/pdc-study/ars/runs/ars-c51-breakout-s2
+lsattr: Operation not supported While reading flags on /data/user_data/vineethb/pdc-study/ars/runs/ars-c51-qbert-s1
+lsattr: Operation not supported While reading flags on /data/user_data/vineethb/pdc-study/ars/runs/ars-c51-qbert-s2
+lsattr: Operation not supported While reading flags on /data/user_data/vineethb/pdc-study/ars/runs/ars-c51-seaquest-s1
+lsattr: Operation not supported While reading flags on /data/user_data/vineethb/pdc-study/ars/runs/ars-c51-seaquest-s2
+lsattr: Operation not supported While reading flags on /data/user_data/vineethb/pdc-study/ars/runs/ars-hlgauss-asterix-s1

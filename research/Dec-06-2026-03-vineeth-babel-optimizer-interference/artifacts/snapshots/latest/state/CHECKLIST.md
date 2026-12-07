@@ -26,13 +26,14 @@
 - [x] Candidate universes + frozen roles (rebuilt once before screening; DECISIONS)
 - [x] Puzzle level pilot on dev items; levels chosen (DECISIONS)
 - [x] Math screen 12/12 complete; every bin of both splits filled from Omni-MATH alone
-- [ ] ACTIVE: AIME expansion screen (929 candidates; 2/4 shards done, 2 running); selection waits on it
+- [x] AIME expansion screen 4/4 complete
 - [x] Puzzle screen wave 1 complete; every bin of both splits filled (wave 2 not needed)
-- [ ] Grader audit: >= 24 answers per family; zero-success grader-defect checks; boundary tests k=5/6
-- [ ] Seeded balanced selection (10/11 per k), manifests with hashes; 128 baseline draws; panel; phase baseline eval
+- [x] Grader audit (audits/phaseA-grader-audit.md): 44 puzzle flags cleared (true failures); omni-1244 excluded (Math-Verify false positive); boundary tests k=5/6 in test_select
+- [x] Seeded balanced selection v2 (job 11421790): all four splits 64 items, every bin at target, no moves; v1 archived
+- [ ] ACTIVE: 128 baseline draws (math 2 shards, puzzle 2 shards); phase baseline eval (panel + held-out)
 
 ## 4. Phase A optimizer calibration (training-only pilots, seeds 100/101)
-- [ ] Adam reference 2e-6 stability check; SGD, SOAP, Muon LR grids (small log range); freeze configs
+- [ ] ACTIVE: 12 LR pilots on selection v2 (seed 100, 16 rounds, L40S), queued; then freeze configs
 
 ## 5. Phase A primary matrix (16 runs) and analysis; reviewed initial report
 ## 6. Phases B–D: cap pilots (thinking), mining, calibration, matrices; final report
