@@ -1,0 +1,9 @@
+[2026-12-07 03:33:06] [+0s] ===== AE JOB START =====
+[2026-12-07 03:33:06] [+0s] exp=boi-storage-check4  sha=5ccdc6a25b76a99b470b238d7b1b43437555aecb  job=11426618  node=babel-p5-16
+[2026-12-07 03:33:06] [+0s] restart=0  qos=preempt_cpu_qos  part=preempt
+[2026-12-07 03:33:06] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-storage-check4-5ccdc6a git=5ccdc6a
+[2026-12-07 03:33:06] [+0s] PHASE check -- running
+[2026-12-07 03:33:21] [+15s] PHASE check -- FAILED (status 1)
+[2026-12-07 03:33:21] [+15s] ===== AE JOB END  status=1  elapsed=15s =====
+[2026-12-07 03:33:21] [+15s] NOT complete. If this was a preemption Slurm has already requeued the
+[2026-12-07 03:33:21] [+15s] same JobID; a dependent afterany job correctly stays PENDING.
