@@ -1,0 +1,114 @@
+{
+ "run_id": "A-muon-HR-s100-pilot-lr1e-6",
+ "phase": {
+  "name": "A",
+  "model": "Qwen/Qwen3-1.7B",
+  "thinking": false,
+  "decoding": {
+   "max_tokens": 8192,
+   "max_model_len": 10240,
+   "temperature": 1.0,
+   "top_p": 1.0,
+   "top_k": -1,
+   "min_p": 0.0,
+   "repetition_penalty": 1.0,
+   "presence_penalty": 0.0,
+   "frequency_penalty": 0.0
+  },
+  "frozen": true,
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+ },
+ "rule": "muon",
+ "opt": {
+  "rule": "muon",
+  "lr": 1e-06,
+  "momentum": 0.9,
+  "nesterov": false,
+  "betas": [
+   0.9,
+   0.999
+  ],
+  "eps": 1e-08,
+  "soap_shampoo_beta": 0.95,
+  "soap_freq": 10,
+  "soap_max_precond_dim": 10000,
+  "muon_momentum": 0.95,
+  "muon_ns_steps": 5,
+  "muon_scale": 0.2,
+  "fallback_lr": null
+ },
+ "cond": "HR",
+ "seed": 100,
+ "rounds": 16,
+ "git_sha": "4514bca81faedf2451e4cab0520584215c5fb36c",
+ "boi_hash": "4dac37d772c31625",
+ "slurm_job": "11421812",
+ "host": "babel-q5-24",
+ "split_dir": "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/selected",
+ "split_sha": {
+  "math_heldout.json": "dcdf346501730bf730cb4eef67e4341ed2eb0b5f87da1e5480457387e1cc39ad",
+  "math_panel.json": "dff5f6e9babaf4862b033e58057d82fe1a03edac84bf0a4fbd3fc4cb1efa52e4",
+  "math_train.json": "2eb06af1d9531ed75ae363164f335cc1319e275589bcc540337af3da39df91a3",
+  "puzzle_heldout.json": "e10c9b32ec292805fbbf52ddc60c6f17329e819f49a42847c90e56ec95f6af85",
+  "puzzle_panel.json": "c5f805149e890e052860863c96054115f81732b7d0eeb0bdb5c1d2079bc33e10",
+  "puzzle_train.json": "9af98d163899276b05a39b70e37952b4fe76fb2fd9d2bedca02b556783ed77a0",
+  "selection_report.json": "4668ac23f4edea2e685eff19ae8bc3bd7f112dd5d127df365ba88dd37ba7f35a"
+ },
+ "loss": "per answer token-mean PPO-clip(0.2) surrogate; per task sum/32; L=L_H+L_R; clip global L2 1.0",
+ "adv": "(r-mean)/(std_pop+1e-6) within 16",
+ "behavior": "round-start trainer no-grad log-probs",
+ "effective_decoding": {
+  "phase": {
+   "name": "A",
+   "model": "Qwen/Qwen3-1.7B",
+   "thinking": false,
+   "decoding": {
+    "max_tokens": 8192,
+    "max_model_len": 10240,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": -1,
+    "min_p": 0.0,
+    "repetition_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0
+   },
+   "frozen": true
+  },
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "sampling_params": {
+   "temperature": 1.0,
+   "top_p": 1.0,
+   "top_k": -1,
+   "min_p": 0.0,
+   "repetition_penalty": 1.0,
+   "presence_penalty": 0.0,
+   "frequency_penalty": 0.0,
+   "max_tokens": 8192
+  },
+  "model_generation_defaults_applied": {},
+  "generation_config_mode": "vllm",
+  "max_model_len": 10240,
+  "dtype": "torch.bfloat16",
+  "chat_template_thinking_on_tail": "<|im_start|>user\nx<|im_end|>\n<|im_start|>assistant\n",
+  "chat_template_thinking_off_tail": "|>user\nx<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "thinking_off_has_empty_think": true,
+  "thinking_on_has_empty_think": false
+ },
+ "trainer_audit": {
+  "n_tensors": 310,
+  "n_weights": 1720574976,
+  "tied_embedding_lm_head": true,
+  "param_dtypes": [
+   "torch.float32"
+  ],
+  "groups": {
+   "fallback": 311288832,
+   "matrix": 1409286144
+  },
+  "opt_store_bytes": 0,
+  "diag_store_bytes": 0,
+  "resident": false
+ },
+ "resumed_from_round": 0
+}

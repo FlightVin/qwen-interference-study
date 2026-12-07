@@ -1,0 +1,11 @@
+[2026-12-06 20:31:46] [+0s] ===== AE JOB START =====
+[2026-12-06 20:31:46] [+0s] exp=boi-cpu-tests2  sha=54b2444f29937b581f6533ddbba38cfeafe6f9ca  job=11422634  node=babel-n9-28
+[2026-12-06 20:31:46] [+0s] restart=0  qos=preempt_cpu_qos  part=preempt
+[2026-12-06 20:31:46] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-cpu-tests2-54b2444 git=54b2444
+[2026-12-06 20:31:46] [+0s] PHASE main -- running
+[2026-12-06 20:33:08] [+82s] PHASE main -- ok
+[2026-12-06 20:33:08] [+82s] ===== AE JOB END  status=0  elapsed=82s =====
+[2026-12-06 20:33:08] [+82s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-cpu-tests2/54b2444-8f4695015eed:
+[2026-12-06 20:33:08] [+82s]   drwxr-xr-x 2 vineethb vineethb   3 Dec  6 20:33 .
+[2026-12-06 20:33:08] [+82s]   drwxr-xr-x 3 vineethb vineethb   3 Dec  6 20:31 ..
+[2026-12-06 20:33:08] [+82s]   -rw-r--r-- 1 vineethb vineethb 110 Dec  6 20:33 pytest.txt

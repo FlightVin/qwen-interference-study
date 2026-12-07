@@ -100,3 +100,24 @@ discrete-critics,wllms}. Done by boi-storage-delete2/3 with path, symlink and ow
 (19.3 GB); pdc-study reduced from 153 GB to 25 GB. The remainder, pdc-study/ars/runs (3,532 files, mode 444, folders
 555, set read-only on Nov 28), was not deleted: removing it requires restoring write permission first, which I asked
 the owner to confirm. Free space now 447 GB.
+
+## 2026-12-07 — second amendment to LR calibration: drift measured in fp32 on a fixed probe (before any LR choice)
+Evidence. (1) The first five pilots (Adam 1/2/4e-6, Muon 1/2e-6) gave per-token k3 KL(behavior‖current) of
+3.7–4.5e-4 at step positions 2–4: flat across positions and across a 4× LR range, while relative motion scaled with
+the LR. (2) Check `boi-A-klfloor` (job 11422579; original weights, 8 math answers, 6,142 tokens): under bf16 autocast,
+any weight change, even one that alters the bf16 cast of 0.01% of weights (step 1e-8), gives k3 ≈ 4e-4 (|Δlogp|
+≈ 0.009/token); a random-sign step gives the same floor up to 3e-5. In fp32 the same steps give k3 ∝ step² (6e-7 at
+1e-8, 6e-5 at 1e-7, 5e-3 at 1e-6 along the gradient sign; 2e-9 for a random sign at 1e-8). bf16 vs fp32 at w0: 3e-4.
+The bf16 activation rounding re-randomises with any weight change, so the bf16 KL measures rounding, not policy motion.
+Rule (replaces the KL statistic of the first amendment; grids, Adam reference and edge rule unchanged):
+- Statistic: median over rounds 1–16 of the fp32 k3 drift of a fixed probe across each round's four steps, math
+  probe. Probe: 16 math and 16 puzzle TRAINING items (seeded), the first baseline answer of each (original model),
+  completions cut to 1,024 tokens; log-probs without autocast or TF32 at every round boundary (`drift_fp32` in
+  rounds.jsonl). Choice: the stable LR whose statistic is closest on a log scale to the Adam 2e-6 pilot's.
+- Stability gate: finite; max per-step relative motion ≤ 10× the Adam reference median; max per-round fp32 drift
+  ≤ 10× the Adam reference median; training success rounds 13–16 not below rounds 1–4 by more than 10 points.
+- All 12 pilots re-run with this code (tag `pilot2`), so every grid point has the same diagnostics. The first-round
+  pilots stay in `pilots/` as stability evidence only.
+Consequences for the main runs: the per-step bf16 KL and the bf16 finite-change diagnostic are floor-limited; the
+code now also logs fp32 versions (round drift of the probe; L_H change before/after the replay step in fp32). Training
+itself is unchanged: PPO ratios carry ~1% per-token rounding noise, far inside the 0.2 clip range.

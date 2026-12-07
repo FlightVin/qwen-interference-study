@@ -30,10 +30,11 @@
 - [x] Puzzle screen wave 1 complete; every bin of both splits filled (wave 2 not needed)
 - [x] Grader audit (audits/phaseA-grader-audit.md): 44 puzzle flags cleared (true failures); omni-1244 excluded (Math-Verify false positive); boundary tests k=5/6 in test_select
 - [x] Seeded balanced selection v2 (job 11421790): all four splits 64 items, every bin at target, no moves; v1 archived
-- [ ] ACTIVE: 128 baseline draws (math 2 shards, puzzle 2 shards); phase baseline eval (panel + held-out)
+- [x] 128 baseline draws (math, puzzle) and phase baseline eval (panel + held-out) complete
 
 ## 4. Phase A optimizer calibration (training-only pilots, seeds 100/101)
-- [ ] ACTIVE: 12 LR pilots on selection v2 (seed 100, 16 rounds, L40S), queued; then freeze configs
+- [x] KL measurement check: bf16 floor ~4e-4 (boi-A-klfloor); calibration amendment 2 (fp32 probe drift)
+- [ ] ACTIVE: 12 pilot2 runs (fp32 drift probe) after canary + tests (39/39 pass); then choose LRs, freeze configs
 
 ## 5. Phase A primary matrix (16 runs) and analysis; reviewed initial report
 ## 6. Phases B–D: cap pilots (thinking), mining, calibration, matrices; final report
