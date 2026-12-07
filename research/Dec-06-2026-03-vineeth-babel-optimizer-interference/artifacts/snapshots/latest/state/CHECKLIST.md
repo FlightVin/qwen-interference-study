@@ -18,7 +18,8 @@
 - [x] GPU smoke (L40S, driver 610, decoding exact, templates OK, 8.8K tok/s)
 - [x] Trainer GPU canaries (dev items, H+R, 3 rounds incl. checkpoint/resume) for all four rules pass (audit §3–4)
 - [x] GPU resume fidelity: confounded by kernel nondeterminism across node types → L40S pin + separate math call (DECISIONS)
-- [ ] Precision audit file `audits/implementation-audit.md` (dtypes, optimizer internals, checkpoint fidelity)
+- [x] Precision audit file `audits/implementation-audit.md` (policy holds; 3 minor issues; fixes scheduled for B–D)
+- [ ] Same-seed replicate control boi-A-adam-H-s0-rep (queued after the 16 primary runs)
 - [ ] Eight-round audit per arm: pairing, coverage, 32 steps
 - [ ] Interrupted vs uninterrupted resume on GPU (real model, 2 rounds)
 
@@ -44,4 +45,5 @@
 ## 5. Phase A primary matrix (16 runs) and analysis; reviewed initial report
 - [ ] ACTIVE: all 16 Phase A primary runs: seed 0 (8) running on general; seed 1 (8) pending on general (moved from preempt 06:45Z)
 ## 6. Phases B–D: cap pilots (thinking), mining, calibration, matrices; final report
+- [ ] Before B–D code freeze: full-tensor vLLM sync assert at r1; SOAP fp64 eigh fallback; load_ckpt falls back to ckpt.old and refuses to truncate logs without a checkpoint; clean stale ckpt.tmp*
 ## 7. Close-out: reconcile 64 trajectories with ledger; clean-checkout reproduction; stop reviews

@@ -203,3 +203,11 @@ steps only, edge-triggered), and adding one after seeing these pilots would be s
 report states the mismatch and treats SOAP's H vs H+R contrast (the within-optimizer interference effect, which the
 study targets) as the primary SOAP result, not cross-optimizer levels.
 Seed 0 on general; seed 1 on preempt with the other seed-1 runs.
+
+## 2026-12-07 — implementation audit outcome; same-seed replicate control
+`audits/implementation-audit.md`: precision policy holds; three minor issues (partial vLLM sync check; no fp64 eigh
+fallback in SOAP; a crash during a checkpoint write can restart a run from round 0). Phase A code is not changed
+mid-matrix (all 16 runs share revision e9abf6d); fixes go into Phases B–D. New control: `boi-A-adam-H-s0-rep`, an
+identical same-seed replicate of Adam H seed 0, queued behind the 16 primary runs, to measure divergence caused by
+GPU kernel nondeterminism alone (sampling seeds derive from phase, purpose, seed, task, item, round and draw, not
+from the run id). H vs H+R differences are read against this floor.
