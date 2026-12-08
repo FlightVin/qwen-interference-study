@@ -282,3 +282,30 @@ difference within a pair. This replaces the planned data-driven D cap choice. Th
 (`boi-D-pilot-cappilot-math`, already at 30,720) is kept: it now reports D truncation and success at this cap, which the
 report must state. The D puzzle pilot (also 30,720) stands as the level evidence. Qwen3-4B's native context is 32,768,
 so the cap fits without rope scaling.
+
+## 2026-12-08 00:20Z — Owner amendment 2 (128 rounds): implementation
+Recorded verbatim in OWNER-INSTRUCTIONS.md. Implementation (commit 20c3cbb):
+- Schedule: 16 passes of 8 rounds (was 8). Pass p is seeded stream_seed(phase, "perm", task, seed, p), so rounds 1–64 are
+  exactly the original schedule (code/tests/test_schedule.py checks every round of phases A–D, seeds 0–1, both
+  tasks); passes 9–16 are new independent shuffles. Everything else (LRs, clipping, group size, steps per round,
+  decoding, data, seeds) is unchanged.
+- Held-out evaluation every 16 rounds through 128 (8 evaluations). The common panel stays at step 256 (r64, mandate)
+  and is added at the final step 512 (r128).
+- No final model weights or optimizer states are kept: final_bf16 export removed; the rolling checkpoint (every 16
+  rounds, fp32 weights + optimizer states + RNG + sampler) exists only for preemption recovery and is deleted on
+  completion. Run time limit 46 h (general partition max 48 h).
+- Completed 64-round runs (10): restarted from the original pretrained weights with the same seeds and configurations.
+  Their run dirs were archived to phaseA/superseded-64r (results, logs, diagnostics, schedules kept; final_bf16 files
+  deleted, 33 GB) and the local copies to artifacts/results/superseded-64r. They are not used in any analysis.
+- Running runs: extended only from a full fp32 checkpoint (weights, optimizer states, RNG, sampler, diagnostic
+  accumulators) under the new code. Continuity argument: the H/H+R training path of the new code is numerically
+  identical to the pinned code of these runs (diff since 27821da/5b2f1e0 only adds the HRsep path, store-size records
+  and a copy=True in host streaming; HRsep since 5b78f4e: no trainer change), and the schedule for rounds ≤ 64 is
+  identical. Rounds after the checkpoint are re-run (as after a preemption) and attempt-1 rounds after it are
+  discarded. Three runs about to finish r64 (Muon H s1, SGD H+R s1, SOAP H s1) were cancelled at 23:46Z so their r48
+  checkpoints survived (completion would have deleted them); they resumed at r49. The five other running runs
+  (Adam H+R s0, Muon H+R s1, SOAP H+R s1, Adam HRsep s0, Adam HRsep s1) continue on their pinned code to their next
+  checkpoint (r48 / r48 / r48 / r48 / r16), are then cancelled and resumed under the new code.
+- Queue order: the 17 fresh restarts (10 completed runs, 6 HRsep, the replicate) were submitted on hold and are
+  released as slots free, after any pending resume (Slurm Nice is not available to the harness).
+- Pending owner question on final-weight precision is moot: the amendment says no final weights are kept.

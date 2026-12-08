@@ -11,10 +11,10 @@ slowdown comes from gradient direction, gradient clipping, optimizer state, or s
 optimizers (momentum SGD, Adam, SOAP, Muon) in four phases: Qwen3-1.7B and Qwen3-4B, each with thinking off and on.
 
 ## Success criteria
-1. All 96 trajectories finish 64 rounds (4 phases × 4 optimizers × {H, H+R shared, H+R separate} × seeds {0, 1};
+1. All 96 trajectories finish 128 rounds (owner amendment 2, 2026-12-07; was 64) (4 phases × 4 optimizers × {H, H+R shared, H+R separate} × seeds {0, 1};
    the separate-state condition added by owner amendment 1 on 2026-12-07), with every step logged, or each gap is
-   disclosed with its cause. Each trajectory has 256 combined updates, 8,192 math rollouts and (mixed conditions)
-   8,192 puzzle rollouts.
+   disclosed with its cause. Each trajectory has 512 combined updates, 16,384 math rollouts and (mixed conditions)
+   16,384 puzzle rollouts. Runs start from the original weights; no final weights or optimizer states are kept.
 2. Per phase, four verified data manifests (math/puzzle × train/held-out, 64 items each) that follow the
    eligibility rule exactly, and 128 fresh baseline draws per selected item.
 3. Every diagnostic in "Endpoints and diagnostics" exists for every run, with its coverage reported.
@@ -24,7 +24,8 @@ optimizers (momentum SGD, Adam, SOAP, Muon) in four phases: Qwen3-1.7B and Qwen3
 
 ## Hypotheses (pre-registered 2026-12-06)
 - **H1 (outcome).** For Adam, H+R learns math more slowly than H: the mean paired difference of round math
-  success over rounds 1–64 is negative.
+  success over rounds 1–64 is negative. (Amendment 2: the primary window becomes rounds 1–128; the pre-registered
+  1–64 window is still reported, from the same 128-round runs.)
 - **H2 (mechanism, Adam).** The slowdown comes mainly from the shared second moment, not from gradient
   conflict. Prediction: the optimizer-corrected cosine between g_H and g_R stays near 0. The per-block ratio of
   math update norms (H+R over H) tracks √s, where s = sum(v_H)/sum(v_H+v_R). Clipping changes the ratio by a
@@ -54,9 +55,10 @@ optimizers (momentum SGD, Adam, SOAP, Muon) in four phases: Qwen3-1.7B and Qwen3
 ## Endpoints and diagnostics (definitions fixed before training)
 - **Primary outcome.** Round r math success is the fraction correct over all 128 math answers sampled at the
   start of round r, before its updates (after 4(r−1) steps). The paired effect per phase, optimizer and seed
-  is mean over r = 1..64 of (success_HR − success_H), in percentage points. Negative means slower. Both seeds
+  is mean over r = 1..128 of (success_HR − success_H), in percentage points (amendment 2; rounds 1–64 also
+  reported as the pre-registered window). Negative means slower. Both seeds
   are reported, with their mean.
-- **Stall rule.** Use non-overlapping 8-round blocks b = 1..8. Flag blocks b and b+1 when:
+- **Stall rule.** Use non-overlapping 8-round blocks b = 1..16 (amendment 2; was 1..8). Flag blocks b and b+1 when:
   - mixed math rises by at most 2 points from block b to block b+1; and
   - mixed math trails H by at least 5 points in both blocks.
 
@@ -120,9 +122,9 @@ optimizers (momentum SGD, Adam, SOAP, Muon) in four phases: Qwen3-1.7B and Qwen3
   calibration, residuals by seed, per-active-gradient motion and net displacement. Compare with the
   frequency × magnitude estimate in Section 4 of Bhat and Goyal.
 - **Generalization.** Both held-out sets (64 items × 16 draws) are evaluated after the updates of rounds 16,
-  32, 48 and 64, in both conditions (H runs include puzzle retention). The phase baseline uses the same
+  32, 48, 64, 80, 96, 112 and 128 (amendment 2), in both conditions (H runs include puzzle retention). The phase baseline uses the same
   seeds, from one shared job. The common panel (64 math + 64 puzzle, unscreened) is evaluated at baseline
-  and after step 256. Where feasible, a sensitivity check covers the part of the 301-item set that is
+  and after steps 256 (r64) and 512 (r128, amendment 2). Where feasible, a sensitivity check covers the part of the 301-item set that is
   disjoint from training.
 
 ## Separate-state condition (owner amendment 1, 2026-12-07)
@@ -210,3 +212,13 @@ optimizers (momentum SGD, Adam, SOAP, Muon) in four phases: Qwen3-1.7B and Qwen3
 - A0 (owner, 2026-12-06): the full mandate, saved verbatim in `OWNER-INSTRUCTIONS.md`.
 - A1 (owner, 2026-12-07): separate optimizer states with independent clipping as a third condition (32 more
   trajectories, 96 in total); recorded verbatim at the end of `OWNER-INSTRUCTIONS.md`.
+
+## Amendment A2 — 128 rounds (owner, 2026-12-07 ~23:55Z)
+All 96 trajectories run 128 rounds (16 passes of 8 rounds; rounds 1–64 use the original schedule exactly). Completed
+64-round runs are restarted from the original weights with the same seeds and configurations; their results are archived
+(superseded-64r) and not analysed. Running runs are extended only from full fp32 checkpoints. No final weights or
+optimizer states are kept; rolling checkpoints exist only for preemption recovery. Held-out evaluation every 16 rounds
+through 128; panel at r64 and r128. Implementation and continuity argument: DECISIONS 2026-12-08 00:20Z.
+Resource forecast (Phase A, 8 general L40S GPUs): ~25 jobs × ~25 h ≈ 560 GPU-hours remaining → Phase A training ends
+~11 Dec (queue-dependent). Phases B–D at 128 rounds are forecast in the B screening plan (thinking answers ≈ 15k
+tokens make a B round ~1 GPU-hour on L40S), and the forecast goes to the owner before B–D primary training.

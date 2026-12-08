@@ -1,0 +1,11 @@
+[2026-12-07 18:48:50] [+0s] ===== AE JOB START =====
+[2026-12-07 18:48:50] [+0s] exp=boi-storage-amend2  sha=20c3cbb187b5b385f0ee9de5b90190d16a79eba0  job=11435576  node=babel-o9-16
+[2026-12-07 18:48:50] [+0s] restart=0  qos=preempt_cpu_qos  part=preempt
+[2026-12-07 18:48:50] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-storage-amend2-20c3cbb git=20c3cbb
+[2026-12-07 18:48:50] [+0s] PHASE archive -- running
+[2026-12-07 18:50:12] [+82s] PHASE archive -- ok
+[2026-12-07 18:50:12] [+82s] ===== AE JOB END  status=0  elapsed=82s =====
+[2026-12-07 18:50:12] [+82s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-storage-amend2/20c3cbb-921c319aa698:
+[2026-12-07 18:50:12] [+82s]   drwxr-xr-x 2 vineethb vineethb    3 Dec  7 18:48 .
+[2026-12-07 18:50:12] [+82s]   drwxr-xr-x 3 vineethb vineethb    3 Dec  7 18:48 ..
+[2026-12-07 18:50:12] [+82s]   -rw-r--r-- 1 vineethb vineethb 4270 Dec  7 18:50 amend2.txt

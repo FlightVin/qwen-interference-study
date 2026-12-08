@@ -1,0 +1,51 @@
+== host babel-o9-16 2026-12-07T23:48:50Z
+nas5:/srv/nfs/data/user_data/vineethb  500G  305G  196G  61% /data/user_data/vineethb
+A-adam-HR-s0: unfinished; ckpt round=32 size=39G other=
+A-adam-HR-s1: archived
+A-adam-HR-s1: final_bf16 deleted
+A-adam-HR-s1: kept ckpt_log.jsonl DONE.json evals.jsonl groups.jsonl probe0.pt rounds.jsonl run_start_1796634297.json schedule.json steps.jsonl 
+A-adam-HRsep-s0: unfinished; ckpt round=32 size=40G other=
+A-adam-HRsep-s1: unfinished; ckpt round=none size= other=
+A-adam-H-s0: archived
+A-adam-H-s0: final_bf16 deleted
+A-adam-H-s0: kept ckpt_log.jsonl DONE.json evals.jsonl groups.jsonl probe0.pt rounds.jsonl run_start_1796617175.json schedule.json steps.jsonl 
+A-adam-H-s1: archived
+A-adam-H-s1: final_bf16 deleted
+A-adam-H-s1: kept ckpt_log.jsonl DONE.json evals.jsonl groups.jsonl probe0.pt rounds.jsonl run_start_1796632230.json schedule.json steps.jsonl 
+A-muon-HR-s0: archived
+A-muon-HR-s0: final_bf16 deleted
+A-muon-HR-s0: kept ckpt_log.jsonl DONE.json evals.jsonl groups.jsonl probe0.pt rounds.jsonl run_start_1796619015.json schedule.json steps.jsonl 
+A-muon-HR-s1: unfinished; ckpt round=32 size=23G other=
+A-muon-H-s0: archived
+A-muon-H-s0: final_bf16 deleted
+A-muon-H-s0: kept ckpt_log.jsonl DONE.json evals.jsonl groups.jsonl probe0.pt rounds.jsonl run_start_1796618772.json schedule.json steps.jsonl 
+A-muon-H-s1: unfinished; ckpt round=48 size=14G other=
+A-sgd-HR-s0: archived
+A-sgd-HR-s0: final_bf16 deleted
+A-sgd-HR-s0: kept ckpt_log.jsonl DONE.json evals.jsonl groups.jsonl probe0.pt rounds.jsonl run_start_1796617648.json schedule.json steps.jsonl 
+A-sgd-HR-s1: unfinished; ckpt round=48 size=19G other=
+A-sgd-H-s0: archived
+A-sgd-H-s0: final_bf16 deleted
+A-sgd-H-s0: kept ckpt_log.jsonl DONE.json evals.jsonl groups.jsonl probe0.pt rounds.jsonl run_start_1796617466.json schedule.json steps.jsonl 
+A-sgd-H-s1: archived
+A-sgd-H-s1: final_bf16 deleted
+A-sgd-H-s1: kept ckpt_log.jsonl DONE.json evals.jsonl groups.jsonl probe0.pt rounds.jsonl run_start_1796655796.json schedule.json steps.jsonl 
+A-soap-HR-s0: archived
+A-soap-HR-s0: final_bf16 deleted
+A-soap-HR-s0: kept ckpt_log.jsonl DONE.json evals.jsonl groups.jsonl probe0.pt rounds.jsonl run_start_1796623235.json schedule.json steps.jsonl 
+A-soap-HR-s1: unfinished; ckpt round=32 size=58G other=
+A-soap-H-s0: archived
+A-soap-H-s0: final_bf16 deleted
+A-soap-H-s0: kept ckpt_log.jsonl DONE.json evals.jsonl groups.jsonl probe0.pt rounds.jsonl run_start_1796622751.json schedule.json steps.jsonl 
+A-soap-H-s1: unfinished; ckpt round=48 size=52G other=
+== other checkpoint/weights files outside runs/ and models/ (listing only)
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/compressed_tensors/transform/utils/hadamards.safetensors
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/cache/hf/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e/model-00001-of-00002.safetensors
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/cache/hf/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e/model-00002-of-00002.safetensors
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/cache/hf/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c/model-00003-of-00003.safetensors
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/cache/hf/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c/model-00002-of-00003.safetensors
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/cache/hf/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c/model-00001-of-00003.safetensors
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/cache/uv/archive-v0/KQNcH-g1AFKBa_6D/compressed_tensors/transform/utils/hadamards.safetensors
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/selftest/preempt-c183af8a1916df8bd3c50e547da0dbc290658c66/ckpt
+== after
+nas5:/srv/nfs/data/user_data/vineethb  500G  272G  229G  55% /data/user_data/vineethb

@@ -75,5 +75,16 @@
 ## 7. Close-out: reconcile 64 trajectories with ledger; clean-checkout reproduction; stop reviews
 - [ ] Standing (owner, 18:55Z): every review/update reports puzzle success (H+R training by block; held-out H vs H+R) next to math
 - [ ] SOAP HRsep s0/s1 HELD 21:50Z (free 201 GB); release when free ≥ ~250 GB
-- [ ] Owner decision pending (23:40Z): final weights precision — keep bf16 only / add bf16 Δθ / add fp32 final (completed runs: bf16 only, fp32 deleted)
+- [x] Final weights question superseded by owner amendment 2 (no final weights kept)
 - [ ] Exclude babel-m5-32 from GPU recipes (CUDA init failure 23:38Z; also excluded in cpu-tests)
+
+## Owner amendment 2 — 128 rounds (2026-12-07 ~23:55Z)
+- [x] Recorded verbatim (OWNER-INSTRUCTIONS) and implemented (commit 20c3cbb; DECISIONS 2026-12-08 00:20Z)
+- [x] Code: 16-pass schedule (rounds 1–64 unchanged, test_schedule.py), eval every 16 rounds to 128, panel r64 + r128, no final weights; recipes 46 h
+- [x] Archived 10 completed 64-round runs (cluster superseded-64r; local results/superseded-64r); final_bf16 deleted (33 GB)
+- [ ] CPU suite boi-cpu-tests7 on the new code
+- [x] Extensions resumed from r48: Muon H s1, SGD H+R s1, SOAP H s1 (cancelled 23:46Z before r64 completion)
+- [ ] Cancel + resume after next checkpoint: Adam H+R s0 (r48), Muon H+R s1 (r48), SOAP H+R s1 (r48), Adam HRsep s0 (r48), Adam HRsep s1 (r16) — none may reach r64 on old code
+- [ ] Release the 17 held fresh restarts as slots free (order: H/H+R, then HRsep (SOAP HRsep last, storage), replicate last)
+- [ ] Update PROJECT completion criteria, resource forecast (Phase A and B–D at 128 rounds), analysis/report plans
+- [ ] Phase B–D feasibility at 128 rounds: GPU-hour forecast to the owner
