@@ -1,0 +1,119 @@
+== host babel-q9-16 2026-12-08T18:14:09Z
+nas5:/srv/nfs/data/user_data/vineethb  500G  472G   29G  95% /data/user_data/vineethb
+== A-adam-HR-s0
+  ckpt: round=64
+    ckpt/diag.pt 21251202046 2026-12-08 00:04:18.452403943 -0500
+    ckpt/meta.json 31475 2026-12-08 00:04:19.418403221 -0500
+    ckpt/opt.pt 13764768303 2026-12-08 00:02:18.106493853 -0500
+    ckpt/weights.pt 6882399695 2026-12-08 00:01:05.784547882 -0500
+  ckpt.tmp2680318: round=NONE
+    ckpt.tmp2680318/diag.pt 21251202046 2026-12-08 12:49:13.214660567 -0500
+    ckpt.tmp2680318/opt.pt 4301254656 2026-12-08 12:00:11.727033311 -0500
+    ckpt.tmp2680318/weights.pt 6882399695 2026-12-08 12:06:29.103450127 -0500
+{"round": 64, "plan": "write", "free_gb": 202.02389504, "existing_gb": 41.898401524, "preempt": false, "time": 1796706010.274486}
+{"round": 80, "plan": "write", "free_gb": 159.584878592, "existing_gb": 41.898401519, "preempt": false, "time": 1796718362.1697297}
+{"round": 80, "math": {"success": 0.1875, "n": 128, "all_wro
+== A-adam-HR-s1
+{"round": 13, "math": {"success": 0.0546875, "n": 128, "all_
+== A-adam-HRsep-s0
+  ckpt: round=48
+    ckpt/cf.pt 8456682213 2026-12-07 20:24:28.414517926 -0500
+    ckpt/diag.pt 1243 2026-12-07 20:23:04.342579007 -0500
+    ckpt/meta.json 31468 2026-12-07 20:27:00.248407604 -0500
+    ckpt/opt.pt 13764768303 2026-12-07 20:25:51.337457671 -0500
+    ckpt/optR.pt 13764768929 2026-12-07 20:27:00.166407664 -0500
+    ckpt/weights.pt 6882399695 2026-12-07 20:23:40.455552770 -0500
+  ckpt.tmp2185870: round=NONE
+    ckpt.tmp2185870/cf.pt 8456682213 2026-12-08 09:15:46.590543128 -0500
+    ckpt.tmp2185870/diag.pt 1243 2026-12-08 00:51:09.623532173 -0500
+    ckpt.tmp2185870/opt.pt 8932394048 2026-12-08 09:52:45.068827091 -0500
+    ckpt.tmp2185870/optR.pt 13764768929 2026-12-08 09:15:46.283543351 -0500
+    ckpt.tmp2185870/weights.pt 6882399695 2026-12-08 09:15:46.732543024 -0500
+{"round": 48, "plan": "write", "free_gb": 202.072129536, "existing_gb": 42.868651871, "preempt": false, "time": 1796692983.2990808}
+{"round": 64, "plan": "write", "free_gb": 177.546985472, "existing_gb": 42.868651851, "preempt": false, "time": 1796709068.6362402}
+{"round": 64, "math": {"success": 0.1796875, "n": 128, "all_
+== A-adam-HRsep-s1
+  ckpt: round=NONE
+    ckpt/optR.pt 13764768929 2026-12-08 13:13:55.670144095 -0500
+  ckpt.tmp1897306: round=NONE
+    ckpt.tmp1897306/cf.pt 8456682213 2026-12-08 12:58:41.776984496 -0500
+    ckpt.tmp1897306/diag.pt 1243 2026-12-08 11:18:15.347285690 -0500
+    ckpt.tmp1897306/opt.pt 13764768303 2026-12-08 12:05:25.256536179 -0500
+    ckpt.tmp1897306/optR.pt 13764768929 2026-12-08 12:14:34.529922635 -0500
+    ckpt.tmp1897306/weights.pt 3932160000 2026-12-08 13:13:55.659144105 -0500
+{"round": 48, "plan": "write", "free_gb": 107.642617856, "existing_gb": 42.868651868, "preempt": false, "time": 1796710184.4976559}
+{"round": 64, "plan": "replace", "free_gb": 81.052827648, "existing_gb": 42.868651852, "preempt": false, "time": 1796744404.9789088}
+{"round": 64, "math": {"success": 0.359375, "n": 128, "all_w
+== A-adam-H-s1
+{"round": 11, "math": {"success": 0.0859375, "n": 128, "all_
+== A-muon-HR-s1
+  ckpt: round=64
+    ckpt/diag.pt 9372814303 2026-12-08 12:07:01.822408487 -0500
+    ckpt/meta.json 31464 2026-12-08 03:46:30.789797209 -0500
+    ckpt/opt.pt 8127566075 2026-12-08 12:42:20.782164638 -0500
+    ckpt/weights.pt 6882399695 2026-12-08 12:36:57.976552616 -0500
+  ckpt.tmp409085: round=NONE
+    ckpt.tmp409085/diag.pt 9372814303 2026-12-08 12:06:26.549453560 -0500
+    ckpt.tmp409085/opt.pt 8127566075 2026-12-08 12:05:46.132507882 -0500
+    ckpt.tmp409085/weights.pt 1281359872 2026-12-08 12:06:44.165429885 -0500
+{"round": 64, "plan": "write", "free_gb": 164.092706816, "existing_gb": 24.382811552, "preempt": false, "time": 1796718131.4300532}
+{"round": 80, "plan": "write", "free_gb": 77.541146624, "existing_gb": 24.382811537, "preempt": false, "time": 1796747160.6245446}
+{"round": 80, "math": {"success": 0.375, "n": 128, "all_wron
+== A-muon-H-s1
+  ckpt: round=80
+    ckpt/diag.pt 1243 2026-12-08 06:56:31.362594718 -0500
+    ckpt/meta.json 30906 2026-12-08 07:13:55.822758896 -0500
+    ckpt/opt.pt 8127566075 2026-12-08 12:50:23.063577554 -0500
+    ckpt/weights.pt 6882399695 2026-12-08 12:56:03.531170752 -0500
+  ckpt.old: round=NONE
+stat: cannot statx 'ckpt.old/*': No such file or directory
+{"round": 80, "plan": "write", "free_gb": 88.209358848, "existing_gb": 15.00999792, "preempt": false, "time": 1796730851.321601}
+{"round": 96, "plan": "skip", "free_gb": 22.883074048, "existing_gb": 15.009997919, "preempt": false, "time": 1796752563.8620145}
+{"round": 97, "math": {"success": 0.046875, "n": 128, "all_w
+== A-sgd-HR-s0
+{"round": 8, "math": {"success": 0.0546875, "n": 128, "all_w
+== A-sgd-HR-s1
+  ckpt: round=80
+    ckpt/diag.pt 6882377051 2026-12-08 11:29:20.838389743 -0500
+    ckpt/meta.json 31469 2026-12-08 06:59:00.741464290 -0500
+    ckpt/opt.pt 6882376735 2026-12-08 12:31:55.162869425 -0500
+    ckpt/weights.pt 6882399695 2026-12-08 12:31:55.162869425 -0500
+{"round": 64, "plan": "write", "free_gb": 202.017603584, "existing_gb": 20.647184947, "preempt": false, "time": 1796706306.720694}
+{"round": 80, "plan": "write", "free_gb": 117.905031168, "existing_gb": 20.647184956, "preempt": false, "time": 1796728112.3440034}
+{"round": 86, "math": {"success": 0.0234375, "n": 128, "all_
+== A-sgd-H-s0
+{"round": 15, "math": {"success": 0.0234375, "n": 128, "all_
+== A-soap-HR-s1
+  ckpt: round=48
+    ckpt/diag.pt 6882377051 2026-12-07 22:05:37.485140435 -0500
+    ckpt/meta.json 31490 2026-12-07 22:10:51.723991713 -0500
+    ckpt/opt.pt 48091266315 2026-12-07 22:10:50.512992482 -0500
+    ckpt/weights.pt 6882399695 2026-12-07 22:05:06.775158390 -0500
+  ckpt.tmp1971835: round=NONE
+    ckpt.tmp1971835/diag.pt 154140672 2026-12-08 07:56:46.977119739 -0500
+    ckpt.tmp1971835/opt.pt 6952295168 2026-12-08 13:14:11.229130020 -0500
+    ckpt.tmp1971835/weights.pt 6882399695 2026-12-08 13:14:11.195130051 -0500
+{"round": 48, "plan": "write", "free_gb": 202.061643776, "existing_gb": 61.856074546, "preempt": false, "time": 1796699060.2193193}
+{"round": 64, "plan": "write", "free_gb": 131.733651456, "existing_gb": 61.856074551, "preempt": false, "time": 1796721141.5625358}
+{"round": 64, "math": {"success": 0.515625, "n": 128, "all_w
+== A-soap-H-s1
+  ckpt: round=80
+    ckpt/diag.pt 1243 2026-12-08 00:36:45.370163967 -0500
+    ckpt/meta.json 30903 2026-12-08 01:10:03.489552342 -0500
+    ckpt/opt.pt 48091266315 2026-12-08 13:13:58.869141201 -0500
+    ckpt/weights.pt 6882399695 2026-12-08 13:13:58.813141252 -0500
+  ckpt.tmp3853919: round=NONE
+    ckpt.tmp3853919/diag.pt 1243 2026-12-08 06:25:37.378179794 -0500
+    ckpt.tmp3853919/opt.pt 22052174208 2026-12-08 13:13:58.846141222 -0500
+    ckpt.tmp3853919/weights.pt 6882399695 2026-12-08 13:13:58.835141232 -0500
+{"round": 80, "plan": "write", "free_gb": 202.014457856, "existing_gb": 54.973698159, "preempt": false, "time": 1796708204.5457723}
+{"round": 96, "plan": "write", "free_gb": 112.091725824, "existing_gb": 54.973698156, "preempt": false, "time": 1796729010.6343648}
+{"round": 96, "math": {"success": 0.5234375, "n": 128, "all_
+ORPHAN /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HR-s0/ckpt.tmp2680318
+ORPHAN /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HRsep-s0/ckpt.tmp2185870
+ORPHAN /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HRsep-s1/ckpt.tmp1897306
+ORPHAN /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-muon-HR-s1/ckpt.tmp409085
+ORPHAN /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-muon-H-s1/ckpt.old
+ORPHAN /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-soap-HR-s1/ckpt.tmp1971835
+ORPHAN /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-soap-H-s1/ckpt.tmp3853919
+== end 2026-12-08T18:14:12Z

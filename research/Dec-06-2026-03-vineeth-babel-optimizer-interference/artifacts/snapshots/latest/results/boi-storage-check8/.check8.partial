@@ -1,0 +1,16 @@
+== host babel-q9-16 2026-12-08T18:12:30Z
+nas5:/srv/nfs/data/user_data/vineethb  500G  472G   29G  95% /data/user_data/vineethb
+== A-adam-HR-s0
+  ckpt: round=64
+    ckpt/diag.pt 21251202046 2026-12-08 00:04:18.452403943 -0500
+    ckpt/meta.json 31475 2026-12-08 00:04:19.418403221 -0500
+    ckpt/opt.pt 13764768303 2026-12-08 00:02:18.106493853 -0500
+    ckpt/weights.pt 6882399695 2026-12-08 00:01:05.784547882 -0500
+  ckpt.tmp2680318: round=NONE
+    ckpt.tmp2680318/diag.pt 21251202046 2026-12-08 12:49:13.214660567 -0500
+    ckpt.tmp2680318/opt.pt 4301254656 2026-12-08 12:00:11.727033311 -0500
+    ckpt.tmp2680318/weights.pt 6882399695 2026-12-08 12:06:29.103450127 -0500
+{"round": 64, "plan": "write", "free_gb": 202.02389504, "existing_gb": 41.898401524, "preempt": false, "time": 1796706010.274486}
+{"round": 80, "plan": "write", "free_gb": 159.584878592, "existing_gb": 41.898401519, "preempt": false, "time": 1796718362.1697297}
+{"round": 80, "math": {"success": 0.1875, "n": 128, "all_wro
+== A-adam-HR-s1

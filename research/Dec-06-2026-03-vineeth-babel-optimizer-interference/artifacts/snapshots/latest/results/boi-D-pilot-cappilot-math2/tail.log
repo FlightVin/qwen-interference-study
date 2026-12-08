@@ -1,40 +1,40 @@
-[2026-12-07 18:38:04]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[2026-12-07 18:38:04]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py", line 185, in from_engine_args
-[2026-12-07 18:38:04]     return cls(
-[2026-12-07 18:38:04]            ^^^^
-[2026-12-07 18:38:04]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py", line 111, in __init__
-[2026-12-07 18:38:04]     self.engine_core = EngineCoreClient.make_client(
-[2026-12-07 18:38:04]                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[2026-12-07 18:38:04]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 133, in make_client
-[2026-12-07 18:38:04]     return InprocClient(vllm_config, executor_class, log_stats)
-[2026-12-07 18:38:04]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[2026-12-07 18:38:04]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 363, in __init__
-[2026-12-07 18:38:04]     self.engine_core = EngineCore(
-[2026-12-07 18:38:04]                        ^^^^^^^^^^^
-[2026-12-07 18:38:04]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 140, in __init__
-[2026-12-07 18:38:04]     self.model_executor = executor_class(vllm_config)
-[2026-12-07 18:38:04]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[2026-12-07 18:38:04]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
-[2026-12-07 18:38:04]     return func(*args, **kwargs)
-[2026-12-07 18:38:04]            ^^^^^^^^^^^^^^^^^^^^^
-[2026-12-07 18:38:04]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/vllm/v1/executor/abstract.py", line 113, in __init__
-[2026-12-07 18:38:04]     self._init_executor()
-[2026-12-07 18:38:04]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/vllm/v1/executor/uniproc_executor.py", line 69, in _init_executor
-[2026-12-07 18:38:04]     self.driver_worker.init_device()
-[2026-12-07 18:38:04]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/vllm/v1/worker/worker_base.py", line 343, in init_device
-[2026-12-07 18:38:04]     self.worker.init_device()  # type: ignore
-[2026-12-07 18:38:04]     ^^^^^^^^^^^^^^^^^^^^^^^^^
-[2026-12-07 18:38:04]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
-[2026-12-07 18:38:04]     return func(*args, **kwargs)
-[2026-12-07 18:38:04]            ^^^^^^^^^^^^^^^^^^^^^
-[2026-12-07 18:38:04]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py", line 462, in init_device
-[2026-12-07 18:38:04]     torch.accelerator.set_device_index(self.device)
-[2026-12-07 18:38:04]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/torch/accelerator/__init__.py", line 198, in set_device_index
-[2026-12-07 18:38:04]     torch._C._accelerator_setDeviceIndex(device_index)
-[2026-12-07 18:38:04]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/torch/cuda/__init__.py", line 529, in _lazy_init
-[2026-12-07 18:38:04]     torch._C._cuda_init()
-[2026-12-07 18:38:04] RuntimeError: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero.
-[2026-12-07 18:38:08] [+20s] PHASE pilot -- FAILED (status 1)
-[2026-12-07 18:38:08] [+20s] ===== AE JOB END  status=1  elapsed=20s =====
-[2026-12-07 18:38:08] [+20s] NOT complete. If this was a preemption Slurm has already requeued the
-[2026-12-07 18:38:08] [+20s] same JobID; a dependent afterany job correctly stays PENDING.
+[2026-12-08 15:42:31]  "draws": 1024,
+[2026-12-08 15:42:31]  "mean_tokens": 15756.421875,
+[2026-12-08 15:42:31]  "max_tokens": 30720,
+[2026-12-08 15:42:31]  "mean_reasoning_tokens": 14854.654296875,
+[2026-12-08 15:42:31]  "hist_role_k": {
+[2026-12-08 15:42:31]   "dev|cens": 64
+[2026-12-08 15:42:31]  },
+[2026-12-08 15:42:31]  "by_level": {
+[2026-12-08 15:42:31]   "math:Algebra|LNone": {
+[2026-12-08 15:42:31]    "items": 18,
+[2026-12-08 15:42:31]    "p": 0.8125
+[2026-12-08 15:42:31]   },
+[2026-12-08 15:42:31]   "math:Applied Mathematics|LNone": {
+[2026-12-08 15:42:31]    "items": 12,
+[2026-12-08 15:42:31]    "p": 0.5416666666666666
+[2026-12-08 15:42:31]   },
+[2026-12-08 15:42:31]   "math:Calculus|LNone": {
+[2026-12-08 15:42:31]    "items": 1,
+[2026-12-08 15:42:31]    "p": 0.375
+[2026-12-08 15:42:31]   },
+[2026-12-08 15:42:31]   "math:Discrete Mathematics|LNone": {
+[2026-12-08 15:42:31]    "items": 10,
+[2026-12-08 15:42:31]    "p": 0.4875
+[2026-12-08 15:42:31]   },
+[2026-12-08 15:42:31]   "math:Geometry|LNone": {
+[2026-12-08 15:42:31]    "items": 12,
+[2026-12-08 15:42:31]    "p": 0.6458333333333334
+[2026-12-08 15:42:31]   },
+[2026-12-08 15:42:31]   "math:Number Theory|LNone": {
+[2026-12-08 15:42:31]    "items": 11,
+[2026-12-08 15:42:31]    "p": 0.7045454545454546
+[2026-12-08 15:42:31]   }
+[2026-12-08 15:42:31]  }
+[2026-12-08 15:42:31] }
+[2026-12-08 15:42:31] [+13173s] PHASE summary -- ok
+[2026-12-08 15:42:31] [+13173s] ===== AE JOB END  status=0  elapsed=13173s =====
+[2026-12-08 15:42:31] [+13173s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-D-pilot-cappilot-math2/7a7e952-f70d8be30a17:
+[2026-12-08 15:42:31] [+13173s]   drwxr-xr-x 2 vineethb vineethb     3 Dec  8 15:42 .
+[2026-12-08 15:42:31] [+13173s]   drwxr-xr-x 4 vineethb vineethb     4 Dec  7 18:42 ..
+[2026-12-08 15:42:31] [+13173s]   -rw-r--r-- 1 vineethb vineethb 10969 Dec  8 15:42 summary.json

@@ -70,7 +70,7 @@
 - [x] Phase B puzzle levels decided (DECISIONS 16:55Z: caesar L0–2, letter_jumble L1–3, word_sorting L3–4, spell_backward L0–1, historical)
 - [ ] Phase B screening plan and wave size (after the RTX PRO throughput probe)
 - [x] RTX PRO 6000 throughput probe: 1,197 tok/s vs ~800 on L40S (≈1.5×); 12.2 h to start on preempt (04:58Z 8 Dec)
-- [x] Phase D cap = 30,720 (owner, 17:05Z; same as B). [ ] D math pilot: report truncation/success at this cap (attempt 1 timed out 18:59Z with no output; batched rerun boi-D-pilot-cappilot-math2 job 11432684 submitted 19:28Z; was running on preempt; one 64-item batch, ~9.7 h in at 16:45Z, limit ~19:05Z; on TIMEOUT resubmit resumable with --batch-items 8)
+- [x] Phase D cap = 30,720 (owner, 17:05Z; same as B). [x] D math pilot (done 20:45Z 8 Dec: success 65.4 %, truncated 7.8 %, 22/64 items 16/16, 13/64 0/16; D screen must mine harder items) —: report truncation/success at this cap (attempt 1 timed out 18:59Z with no output; batched rerun boi-D-pilot-cappilot-math2 job 11432684 submitted 19:28Z; was running on preempt; one 64-item batch, ~9.7 h in at 16:45Z, limit ~19:05Z; on TIMEOUT resubmit resumable with --batch-items 8)
 - [ ] Lesson for B–D screens/pilots: use small --batch-items so progress survives time limits and preemption
 - [ ] Before B–D code freeze: full-tensor vLLM sync assert at r1; SOAP fp64 eigh fallback; load_ckpt falls back to ckpt.old and refuses to truncate logs without a checkpoint; clean stale ckpt.tmp*
 ## 7. Close-out: reconcile 64 trajectories with ledger; clean-checkout reproduction; stop reviews
@@ -96,7 +96,8 @@
 - [x] Correct the record: login nodes have no /data (the "lost mount" inference was wrong)
 - [x] Delete 7 partial uncommitted checkpoint folders (boi-storage-incident-clean 11445277): done 20:31Z, free 56 → 125 GB
 - [ ] Verify 7 committed checkpoints (boi-ckpt-verify 11445278: CRC-32 + logged w_norm); resume only on pass, else restart from 0
-- [ ] Release adam-HRsep-s0 (held) / resubmit adam-HR-s0, muon-HR-s1, soap-H-s1, sgd-HR-s1, soap-HR-s1 per verification
+- [x] adam-HR-s0 r64 and adam-HRsep-s0 r48 verified (21:40Z); adam-HRsep-s0 released, adam-HR-s0 resubmitted (resume r65)
+- [ ] Resume or restart muon-HR-s1, soap-H-s1, sgd-HR-s1, soap-HR-s1 per verification
 - [x] Resubmitted from scratch: adam-H-s0, adam-H-s1, sgd-H-s1, adam-HRsep-s1
 - [ ] Phase A schedule and storage forecast after the incident; tell the owner (restarts cost)
 - [ ] Code fix before any further freeze: the storage guard's "replace" plan deletes the only checkpoint before writing — prefer "skip" (adam-HRsep-s1 lost its r48 this way)

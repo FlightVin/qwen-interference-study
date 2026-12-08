@@ -202,3 +202,4 @@
 {"expid":"boi-A-adam-H-s1","jobid":"11445288","sha":"82d64a0dff23b0c33098ae80a36e830f3358e6fd","expsha":"435e6c45393b","submitted":"2026-12-08T20:31:57Z","deps":""}
 {"expid":"boi-A-sgd-H-s1","jobid":"11445291","sha":"82d64a0dff23b0c33098ae80a36e830f3358e6fd","expsha":"b73097c22062","submitted":"2026-12-08T20:32:07Z","deps":""}
 {"expid":"boi-A-adam-HRsep-s1","jobid":"11445292","sha":"82d64a0dff23b0c33098ae80a36e830f3358e6fd","expsha":"ba0479bf192c","submitted":"2026-12-08T20:32:16Z","deps":""}
+{"expid":"boi-A-adam-HR-s0","jobid":"11445793","sha":"f962db2b2f14c14977aea232caa9f165ffcfaee2","expsha":"261be09e9030","submitted":"2026-12-08T21:39:24Z","deps":""}

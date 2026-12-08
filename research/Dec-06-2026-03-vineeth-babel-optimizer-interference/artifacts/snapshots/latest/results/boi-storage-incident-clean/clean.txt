@@ -1,0 +1,18 @@
+== host babel-o5-28 2026-12-08T20:31:45Z
+nas5:/srv/nfs/data/user_data/vineethb  500G  445G   56G  89% /data/user_data/vineethb
+DELETE A-adam-HR-s0/ckpt.tmp2680318: diag.pt opt.pt weights.pt 
+  removed
+DELETE A-adam-HRsep-s0/ckpt.tmp2185870: cf.pt diag.pt opt.pt optR.pt weights.pt 
+  removed
+DELETE A-adam-HRsep-s1/ckpt.tmp1897306: cf.pt diag.pt opt.pt optR.pt weights.pt 
+  removed
+DELETE A-adam-HRsep-s1/ckpt: optR.pt 
+  removed
+DELETE A-muon-HR-s1/ckpt.tmp409085: diag.pt opt.pt weights.pt 
+  removed
+DELETE A-soap-HR-s1/ckpt.tmp1971835: diag.pt opt.pt weights.pt 
+  removed
+DELETE A-soap-H-s1/ckpt.tmp3853919: diag.pt opt.pt weights.pt 
+  removed
+nas5:/srv/nfs/data/user_data/vineethb  500G  376G  125G  76% /data/user_data/vineethb
+== end 2026-12-08T20:31:53Z
