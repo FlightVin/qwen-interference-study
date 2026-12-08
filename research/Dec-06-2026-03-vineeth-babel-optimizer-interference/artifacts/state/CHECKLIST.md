@@ -90,3 +90,13 @@
 - [ ] Update PROJECT completion criteria, resource forecast (Phase A and B–D at 128 rounds), analysis/report plans
 - [ ] Phase B–D feasibility at 128 rounds: GPU-hour forecast to the owner
 - [ ] Analysis: resume-continuity check for extended runs (r49–64 vs discarded attempt-1 rounds; no step change at r49)
+
+## Babel NFS incident (8 Dec)
+- [x] Diagnose: NFS (nas5) faults on compute nodes ≈16:57–17:50Z; 6 FAILED, 1 NODE_FAIL, 3 I/O-hung (cancelled 18:30Z); 29 GB free
+- [x] Correct the record: login nodes have no /data (the "lost mount" inference was wrong)
+- [ ] Delete 7 partial uncommitted checkpoint folders (boi-storage-incident-clean 11445277); confirm free space
+- [ ] Verify 7 committed checkpoints (boi-ckpt-verify 11445278: CRC-32 + logged w_norm); resume only on pass, else restart from 0
+- [ ] Release adam-HRsep-s0 (held) / resubmit adam-HR-s0, muon-HR-s1, soap-H-s1, sgd-HR-s1, soap-HR-s1 per verification
+- [x] Resubmitted from scratch: adam-H-s0, adam-H-s1, sgd-H-s1, adam-HRsep-s1
+- [ ] Phase A schedule and storage forecast after the incident; tell the owner (restarts cost)
+- [ ] Code fix before any further freeze: the storage guard's "replace" plan deletes the only checkpoint before writing — prefer "skip" (adam-HRsep-s1 lost its r48 this way)
