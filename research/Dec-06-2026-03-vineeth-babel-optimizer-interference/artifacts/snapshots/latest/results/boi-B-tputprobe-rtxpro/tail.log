@@ -1,0 +1,30 @@
+[2026-12-07 22:44:13] [+0s] ===== AE JOB START =====
+[2026-12-07 22:44:13] [+0s] exp=boi-B-tputprobe-rtxpro  sha=5cb60d27834d27ad65bd7f55c02ac9f69a3c1b49  job=11430244  node=babel-l9-32
+[2026-12-07 22:44:13] [+0s] restart=0  qos=preempt_qos  part=preempt
+[2026-12-07 22:44:13] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-B-tputprobe-rtxpro-5cb60d2 git=5cb60d2
+[2026-12-07 22:44:13] [+0s] PHASE probe -- running
+[2026-12-07 23:55:05] [+4252s] PHASE probe -- ok
+[2026-12-07 23:55:05] [+4252s] PHASE summary -- running
+[2026-12-07 23:55:05] {
+[2026-12-07 23:55:05]  "n_items": 16,
+[2026-12-07 23:55:05]  "status": {
+[2026-12-07 23:55:05]   "wrong": 142,
+[2026-12-07 23:55:05]   "ok": 104,
+[2026-12-07 23:55:05]   "truncated": 10
+[2026-12-07 23:55:05]  },
+[2026-12-07 23:55:05]  "draws": 256,
+[2026-12-07 23:55:05]  "mean_tokens": 16560.35546875,
+[2026-12-07 23:55:05]  "max_tokens": 30720,
+[2026-12-07 23:55:05]  "mean_reasoning_tokens": 15706.5,
+[2026-12-07 23:55:05]  "hist_role_k": {
+[2026-12-07 23:55:05]   "dev|cens": 16
+[2026-12-07 23:55:05]  }
+[2026-12-07 23:55:05] }
+[2026-12-07 23:55:05] [+4252s] PHASE summary -- ok
+[2026-12-07 23:55:05] [+4252s] ===== AE JOB END  status=0  elapsed=4252s =====
+[2026-12-07 23:55:05] [+4252s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-B-tputprobe-rtxpro/5cb60d2-f4bcf4a91a40:
+[2026-12-07 23:55:05] [+4252s]   drwxr-xr-x 2 vineethb vineethb    5 Dec  7 23:55 .
+[2026-12-07 23:55:05] [+4252s]   drwxr-xr-x 3 vineethb vineethb    3 Dec  7 22:44 ..
+[2026-12-07 23:55:05] [+4252s]   -rw-r--r-- 1 vineethb vineethb   81 Dec  7 22:44 gpu.txt
+[2026-12-07 23:55:05] [+4252s]   -rw-r--r-- 1 vineethb vineethb 1199 Dec  7 23:55 probe.log
+[2026-12-07 23:55:05] [+4252s]   -rw-r--r-- 1 vineethb vineethb 2843 Dec  7 23:55 summary.json

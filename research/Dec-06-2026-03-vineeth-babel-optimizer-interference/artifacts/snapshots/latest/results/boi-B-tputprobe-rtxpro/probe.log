@@ -1,0 +1,9 @@
+[screen] phase=B task=math mode=pilot shard=0/4 items=16 done=0 todo=16
+(MainProcess pid=2760525) INFO 12-07 22:50:08 [utils.py:343] Using LBNHC KV cache layout.
+(MainProcess pid=2760525) INFO 12-07 22:53:11 [gpu_worker.py:692] Available KV cache memory: 78.67 GiB
+(MainProcess pid=2760525) INFO 12-07 22:53:11 [gpu_worker.py:707] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.8800 is equivalent to --gpu-memory-utilization=0.8765 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.8835. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(MainProcess pid=2760525) INFO 12-07 22:53:11 [kv_cache_utils.py:2464] GPU KV cache size: 736,544 tokens, Maximum concurrency for 32,768 tokens per request: 22.48x
+[screen] effective config: {"temperature": 1.0, "top_p": 1.0, "top_k": -1, "min_p": 0.0, "repetition_penalty": 1.0, "presence_penalty": 0.0, "frequency_penalty": 0.0, "max_tokens": 30720} | gen defaults: {}
+[screen] 16/16 items  1197 tok/s  59.0 min
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:10:51
+	Maximum resident set size (kbytes): 5275544

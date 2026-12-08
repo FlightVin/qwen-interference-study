@@ -69,6 +69,7 @@
 - [x] Phase B cap frozen: 30,720 tokens (cap pilots on dev items; DECISIONS)
 - [x] Phase B puzzle levels decided (DECISIONS 16:55Z: caesar L0–2, letter_jumble L1–3, word_sorting L3–4, spell_backward L0–1, historical)
 - [ ] Phase B screening plan and wave size (after the RTX PRO throughput probe)
+- [x] RTX PRO 6000 throughput probe: 1,197 tok/s vs ~800 on L40S (≈1.5×); 12.2 h to start on preempt (04:58Z 8 Dec)
 - [x] Phase D cap = 30,720 (owner, 17:05Z; same as B). [ ] D math pilot: report truncation/success at this cap (attempt 1 timed out 18:59Z with no output; batched rerun boi-D-pilot-cappilot-math2 job 11432684 submitted 19:28Z; was running on preempt; one 64-item batch, ~9.7 h in at 16:45Z, limit ~19:05Z; on TIMEOUT resubmit resumable with --batch-items 8)
 - [ ] Lesson for B–D screens/pilots: use small --batch-items so progress survives time limits and preemption
 - [ ] Before B–D code freeze: full-tensor vLLM sync assert at r1; SOAP fp64 eigh fallback; load_ckpt falls back to ckpt.old and refuses to truncate logs without a checkpoint; clean stale ckpt.tmp*

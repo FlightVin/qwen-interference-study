@@ -138,3 +138,4 @@
 - 2026-12-07  **boi-A-soap-HRsep-s0**  CANCELLED by 6010497  sha=4942ad391aa3743c9c29d79bda87af01e76458e0  job=11429958  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-soap-HRsep-s0/
 - 2026-12-07  **boi-A-soap-HRsep-s1**  CANCELLED by 6010497  sha=4942ad391aa3743c9c29d79bda87af01e76458e0  job=11429968  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-soap-HRsep-s1/
 - 2026-12-07  **boi-cpu-tests7**  COMPLETED  sha=20c3cbb187b5b385f0ee9de5b90190d16a79eba0  job=11435579  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-cpu-tests7/
+- 2026-12-08  **boi-B-tputprobe-rtxpro**  COMPLETED  sha=5cb60d27834d27ad65bd7f55c02ac9f69a3c1b49  job=11430244  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-B-tputprobe-rtxpro/
