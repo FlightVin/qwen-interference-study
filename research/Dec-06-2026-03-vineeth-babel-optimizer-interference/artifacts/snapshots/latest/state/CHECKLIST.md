@@ -95,10 +95,10 @@
 - [x] Diagnose: NFS (nas5) faults on compute nodes ≈16:57–17:50Z; 6 FAILED, 1 NODE_FAIL, 3 I/O-hung (cancelled 18:30Z); 29 GB free
 - [x] Correct the record: login nodes have no /data (the "lost mount" inference was wrong)
 - [x] Delete 7 partial uncommitted checkpoint folders (boi-storage-incident-clean 11445277): done 20:31Z, free 56 → 125 GB
-- [ ] Verify 7 committed checkpoints (boi-ckpt-verify 11445278: CRC-32 + logged w_norm); resume only on pass, else restart from 0
+- [x] Verify 7 committed checkpoints (boi-ckpt-verify 11445278: CRC-32 + logged w_norm): all pass (DECISIONS 23:30Z)
 - [x] adam-HR-s0 r64 and adam-HRsep-s0 r48 verified (21:40Z); adam-HRsep-s0 released, adam-HR-s0 resubmitted (resume r65)
 - [x] soap-HR-s1 r48 and muon-HR-s1 r64 verified (22:40Z); resubmitted (resume r49 / r65)
-- [ ] Resume or restart soap-H-s1, sgd-HR-s1 per verification
+- [x] soap-H-s1 r80 and sgd-HR-s1 r80 verified (23:26Z); resubmitted (resume r81). All 7 checkpoints passed.
 - [x] Resubmitted from scratch: adam-H-s0, adam-H-s1, sgd-H-s1, adam-HRsep-s1
 - [ ] Phase A schedule and storage forecast after the incident; tell the owner (restarts cost)
 - [ ] Code fix before any further freeze: the storage guard's "replace" plan deletes the only checkpoint before writing — prefer "skip" (adam-HRsep-s1 lost its r48 this way)

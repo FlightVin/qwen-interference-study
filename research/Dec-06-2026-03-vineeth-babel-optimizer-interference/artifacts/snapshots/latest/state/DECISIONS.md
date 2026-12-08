@@ -309,3 +309,13 @@ Recorded verbatim in OWNER-INSTRUCTIONS.md. Implementation (commit 20c3cbb):
 - Queue order: the 17 fresh restarts (10 completed runs, 6 HRsep, the replicate) were submitted on hold and are
   released as slots free, after any pending resume (Slurm Nice is not available to the harness).
 - Pending owner question on final-weight precision is moot: the amendment says no final weights are kept.
+
+## 2026-12-08 23:30Z — Resume policy after the Babel NFS incident (amendment 2 continuity)
+A run that failed or was cancelled because of the 8 Dec NFS incident resumes only from its committed fp32 rolling
+checkpoint written by its own 128-round job, and only after `boi.ckpt_verify` passes: CRC-32 of every record of every
+.pt file, and the saved weights reproduce the logged w_norm at the checkpoint step (fp64, rel. err < 1e-9). A run with
+no committed checkpoint, or one that fails the check, restarts from round 0 (same seed and configuration; logs truncated
+to round 0). Outcome: 7/7 committed checkpoints passed (max rel. err 1.8e-16); 6 resumes, 4 restarts from 0.
+Partial, never-committed checkpoint folders are obsolete study checkpoints and were deleted (amendment 2).
+Why: amendment 2 forbids resuming without guaranteed full training-state continuity; four checkpoints had files
+rewritten after commit, so continuity had to be proven, not assumed.

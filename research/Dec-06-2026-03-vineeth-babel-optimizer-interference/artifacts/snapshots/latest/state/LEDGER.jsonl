@@ -205,3 +205,5 @@
 {"expid":"boi-A-adam-HR-s0","jobid":"11445793","sha":"f962db2b2f14c14977aea232caa9f165ffcfaee2","expsha":"261be09e9030","submitted":"2026-12-08T21:39:24Z","deps":""}
 {"expid":"boi-A-soap-HR-s1","jobid":"11446126","sha":"38561d81f8bbf5cbdc9f6bd68e6e8a4422230b92","expsha":"34e91558d96e","submitted":"2026-12-08T22:41:09Z","deps":""}
 {"expid":"boi-A-muon-HR-s1","jobid":"11446128","sha":"38561d81f8bbf5cbdc9f6bd68e6e8a4422230b92","expsha":"01eb286b4ba7","submitted":"2026-12-08T22:41:19Z","deps":""}
+{"expid":"boi-A-sgd-HR-s1","jobid":"11446689","sha":"b8ae9efca53d5fff981a907638af7d579ca89b5f","expsha":"832f939bcadf","submitted":"2026-12-08T23:27:06Z","deps":""}
+{"expid":"boi-A-soap-H-s1","jobid":"11446690","sha":"b8ae9efca53d5fff981a907638af7d579ca89b5f","expsha":"7f1341afa2ac","submitted":"2026-12-08T23:27:16Z","deps":""}

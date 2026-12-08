@@ -1,0 +1,321 @@
+# DECISIONS — dated decisions with their reasons
+
+## 2026-12-06 — storage deletion target is absent; nothing deleted
+The mandate authorises one deletion of `/data/user_data/arnav/deep_rl_project/data`. Job `boi-storage-inspect`
+(11418627, node babel-n5-24, as `vineethb`) found that `/data/user_data/arnav` does not exist on the verified
+autofs mount `/data/user_data` (`/etc/auto.usrdata_lookup`). `getent passwd arnav` returns no account. The closest
+account is `arnavgoe`; that is a different path, so it is out of scope and untouched. Recorded as "already absent on
+the verified mount". No deletion was run; the deletion will not be retried or widened.
+Follow-up (job `boi-storage-inspect2`, 11418692): the phase-2 data tree that older records place at
+`/data/user_data/vineethb/arnav/deep_rl_project` is also absent on the verified NFS mount
+(`nas5:/srv/nfs/data/user_data/vineethb`, 500 GB, 183 GB used before this study). Its small dataset files survive
+on the laptop (`../babel-export/data/final/`, SHA-256 matching study 01 records); the ids and roles this study needs
+are copied to `data/historical/historical.json`. **Storage operation status: complete — target already absent;
+0 bytes reclaimed.**
+
+## 2026-12-06 — harness and compute choices
+- Use the Slurm harness only; spend no Modal credits (mandate §1, §3).
+- `AE_BRANCH=babel-optimizer-interference`; the study registers on `main` through `research/README.md` only.
+- Pools: measured choice per experiment; both `general/normal` (8 GPU) and `preempt/preempt_qos` (24 GPU).
+
+## 2026-12-06 — optimizer settings and LR calibration protocol (fixed before any pilot)
+Fixed settings (all weight decay 0, fp32 state, global clip 1.0 before the rule, constant LR):
+- SGD: momentum 0.9, dampening 0, Nesterov off (PyTorch semantics).
+- Adam: AdamW betas (0.9, 0.999), eps 1e-8; reference LR 2e-6 (kept if stable).
+- SOAP: reference implementation (Vyas et al.), betas (0.9, 0.999) to match Adam, shampoo beta 0.95 (paper's
+  LM setting), preconditioner refresh every 10 steps by one QR power iteration, max_precond_dim 10000 (the
+  151,936-row embedding side uses the identity), 1-D tensors unpreconditioned; first call initialises the basis
+  and does not move (reference behaviour).
+- Muon: momentum 0.95, Nesterov, 5 Newton–Schulz steps in fp32, update scale 0.2·sqrt(max(rows, cols))
+  (Moonshot RMS matching, so the LR is on Adam's scale); 2-D hidden matrices only; the tied embedding/LM head
+  and all 1-D tensors use AdamW (Adam settings, same LR).
+Calibration (training split, H+R, pilot seed 100, 16 rounds = 64 steps, separate `pilots/` directory):
+- Grids: Adam {1e-6, 2e-6, 4e-6}; SOAP {1e-6, 2e-6, 4e-6}; Muon {1e-6, 2e-6, 4e-6}; SGD {c/3, c, 3c}, with c
+  the LR at which SGD's median relative step ‖u‖/‖θ‖ matches the Adam 2e-6 pilot's.
+- Stable = finite throughout; max per-step relative step ≤ 10× the Adam reference median; median k3 KL at step
+  position 4 ≤ 4× the Adam reference; math and puzzle training success in rounds 13–16 not below rounds 1–4 by
+  more than 10 points.
+- Choose per optimizer the stable LR whose median relative step over the 64 steps is closest (log scale) to the
+  Adam 2e-6 reference. Adam keeps 2e-6 if stable. A seed-101 repeat is run only if two LRs tie within 10%.
+- Learning (training success) is reported for every grid point but is not the selection criterion, so that the
+  comparison across optimizers is at matched movement rather than tuned for the outcome.
+
+## 2026-12-06 — role rebuild before screening (v0 superseded)
+The first role build resolved cross-pool duplicate puzzles with a fixed "held-out wins" rule. Caesar-cipher
+plaintexts repeat across generator seeds, so the training pool kept only 19 Caesar items (held-out 187). No
+screening had read the roles (math screens were held). Fix: split cross-pool duplicate clusters 50/50 by a seeded
+hash of the cluster key. Rebuilt with `boi-roles-rebuild` (job 11419000); math.jsonl is byte-identical
+(SHA-256 123c8a2d…); puzzle pools now train 1950 / held-out 1971 (Caesar 97/109). v0 kept at
+`candidates.v0-superseded/`. The running dev-item level pilot is unaffected (dev roles unchanged).
+
+## 2026-12-06 — phase A puzzle levels to screen (chosen on development items only)
+Level pilot `boi-A-pilot-levelpilot-puzzle` (175 dev puzzles × 16 draws, thinking off, cap 8192): per-draw success
+word_sorting L0 4.5%, L1 5.7%, L2+ 0; letter_jumble L0 2.3%, L1 5.7%, L2 2.5%, L3+ 0; spell_backward L0 8.3%,
+L1 3.6%; caesar_cipher 0 at every level. 12% of answers had no box (counted as failures, as for math).
+Screen word_sorting L0–2, letter_jumble L0–2, spell_backward L0–1, caesar_cipher L0 (supplies k=0 items and
+diversity), plus the historical hard puzzles. Wave 1 = a seeded half of these candidates (train and held-out pools
+alike); wave 2 (the complement) only if a k bin of either split is short. Caesar may end up only in k=0 bins.
+
+## 2026-12-06 — amendment to the LR calibration rule (before any calibration pilot ran)
+Evidence (engineering canaries on development items, rounds 1–2): SGD at lr 0.1 moved the weights 2–4× as far as
+Adam at 2e-6 (‖u‖/‖θ‖ 1.5–4.9e-5 vs 1.0–2.1e-5) but changed the policy ~200× as much (k3 KL per token
+0.07–0.15 vs 4e-4; ratios up to 35; 18% of tokens outside the clip range); math success fell from 11.7% to 0 and
+answers degenerated. SGD concentrates its motion in a few directions, so parameter movement is not a comparable
+"step size" across rules with different update geometry.
+New rule (replaces the movement-matching rule above): among stable grid points, choose the LR whose median
+per-token k3 KL(behavior‖current) over step positions 2–4 (math answers, rounds 1–16) is closest on a log scale to
+the Adam 2e-6 pilot's. Relative movement and learning are reported for every grid point. Stability gate unchanged.
+Grids: Adam {1e-6, 2e-6, 4e-6}; SOAP {1e-6, 2e-6, 4e-6}; Muon {1e-6, 2e-6, 4e-6}; SGD {2.5e-3, 7.5e-3, 2.5e-2}
+(centred where KL ∝ lr² extrapolation from the canary meets the Adam reference). If no grid point is stable, or the
+closest point is at a grid edge, extend the grid by one factor-3 step in that direction.
+
+## 2026-12-06 — math candidate expansion (AIME) before any redistribution of bin slots
+After 4/12 math shards, the TRAINING pool projected ~9 items at k=2 and ~9 at k=5 (targets 11 and 10); held-out is
+ample. The mandate requires expanding scarce bins before redistributing. Expansion 1: AIME 1983–2024
+(`di-zhang-fdu/AIME_1983_2024`, integer answers), near-duplicates of any existing candidate dropped, roles 50/50
+train/held-out by seeded hash (both pools, so source mix stays symmetric), screened with the identical rule. The
+frozen Omni-MATH roles and manifest are unchanged; the expansion has its own manifest. Selection draws from
+frozen + expansion pools with family round-robin (AIME is one family).
+
+## 2026-12-06 — sampling pairing: one GPU type per phase, math sampled in its own engine call
+Evidence: canary-adam (A100 80GB) and canary-sgd (same node) drew identical round-1 samples; canary-adam-unint (same
+code, weights, seeds; L40S node) differed already in round 1 (omni-1217: 12 vs 10 correct of 16). vLLM's samples depend
+on GPU kernels and on batch composition (smoke test: a seeded draw alone ≠ the same draw inside a batch).
+Decisions: (1) all phase-A pilots and primary runs carry `constraint=L40S` (the general pool's majority type, 48 GB,
+memory verified by the SOAP/Muon/Adam canaries after the memory fix); (2) math and puzzle rollouts use separate
+engine calls, so H and H+R produce identical math samples whenever their weights are identical (round 1).
+Resume fidelity: bit-exact on CPU for every rule (tests); on GPU the comparison is confounded by kernel
+nondeterminism across node types, so it cannot be tested more tightly than "same distribution".
+
+## 2026-12-07 — grader audit outcome and re-selection (before any primary run)
+Audit (`audits/phaseA-grader-audit.md`): the 44 puzzle zero-success flags are true failures under Reasoning Gym's
+checker → cleared; omni-1244 is a Math-Verify false positive (1 of 312 successes) → excluded as not reliably gradable.
+The grader stays frozen (it is also the training reward); LaTeX-space answers (0.015% of puzzle answers) stay wrong.
+Selection v2 replaces v1; v1 outputs are archived, not deleted. The pilots and baselines that had started on v1 were
+cancelled and re-run on v2 so all calibration runs share one item set. No held-out outcome informed this decision.
+
+## 2026-12-07 — storage cleanup authorised by the owner (outside this study's folder)
+Owner instruction (chat, 2026-12-06): delete /data/user_data/$USER/pdc-study in full and envs/{ogpo-cu12,
+discrete-critics,wllms}. Done by boi-storage-delete2/3 with path, symlink and owner checks: the three envs deleted
+(19.3 GB); pdc-study reduced from 153 GB to 25 GB. The remainder, pdc-study/ars/runs (3,532 files, mode 444, folders
+555, set read-only on Nov 28), was not deleted: removing it requires restoring write permission first, which I asked
+the owner to confirm. Free space now 447 GB.
+Addendum (2026-12-07 12:51Z): the owner confirmed in chat ("You may delete it"). boi-storage-delete4 restored
+owner-write permission inside /data/user_data/$USER/pdc-study only (find -xdev, no symlink following; 0 files owned by
+others; 0 chmod errors) and removed it: 25 GB, 3,532 files, 0 rm errors. pdc-study is gone. Free space 213 → 237 GB.
+
+## 2026-12-07 — second amendment to LR calibration: drift measured in fp32 on a fixed probe (before any LR choice)
+Evidence. (1) The first five pilots (Adam 1/2/4e-6, Muon 1/2e-6) gave per-token k3 KL(behavior‖current) of
+3.7–4.5e-4 at step positions 2–4: flat across positions and across a 4× LR range, while relative motion scaled with
+the LR. (2) Check `boi-A-klfloor` (job 11422579; original weights, 8 math answers, 6,142 tokens): under bf16 autocast,
+any weight change, even one that alters the bf16 cast of 0.01% of weights (step 1e-8), gives k3 ≈ 4e-4 (|Δlogp|
+≈ 0.009/token); a random-sign step gives the same floor up to 3e-5. In fp32 the same steps give k3 ∝ step² (6e-7 at
+1e-8, 6e-5 at 1e-7, 5e-3 at 1e-6 along the gradient sign; 2e-9 for a random sign at 1e-8). bf16 vs fp32 at w0: 3e-4.
+The bf16 activation rounding re-randomises with any weight change, so the bf16 KL measures rounding, not policy motion.
+Rule (replaces the KL statistic of the first amendment; grids, Adam reference and edge rule unchanged):
+- Statistic: median over rounds 1–16 of the fp32 k3 drift of a fixed probe across each round's four steps, math
+  probe. Probe: 16 math and 16 puzzle TRAINING items (seeded), the first baseline answer of each (original model),
+  completions cut to 1,024 tokens; log-probs without autocast or TF32 at every round boundary (`drift_fp32` in
+  rounds.jsonl). Choice: the stable LR whose statistic is closest on a log scale to the Adam 2e-6 pilot's.
+- Stability gate: finite; max per-step relative motion ≤ 10× the Adam reference median; max per-round fp32 drift
+  ≤ 10× the Adam reference median; training success rounds 13–16 not below rounds 1–4 by more than 10 points.
+- All 12 pilots re-run with this code (tag `pilot2`), so every grid point has the same diagnostics. The first-round
+  pilots stay in `pilots/` as stability evidence only.
+Consequences for the main runs: the per-step bf16 KL and the bf16 finite-change diagnostic are floor-limited; the
+code now also logs fp32 versions (round drift of the probe; L_H change before/after the replay step in fp32). Training
+itself is unchanged: PPO ratios carry ~1% per-token rounding noise, far inside the 0.2 clip range.
+
+## 2026-12-07 — third amendment to LR calibration: the reference is exempt from its own relative gates; grid extensions
+Evidence (pilot2, training items only; no held-out data read). The Adam 2e-6 reference had a median per-round math
+probe drift of 1.14e-3 and a single spike of 1.17e-2 in round 14 (10.3× its own median), so it failed the
+"max per-round drift ≤ 10× the reference median" gate by 3%. Taken literally, the rule would then drop the
+pre-registered reference and choose Adam 4e-6. The relative gates are defined by the reference, so it cannot fail
+them in a meaningful way; the spike shows only that the probe's k3 mean is heavy-tailed (Adam 4e-6 max/median 4.3×,
+Muon ≤ 2×, SGD 2.5e-3 105×).
+Rule change (minimal): the reference is exempt from the two relative gates (relative step, drift max); the gates
+apply unchanged to every other grid point. With current data this changes only the Adam choice (2e-6 stays, as
+pre-registered). The report will state that a 10× drift gate sits close to the statistic's own spread.
+Grid extensions under the existing edge rule:
+- Muon: drift at 1e-6 and 2e-6 is 9.2e-6 and 4.3e-5, 25–120× below the reference at the same LRs, with similar
+  relative step (5.0e-6 vs 7.3e-6 at 2e-6). Its closest point will be 4e-6 (top edge; still running), projected
+  ~2e-4. Extended by one factor-3 step to 1.2e-5, submitted before 4e-6 finished to save an hour; the choice still
+  follows the rule over all completed grid points.
+- SGD: 2.5e-3 fails the drift gate (max 0.26 = 230× the reference median; spikes in rounds 6, 10, 14, 15) and its
+  median (2.5e-3) is already above the reference; 2.5e-2 is collapsing (math success 0 from round 5). Extended by one
+  factor-3 step down to 8.3e-4.
+Mechanism note (for the report, not a decision input): at matched LR Muon moves the weights about as far as Adam
+but changes the math probe's log-probs ~25× less; SGD changes math answers more than puzzle answers, the reverse of
+Adam.
+Addendum (same day): Muon 4e-6 drift 1.88e-4 (stable). Drift scales ~lr^2.1 over 1e-6–4e-6, so 1.2e-5 is projected
+~1.9e-3, which would be the closest point and a top edge; the rule then requires one more factor-3 step, 3.6e-5,
+queued now (it confirms the bracket; it can be chosen only if it is stable and closer).
+
+## 2026-12-07 — fourth amendment to LR calibration: the max-round stability gate uses mean |Δ log p|, not k3 (before any LR choice)
+Evidence (training-item probe only). The per-token k3 term exp(d)−1−d, with d = log p_cur − log p_prev on fixed
+probe text, grows exponentially when a probe token that the previous round made unlikely becomes likely again, so a
+round's k3 mean can be set by one token. The cancelled SGD 2.5e-2 pilot shows it directly: round-2 k3 = 307 while
+its cumulative k3 from the original model was 0.08 before and after that round. Max/median of per-round k3 vs of the
+symmetric mean |d| per round: Adam 2e-6 10.3 vs 1.8; Adam 4e-6 4.3 vs 2.4; Muon 4e-6 3.8 vs 1.4; SGD 2.5e-3 105 vs
+1.4; SGD 2.5e-2 (collapsed) 2,860 vs 1.4. The k3 max therefore measures single tokens, not instability; the
+"reference fails its own gate" problem of amendment 3 is a symptom of the same defect.
+Medians are regular: median k3 ≈ (4.7–7.1)·(median |d|)² across all completed pilots, so the median k3 remains a
+valid choice statistic. Unchanged: the choice statistic (median k3 per round, math probe), the reference, the grids,
+the edge rule, the other gates.
+Rule change: the max-round drift gate becomes "max over rounds of mean |Δ log p| (math probe) ≤ 10× the Adam 2e-6
+reference's median" (reference 1.30e-2, threshold 0.13). The choice under a matched-|Δ log p| criterion is reported
+beside the k3 choice as a sensitivity check (`pick_by_abs`); so far they agree for every rule.
+Effect on current data: SGD 2.5e-3 passes (max 3.2e-2); SGD 2.5e-2 still fails (median 0.16, collapsed, also
+incomplete). SGD 2.5e-3 is still a bottom-edge choice, so the 8.3e-4 extension stays required. Muon's choice is not
+affected (all Muon points pass either gate).
+Addendum (same day): SOAP 1e-6 / 2e-6 median drift 7.7e-6 / 3.2e-5 (stable), far below the reference, like Muon.
+SOAP's drift is concentrated in rounds 1–3 (mean |Δ log p| 1–2e-2 in round 1, then ~1–2e-3), while its eigenbasis
+settles; afterwards its drift is ~100× below Adam's at the same LR. Extended to 1.2e-5 and 3.6e-5 (as for Muon;
+submitted before 4e-6 finished). The round-1 burst scales with LR, so the max-round gate may reject the upper
+points; the rule decides. SGD: 8.3e-4 median 3.95e-4 (stable), so 2.5e-3 (2.51e-3) is the closest point and now
+interior. The |Δ log p|-matched sensitivity would pick 8.3e-4 for SGD (the k3 and |Δ log p| targets differ for SGD
+because its per-token changes have lighter tails: k3/|Δ log p|² ≈ 4.7 vs 6.7 for Adam); the pre-registered k3
+statistic decides, and the report shows both.
+
+## 2026-12-07 — Phase A configurations frozen: Adam and SGD (Muon and SOAP pending their grid extensions)
+By the calibration rule as amended (amendments 2–4; `python -m boi.pilot_summary artifacts/results`):
+- Adam: lr 2e-6 (reference; stable).
+- SGD: lr 2.5e-3 (median drift 2.51e-3 vs reference 1.14e-3, log distance 0.79; neighbours 8.3e-4 at 1.06 and 7.5e-3
+  at 2.63; interior; stable). Sensitivity (|Δ log p| matching) would choose 8.3e-4; reported, not used.
+Other settings as fixed on 2026-12-06 (momentum, betas, clip 1.0, weight decay 0, constant LR). Primary runs: 64
+rounds, held-out evaluation after rounds 16/32/48/64, checkpoint every 16 rounds (general pool) with the storage
+guard, L40S, 16 h wall. Adam and SGD start now (seed 0 first); Muon and SOAP join when frozen. Start order does not
+affect any run (same code, items, seeds and GPU type).
+
+## 2026-12-07 — Phase A Muon configuration frozen: lr 1.2e-5
+Grid 1e-6, 2e-6, 4e-6, 1.2e-5, 3.6e-5 (amendment 3 extensions). Median drift 9.2e-6, 4.3e-5, 1.9e-4, 1.57e-3,
+1.43e-2. 3.6e-5 is unstable (max relative step 9.46e-5 > 10× reference median 7.25e-5; puzzle training success
+fell to ~0 with lengthening answers). Choice 1.2e-5 (log distance 0.32 to the reference; interior; stable); the
+|Δ log p| sensitivity agrees. Muon seed 0 on general now; seed 1 on preempt (8-round checkpoints) with Adam/SGD seed 1.
+Mechanism note: the matched-drift Muon LR is 6× Adam's; Muon's hidden-matrix update moves weights ~4× as far
+(relative step 3.1e-5 vs 7.3e-6) for the same probe drift.
+
+## 2026-12-07 — Phase A SOAP configuration frozen: lr 4e-6 (below matched drift; recorded limitation)
+Grid 1e-6, 2e-6, 4e-6, 1.2e-5, 3.6e-5. Median drift 7.7e-6, 3.2e-5, 1.70e-4, 4.27e-3, (3.6e-5: cancelled at r05
+after collapse; partial record: mean |Δ log p| 0.3 in round 1). 1.2e-5 is unstable: max relative step 1.51e-4 >
+7.25e-5 (10× the reference median), from SOAP's large early steps while its eigenbasis settles (round-1 mean
+|Δ log p| 0.09, falling to 0.01 by round 14); its training success also fell (math 3.1% → 0.8–1.6% by r15–16).
+Choice by the rule: 4e-6 (stable, log distance 1.91; the |Δ log p| sensitivity agrees).
+Limitation: SOAP runs at ~7× less probe drift than the reference (1.7e-4 vs 1.14e-3), so its comparison is not at
+matched movement. A finer grid point between 4e-6 and 1.2e-5 is not allowed by the pre-registered rule (factor-3
+steps only, edge-triggered), and adding one after seeing these pilots would be selection on observed results; the
+report states the mismatch and treats SOAP's H vs H+R contrast (the within-optimizer interference effect, which the
+study targets) as the primary SOAP result, not cross-optimizer levels.
+Seed 0 on general; seed 1 on preempt with the other seed-1 runs.
+
+## 2026-12-07 — implementation audit outcome; same-seed replicate control
+`audits/implementation-audit.md`: precision policy holds; three minor issues (partial vLLM sync check; no fp64 eigh
+fallback in SOAP; a crash during a checkpoint write can restart a run from round 0). Phase A code is not changed
+mid-matrix (all 16 runs share revision e9abf6d); fixes go into Phases B–D. New control: `boi-A-adam-H-s0-rep`, an
+identical same-seed replicate of Adam H seed 0, queued behind the 16 primary runs, to measure divergence caused by
+GPU kernel nondeterminism alone (sampling seeds derive from phase, purpose, seed, task, item, round and draw, not
+from the run id). H vs H+R differences are read against this floor.
+
+## 2026-12-07 — owner amendment 1: separate optimizer states and independent clipping (implementation and schedule)
+Owner instruction (chat, ~13:10Z; verbatim at the end of OWNER-INSTRUCTIONS.md): a third condition, H+R with separate
+optimizer states and independent clipping, for every phase, optimizer and seed (+32 runs, 96 in total).
+- Implementation: `Trainer(separate=True)`, `--cond HRsep`. The shared H and H+R code paths are unchanged; running and
+  queued shared runs use their submitted revisions. HRsep samples exactly as HR (same schedule, seeds and separate
+  engine calls per task), so round-1 math samples are identical across H, HR and HRsep.
+- Clipping: g/max(1, ‖g‖) per task, the amendment's formula. The shared runs use min(1, 1/(‖g‖+1e-6)); the relative
+  difference is ≤ 1e-6 when clipping binds. The counterfactual shared coefficient uses the shared runs' formula.
+- Learning rates: the frozen Phase A rates (Adam 2e-6, SGD 2.5e-3, Muon 1.2e-5, SOAP 4e-6); not retuned or rescaled.
+- Counterfactual replay: persistent shadow states SS, SI, PS beside the live PI on the first, middle and last decoder
+  layer and the final norm (Qwen3-1.7B: L00, L14, L27, norm; ~151M weights, ~9%; embedding excluded for host and GPU
+  memory). Fixed-gradient replay along the HRsep trajectory; reported apart from training contrasts.
+- Verification: CPU suite 78/78 (boi-cpu-tests6, rev 3c10438), including the amendment's section-5 checks and the SGD
+  replay control; independent review with no blocking defect (audits/separate-state-review.md, all should-fix items
+  fixed). GPU canaries on training items, seed 900, no held-out evaluation: boi-canary-sep-{adam,sgd,muon,soap}.
+- Schedule: the 8 Phase A HRsep runs follow the queued shared runs and precede the replicate control (held). The
+  canaries were given the next free general GPUs by holding the 6 queued shared jobs until all canaries started (start
+  order only). Preempt GPUs are saturated (551 pending GPU jobs at 13:25Z).
+- Memory and storage: HRsep roughly doubles optimizer state (review estimate for SOAP: ~119 GB host, ~126 GB
+  checkpoint). Host memory requests are set from the canaries' MaxRSS. The first checkpoint write is now sized from the
+  run's actual stores. SOAP HRsep checkpoints need ~170 GB free for an atomic write; the guard replaces or skips when
+  space is short, so a skip costs only resume ability. Qwen3-4B SOAP (phases C/D) needs its own plan.
+- Phase A report: waits for the HRsep runs and covers all three conditions (amendment section 8).
+
+## 2026-12-07 — Phase B (Qwen3-1.7B, thinking on) generation cap: 30,720 tokens (frozen before any Phase B screen)
+Evidence: cap pilots on development items only (boi-B-pilot-cappilot-{math,puzzle}; 64 math × 16 and 175 puzzles ×
+16 draws at a 30,720 cap), reduced per cap by boi.cap_curve (boi-B-capcurve):
+
+| cap | math trunc | math success | math success kept | math mean tokens | puzzle trunc | puzzle success |
+|---|---|---|---|---|---|---|
+| 16,384 | 44% | 36.8% | 82% | 12.8k | 7.5% | 20.0% |
+| 20,480 | 29% | 40.8% | 91% | 14.3k | 2.1% | 20.1% |
+| 24,576 | 14% | 43.8% | 98% | 15.2k | 1.3% | 20.1% |
+| 30,720 | 4.2% | 44.8% | 100% | 15.6k | 1.2% | 20.1% |
+
+Choice: 30,720 (max_model_len 32,768 = Qwen3's native context; prompts ≤ 2,048 tokens). Mean cost rises only 3% from
+24,576 to 30,720 while math truncation falls from 14% to 4%; at 16,384 (the provisional value) 44% of math answers
+would be cut and items would be mis-screened. One cap for both tasks (one decoding config per phase). Consequence:
+Phase B math answers average ~15.6k tokens, ~8× Phase A, so Phase B rollouts and training steps cost several times
+Phase A per round. Phase D (4B) is decided separately when its pilots finish.
+
+## 2026-12-07 16:55Z — Phase B puzzle levels to screen (development items only)
+Evidence: B puzzle pilot (`boi-B-pilot-cappilot-puzzle`, 175 dev puzzles × 16 draws, thinking on, cap 30,720).
+Per-draw success by level, and the estimated share of items with 0–5 successes in 64 (beta-binomial predictive,
+Jeffreys prior): caesar L0 4.7% / 67%, L1 4.0% / 70%, L2 1.0% / 85% (12 truncations), L3 0% / 90% (18 truncations);
+letter_jumble L0 18.2% / 47%, L1 15.9% / 61%, L2 5.6% / 75%, L3–L4 0%; spell_backward L0 27.6% / 25%,
+L1 43.8% / 10%; word_sorting L0–L2 ≥ 34.7% / ≤ 10%, L3 26.9% / 26%, L4 4.4% / 78%.
+Decision: screen caesar_cipher L0–L2, letter_jumble L1–L3, word_sorting L3–L4, spell_backward L0–L1, plus the
+historical hard puzzles. Excluded: caesar L3 and letter_jumble L4 (only k = 0 supply, already plentiful; caesar L3
+is truncation-heavy), word_sorting L0–L2 (≤ 10% eligible).
+Limitation: Reasoning Gym's spell_backward draws from a 3–10-letter word list (`words3to10.txt`; lengths 11+ raise
+an empty-sequence error, checked by `boi-pz-ext-inspect`), so it cannot be made harder. With thinking on, it
+supplies few hard items (B) and almost none (D, 0–3%). It stays in the B screen for diversity; the report states the
+imbalance. Note: `reasoning_gym.__version__` prints 0.1.19, but the frozen environment has reasoning-gym==0.1.25
+(venv-freeze); the module string is stale.
+Screen size (seeded waves, as in Phase A) is set with the B screening plan once the throughput probe reports.
+Phase D: word_sorting has no hard items at L0–L4, so D needs new levels (word_sorting 16–20 and 20–25 words are
+valid generator settings); decided with the D cap.
+
+## 2026-12-07 17:05Z — Phase D cap = 30,720, same as Phase B (owner decision)
+Owner instruction (chat): "Keep phase B and D at the same budget, just like we've kept phases A and C at the same
+8,192 cap." Phase D (Qwen3-4B, thinking on) now uses max_tokens 30,720 and max_model_len 32,768
+(`code/boi/common.py`, frozen), so each thinking/non-thinking pair shares one cap and model size is the only
+difference within a pair. This replaces the planned data-driven D cap choice. The running D math pilot
+(`boi-D-pilot-cappilot-math`, already at 30,720) is kept: it now reports D truncation and success at this cap, which the
+report must state. The D puzzle pilot (also 30,720) stands as the level evidence. Qwen3-4B's native context is 32,768,
+so the cap fits without rope scaling.
+
+## 2026-12-08 00:20Z — Owner amendment 2 (128 rounds): implementation
+Recorded verbatim in OWNER-INSTRUCTIONS.md. Implementation (commit 20c3cbb):
+- Schedule: 16 passes of 8 rounds (was 8). Pass p is seeded stream_seed(phase, "perm", task, seed, p), so rounds 1–64 are
+  exactly the original schedule (code/tests/test_schedule.py checks every round of phases A–D, seeds 0–1, both
+  tasks); passes 9–16 are new independent shuffles. Everything else (LRs, clipping, group size, steps per round,
+  decoding, data, seeds) is unchanged.
+- Held-out evaluation every 16 rounds through 128 (8 evaluations). The common panel stays at step 256 (r64, mandate)
+  and is added at the final step 512 (r128).
+- No final model weights or optimizer states are kept: final_bf16 export removed; the rolling checkpoint (every 16
+  rounds, fp32 weights + optimizer states + RNG + sampler) exists only for preemption recovery and is deleted on
+  completion. Run time limit 46 h (general partition max 48 h).
+- Completed 64-round runs (10): restarted from the original pretrained weights with the same seeds and configurations.
+  Their run dirs were archived to phaseA/superseded-64r (results, logs, diagnostics, schedules kept; final_bf16 files
+  deleted, 33 GB) and the local copies to artifacts/results/superseded-64r. They are not used in any analysis.
+- Running runs: extended only from a full fp32 checkpoint (weights, optimizer states, RNG, sampler, diagnostic
+  accumulators) under the new code. Continuity argument: the H/H+R training path of the new code is numerically
+  identical to the pinned code of these runs (diff since 27821da/5b2f1e0 only adds the HRsep path, store-size records
+  and a copy=True in host streaming; HRsep since 5b78f4e: no trainer change), and the schedule for rounds ≤ 64 is
+  identical. Rounds after the checkpoint are re-run (as after a preemption) and attempt-1 rounds after it are
+  discarded. Three runs about to finish r64 (Muon H s1, SGD H+R s1, SOAP H s1) were cancelled at 23:46Z so their r48
+  checkpoints survived (completion would have deleted them); they resumed at r49. The five other running runs
+  (Adam H+R s0, Muon H+R s1, SOAP H+R s1, Adam HRsep s0, Adam HRsep s1) continue on their pinned code to their next
+  checkpoint (r48 / r48 / r48 / r48 / r16), are then cancelled and resumed under the new code.
+- Queue order: the 17 fresh restarts (10 completed runs, 6 HRsep, the replicate) were submitted on hold and are
+  released as slots free, after any pending resume (Slurm Nice is not available to the harness).
+- Pending owner question on final-weight precision is moot: the amendment says no final weights are kept.
+
+## 2026-12-08 23:30Z — Resume policy after the Babel NFS incident (amendment 2 continuity)
+A run that failed or was cancelled because of the 8 Dec NFS incident resumes only from its committed fp32 rolling
+checkpoint written by its own 128-round job, and only after `boi.ckpt_verify` passes: CRC-32 of every record of every
+.pt file, and the saved weights reproduce the logged w_norm at the checkpoint step (fp64, rel. err < 1e-9). A run with
+no committed checkpoint, or one that fails the check, restarts from round 0 (same seed and configuration; logs truncated
+to round 0). Outcome: 7/7 committed checkpoints passed (max rel. err 1.8e-16); 6 resumes, 4 restarts from 0.
+Partial, never-committed checkpoint folders are obsolete study checkpoints and were deleted (amendment 2).
+Why: amendment 2 forbids resuming without guaranteed full training-state continuity; four checkpoints had files
+rewritten after commit, so continuity had to be proven, not assumed.
