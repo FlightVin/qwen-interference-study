@@ -88,3 +88,4 @@
 - [ ] Release the 17 held fresh restarts as slots free (order: H/H+R, then HRsep (SOAP HRsep last, storage), replicate last)
 - [ ] Update PROJECT completion criteria, resource forecast (Phase A and B–D at 128 rounds), analysis/report plans
 - [ ] Phase B–D feasibility at 128 rounds: GPU-hour forecast to the owner
+- [ ] Analysis: resume-continuity check for extended runs (r49–64 vs discarded attempt-1 rounds; no step change at r49)
