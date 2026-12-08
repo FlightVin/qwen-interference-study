@@ -85,7 +85,7 @@
 - [x] CPU suite boi-cpu-tests7 on the new code: 79 passed
 - [x] Extensions resumed from r48: Muon H s1, SGD H+R s1, SOAP H s1 (cancelled 23:46Z before r64 completion)
 - [x] Cancel + resume after next checkpoint (handoff script): DONE Adam H+R s0, Muon H+R s1 (r48, 00:10Z), Adam HRsep s1 (r16, 01:08Z), Adam HRsep s0 (r48, 01:29Z), SOAP H+R s1 (r48, 03:15Z) — all done
-- [ ] Release the 17 held fresh restarts as slots free (order: H/H+R, then HRsep (SOAP HRsep last, storage), replicate last)
+- [x] Release the held fresh restarts: 15 released 03:16Z after SOAP H+R s1 started (replicate last); SOAP HRsep s0/s1 remain held for storage (separate item)
 - [ ] Update PROJECT completion criteria, resource forecast (Phase A and B–D at 128 rounds), analysis/report plans
 - [ ] Phase B–D feasibility at 128 rounds: GPU-hour forecast to the owner
 - [ ] Analysis: resume-continuity check for extended runs (r49–64 vs discarded attempt-1 rounds; no step change at r49)
