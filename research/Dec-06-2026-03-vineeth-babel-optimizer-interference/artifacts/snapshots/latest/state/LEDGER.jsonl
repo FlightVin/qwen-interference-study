@@ -192,3 +192,4 @@
 {"expid":"boi-A-muon-HR-s1","jobid":"11435813","sha":"397d17b2b27b16a195ea3a50dfa2b3a018cd4f97","expsha":"01eb286b4ba7","submitted":"2026-12-08T00:10:30Z","deps":""}
 {"expid":"boi-A-adam-HRsep-s1","jobid":"11436282","sha":"1de862eeabb47b25775288fd199bbcecef3e4d85","expsha":"ba0479bf192c","submitted":"2026-12-08T01:08:46Z","deps":""}
 {"expid":"boi-A-adam-HRsep-s0","jobid":"11436459","sha":"1de862eeabb47b25775288fd199bbcecef3e4d85","expsha":"8dccbdaad21c","submitted":"2026-12-08T01:29:35Z","deps":""}
+{"expid":"boi-A-soap-HR-s1","jobid":"11437246","sha":"a92c05ee67c40512f6cd5640bbb008828fdb9813","expsha":"34e91558d96e","submitted":"2026-12-08T03:15:11Z","deps":""}
