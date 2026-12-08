@@ -51,7 +51,7 @@
 - [x] SOAP H s0 complete (learns 4.7→25.8%; held-out up; drift 7× below Muon H; descriptive)
 - [x] Check Muon H+R s0 r48 evaluation completes (r49–r63 logged) (no round logged 11:33–12:40Z; grading reached 12:31Z)
 - [ ] Report limitation: drift matched on H+R pilots; H-only drift is 3–4× higher per rule (Muon H 4.8e-3)
-- [ ] Replicate adam-H-s0-rep HELD 10:45Z so the adam-HR-s0 retry starts first; release when the retry runs
+- [x] Replicate adam-H-s0-rep HELD 10:45Z so the adam-HR-s0 retry starts first; released 03:16Z 8 Dec (last in the queue)
 - [x] Storage forecast (check5, 10:42Z): 165 GB free; completed runs remove their checkpoints; seed-1 peak fits; no deletion
 - [ ] Seed-1 Muon pair (muon-H-s1 running since 11:22Z): does the s0 reversal (H+R learns math faster than H) repeat? Check rel_motion/update rank. 16:45Z: so far yes (r1–20: H 7.5% vs H+R 11.0%)
 - [ ] Phase A end re-estimated ~02:00Z 8 Dec (slower rounds); milestone update when the report is reviewed
