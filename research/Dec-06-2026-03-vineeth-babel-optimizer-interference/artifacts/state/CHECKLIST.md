@@ -1,0 +1,91 @@
+# CHECKLIST — study Dec-06-2026-03 (live plan)
+
+## 0. Owner instructions
+- [x] Mandate saved verbatim (`OWNER-INSTRUCTIONS.md`) — NON-NEGOTIABLE items: precision policy; no Modal spend;
+      never replace weak seeds; held-out never drives decisions; Phase A report before B–D primary training.
+
+## 1. Setup
+- [x] Branch, study folder, launcher (`env.sh`, `ae-run`), harness init, `config.sh`, `ae setup`/`doctor`
+- [x] Self-tests `ae-smoke`, `ae-smoke-dep`, `ae-smoke-gen` passed
+- [x] Preemption recovery (job 11418650): requeued mid-phase; `once` ran once; `count` resumed from 60 on another node; final 240
+- [x] Storage deletion: target absent on verified mount; recorded (DECISIONS); pdc-study read-only remainder deleted 12:51Z 7 Dec after owner confirmation (delete4)
+- [x] Env build: venv + model and dataset pins
+- [x] Register study in `research/README.md` on main (4eb3659)
+- [x] Hourly review scheduler: test wake fired 2026-12-06T19:24Z (late: fires only when idle); hourly job dc8c5b57 at :13 (+jitter) confirmed by CronList; limitation in reviews/README.md
+
+## 2. Implementation and verification
+- [x] CPU tests 37/37 (job 11419110, commit d42a604)
+- [x] GPU smoke (L40S, driver 610, decoding exact, templates OK, 8.8K tok/s)
+- [x] Trainer GPU canaries (dev items, H+R, 3 rounds incl. checkpoint/resume) for all four rules pass (audit §3–4)
+- [x] GPU resume fidelity: confounded by kernel nondeterminism across node types → L40S pin + separate math call (DECISIONS)
+- [x] Precision audit file `audits/implementation-audit.md` (policy holds; 3 minor issues; fixes scheduled for B–D)
+- [ ] Same-seed replicate control boi-A-adam-H-s0-rep (queued after the 16 primary runs)
+- [ ] Eight-round audit per arm: pairing, coverage, 32 steps
+- [ ] Interrupted vs uninterrupted resume on GPU (real model, 2 rounds)
+
+## 3. Phase A data (blocks Phase A training only)
+- [x] Candidate universes + frozen roles (rebuilt once before screening; DECISIONS)
+- [x] Puzzle level pilot on dev items; levels chosen (DECISIONS)
+- [x] Math screen 12/12 complete; every bin of both splits filled from Omni-MATH alone
+- [x] AIME expansion screen 4/4 complete
+- [x] Puzzle screen wave 1 complete; every bin of both splits filled (wave 2 not needed)
+- [x] Grader audit (audits/phaseA-grader-audit.md): 44 puzzle flags cleared (true failures); omni-1244 excluded (Math-Verify false positive); boundary tests k=5/6 in test_select
+- [x] Seeded balanced selection v2 (job 11421790): all four splits 64 items, every bin at target, no moves; v1 archived
+- [x] 128 baseline draws (math, puzzle) and phase baseline eval (panel + held-out) complete
+
+## 4. Phase A optimizer calibration (training-only pilots, seeds 100/101)
+- [x] KL measurement check: bf16 floor ~4e-4 (boi-A-klfloor); calibration amendment 2 (fp32 probe drift)
+- [x] Canary of the fp32 probe code (2 rounds): drift and fp32 finite-change fields present, finite, nonzero
+- [x] Calibration amendments 3 (reference exempt) and 4 (max-round gate on mean |Δ log p|); checkpoint storage guard (tests 40/40; GPU canary)
+- [x] Frozen: Adam 2e-6, SGD 2.5e-3
+- [x] Frozen: Muon 1.2e-5 (3.6e-5 unstable)
+- [x] Frozen: SOAP 4e-6 (1.2e-5 unstable; 3.6e-5 collapsed). Limitation: SOAP drift ~7× below reference (report)
+- [ ] Note for report: learning gate cannot fire at Phase A base rates (~4–6%); stability rests on drift and step gates
+
+## 5. Phase A primary matrix (16 runs) and analysis; reviewed initial report
+- [ ] ACTIVE: all 16 Phase A primary runs: seed 0 (8) running on general; seed 1 (8) pending on general (moved from preempt 06:45Z)
+- [x] adam-HR-s0 retry resumed correctly at r17 (19:45Z check) — RUNNING since 18:29Z (babel-m5-20) (r32 checkpoint NFS write error; resume from r16; attempt-1 logs kept in attempt1/; recovery job done)
+- [x] Muon H s0 complete (held-out decline noted; descriptive)
+- [x] Adam H s0, SOAP H+R s0, SGD H+R s0 complete; SOAP s0 −4.1 pts, SGD s0 −4.6 (63 rounds)
+- [x] Storage: HRsep canary checkpoints removed (209 GB; 15:40Z). [x] reclaimed space confirmed (checkpoints 16:13–16:16Z: 318–332 GB free)
+- [x] SOAP H s0 complete (learns 4.7→25.8%; held-out up; drift 7× below Muon H; descriptive)
+- [x] Check Muon H+R s0 r48 evaluation completes (r49–r63 logged) (no round logged 11:33–12:40Z; grading reached 12:31Z)
+- [ ] Report limitation: drift matched on H+R pilots; H-only drift is 3–4× higher per rule (Muon H 4.8e-3)
+- [ ] Replicate adam-H-s0-rep HELD 10:45Z so the adam-HR-s0 retry starts first; release when the retry runs
+- [x] Storage forecast (check5, 10:42Z): 165 GB free; completed runs remove their checkpoints; seed-1 peak fits; no deletion
+- [ ] Seed-1 Muon pair (muon-H-s1 running since 11:22Z): does the s0 reversal (H+R learns math faster than H) repeat? Check rel_motion/update rank. 16:45Z: so far yes (r1–20: H 7.5% vs H+R 11.0%)
+- [ ] Phase A end re-estimated ~02:00Z 8 Dec (slower rounds); milestone update when the report is reviewed
+## 5a. Owner amendment 1: separate optimizer states + independent clipping (third condition, +32 runs)
+- [x] Amendment recorded verbatim (OWNER-INSTRUCTIONS.md, end); PROJECT.md updated (criteria, H5, condition, plan, reporting)
+- [x] Implementation: Trainer(separate=True), cond HRsep; counterfactual shadows SS/SI/PS/PI on layers 0/13/27
+- [x] CPU suite incl. tests/test_separate.py passes (boi-cpu-tests6: 78/78 at 3c10438)
+- [x] Independent code review: no blocking defect; 11 findings fixed or dispositioned (audits/separate-state-review.md)
+- [x] GPU canaries HRsep, all four rules passed (resume ok). MaxRSS GiB / checkpoint GB: SGD 80/27, Adam 124/40, Muon 87/~30, SOAP 320 (at limit, survived)/118
+- [x] Host requests: SGD/Adam/Muon 180G, SOAP 360G; first checkpoint sized from the stores; storage guard
+- [ ] ACTIVE: Phase A 8 HRsep runs submitted 14:20–15:05Z; first (adam s0) started ~19:30Z (queued behind 6 shared runs; replicate held last)
+- [ ] Phase A analysis and initial report cover all three conditions (contrasts, replay decomposition)
+- [ ] Analysis: zero-gradient-step share and group mix (all-wrong/mixed) per run and block; motion on zero-gradient steps (carry); test whether Muon H s0's signal starvation (zero-grad steps 33→75%) repeats in Muon H s1
+## 6. Phases B–D: cap pilots (thinking), mining, calibration, matrices (24 runs per phase incl. HRsep); final report
+- [x] Phase B cap frozen: 30,720 tokens (cap pilots on dev items; DECISIONS)
+- [x] Phase B puzzle levels decided (DECISIONS 16:55Z: caesar L0–2, letter_jumble L1–3, word_sorting L3–4, spell_backward L0–1, historical)
+- [ ] Phase B screening plan and wave size (after the RTX PRO throughput probe)
+- [x] Phase D cap = 30,720 (owner, 17:05Z; same as B). [ ] D math pilot: report truncation/success at this cap (attempt 1 timed out 18:59Z with no output; batched rerun boi-D-pilot-cappilot-math2 job 11432684 submitted 19:28Z; was running on preempt; one 64-item batch, ~9.7 h in at 16:45Z, limit ~19:05Z; on TIMEOUT resubmit resumable with --batch-items 8)
+- [ ] Lesson for B–D screens/pilots: use small --batch-items so progress survives time limits and preemption
+- [ ] Before B–D code freeze: full-tensor vLLM sync assert at r1; SOAP fp64 eigh fallback; load_ckpt falls back to ckpt.old and refuses to truncate logs without a checkpoint; clean stale ckpt.tmp*
+## 7. Close-out: reconcile 64 trajectories with ledger; clean-checkout reproduction; stop reviews
+- [ ] Standing (owner, 18:55Z): every review/update reports puzzle success (H+R training by block; held-out H vs H+R) next to math
+- [ ] SOAP HRsep s0/s1 HELD 21:50Z (free 201 GB); release when free ≥ ~250 GB
+- [x] Final weights question superseded by owner amendment 2 (no final weights kept)
+- [ ] Exclude babel-m5-32 from GPU recipes (CUDA init failure 23:38Z; also excluded in cpu-tests)
+
+## Owner amendment 2 — 128 rounds (2026-12-07 ~23:55Z)
+- [x] Recorded verbatim (OWNER-INSTRUCTIONS) and implemented (commit 20c3cbb; DECISIONS 2026-12-08 00:20Z)
+- [x] Code: 16-pass schedule (rounds 1–64 unchanged, test_schedule.py), eval every 16 rounds to 128, panel r64 + r128, no final weights; recipes 46 h
+- [x] Archived 10 completed 64-round runs (cluster superseded-64r; local results/superseded-64r); final_bf16 deleted (33 GB)
+- [x] CPU suite boi-cpu-tests7 on the new code: 79 passed
+- [x] Extensions resumed from r48: Muon H s1, SGD H+R s1, SOAP H s1 (cancelled 23:46Z before r64 completion)
+- [ ] Cancel + resume after next checkpoint (handoff script): DONE Adam H+R s0, Muon H+R s1 (r48, 00:10Z), Adam HRsep s1 (r16, 01:08Z), Adam HRsep s0 (r48, 01:29Z); pending SOAP H+R s1 (in r48 eval at 02:40Z)
+- [ ] Release the 17 held fresh restarts as slots free (order: H/H+R, then HRsep (SOAP HRsep last, storage), replicate last)
+- [ ] Update PROJECT completion criteria, resource forecast (Phase A and B–D at 128 rounds), analysis/report plans
+- [ ] Phase B–D feasibility at 128 rounds: GPU-hour forecast to the owner
+- [ ] Analysis: resume-continuity check for extended runs (r49–64 vs discarded attempt-1 rounds; no step change at r49)

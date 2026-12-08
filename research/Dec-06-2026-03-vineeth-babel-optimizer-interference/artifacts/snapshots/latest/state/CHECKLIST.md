@@ -84,7 +84,7 @@
 - [x] Archived 10 completed 64-round runs (cluster superseded-64r; local results/superseded-64r); final_bf16 deleted (33 GB)
 - [x] CPU suite boi-cpu-tests7 on the new code: 79 passed
 - [x] Extensions resumed from r48: Muon H s1, SGD H+R s1, SOAP H s1 (cancelled 23:46Z before r64 completion)
-- [ ] Cancel + resume after next checkpoint (handoff script): DONE 00:10Z Adam H+R s0 (r48) and Muon H+R s1 (r48); pending SOAP H+R s1 (r48), Adam HRsep s0 (r48), Adam HRsep s1 (r16) — none may reach r64 on old code
+- [ ] Cancel + resume after next checkpoint (handoff script): DONE Adam H+R s0, Muon H+R s1 (r48, 00:10Z), Adam HRsep s1 (r16, 01:08Z), Adam HRsep s0 (r48, 01:29Z); pending SOAP H+R s1 (in r48 eval at 02:40Z)
 - [ ] Release the 17 held fresh restarts as slots free (order: H/H+R, then HRsep (SOAP HRsep last, storage), replicate last)
 - [ ] Update PROJECT completion criteria, resource forecast (Phase A and B–D at 128 rounds), analysis/report plans
 - [ ] Phase B–D feasibility at 128 rounds: GPU-hour forecast to the owner
