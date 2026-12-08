@@ -82,9 +82,9 @@
 - [x] Recorded verbatim (OWNER-INSTRUCTIONS) and implemented (commit 20c3cbb; DECISIONS 2026-12-08 00:20Z)
 - [x] Code: 16-pass schedule (rounds 1–64 unchanged, test_schedule.py), eval every 16 rounds to 128, panel r64 + r128, no final weights; recipes 46 h
 - [x] Archived 10 completed 64-round runs (cluster superseded-64r; local results/superseded-64r); final_bf16 deleted (33 GB)
-- [ ] CPU suite boi-cpu-tests7 on the new code
+- [x] CPU suite boi-cpu-tests7 on the new code: 79 passed
 - [x] Extensions resumed from r48: Muon H s1, SGD H+R s1, SOAP H s1 (cancelled 23:46Z before r64 completion)
-- [ ] Cancel + resume after next checkpoint: Adam H+R s0 (r48), Muon H+R s1 (r48), SOAP H+R s1 (r48), Adam HRsep s0 (r48), Adam HRsep s1 (r16) — none may reach r64 on old code
+- [ ] Cancel + resume after next checkpoint (handoff script): DONE 00:10Z Adam H+R s0 (r48) and Muon H+R s1 (r48); pending SOAP H+R s1 (r48), Adam HRsep s0 (r48), Adam HRsep s1 (r16) — none may reach r64 on old code
 - [ ] Release the 17 held fresh restarts as slots free (order: H/H+R, then HRsep (SOAP HRsep last, storage), replicate last)
 - [ ] Update PROJECT completion criteria, resource forecast (Phase A and B–D at 128 rounds), analysis/report plans
 - [ ] Phase B–D feasibility at 128 rounds: GPU-hour forecast to the owner
