@@ -1,40 +1,40 @@
-[2026-12-07 03:29:32] 
-[2026-12-07 03:29:32] Original exception was:
-[2026-12-07 03:29:32] Traceback (most recent call last):
-[2026-12-07 03:29:32]   File "<frozen runpy>", line 198, in _run_module_as_main
-[2026-12-07 03:29:32]   File "<frozen runpy>", line 88, in _run_code
-[2026-12-07 03:29:32]   File "/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-A-adam-HR-s0-1bdfb11/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/code/boi/run.py", line 521, in <module>
-[2026-12-07 03:29:32]     main()
-[2026-12-07 03:29:32]   File "/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-A-adam-HR-s0-1bdfb11/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/code/boi/run.py", line 440, in main
-[2026-12-07 03:29:32]     secs = save_ckpt(run_dir, trainer, r, {"run_id": a.run_id})
-[2026-12-07 03:29:32]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[2026-12-07 03:29:32]   File "/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-A-adam-HR-s0-1bdfb11/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/code/boi/run.py", line 170, in save_ckpt
-[2026-12-07 03:29:32]     list(ex.map(lambda kv: torch.save(kv[1], tmp / kv[0]), parts.items()))
-[2026-12-07 03:29:32]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
-[2026-12-07 03:29:32]     yield _result_or_cancel(fs.pop())
-[2026-12-07 03:29:32]           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[2026-12-07 03:29:32]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
-[2026-12-07 03:29:32]     return fut.result(timeout)
-[2026-12-07 03:29:32]            ^^^^^^^^^^^^^^^^^^^
-[2026-12-07 03:29:32]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 456, in result
-[2026-12-07 03:29:32]     return self.__get_result()
-[2026-12-07 03:29:32]            ^^^^^^^^^^^^^^^^^^^
-[2026-12-07 03:29:32]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
-[2026-12-07 03:29:32]     raise self._exception
-[2026-12-07 03:29:32]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 59, in run
-[2026-12-07 03:29:32]     result = self.fn(*self.args, **self.kwargs)
-[2026-12-07 03:29:32]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[2026-12-07 03:29:32]   File "/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-A-adam-HR-s0-1bdfb11/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/code/boi/run.py", line 170, in <lambda>
-[2026-12-07 03:29:32]     list(ex.map(lambda kv: torch.save(kv[1], tmp / kv[0]), parts.items()))
-[2026-12-07 03:29:32]                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[2026-12-07 03:29:32]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/torch/serialization.py", line 1002, in save
-[2026-12-07 03:29:32]     with _open_zipfile_writer(f) as opened_zipfile:
-[2026-12-07 03:29:32]          ^^^^^^^^^^^^^^^^^^^^^^^
-[2026-12-07 03:29:32]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/torch/serialization.py", line 834, in __exit__
-[2026-12-07 03:29:32]     self.file_like.write_end_of_file()
-[2026-12-07 03:29:32] RuntimeError: basic_ios::clear: iostream error
-[2026-12-07 03:29:34] CUDA Error: invalid argument at /workspace/csrc/cumem_allocator.cpp:258
-[2026-12-07 03:29:49] [+14947s] PHASE train -- FAILED (status 1)
-[2026-12-07 03:29:49] [+14947s] ===== AE JOB END  status=1  elapsed=14947s =====
-[2026-12-07 03:29:49] [+14947s] NOT complete. If this was a preemption Slurm has already requeued the
-[2026-12-07 03:29:49] [+14947s] same JobID; a dependent afterany job correctly stays PENDING.
+[2026-12-08 04:04:24] [rank0]:   File "/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-A-adam-HR-s0-397d17b/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/code/boi/run.py", line 175, in <lambda>
+[2026-12-08 04:04:25] [rank0]:     list(ex.map(lambda kv: torch.save(kv[1], tmp / kv[0]), parts.items()))
+[2026-12-08 04:04:26] [rank0]:                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-08 04:04:28] [rank0]:   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/torch/serialization.py", line 1002, in save
+[2026-12-08 04:04:30] [rank0]:     with _open_zipfile_writer(f) as opened_zipfile:
+[2026-12-08 04:04:32] [rank0]:          ^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-08 04:04:38] [rank0]:   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/torch/serialization.py", line 834, in __exit__
+[2026-12-08 04:04:40] [rank0]:     self.file_like.write_end_of_file()
+[2026-12-08 04:04:41] [rank0]: RuntimeError: basic_ios::clear: iostream error
+[2026-12-08 04:08:57] Exception ignored in atexit callback: <function shutdown_compile_workers at 0x14fcb0387ba0>
+[2026-12-08 04:09:01] Traceback (most recent call last):
+[2026-12-08 04:09:03]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/torch/_inductor/async_compile.py", line 179, in shutdown_compile_workers
+[2026-12-08 04:09:06]     pool.shutdown()
+[2026-12-08 04:09:09]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/torch/_inductor/compile_worker/subproc_pool.py", line 342, in shutdown
+[2026-12-08 04:09:25]     self.process.wait(300)
+[2026-12-08 04:09:27]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1264, in wait
+[2026-12-08 04:09:43]     return self._wait(timeout=timeout)
+[2026-12-08 04:09:48]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-08 04:09:50]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 2045, in _wait
+[2026-12-08 04:09:59]     raise TimeoutExpired(self.args, timeout)
+[2026-12-08 04:10:01] subprocess.TimeoutExpired: Command '['/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/bin/python', '/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/torch/_inductor/compile_worker/__main__.py', '--pickler=torch._inductor.compile_worker.subproc_pool.SubprocPickler', '--kind=fork', '--workers=10', '--parent=2680318', '--read-fd=71', '--write-fd=74', '--torch-key=cTo03RUSqfmcYCgUyy2MUjPCGJXm6IgGWiWGw//uJng=']' timed out after 300 seconds
+[2026-12-08 04:16:49] CUDA Error: invalid argument at /workspace/csrc/cumem_allocator.cpp:258
+[2026-12-08 04:23:28] Traceback (most recent call last):
+[2026-12-08 04:23:30]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/multiprocessing/util.py", line 303, in _run_finalizers
+[2026-12-08 04:23:31]     finalizer()
+[2026-12-08 04:23:33]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/multiprocessing/util.py", line 227, in __call__
+[2026-12-08 04:23:36]     res = self._callback(*self._args, **self._kwargs)
+[2026-12-08 04:23:38]           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-08 04:23:39]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/torch/_inductor/compile_worker/subproc_pool.py", line 342, in shutdown
+[2026-12-08 04:23:41]     self.process.wait(300)
+[2026-12-08 04:23:42]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1264, in wait
+[2026-12-08 04:23:43]     return self._wait(timeout=timeout)
+[2026-12-08 04:23:44]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-08 04:23:45]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 2045, in _wait
+[2026-12-08 04:23:47]     raise TimeoutExpired(self.args, timeout)
+[2026-12-08 04:23:48] subprocess.TimeoutExpired: Command '['/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/bin/python', '/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/torch/_inductor/compile_worker/__main__.py', '--pickler=torch._inductor.compile_worker.subproc_pool.SubprocPickler', '--kind=fork', '--workers=10', '--parent=2680318', '--read-fd=79', '--write-fd=82', '--torch-key=cTo03RUSqfmcYCgUyy2MUjPCGJXm6IgGWiWGw//uJng=']' timed out after 300 seconds
+[2026-12-08 04:29:47] [+33341s] PHASE train -- FAILED (status 1)
+[2026-12-08 04:29:49] [+33341s] ===== AE JOB END  status=1  elapsed=33341s =====
+[2026-12-08 04:29:50] [+33341s] NOT complete. If this was a preemption Slurm has already requeued the
+[2026-12-08 04:29:52] [+33341s] same JobID; a dependent afterany job correctly stays PENDING.
