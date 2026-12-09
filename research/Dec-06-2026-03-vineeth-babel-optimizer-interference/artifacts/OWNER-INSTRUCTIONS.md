@@ -368,3 +368,19 @@ Extend all 96 primary trajectories across all phases to 128 GRPO rounds. Preserv
 - Continue held-out evaluations every 16 rounds through round 128. Update analysis, reports, completion criteria and resource forecasts accordingly.
 
 Record this amendment and execute immediately. Preserve unrelated files and continue autonomously.
+
+# Owner amendment 3 — received 2026-12-09 ~01:55Z (chat), recorded verbatim
+
+## Owner amendment — Intermediate Phase A report
+
+Keep all training runs across all phases at 128 rounds. Do not interrupt or shorten any experiments.
+
+Deliver a polished intermediate Phase A report by Friday, December 11, 2026, at 11:00 AM Eastern (16:00 UTC), using all verified results available by then.
+
+Prioritize obtaining at least 96 rounds for every Phase A trajectory by the deadline. Use a common training horizon for paired comparisons, and clearly identify incomplete runs. Include later-round results where available.
+
+Begin preparing the report, figures and analysis now. Follow all previously specified scientific, writing and independent subagent review requirements. Deliver both Markdown and PDF versions by the deadline, even if some experiments remain incomplete.
+
+Continue training through round 128 and subsequently update the report with the complete results. Preserve the intermediate version.
+
+Record this amendment and proceed autonomously.
