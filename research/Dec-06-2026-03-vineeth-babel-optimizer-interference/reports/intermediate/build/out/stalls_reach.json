@@ -1,0 +1,1216 @@
+{
+ "stall_rule": "8-round blocks on the common valid horizon of the pair (full blocks only); flag blocks b,b+1 when the mixed run rises by <= rise pts from b to b+1 and trails H by >= gap pts in both. Onset = first flagged block; duration = blocks in the first episode of consecutive flagged blocks; depth = largest gap in any episode; recovery = first later block with gap < gap pts (None = not observed within the horizon).",
+ "reach_rule": "first block b with blocks b and b+1 both >= threshold; censored at the last full block observed",
+ "stalls": [
+  {
+   "optimizer": "sgd",
+   "seed": 0,
+   "comparison": "HR vs H",
+   "computable": true,
+   "rounds_used": 65,
+   "rise_pts": 2.0,
+   "gap_pts": 5.0,
+   "rule": "pre-registered",
+   "n_blocks": 8,
+   "pairs": [],
+   "episodes": [],
+   "gap_by_block_pts": [
+    0.29296875,
+    2.05078125,
+    0.87890625,
+    2.24609375,
+    3.3203125,
+    1.46484375,
+    2.734375,
+    2.63671875
+   ],
+   "onset": null,
+   "duration_blocks": null,
+   "depth_pts": null,
+   "recovery_block": null
+  },
+  {
+   "optimizer": "sgd",
+   "seed": 0,
+   "comparison": "HR vs H",
+   "computable": true,
+   "rounds_used": 65,
+   "rise_pts": 1.0,
+   "gap_pts": 3.0,
+   "rule": "sensitivity",
+   "n_blocks": 8,
+   "pairs": [],
+   "episodes": [],
+   "gap_by_block_pts": [
+    0.29296875,
+    2.05078125,
+    0.87890625,
+    2.24609375,
+    3.3203125,
+    1.46484375,
+    2.734375,
+    2.63671875
+   ],
+   "onset": null,
+   "duration_blocks": null,
+   "depth_pts": null,
+   "recovery_block": null
+  },
+  {
+   "optimizer": "sgd",
+   "seed": 0,
+   "comparison": "HR vs H",
+   "computable": true,
+   "rounds_used": 65,
+   "rise_pts": 3.0,
+   "gap_pts": 7.0,
+   "rule": "sensitivity",
+   "n_blocks": 8,
+   "pairs": [],
+   "episodes": [],
+   "gap_by_block_pts": [
+    0.29296875,
+    2.05078125,
+    0.87890625,
+    2.24609375,
+    3.3203125,
+    1.46484375,
+    2.734375,
+    2.63671875
+   ],
+   "onset": null,
+   "duration_blocks": null,
+   "depth_pts": null,
+   "recovery_block": null
+  },
+  {
+   "optimizer": "sgd",
+   "seed": 0,
+   "comparison": "HRsep vs H",
+   "computable": false,
+   "reason": "run absent or no valid rounds"
+  },
+  {
+   "optimizer": "sgd",
+   "seed": 1,
+   "comparison": "HR vs H",
+   "computable": false,
+   "reason": "run absent or no valid rounds"
+  },
+  {
+   "optimizer": "sgd",
+   "seed": 1,
+   "comparison": "HRsep vs H",
+   "computable": false,
+   "reason": "run absent or no valid rounds"
+  },
+  {
+   "optimizer": "adam",
+   "seed": 0,
+   "comparison": "HR vs H",
+   "computable": false,
+   "reason": "run absent or no valid rounds"
+  },
+  {
+   "optimizer": "adam",
+   "seed": 0,
+   "comparison": "HRsep vs H",
+   "computable": false,
+   "reason": "run absent or no valid rounds"
+  },
+  {
+   "optimizer": "adam",
+   "seed": 1,
+   "comparison": "HR vs H",
+   "computable": false,
+   "reason": "run absent or no valid rounds"
+  },
+  {
+   "optimizer": "adam",
+   "seed": 1,
+   "comparison": "HRsep vs H",
+   "computable": false,
+   "reason": "run absent or no valid rounds"
+  },
+  {
+   "optimizer": "soap",
+   "seed": 0,
+   "comparison": "HR vs H",
+   "computable": true,
+   "rounds_used": 63,
+   "rise_pts": 2.0,
+   "gap_pts": 5.0,
+   "rule": "pre-registered",
+   "n_blocks": 7,
+   "pairs": [],
+   "episodes": [],
+   "gap_by_block_pts": [
+    0.09765625,
+    -0.87890625,
+    1.07421875,
+    2.44140625,
+    3.41796875,
+    2.83203125,
+    3.02734375
+   ],
+   "onset": null,
+   "duration_blocks": null,
+   "depth_pts": null,
+   "recovery_block": null
+  },
+  {
+   "optimizer": "soap",
+   "seed": 0,
+   "comparison": "HR vs H",
+   "computable": true,
+   "rounds_used": 63,
+   "rise_pts": 1.0,
+   "gap_pts": 3.0,
+   "rule": "sensitivity",
+   "n_blocks": 7,
+   "pairs": [],
+   "episodes": [],
+   "gap_by_block_pts": [
+    0.09765625,
+    -0.87890625,
+    1.07421875,
+    2.44140625,
+    3.41796875,
+    2.83203125,
+    3.02734375
+   ],
+   "onset": null,
+   "duration_blocks": null,
+   "depth_pts": null,
+   "recovery_block": null
+  },
+  {
+   "optimizer": "soap",
+   "seed": 0,
+   "comparison": "HR vs H",
+   "computable": true,
+   "rounds_used": 63,
+   "rise_pts": 3.0,
+   "gap_pts": 7.0,
+   "rule": "sensitivity",
+   "n_blocks": 7,
+   "pairs": [],
+   "episodes": [],
+   "gap_by_block_pts": [
+    0.09765625,
+    -0.87890625,
+    1.07421875,
+    2.44140625,
+    3.41796875,
+    2.83203125,
+    3.02734375
+   ],
+   "onset": null,
+   "duration_blocks": null,
+   "depth_pts": null,
+   "recovery_block": null
+  },
+  {
+   "optimizer": "soap",
+   "seed": 0,
+   "comparison": "HRsep vs H",
+   "computable": false,
+   "reason": "run absent or no valid rounds"
+  },
+  {
+   "optimizer": "soap",
+   "seed": 1,
+   "comparison": "HR vs H",
+   "computable": true,
+   "rounds_used": 48,
+   "rise_pts": 2.0,
+   "gap_pts": 5.0,
+   "rule": "pre-registered",
+   "n_blocks": 6,
+   "pairs": [],
+   "episodes": [],
+   "gap_by_block_pts": [
+    -0.68359375,
+    2.1484375,
+    3.80859375,
+    -0.9765625,
+    0.0,
+    -4.58984375
+   ],
+   "onset": null,
+   "duration_blocks": null,
+   "depth_pts": null,
+   "recovery_block": null
+  },
+  {
+   "optimizer": "soap",
+   "seed": 1,
+   "comparison": "HR vs H",
+   "computable": true,
+   "rounds_used": 48,
+   "rise_pts": 1.0,
+   "gap_pts": 3.0,
+   "rule": "sensitivity",
+   "n_blocks": 6,
+   "pairs": [],
+   "episodes": [],
+   "gap_by_block_pts": [
+    -0.68359375,
+    2.1484375,
+    3.80859375,
+    -0.9765625,
+    0.0,
+    -4.58984375
+   ],
+   "onset": null,
+   "duration_blocks": null,
+   "depth_pts": null,
+   "recovery_block": null
+  },
+  {
+   "optimizer": "soap",
+   "seed": 1,
+   "comparison": "HR vs H",
+   "computable": true,
+   "rounds_used": 48,
+   "rise_pts": 3.0,
+   "gap_pts": 7.0,
+   "rule": "sensitivity",
+   "n_blocks": 6,
+   "pairs": [],
+   "episodes": [],
+   "gap_by_block_pts": [
+    -0.68359375,
+    2.1484375,
+    3.80859375,
+    -0.9765625,
+    0.0,
+    -4.58984375
+   ],
+   "onset": null,
+   "duration_blocks": null,
+   "depth_pts": null,
+   "recovery_block": null
+  },
+  {
+   "optimizer": "soap",
+   "seed": 1,
+   "comparison": "HRsep vs H",
+   "computable": false,
+   "reason": "run absent or no valid rounds"
+  },
+  {
+   "optimizer": "muon",
+   "seed": 0,
+   "comparison": "HR vs H",
+   "computable": true,
+   "rounds_used": 62,
+   "rise_pts": 2.0,
+   "gap_pts": 5.0,
+   "rule": "pre-registered",
+   "n_blocks": 7,
+   "pairs": [],
+   "episodes": [],
+   "gap_by_block_pts": [
+    0.9765625,
+    1.07421875,
+    1.85546875,
+    -3.125,
+    -5.17578125,
+    -8.203125,
+    -3.515625
+   ],
+   "onset": null,
+   "duration_blocks": null,
+   "depth_pts": null,
+   "recovery_block": null
+  },
+  {
+   "optimizer": "muon",
+   "seed": 0,
+   "comparison": "HR vs H",
+   "computable": true,
+   "rounds_used": 62,
+   "rise_pts": 1.0,
+   "gap_pts": 3.0,
+   "rule": "sensitivity",
+   "n_blocks": 7,
+   "pairs": [],
+   "episodes": [],
+   "gap_by_block_pts": [
+    0.9765625,
+    1.07421875,
+    1.85546875,
+    -3.125,
+    -5.17578125,
+    -8.203125,
+    -3.515625
+   ],
+   "onset": null,
+   "duration_blocks": null,
+   "depth_pts": null,
+   "recovery_block": null
+  },
+  {
+   "optimizer": "muon",
+   "seed": 0,
+   "comparison": "HR vs H",
+   "computable": true,
+   "rounds_used": 62,
+   "rise_pts": 3.0,
+   "gap_pts": 7.0,
+   "rule": "sensitivity",
+   "n_blocks": 7,
+   "pairs": [],
+   "episodes": [],
+   "gap_by_block_pts": [
+    0.9765625,
+    1.07421875,
+    1.85546875,
+    -3.125,
+    -5.17578125,
+    -8.203125,
+    -3.515625
+   ],
+   "onset": null,
+   "duration_blocks": null,
+   "depth_pts": null,
+   "recovery_block": null
+  },
+  {
+   "optimizer": "muon",
+   "seed": 0,
+   "comparison": "HRsep vs H",
+   "computable": false,
+   "reason": "run absent or no valid rounds"
+  },
+  {
+   "optimizer": "muon",
+   "seed": 1,
+   "comparison": "HR vs H",
+   "computable": true,
+   "rounds_used": 64,
+   "rise_pts": 2.0,
+   "gap_pts": 5.0,
+   "rule": "pre-registered",
+   "n_blocks": 8,
+   "pairs": [],
+   "episodes": [],
+   "gap_by_block_pts": [
+    -1.26953125,
+    -3.22265625,
+    -4.8828125,
+    -4.19921875,
+    -7.91015625,
+    -0.87890625,
+    -6.8359375,
+    -8.10546875
+   ],
+   "onset": null,
+   "duration_blocks": null,
+   "depth_pts": null,
+   "recovery_block": null
+  },
+  {
+   "optimizer": "muon",
+   "seed": 1,
+   "comparison": "HR vs H",
+   "computable": true,
+   "rounds_used": 64,
+   "rise_pts": 1.0,
+   "gap_pts": 3.0,
+   "rule": "sensitivity",
+   "n_blocks": 8,
+   "pairs": [],
+   "episodes": [],
+   "gap_by_block_pts": [
+    -1.26953125,
+    -3.22265625,
+    -4.8828125,
+    -4.19921875,
+    -7.91015625,
+    -0.87890625,
+    -6.8359375,
+    -8.10546875
+   ],
+   "onset": null,
+   "duration_blocks": null,
+   "depth_pts": null,
+   "recovery_block": null
+  },
+  {
+   "optimizer": "muon",
+   "seed": 1,
+   "comparison": "HR vs H",
+   "computable": true,
+   "rounds_used": 64,
+   "rise_pts": 3.0,
+   "gap_pts": 7.0,
+   "rule": "sensitivity",
+   "n_blocks": 8,
+   "pairs": [],
+   "episodes": [],
+   "gap_by_block_pts": [
+    -1.26953125,
+    -3.22265625,
+    -4.8828125,
+    -4.19921875,
+    -7.91015625,
+    -0.87890625,
+    -6.8359375,
+    -8.10546875
+   ],
+   "onset": null,
+   "duration_blocks": null,
+   "depth_pts": null,
+   "recovery_block": null
+  },
+  {
+   "optimizer": "muon",
+   "seed": 1,
+   "comparison": "HRsep vs H",
+   "computable": false,
+   "reason": "run absent or no valid rounds"
+  }
+ ],
+ "reach": [
+  {
+   "run": "A-sgd-H-s0",
+   "task": "math",
+   "threshold": 0.1,
+   "valid_rounds": 65,
+   "block": null,
+   "censored_at_block": 8,
+   "computable": true
+  },
+  {
+   "run": "A-sgd-H-s0",
+   "task": "math",
+   "threshold": 0.2,
+   "valid_rounds": 65,
+   "block": null,
+   "censored_at_block": 8,
+   "computable": true
+  },
+  {
+   "run": "A-sgd-H-s1",
+   "task": "math",
+   "threshold": 0.1,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-sgd-H-s1",
+   "task": "math",
+   "threshold": 0.2,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-sgd-HR-s0",
+   "task": "math",
+   "threshold": 0.1,
+   "valid_rounds": 83,
+   "block": null,
+   "censored_at_block": 10,
+   "computable": true
+  },
+  {
+   "run": "A-sgd-HR-s0",
+   "task": "math",
+   "threshold": 0.2,
+   "valid_rounds": 83,
+   "block": null,
+   "censored_at_block": 10,
+   "computable": true
+  },
+  {
+   "run": "A-sgd-HR-s0",
+   "task": "puzzle",
+   "threshold": 0.1,
+   "valid_rounds": 83,
+   "block": 5,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-sgd-HR-s0",
+   "task": "puzzle",
+   "threshold": 0.2,
+   "valid_rounds": 83,
+   "block": 7,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-sgd-HR-s1",
+   "task": "math",
+   "threshold": 0.1,
+   "valid_rounds": 80,
+   "block": null,
+   "censored_at_block": 10,
+   "computable": true
+  },
+  {
+   "run": "A-sgd-HR-s1",
+   "task": "math",
+   "threshold": 0.2,
+   "valid_rounds": 80,
+   "block": null,
+   "censored_at_block": 10,
+   "computable": true
+  },
+  {
+   "run": "A-sgd-HR-s1",
+   "task": "puzzle",
+   "threshold": 0.1,
+   "valid_rounds": 80,
+   "block": 2,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-sgd-HR-s1",
+   "task": "puzzle",
+   "threshold": 0.2,
+   "valid_rounds": 80,
+   "block": 5,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-sgd-HRsep-s0",
+   "task": "math",
+   "threshold": 0.1,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-sgd-HRsep-s0",
+   "task": "math",
+   "threshold": 0.2,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-sgd-HRsep-s0",
+   "task": "puzzle",
+   "threshold": 0.1,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-sgd-HRsep-s0",
+   "task": "puzzle",
+   "threshold": 0.2,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-sgd-HRsep-s1",
+   "task": "math",
+   "threshold": 0.1,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-sgd-HRsep-s1",
+   "task": "math",
+   "threshold": 0.2,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-sgd-HRsep-s1",
+   "task": "puzzle",
+   "threshold": 0.1,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-sgd-HRsep-s1",
+   "task": "puzzle",
+   "threshold": 0.2,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-adam-H-s0",
+   "task": "math",
+   "threshold": 0.1,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-adam-H-s0",
+   "task": "math",
+   "threshold": 0.2,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-adam-H-s1",
+   "task": "math",
+   "threshold": 0.1,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-adam-H-s1",
+   "task": "math",
+   "threshold": 0.2,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-adam-HR-s0",
+   "task": "math",
+   "threshold": 0.1,
+   "valid_rounds": 64,
+   "block": 5,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-adam-HR-s0",
+   "task": "math",
+   "threshold": 0.2,
+   "valid_rounds": 64,
+   "block": null,
+   "censored_at_block": 8,
+   "computable": true
+  },
+  {
+   "run": "A-adam-HR-s0",
+   "task": "puzzle",
+   "threshold": 0.1,
+   "valid_rounds": 64,
+   "block": 2,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-adam-HR-s0",
+   "task": "puzzle",
+   "threshold": 0.2,
+   "valid_rounds": 64,
+   "block": 3,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-adam-HR-s1",
+   "task": "math",
+   "threshold": 0.1,
+   "valid_rounds": 63,
+   "block": 6,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-adam-HR-s1",
+   "task": "math",
+   "threshold": 0.2,
+   "valid_rounds": 63,
+   "block": null,
+   "censored_at_block": 7,
+   "computable": true
+  },
+  {
+   "run": "A-adam-HR-s1",
+   "task": "puzzle",
+   "threshold": 0.1,
+   "valid_rounds": 63,
+   "block": 2,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-adam-HR-s1",
+   "task": "puzzle",
+   "threshold": 0.2,
+   "valid_rounds": 63,
+   "block": 3,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-adam-HRsep-s0",
+   "task": "math",
+   "threshold": 0.1,
+   "valid_rounds": 58,
+   "block": 5,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-adam-HRsep-s0",
+   "task": "math",
+   "threshold": 0.2,
+   "valid_rounds": 58,
+   "block": null,
+   "censored_at_block": 7,
+   "computable": true
+  },
+  {
+   "run": "A-adam-HRsep-s0",
+   "task": "puzzle",
+   "threshold": 0.1,
+   "valid_rounds": 58,
+   "block": 2,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-adam-HRsep-s0",
+   "task": "puzzle",
+   "threshold": 0.2,
+   "valid_rounds": 58,
+   "block": 3,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-adam-HRsep-s1",
+   "task": "math",
+   "threshold": 0.1,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-adam-HRsep-s1",
+   "task": "math",
+   "threshold": 0.2,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-adam-HRsep-s1",
+   "task": "puzzle",
+   "threshold": 0.1,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-adam-HRsep-s1",
+   "task": "puzzle",
+   "threshold": 0.2,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-soap-H-s0",
+   "task": "math",
+   "threshold": 0.1,
+   "valid_rounds": 91,
+   "block": 4,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-soap-H-s0",
+   "task": "math",
+   "threshold": 0.2,
+   "valid_rounds": 91,
+   "block": 7,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-soap-H-s1",
+   "task": "math",
+   "threshold": 0.1,
+   "valid_rounds": 80,
+   "block": 3,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-soap-H-s1",
+   "task": "math",
+   "threshold": 0.2,
+   "valid_rounds": 80,
+   "block": 6,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-soap-HR-s0",
+   "task": "math",
+   "threshold": 0.1,
+   "valid_rounds": 63,
+   "block": 5,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-soap-HR-s0",
+   "task": "math",
+   "threshold": 0.2,
+   "valid_rounds": 63,
+   "block": null,
+   "censored_at_block": 7,
+   "computable": true
+  },
+  {
+   "run": "A-soap-HR-s0",
+   "task": "puzzle",
+   "threshold": 0.1,
+   "valid_rounds": 63,
+   "block": 3,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-soap-HR-s0",
+   "task": "puzzle",
+   "threshold": 0.2,
+   "valid_rounds": 63,
+   "block": 3,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-soap-HR-s1",
+   "task": "math",
+   "threshold": 0.1,
+   "valid_rounds": 48,
+   "block": 4,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-soap-HR-s1",
+   "task": "math",
+   "threshold": 0.2,
+   "valid_rounds": 48,
+   "block": null,
+   "censored_at_block": 6,
+   "computable": true
+  },
+  {
+   "run": "A-soap-HR-s1",
+   "task": "puzzle",
+   "threshold": 0.1,
+   "valid_rounds": 48,
+   "block": 2,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-soap-HR-s1",
+   "task": "puzzle",
+   "threshold": 0.2,
+   "valid_rounds": 48,
+   "block": 3,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-soap-HRsep-s0",
+   "task": "math",
+   "threshold": 0.1,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-soap-HRsep-s0",
+   "task": "math",
+   "threshold": 0.2,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-soap-HRsep-s0",
+   "task": "puzzle",
+   "threshold": 0.1,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-soap-HRsep-s0",
+   "task": "puzzle",
+   "threshold": 0.2,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-soap-HRsep-s1",
+   "task": "math",
+   "threshold": 0.1,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-soap-HRsep-s1",
+   "task": "math",
+   "threshold": 0.2,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-soap-HRsep-s1",
+   "task": "puzzle",
+   "threshold": 0.1,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-soap-HRsep-s1",
+   "task": "puzzle",
+   "threshold": 0.2,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-muon-H-s0",
+   "task": "math",
+   "threshold": 0.1,
+   "valid_rounds": 63,
+   "block": null,
+   "censored_at_block": 7,
+   "computable": true
+  },
+  {
+   "run": "A-muon-H-s0",
+   "task": "math",
+   "threshold": 0.2,
+   "valid_rounds": 63,
+   "block": null,
+   "censored_at_block": 7,
+   "computable": true
+  },
+  {
+   "run": "A-muon-H-s1",
+   "task": "math",
+   "threshold": 0.1,
+   "valid_rounds": 128,
+   "block": 3,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-muon-H-s1",
+   "task": "math",
+   "threshold": 0.2,
+   "valid_rounds": 128,
+   "block": null,
+   "censored_at_block": 16,
+   "computable": true
+  },
+  {
+   "run": "A-muon-HR-s0",
+   "task": "math",
+   "threshold": 0.1,
+   "valid_rounds": 62,
+   "block": 4,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-muon-HR-s0",
+   "task": "math",
+   "threshold": 0.2,
+   "valid_rounds": 62,
+   "block": null,
+   "censored_at_block": 7,
+   "computable": true
+  },
+  {
+   "run": "A-muon-HR-s0",
+   "task": "puzzle",
+   "threshold": 0.1,
+   "valid_rounds": 62,
+   "block": 2,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-muon-HR-s0",
+   "task": "puzzle",
+   "threshold": 0.2,
+   "valid_rounds": 62,
+   "block": 3,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-muon-HR-s1",
+   "task": "math",
+   "threshold": 0.1,
+   "valid_rounds": 64,
+   "block": 2,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-muon-HR-s1",
+   "task": "math",
+   "threshold": 0.2,
+   "valid_rounds": 64,
+   "block": null,
+   "censored_at_block": 8,
+   "computable": true
+  },
+  {
+   "run": "A-muon-HR-s1",
+   "task": "puzzle",
+   "threshold": 0.1,
+   "valid_rounds": 64,
+   "block": 2,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-muon-HR-s1",
+   "task": "puzzle",
+   "threshold": 0.2,
+   "valid_rounds": 64,
+   "block": 2,
+   "censored_at_block": null,
+   "computable": true
+  },
+  {
+   "run": "A-muon-HRsep-s0",
+   "task": "math",
+   "threshold": 0.1,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-muon-HRsep-s0",
+   "task": "math",
+   "threshold": 0.2,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-muon-HRsep-s0",
+   "task": "puzzle",
+   "threshold": 0.1,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-muon-HRsep-s0",
+   "task": "puzzle",
+   "threshold": 0.2,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-muon-HRsep-s1",
+   "task": "math",
+   "threshold": 0.1,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-muon-HRsep-s1",
+   "task": "math",
+   "threshold": 0.2,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-muon-HRsep-s1",
+   "task": "puzzle",
+   "threshold": 0.1,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-muon-HRsep-s1",
+   "task": "puzzle",
+   "threshold": 0.2,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-adam-H-s0-rep",
+   "task": "math",
+   "threshold": 0.1,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  },
+  {
+   "run": "A-adam-H-s0-rep",
+   "task": "math",
+   "threshold": 0.2,
+   "valid_rounds": 0,
+   "block": null,
+   "computable": false,
+   "censored_at_block": null
+  }
+ ]
+}

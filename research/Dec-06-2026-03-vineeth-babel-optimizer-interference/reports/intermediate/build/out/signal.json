@@ -1,0 +1,1434 @@
+{
+ "definitions": {
+  "zero_math_frac": "fraction of steps with math 'nonzero' == 0 (no math answer with nonzero advantage)",
+  "math_mixed_frac / puzzle_mixed_frac": "groups with 0 < k < 16 over all groups (rounds.jsonl)",
+  "math_mixed_expected_baseline": "mean over the block's math items of 1 - p^16 - (1-p)^16, p from 128 pre-training draws (boi-A-base-math-*)",
+  "u_norm_zero_math / u_norm_other": "POST HOC, exploratory: mean update norm ||u|| on zero-math-gradient steps vs other steps. In HR/HRsep the puzzle gradient can still be nonzero on zero-math steps (zero_math_with_puzzle_grad_frac)."
+ },
+ "runs": {
+  "A-sgd-H-s0": [
+   {
+    "block": 1,
+    "rounds": [
+     1,
+     16
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.296875,
+    "u_norm_zero_math": 0.0025247400418610634,
+    "u_norm_other": 0.002737135884309136,
+    "n_zero_math": 19,
+    "math_mixed_frac": 0.4140625,
+    "math_success": 0.05419921875,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 2,
+    "rounds": [
+     17,
+     32
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.375,
+    "u_norm_zero_math": 0.002346947038181209,
+    "u_norm_other": 0.00291582199193418,
+    "n_zero_math": 24,
+    "math_mixed_frac": 0.375,
+    "math_success": 0.04541015625,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 3,
+    "rounds": [
+     33,
+     48
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.453125,
+    "u_norm_zero_math": 0.0019182842572271156,
+    "u_norm_other": 0.002327273153641948,
+    "n_zero_math": 29,
+    "math_mixed_frac": 0.34375,
+    "math_success": 0.0537109375,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 4,
+    "rounds": [
+     49,
+     64
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.375,
+    "u_norm_zero_math": 0.002138142253018652,
+    "u_norm_other": 0.002506313755467213,
+    "n_zero_math": 24,
+    "math_mixed_frac": 0.3359375,
+    "math_success": 0.05615234375,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 5,
+    "rounds": [
+     65,
+     65
+    ],
+    "n_rounds": 1,
+    "n_steps": 4,
+    "complete_block": false,
+    "zero_math_frac": 0.25,
+    "u_norm_zero_math": 0.002248886797299682,
+    "u_norm_other": 0.002681977412364258,
+    "n_zero_math": 1,
+    "math_mixed_frac": 0.375,
+    "math_success": 0.09375,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.3257213818611521,
+    "math_items_without_baseline": 0
+   }
+  ],
+  "A-sgd-HR-s0": [
+   {
+    "block": 1,
+    "rounds": [
+     1,
+     16
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.328125,
+    "u_norm_zero_math": 0.003863342509291169,
+    "u_norm_other": 0.003987430737074624,
+    "n_zero_math": 21,
+    "math_mixed_frac": 0.375,
+    "math_success": 0.04248046875,
+    "puzzle_mixed_frac": 0.34375,
+    "puzzle_success": 0.04638671875,
+    "zero_math_with_puzzle_grad_frac": 0.38095238095238093,
+    "zero_puzzle_frac": 0.421875,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 2,
+    "rounds": [
+     17,
+     32
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.546875,
+    "u_norm_zero_math": 0.004517453006504797,
+    "u_norm_other": 0.004527067947441765,
+    "n_zero_math": 35,
+    "math_mixed_frac": 0.3125,
+    "math_success": 0.02978515625,
+    "puzzle_mixed_frac": 0.484375,
+    "puzzle_success": 0.0888671875,
+    "zero_math_with_puzzle_grad_frac": 0.8285714285714286,
+    "zero_puzzle_frac": 0.234375,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 3,
+    "rounds": [
+     33,
+     48
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.625,
+    "u_norm_zero_math": 0.004822170457394591,
+    "u_norm_other": 0.004783931385553872,
+    "n_zero_math": 40,
+    "math_mixed_frac": 0.21875,
+    "math_success": 0.02978515625,
+    "puzzle_mixed_frac": 0.5859375,
+    "puzzle_success": 0.14404296875,
+    "zero_math_with_puzzle_grad_frac": 0.95,
+    "zero_puzzle_frac": 0.140625,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 4,
+    "rounds": [
+     49,
+     64
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.59375,
+    "u_norm_zero_math": 0.004659494825413464,
+    "u_norm_other": 0.004719306908705241,
+    "n_zero_math": 38,
+    "math_mixed_frac": 0.2421875,
+    "math_success": 0.029296875,
+    "puzzle_mixed_frac": 0.6640625,
+    "puzzle_success": 0.27978515625,
+    "zero_math_with_puzzle_grad_frac": 0.9736842105263158,
+    "zero_puzzle_frac": 0.109375,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 5,
+    "rounds": [
+     65,
+     80
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.609375,
+    "u_norm_zero_math": 0.004735368896579282,
+    "u_norm_other": 0.004756003712109698,
+    "n_zero_math": 39,
+    "math_mixed_frac": 0.234375,
+    "math_success": 0.02978515625,
+    "puzzle_mixed_frac": 0.6484375,
+    "puzzle_success": 0.3544921875,
+    "zero_math_with_puzzle_grad_frac": 0.8974358974358975,
+    "zero_puzzle_frac": 0.125,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 6,
+    "rounds": [
+     81,
+     83
+    ],
+    "n_rounds": 3,
+    "n_steps": 12,
+    "complete_block": false,
+    "zero_math_frac": 0.5,
+    "u_norm_zero_math": 0.005008042368311932,
+    "u_norm_other": 0.004902244361948479,
+    "n_zero_math": 6,
+    "math_mixed_frac": 0.2916666666666667,
+    "math_success": 0.036458333333333336,
+    "puzzle_mixed_frac": 0.6666666666666666,
+    "puzzle_success": 0.4166666666666667,
+    "zero_math_with_puzzle_grad_frac": 1.0,
+    "zero_puzzle_frac": 0.08333333333333333,
+    "math_mixed_expected_baseline": 0.47593520020317165,
+    "math_items_without_baseline": 0
+   }
+  ],
+  "A-sgd-HR-s1": [
+   {
+    "block": 1,
+    "rounds": [
+     1,
+     16
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.296875,
+    "u_norm_zero_math": 0.00445803548274782,
+    "u_norm_other": 0.004244388031083401,
+    "n_zero_math": 19,
+    "math_mixed_frac": 0.4375,
+    "math_success": 0.046875,
+    "puzzle_mixed_frac": 0.515625,
+    "puzzle_success": 0.0888671875,
+    "zero_math_with_puzzle_grad_frac": 0.8421052631578947,
+    "zero_puzzle_frac": 0.234375,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 2,
+    "rounds": [
+     17,
+     32
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.5,
+    "u_norm_zero_math": 0.004287737943339074,
+    "u_norm_other": 0.004429164549009803,
+    "n_zero_math": 32,
+    "math_mixed_frac": 0.296875,
+    "math_success": 0.04345703125,
+    "puzzle_mixed_frac": 0.5859375,
+    "puzzle_success": 0.1796875,
+    "zero_math_with_puzzle_grad_frac": 0.75,
+    "zero_puzzle_frac": 0.171875,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 3,
+    "rounds": [
+     33,
+     48
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.453125,
+    "u_norm_zero_math": 0.004587069268616353,
+    "u_norm_other": 0.004507389914450848,
+    "n_zero_math": 29,
+    "math_mixed_frac": 0.328125,
+    "math_success": 0.04736328125,
+    "puzzle_mixed_frac": 0.71875,
+    "puzzle_success": 0.29248046875,
+    "zero_math_with_puzzle_grad_frac": 1.0,
+    "zero_puzzle_frac": 0.078125,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 4,
+    "rounds": [
+     49,
+     64
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.484375,
+    "u_norm_zero_math": 0.00457949254243726,
+    "u_norm_other": 0.004552597022888228,
+    "n_zero_math": 31,
+    "math_mixed_frac": 0.3046875,
+    "math_success": 0.044921875,
+    "puzzle_mixed_frac": 0.7109375,
+    "puzzle_success": 0.36328125,
+    "zero_math_with_puzzle_grad_frac": 0.9354838709677419,
+    "zero_puzzle_frac": 0.0625,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 5,
+    "rounds": [
+     65,
+     80
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.53125,
+    "u_norm_zero_math": 0.004414934006080725,
+    "u_norm_other": 0.004456127724338773,
+    "n_zero_math": 34,
+    "math_mixed_frac": 0.2578125,
+    "math_success": 0.04638671875,
+    "puzzle_mixed_frac": 0.640625,
+    "puzzle_success": 0.369140625,
+    "zero_math_with_puzzle_grad_frac": 0.8235294117647058,
+    "zero_puzzle_frac": 0.125,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   }
+  ],
+  "A-adam-HR-s0": [
+   {
+    "block": 1,
+    "rounds": [
+     1,
+     16
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.328125,
+    "u_norm_zero_math": 0.021457866050107657,
+    "u_norm_other": 0.021441541227380134,
+    "n_zero_math": 21,
+    "math_mixed_frac": 0.421875,
+    "math_success": 0.0478515625,
+    "puzzle_mixed_frac": 0.609375,
+    "puzzle_success": 0.11083984375,
+    "zero_math_with_puzzle_grad_frac": 0.7619047619047619,
+    "zero_puzzle_frac": 0.1875,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 2,
+    "rounds": [
+     17,
+     32
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.25,
+    "u_norm_zero_math": 0.01674657305366932,
+    "u_norm_other": 0.01672433827457189,
+    "n_zero_math": 16,
+    "math_mixed_frac": 0.5234375,
+    "math_success": 0.0830078125,
+    "puzzle_mixed_frac": 0.78125,
+    "puzzle_success": 0.34912109375,
+    "zero_math_with_puzzle_grad_frac": 1.0,
+    "zero_puzzle_frac": 0.046875,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 3,
+    "rounds": [
+     33,
+     48
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.109375,
+    "u_norm_zero_math": 0.016379335870673792,
+    "u_norm_other": 0.016367014209070677,
+    "n_zero_math": 7,
+    "math_mixed_frac": 0.625,
+    "math_success": 0.125,
+    "puzzle_mixed_frac": 0.7421875,
+    "puzzle_success": 0.5390625,
+    "zero_math_with_puzzle_grad_frac": 1.0,
+    "zero_puzzle_frac": 0.078125,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 4,
+    "rounds": [
+     49,
+     64
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.234375,
+    "u_norm_zero_math": 0.016136813013057767,
+    "u_norm_other": 0.0160806532850404,
+    "n_zero_math": 15,
+    "math_mixed_frac": 0.5546875,
+    "math_success": 0.15380859375,
+    "puzzle_mixed_frac": 0.7109375,
+    "puzzle_success": 0.64404296875,
+    "zero_math_with_puzzle_grad_frac": 0.9333333333333333,
+    "zero_puzzle_frac": 0.09375,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   }
+  ],
+  "A-adam-HR-s1": [
+   {
+    "block": 1,
+    "rounds": [
+     1,
+     16
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.296875,
+    "u_norm_zero_math": 0.0202212959388675,
+    "u_norm_other": 0.02160295164303132,
+    "n_zero_math": 19,
+    "math_mixed_frac": 0.4375,
+    "math_success": 0.04931640625,
+    "puzzle_mixed_frac": 0.5703125,
+    "puzzle_success": 0.09765625,
+    "zero_math_with_puzzle_grad_frac": 0.9473684210526315,
+    "zero_puzzle_frac": 0.1875,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 2,
+    "rounds": [
+     17,
+     32
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.265625,
+    "u_norm_zero_math": 0.0164999105017674,
+    "u_norm_other": 0.01654686730706452,
+    "n_zero_math": 17,
+    "math_mixed_frac": 0.4609375,
+    "math_success": 0.0732421875,
+    "puzzle_mixed_frac": 0.65625,
+    "puzzle_success": 0.25830078125,
+    "zero_math_with_puzzle_grad_frac": 1.0,
+    "zero_puzzle_frac": 0.078125,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 3,
+    "rounds": [
+     33,
+     48
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.25,
+    "u_norm_zero_math": 0.01645204188943563,
+    "u_norm_other": 0.016472953285151918,
+    "n_zero_math": 16,
+    "math_mixed_frac": 0.484375,
+    "math_success": 0.091796875,
+    "puzzle_mixed_frac": 0.6484375,
+    "puzzle_success": 0.41552734375,
+    "zero_math_with_puzzle_grad_frac": 0.8125,
+    "zero_puzzle_frac": 0.09375,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 4,
+    "rounds": [
+     49,
+     63
+    ],
+    "n_rounds": 15,
+    "n_steps": 60,
+    "complete_block": false,
+    "zero_math_frac": 0.23333333333333334,
+    "u_norm_zero_math": 0.015784056928125352,
+    "u_norm_other": 0.016154141634162403,
+    "n_zero_math": 14,
+    "math_mixed_frac": 0.575,
+    "math_success": 0.12916666666666668,
+    "puzzle_mixed_frac": 0.6333333333333333,
+    "puzzle_success": 0.553125,
+    "zero_math_with_puzzle_grad_frac": 0.7857142857142857,
+    "zero_puzzle_frac": 0.11666666666666667,
+    "math_mixed_expected_baseline": 0.41356897534830345,
+    "math_items_without_baseline": 0
+   }
+  ],
+  "A-adam-HRsep-s0": [
+   {
+    "block": 1,
+    "rounds": [
+     1,
+     16
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.390625,
+    "u_norm_zero_math": 0.02808372281917881,
+    "u_norm_other": 0.0304888467946727,
+    "n_zero_math": 25,
+    "math_mixed_frac": 0.4375,
+    "math_success": 0.05615234375,
+    "puzzle_mixed_frac": 0.578125,
+    "puzzle_success": 0.1337890625,
+    "zero_math_with_puzzle_grad_frac": 0.76,
+    "zero_puzzle_frac": 0.234375,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 2,
+    "rounds": [
+     17,
+     32
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.375,
+    "u_norm_zero_math": 0.022680316537826054,
+    "u_norm_other": 0.02521318921743824,
+    "n_zero_math": 24,
+    "math_mixed_frac": 0.421875,
+    "math_success": 0.0712890625,
+    "puzzle_mixed_frac": 0.703125,
+    "puzzle_success": 0.3486328125,
+    "zero_math_with_puzzle_grad_frac": 0.9583333333333334,
+    "zero_puzzle_frac": 0.078125,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 3,
+    "rounds": [
+     33,
+     48
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.1875,
+    "u_norm_zero_math": 0.023971020864744858,
+    "u_norm_other": 0.025088427860286592,
+    "n_zero_math": 12,
+    "math_mixed_frac": 0.625,
+    "math_success": 0.15234375,
+    "puzzle_mixed_frac": 0.640625,
+    "puzzle_success": 0.5048828125,
+    "zero_math_with_puzzle_grad_frac": 0.75,
+    "zero_puzzle_frac": 0.109375,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 4,
+    "rounds": [
+     49,
+     58
+    ],
+    "n_rounds": 10,
+    "n_steps": 40,
+    "complete_block": false,
+    "zero_math_frac": 0.175,
+    "u_norm_zero_math": 0.022630947405251296,
+    "u_norm_other": 0.02385163937525028,
+    "n_zero_math": 7,
+    "math_mixed_frac": 0.6125,
+    "math_success": 0.184375,
+    "puzzle_mixed_frac": 0.6,
+    "puzzle_success": 0.59453125,
+    "zero_math_with_puzzle_grad_frac": 0.7142857142857143,
+    "zero_puzzle_frac": 0.175,
+    "math_mixed_expected_baseline": 0.4106186172240108,
+    "math_items_without_baseline": 0
+   }
+  ],
+  "A-soap-H-s0": [
+   {
+    "block": 1,
+    "rounds": [
+     1,
+     16
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.3125,
+    "u_norm_zero_math": 0.024691800170196104,
+    "u_norm_other": 0.03314395274412198,
+    "n_zero_math": 20,
+    "math_mixed_frac": 0.4140625,
+    "math_success": 0.04345703125,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 2,
+    "rounds": [
+     17,
+     32
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.3125,
+    "u_norm_zero_math": 0.02301897734395401,
+    "u_norm_other": 0.027114258907724956,
+    "n_zero_math": 20,
+    "math_mixed_frac": 0.4765625,
+    "math_success": 0.09716796875,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 3,
+    "rounds": [
+     33,
+     48
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.234375,
+    "u_norm_zero_math": 0.026274387562507936,
+    "u_norm_other": 0.030694950080485336,
+    "n_zero_math": 15,
+    "math_mixed_frac": 0.5625,
+    "math_success": 0.1640625,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 4,
+    "rounds": [
+     49,
+     64
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.125,
+    "u_norm_zero_math": 0.024751752445414953,
+    "u_norm_other": 0.031149989906539638,
+    "n_zero_math": 8,
+    "math_mixed_frac": 0.6171875,
+    "math_success": 0.22216796875,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 5,
+    "rounds": [
+     65,
+     80
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.125,
+    "u_norm_zero_math": 0.025531370063142957,
+    "u_norm_other": 0.03127968116484454,
+    "n_zero_math": 8,
+    "math_mixed_frac": 0.6171875,
+    "math_success": 0.30517578125,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 6,
+    "rounds": [
+     81,
+     91
+    ],
+    "n_rounds": 11,
+    "n_steps": 44,
+    "complete_block": false,
+    "zero_math_frac": 0.09090909090909091,
+    "u_norm_zero_math": 0.030539310866201867,
+    "u_norm_other": 0.03262817784516549,
+    "n_zero_math": 4,
+    "math_mixed_frac": 0.6590909090909091,
+    "math_success": 0.3196022727272727,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.3937909720845131,
+    "math_items_without_baseline": 0
+   }
+  ],
+  "A-soap-H-s1": [
+   {
+    "block": 1,
+    "rounds": [
+     1,
+     16
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.234375,
+    "u_norm_zero_math": 0.029842165457540253,
+    "u_norm_other": 0.03541289485082922,
+    "n_zero_math": 15,
+    "math_mixed_frac": 0.5390625,
+    "math_success": 0.06298828125,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 2,
+    "rounds": [
+     17,
+     32
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.203125,
+    "u_norm_zero_math": 0.02237689294326426,
+    "u_norm_other": 0.024960902891158307,
+    "n_zero_math": 13,
+    "math_mixed_frac": 0.5078125,
+    "math_success": 0.12939453125,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 3,
+    "rounds": [
+     33,
+     48
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.15625,
+    "u_norm_zero_math": 0.02281740374927522,
+    "u_norm_other": 0.028157655724714032,
+    "n_zero_math": 10,
+    "math_mixed_frac": 0.625,
+    "math_success": 0.19091796875,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 4,
+    "rounds": [
+     49,
+     64
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.203125,
+    "u_norm_zero_math": 0.023227911294885075,
+    "u_norm_other": 0.02815766507953114,
+    "n_zero_math": 13,
+    "math_mixed_frac": 0.5859375,
+    "math_success": 0.2646484375,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 5,
+    "rounds": [
+     65,
+     80
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.15625,
+    "u_norm_zero_math": 0.024425223321762942,
+    "u_norm_other": 0.029115258929658803,
+    "n_zero_math": 10,
+    "math_mixed_frac": 0.578125,
+    "math_success": 0.31201171875,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   }
+  ],
+  "A-soap-HR-s0": [
+   {
+    "block": 1,
+    "rounds": [
+     1,
+     16
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.265625,
+    "u_norm_zero_math": 0.037906654556474545,
+    "u_norm_other": 0.031417890510200004,
+    "n_zero_math": 17,
+    "math_mixed_frac": 0.4296875,
+    "math_success": 0.04736328125,
+    "puzzle_mixed_frac": 0.4375,
+    "puzzle_success": 0.06005859375,
+    "zero_math_with_puzzle_grad_frac": 0.7058823529411765,
+    "zero_puzzle_frac": 0.296875,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 2,
+    "rounds": [
+     17,
+     32
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.25,
+    "u_norm_zero_math": 0.02625988632232234,
+    "u_norm_other": 0.026868097277336744,
+    "n_zero_math": 16,
+    "math_mixed_frac": 0.5234375,
+    "math_success": 0.07958984375,
+    "puzzle_mixed_frac": 0.703125,
+    "puzzle_success": 0.30322265625,
+    "zero_math_with_puzzle_grad_frac": 0.875,
+    "zero_puzzle_frac": 0.078125,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 3,
+    "rounds": [
+     33,
+     48
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.171875,
+    "u_norm_zero_math": 0.02712873770855627,
+    "u_norm_other": 0.028173830138647174,
+    "n_zero_math": 11,
+    "math_mixed_frac": 0.6171875,
+    "math_success": 0.1328125,
+    "puzzle_mixed_frac": 0.7109375,
+    "puzzle_success": 0.47900390625,
+    "zero_math_with_puzzle_grad_frac": 1.0,
+    "zero_puzzle_frac": 0.078125,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 4,
+    "rounds": [
+     49,
+     63
+    ],
+    "n_rounds": 15,
+    "n_steps": 60,
+    "complete_block": false,
+    "zero_math_frac": 0.06666666666666667,
+    "u_norm_zero_math": 0.026257952895635872,
+    "u_norm_other": 0.02817382446010036,
+    "n_zero_math": 4,
+    "math_mixed_frac": 0.7083333333333334,
+    "math_success": 0.19166666666666668,
+    "puzzle_mixed_frac": 0.625,
+    "puzzle_success": 0.6125,
+    "zero_math_with_puzzle_grad_frac": 0.75,
+    "zero_puzzle_frac": 0.2,
+    "math_mixed_expected_baseline": 0.41245430399919225,
+    "math_items_without_baseline": 0
+   }
+  ],
+  "A-soap-HR-s1": [
+   {
+    "block": 1,
+    "rounds": [
+     1,
+     16
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.375,
+    "u_norm_zero_math": 0.023316961383470457,
+    "u_norm_other": 0.03359760629091836,
+    "n_zero_math": 24,
+    "math_mixed_frac": 0.4140625,
+    "math_success": 0.0556640625,
+    "puzzle_mixed_frac": 0.484375,
+    "puzzle_success": 0.09716796875,
+    "zero_math_with_puzzle_grad_frac": 0.75,
+    "zero_puzzle_frac": 0.234375,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 2,
+    "rounds": [
+     17,
+     32
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.1875,
+    "u_norm_zero_math": 0.02434012961510852,
+    "u_norm_other": 0.025314610967658475,
+    "n_zero_math": 12,
+    "math_mixed_frac": 0.546875,
+    "math_success": 0.115234375,
+    "puzzle_mixed_frac": 0.546875,
+    "puzzle_success": 0.28271484375,
+    "zero_math_with_puzzle_grad_frac": 1.0,
+    "zero_puzzle_frac": 0.21875,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 3,
+    "rounds": [
+     33,
+     48
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.09375,
+    "u_norm_zero_math": 0.025356209938901298,
+    "u_norm_other": 0.027447904518209304,
+    "n_zero_math": 6,
+    "math_mixed_frac": 0.65625,
+    "math_success": 0.2138671875,
+    "puzzle_mixed_frac": 0.4609375,
+    "puzzle_success": 0.4609375,
+    "zero_math_with_puzzle_grad_frac": 0.8333333333333334,
+    "zero_puzzle_frac": 0.265625,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   }
+  ],
+  "A-muon-H-s0": [
+   {
+    "block": 1,
+    "rounds": [
+     1,
+     16
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.3125,
+    "u_norm_zero_math": 0.07857912984477401,
+    "u_norm_other": 0.07829308868965472,
+    "n_zero_math": 20,
+    "math_mixed_frac": 0.4140625,
+    "math_success": 0.07080078125,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 2,
+    "rounds": [
+     17,
+     32
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.375,
+    "u_norm_zero_math": 0.08061416814727178,
+    "u_norm_other": 0.0804976076207902,
+    "n_zero_math": 24,
+    "math_mixed_frac": 0.4375,
+    "math_success": 0.0947265625,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 3,
+    "rounds": [
+     33,
+     48
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.46875,
+    "u_norm_zero_math": 0.08003531862864498,
+    "u_norm_other": 0.0793246237849993,
+    "n_zero_math": 30,
+    "math_mixed_frac": 0.3671875,
+    "math_success": 0.0830078125,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 4,
+    "rounds": [
+     49,
+     63
+    ],
+    "n_rounds": 15,
+    "n_steps": 60,
+    "complete_block": false,
+    "zero_math_frac": 0.5333333333333333,
+    "u_norm_zero_math": 0.0787810838186471,
+    "u_norm_other": 0.07761287435541411,
+    "n_zero_math": 32,
+    "math_mixed_frac": 0.2833333333333333,
+    "math_success": 0.1,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.41245430399919225,
+    "math_items_without_baseline": 0
+   }
+  ],
+  "A-muon-H-s1": [
+   {
+    "block": 1,
+    "rounds": [
+     1,
+     16
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.3125,
+    "u_norm_zero_math": 0.07861714139542725,
+    "u_norm_other": 0.07793501581018826,
+    "n_zero_math": 20,
+    "math_mixed_frac": 0.4453125,
+    "math_success": 0.0673828125,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 2,
+    "rounds": [
+     17,
+     32
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.234375,
+    "u_norm_zero_math": 0.07997875503073232,
+    "u_norm_other": 0.0795048027867587,
+    "n_zero_math": 15,
+    "math_mixed_frac": 0.46875,
+    "math_success": 0.11669921875,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 3,
+    "rounds": [
+     33,
+     48
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.390625,
+    "u_norm_zero_math": 0.07961300813650633,
+    "u_norm_other": 0.07909952927993948,
+    "n_zero_math": 25,
+    "math_mixed_frac": 0.375,
+    "math_success": 0.1279296875,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 4,
+    "rounds": [
+     49,
+     64
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.390625,
+    "u_norm_zero_math": 0.07920892072982885,
+    "u_norm_other": 0.07827573007591039,
+    "n_zero_math": 25,
+    "math_mixed_frac": 0.3984375,
+    "math_success": 0.10400390625,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 5,
+    "rounds": [
+     65,
+     80
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.4375,
+    "u_norm_zero_math": 0.07579764783855492,
+    "u_norm_other": 0.07519109873471504,
+    "n_zero_math": 28,
+    "math_mixed_frac": 0.328125,
+    "math_success": 0.08642578125,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 6,
+    "rounds": [
+     81,
+     96
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.578125,
+    "u_norm_zero_math": 0.07603509329961512,
+    "u_norm_other": 0.07437373813987644,
+    "n_zero_math": 37,
+    "math_mixed_frac": 0.25,
+    "math_success": 0.0947265625,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 7,
+    "rounds": [
+     97,
+     112
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.546875,
+    "u_norm_zero_math": 0.0739276944629276,
+    "u_norm_other": 0.07247972984763194,
+    "n_zero_math": 35,
+    "math_mixed_frac": 0.2578125,
+    "math_success": 0.080078125,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 8,
+    "rounds": [
+     113,
+     128
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.578125,
+    "u_norm_zero_math": 0.07513369588821116,
+    "u_norm_other": 0.07329195412389826,
+    "n_zero_math": 37,
+    "math_mixed_frac": 0.2578125,
+    "math_success": 0.0927734375,
+    "puzzle_mixed_frac": null,
+    "puzzle_success": null,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   }
+  ],
+  "A-muon-HR-s0": [
+   {
+    "block": 1,
+    "rounds": [
+     1,
+     16
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.28125,
+    "u_norm_zero_math": 0.07673430785128192,
+    "u_norm_other": 0.0775064921603152,
+    "n_zero_math": 18,
+    "math_mixed_frac": 0.453125,
+    "math_success": 0.060546875,
+    "puzzle_mixed_frac": 0.53125,
+    "puzzle_success": 0.11669921875,
+    "zero_math_with_puzzle_grad_frac": 0.7222222222222222,
+    "zero_puzzle_frac": 0.234375,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 2,
+    "rounds": [
+     17,
+     32
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.390625,
+    "u_norm_zero_math": 0.07939819330306581,
+    "u_norm_other": 0.0799354663204842,
+    "n_zero_math": 25,
+    "math_mixed_frac": 0.4375,
+    "math_success": 0.10107421875,
+    "puzzle_mixed_frac": 0.5546875,
+    "puzzle_success": 0.3466796875,
+    "zero_math_with_puzzle_grad_frac": 0.76,
+    "zero_puzzle_frac": 0.1875,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 3,
+    "rounds": [
+     33,
+     48
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.3125,
+    "u_norm_zero_math": 0.07951606060395447,
+    "u_norm_other": 0.07992331145642183,
+    "n_zero_math": 20,
+    "math_mixed_frac": 0.484375,
+    "math_success": 0.14990234375,
+    "puzzle_mixed_frac": 0.640625,
+    "puzzle_success": 0.44482421875,
+    "zero_math_with_puzzle_grad_frac": 0.85,
+    "zero_puzzle_frac": 0.15625,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 4,
+    "rounds": [
+     49,
+     62
+    ],
+    "n_rounds": 14,
+    "n_steps": 56,
+    "complete_block": false,
+    "zero_math_frac": 0.375,
+    "u_norm_zero_math": 0.0782158223715988,
+    "u_norm_other": 0.07890275869949896,
+    "n_zero_math": 21,
+    "math_mixed_frac": 0.4107142857142857,
+    "math_success": 0.15234375,
+    "puzzle_mixed_frac": 0.5357142857142857,
+    "puzzle_success": 0.45424107142857145,
+    "zero_math_with_puzzle_grad_frac": 0.8095238095238095,
+    "zero_puzzle_frac": 0.19642857142857142,
+    "math_mixed_expected_baseline": 0.4124669569397807,
+    "math_items_without_baseline": 0
+   }
+  ],
+  "A-muon-HR-s1": [
+   {
+    "block": 1,
+    "rounds": [
+     1,
+     16
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.25,
+    "u_norm_zero_math": 0.0779913418902947,
+    "u_norm_other": 0.07745291307226128,
+    "n_zero_math": 16,
+    "math_mixed_frac": 0.5,
+    "math_success": 0.08984375,
+    "puzzle_mixed_frac": 0.6015625,
+    "puzzle_success": 0.17138671875,
+    "zero_math_with_puzzle_grad_frac": 0.875,
+    "zero_puzzle_frac": 0.171875,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 2,
+    "rounds": [
+     17,
+     32
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.15625,
+    "u_norm_zero_math": 0.079368027259577,
+    "u_norm_other": 0.08002135293462656,
+    "n_zero_math": 10,
+    "math_mixed_frac": 0.5625,
+    "math_success": 0.162109375,
+    "puzzle_mixed_frac": 0.6875,
+    "puzzle_success": 0.486328125,
+    "zero_math_with_puzzle_grad_frac": 1.0,
+    "zero_puzzle_frac": 0.09375,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 3,
+    "rounds": [
+     33,
+     48
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.375,
+    "u_norm_zero_math": 0.07880697350141978,
+    "u_norm_other": 0.07928268170138489,
+    "n_zero_math": 24,
+    "math_mixed_frac": 0.390625,
+    "math_success": 0.171875,
+    "puzzle_mixed_frac": 0.6875,
+    "puzzle_success": 0.52294921875,
+    "zero_math_with_puzzle_grad_frac": 0.9583333333333334,
+    "zero_puzzle_frac": 0.09375,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   },
+   {
+    "block": 4,
+    "rounds": [
+     49,
+     64
+    ],
+    "n_rounds": 16,
+    "n_steps": 64,
+    "complete_block": true,
+    "zero_math_frac": 0.296875,
+    "u_norm_zero_math": 0.07839515262661419,
+    "u_norm_other": 0.07857330456763778,
+    "n_zero_math": 19,
+    "math_mixed_frac": 0.4453125,
+    "math_success": 0.1787109375,
+    "puzzle_mixed_frac": 0.609375,
+    "puzzle_success": 0.4853515625,
+    "zero_math_with_puzzle_grad_frac": 0.8947368421052632,
+    "zero_puzzle_frac": 0.140625,
+    "math_mixed_expected_baseline": 0.4142880540998563,
+    "math_items_without_baseline": 0
+   }
+  ]
+ }
+}
