@@ -359,3 +359,12 @@ rewritten after commit, so continuity had to be proven, not assumed.
   (FlightVin/slurm-agentic-engineering main a0fc058; pushed over SSH, the HTTPS remote has no credentials). Correction (03:25Z):
   the study config.sh did set AE_HARVEST_MAX_KB=2048 (missed by a truncated search; export1 was refused at 10 MB);
   it is now 20480 there too. The Phase A export (≈10 MB) is harvested normally.
+
+## 2026-12-09 05:50Z — checkpoint guard sizes every first write from the live state
+- Finding: the first checkpoint of a non-HRsep run assumed 70 GB (+40 GB reserve = 110 GB free needed). With 76 GB free, every
+  fresh H/HR start would skip all checkpoints until the disk frees, so a node failure on general would cost the run from round 0.
+- Change (code/boi/run.py): `est_gb = store_gb(trainer)` for every run (it was HRsep only). The estimate (fp32 weights + all stores,
+  +5%) matches the measured checkpoints: adam-HR 44 vs 42 GB, sgd-HR 21.7 vs 21, muon-HR 25.6 vs 24, muon-H 15.8 vs 15,
+  soap-HR 64.9 vs 62, soap-H 57.7 vs 55, adam-HRsep 45.0 vs 43. The guard still never deletes before the new copy is committed.
+- Scope: checkpoint write/skip only; no effect on training. The 16 pending jobs (none started) are resubmitted on the new commit in
+  the same order; the 8 running jobs keep the old rule.
