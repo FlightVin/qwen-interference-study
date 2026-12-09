@@ -118,7 +118,7 @@
 - [x] sgd-H-s0 zero math success r101–103: held-out math truncation 75% at r96 (export2) → length blow-up, consistent with learning collapse; run descoped at r111
 - [x] Owner 14:35Z/14:50Z: priority Adam > SOAP > Muon; SGD descoped (5 jobs cancelled, data kept); nice order set (DECISIONS 14:55Z)
 - [ ] Report: SGD section reframed as descoped/exploratory (sgd-HR-s0 r128, sgd-H-s0 r111, sgd-HR-s1 r80)
-- [x] Descoped SGD checkpoints sgd-HR-s1 r80 (20.6 GB) and sgd-H-s0 r96 (13.8 GB): owner approved 22:50Z; deleted by storage-delete5 (22:46Z); verify free space at 23:40Z review
+- [x] Descoped SGD checkpoints sgd-HR-s1 r80 (20.6 GB) and sgd-H-s0 r96 (13.8 GB): owner approved ≈22:44Z; deleted by storage-delete5 (22:46Z); verify free space at 23:40Z review
 - [ ] Every in-scope Phase A trajectory ≥ r96 by the data cutoff (target 11 Dec ≈06:00Z); track per run in each review
 - [ ] SOAP-HRsep checkpoints: soap-HRsep-s0 r64 written ✓ (21:32Z, free 181 GB); soap-HRsep-s1 r48 SKIPPED (22:36Z, 55 GB free; needs 166 GB) — runs without checkpoint until disk frees (≈ 09Z 10 Dec)
 - [x] adam-HR-s1 DONE r128 (19:39Z harvest): held-out math 10.35 / puzzle 51.76, panel 23.93 / 26.61; math truncation 21%
@@ -141,3 +141,5 @@
 - [ ] Deliver reports/intermediate/report.md + report.pdf by 11 Dec 16:00Z; preserve that commit; milestone update
 - [ ] After all runs reach 128: update the report with complete results (intermediate version preserved)
 - [x] 22:40Z review: storage-check12 (51 GB free; ckpts 452 GB); adam-H-s1 r48 + adam-H-s0-rep r16 + soap-HRsep-s1 r48 checkpoints skipped; replicate r1 matches
+- [x] 23:40Z review: storage 83 GB free after SGD deletion (check13); Adam checkpoints fit again; replicate vs original r17–31 gap 3.5 pts (noise yardstick for the report)
+- [ ] Report: compare one-seed H-vs-HR gaps against the same-seed replicate spread (adam-H-s0-rep), not only the round bootstrap
