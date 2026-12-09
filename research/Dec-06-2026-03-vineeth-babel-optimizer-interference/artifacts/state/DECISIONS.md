@@ -368,3 +368,16 @@ rewritten after commit, so continuity had to be proven, not assumed.
   soap-HR 64.9 vs 62, soap-H 57.7 vs 55, adam-HRsep 45.0 vs 43. The guard still never deletes before the new copy is committed.
 - Scope: checkpoint write/skip only; no effect on training. The 16 pending jobs (none started) are resubmitted on the new commit in
   the same order; the 8 running jobs keep the old rule.
+
+## 2026-12-09 14:40Z — owner priority: Adam > SOAP > Muon > SGD
+- Owner instruction (verbatim in OWNER-INSTRUCTIONS): "Prioritize Adam runs > SOAP > Muon > SGD."
+- Running jobs are not touched (amendment 3: do not interrupt). All 14 pending jobs go to general (the preempt pool gave no
+  start estimate earlier than 11 Dec 00Z; general self-schedules as our running jobs finish) and are ordered with Slurm `nice`
+  (lower nice starts first among our jobs, which all wait on QOSMaxGRESPerUser):
+  Adam: adam-H-s0, adam-H-s1, adam-HR-s0 (resume r64), adam-HRsep-s1, adam-H-s0-rep;
+  SOAP: soap-H-s1 (resume r80), soap-HR-s1 (resume r48);
+  Muon: muon-HR-s1 (resume r64), muon-HRsep-s0, muon-HRsep-s1;
+  SGD: sgd-HR-s1 (resume r80), sgd-H-s1, sgd-HRsep-s0, sgd-HRsep-s1.
+  Within a tier, core H/HR pairs first, then HRsep, then the replicate.
+- Consequence for amendment 3 (≥ r96 by 11 Dec 06Z): forecast all Adam and SOAP runs and muon-HR-s1 reach r96; Muon HRsep
+  and SGD runs that are not already running are expected to be incomplete at the cutoff and are reported as such.

@@ -384,3 +384,7 @@ Begin preparing the report, figures and analysis now. Follow all previously spec
 Continue training through round 128 and subsequently update the report with the complete results. Preserve the intermediate version.
 
 Record this amendment and proceed autonomously.
+
+# Owner instruction — received 2026-12-09 ~14:35Z
+
+Prioritize Adam runs > SOAP > Muon > SGD.

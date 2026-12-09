@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#EXP gpus=1 cpus=10 time=46:00:00 part=preempt mem=180G constraint=L40S exclude=babel-m5-32
+#EXP gpus=1 cpus=10 time=46:00:00 part=general mem=180G constraint=L40S exclude=babel-m5-32
 # HYPOTHESIS: primary run A-sgd-HR-s1: sgd lr=2.5e-3 cond=HR seed=1
 . research/Dec-06-2026-03-vineeth-babel-optimizer-interference/bin/boi-env.sh
 phase train "test -f \$PROJ_DATA/phaseA/runs/A-sgd-HR-s1/DONE.json" "
