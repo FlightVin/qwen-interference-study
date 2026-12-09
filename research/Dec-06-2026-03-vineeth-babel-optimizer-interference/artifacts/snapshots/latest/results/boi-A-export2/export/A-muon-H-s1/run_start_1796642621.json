@@ -1,5 +1,5 @@
 {
- "run_id": "A-soap-H-s0",
+ "run_id": "A-muon-H-s1",
  "phase": {
   "name": "A",
   "model": "Qwen/Qwen3-1.7B",
@@ -18,10 +18,10 @@
   "frozen": true,
   "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
  },
- "rule": "soap",
+ "rule": "muon",
  "opt": {
-  "rule": "soap",
-  "lr": 4e-06,
+  "rule": "muon",
+  "lr": 1.2e-05,
   "momentum": 0.9,
   "nesterov": false,
   "betas": [
@@ -38,12 +38,12 @@
   "fallback_lr": null
  },
  "cond": "H",
- "seed": 0,
+ "seed": 1,
  "rounds": 64,
- "git_sha": "da90d5cb9783ed3c046140cf8c8bd89d4fa4f85b",
+ "git_sha": "27821da879a75b6b833bc86602d119bb91b0a01e",
  "boi_hash": "a5dd8408e948dd06",
- "slurm_job": "11425139",
- "host": "babel-q9-16",
+ "slurm_job": "11425642",
+ "host": "babel-m5-28",
  "split_dir": "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/selected",
  "split_sha": {
   "math_heldout.json": "dcdf346501730bf730cb4eef67e4341ed2eb0b5f87da1e5480457387e1cc39ad",
@@ -103,8 +103,8 @@
    "torch.float32"
   ],
   "groups": {
-   "matrix": 1720451072,
-   "vector": 123904
+   "fallback": 311288832,
+   "matrix": 1409286144
   },
   "opt_store_bytes": 0,
   "diag_store_bytes": 0,

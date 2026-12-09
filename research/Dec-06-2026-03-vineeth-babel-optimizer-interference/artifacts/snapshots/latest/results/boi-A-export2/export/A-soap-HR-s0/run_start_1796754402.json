@@ -1,5 +1,5 @@
 {
- "run_id": "A-sgd-HR-s0",
+ "run_id": "A-soap-HR-s0",
  "phase": {
   "name": "A",
   "model": "Qwen/Qwen3-1.7B",
@@ -18,10 +18,10 @@
   "frozen": true,
   "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
  },
- "rule": "sgd",
+ "rule": "soap",
  "opt": {
-  "rule": "sgd",
-  "lr": 0.0025,
+  "rule": "soap",
+  "lr": 4e-06,
   "momentum": 0.9,
   "nesterov": false,
   "betas": [
@@ -39,11 +39,11 @@
  },
  "cond": "HR",
  "seed": 0,
- "rounds": 64,
- "git_sha": "1bdfb117730bdb7bf780eafc05be59684d7a178c",
- "boi_hash": "a5dd8408e948dd06",
- "slurm_job": "11424214",
- "host": "babel-q9-24",
+ "rounds": 128,
+ "git_sha": "20c3cbb187b5b385f0ee9de5b90190d16a79eba0",
+ "boi_hash": "802c1dfc2ea13f51",
+ "slurm_job": "11435744",
+ "host": "babel-o5-24",
  "split_dir": "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/selected",
  "split_sha": {
   "math_heldout.json": "dcdf346501730bf730cb4eef67e4341ed2eb0b5f87da1e5480457387e1cc39ad",
@@ -108,7 +108,12 @@
   },
   "opt_store_bytes": 0,
   "diag_store_bytes": 0,
-  "resident": false
+  "resident": false,
+  "separate": false,
+  "optR_store_bytes": 0,
+  "cf_store_bytes": 0,
+  "cf_weights": 0,
+  "cf_layers": []
  },
  "resumed_from_round": 0,
  "probe": {
