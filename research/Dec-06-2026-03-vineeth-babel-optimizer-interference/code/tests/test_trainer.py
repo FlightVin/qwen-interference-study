@@ -221,6 +221,6 @@ def test_ckpt_plan_storage_guard():
     assert ckpt_plan(free_gb=100, existing_gb=0) == "skip"           # first checkpoint needs 70 + 40 reserve
     assert ckpt_plan(free_gb=110, existing_gb=0) == "write"
     assert ckpt_plan(free_gb=90, existing_gb=43) == "write"          # 43 + 40 <= 90
-    assert ckpt_plan(free_gb=60, existing_gb=43) == "replace"        # room only after deleting the old copy
-    assert ckpt_plan(free_gb=45, existing_gb=66) == "replace"        # 45 + 66 >= 106
+    assert ckpt_plan(free_gb=60, existing_gb=43) == "skip"           # never delete the committed copy first
+    assert ckpt_plan(free_gb=45, existing_gb=66) == "skip"
     assert ckpt_plan(free_gb=20, existing_gb=66) == "skip"           # 86 < 106

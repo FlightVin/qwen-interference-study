@@ -196,13 +196,12 @@ def ckpt_plan(free_gb: float, existing_gb: float, default_gb: float = CKPT_DEFAU
               reserve_gb: float = CKPT_RESERVE_GB) -> str:
     """Storage guard for the rolling checkpoint (shared 500 GB volume, up to 8 concurrent runs).
     'write': room for a second copy beside the old one (normal atomic replace);
-    'replace': room only once the old copy is deleted (delete first; the run is unprotected for one write);
-    'skip': no room even then (log it and continue; the next checkpoint round tries again)."""
+    'skip': no room (log it, keep the existing committed checkpoint, and try again at the next checkpoint round).
+    The old copy is never deleted before the new one is committed: a 'replace' plan that did so lost a run's only
+    checkpoint in the 8 Dec Babel NFS incident (adam-HRsep-s1, r48)."""
     need = existing_gb if existing_gb > 0 else default_gb
     if free_gb >= need + reserve_gb:
         return "write"
-    if existing_gb > 0 and free_gb + existing_gb >= need + reserve_gb:
-        return "replace"
     return "skip"
 
 
@@ -455,8 +454,6 @@ def main():
                 plan = ckpt_plan(free_gb, ex_gb, default_gb=est_gb)
                 jl_append(run_dir / "ckpt_log.jsonl", {"round": r, "plan": plan, "free_gb": free_gb, "existing_gb": ex_gb,
                                                        "preempt": PREEMPT["flag"], "time": time.time()})
-                if plan == "replace":
-                    shutil.rmtree(run_dir / "ckpt", ignore_errors=True)
                 if plan != "skip":
                     secs = save_ckpt(run_dir, trainer, r, {"run_id": a.run_id})
                     print(f"[run] checkpoint r{r} {secs:.0f}s ({plan}, free {free_gb:.0f} GB)", flush=True)
