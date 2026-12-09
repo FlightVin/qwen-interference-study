@@ -1,0 +1,41 @@
+== host babel-n5-32 2026-12-09T22:46:35Z
+nas5:/srv/nfs/data/user_data/vineethb  500G  450G   51G  90% /data/user_data/vineethb
+== /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-sgd-HR-s1/ckpt (expected round 80)
+total 19867082
+drwxr-xr-x 2 vineethb vineethb          6 Dec  8 06:59 .
+drwxr-xr-x 3 vineethb vineethb         12 Dec  8 07:39 ..
+-rw-r--r-- 1 vineethb vineethb 6882377051 Dec  8 11:29 diag.pt
+-rw-r--r-- 1 vineethb vineethb      31469 Dec  8 06:59 meta.json
+-rw-r--r-- 1 vineethb vineethb 6882376735 Dec  8 12:31 opt.pt
+-rw-r--r-- 1 vineethb vineethb 6882399695 Dec  8 12:31 weights.pt
+size before: 19G
+DELETED
+ckpt_log.jsonl
+evals.jsonl
+groups.jsonl
+probe0.pt
+rounds.jsonl
+run_start_1796657587.json
+run_start_1796689729.json
+schedule.json
+steps.jsonl
+== /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-sgd-H-s0/ckpt (expected round 96)
+total 13138523
+drwxr-xr-x 2 vineethb vineethb          6 Dec  9 06:14 .
+drwxr-xr-x 3 vineethb vineethb         11 Dec  9 06:14 ..
+-rw-r--r-- 1 vineethb vineethb       1243 Dec  9 06:13 diag.pt
+-rw-r--r-- 1 vineethb vineethb      30905 Dec  9 06:14 meta.json
+-rw-r--r-- 1 vineethb vineethb 6882376735 Dec  9 06:14 opt.pt
+-rw-r--r-- 1 vineethb vineethb 6882399695 Dec  9 06:13 weights.pt
+size before: 13G
+DELETED
+ckpt_log.jsonl
+evals.jsonl
+groups.jsonl
+probe0.pt
+rounds.jsonl
+run_start_1796749838.json
+schedule.json
+steps.jsonl
+== after 2026-12-09T22:46:37Z
+nas5:/srv/nfs/data/user_data/vineethb  500G  450G   51G  90% /data/user_data/vineethb

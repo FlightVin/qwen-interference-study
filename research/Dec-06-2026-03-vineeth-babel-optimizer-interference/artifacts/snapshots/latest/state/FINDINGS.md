@@ -168,3 +168,4 @@
 - 2026-12-09  **boi-A-export3**  COMPLETED  sha=9ede16ce53962bf57bbac6feff0d2bbf29ad53f6  job=11454803  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-export3/
 - 2026-12-09  **boi-A-adam-HRsep-s0**  COMPLETED  sha=8561288a61da7bce0c8d2bc8ba57d1ae53865a58  job=11447235  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-adam-HRsep-s0/
 - 2026-12-09  **boi-storage-check12**  COMPLETED  sha=30c048910b75e5672cd530e91d3007178c50aa72  job=11455634  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-storage-check12/
+- 2026-12-09  **boi-storage-delete5**  COMPLETED  sha=c799b3d78301780294c76706f4f2ad819a0335da  job=11455647  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-storage-delete5/

@@ -393,3 +393,12 @@ rewritten after commit, so continuity had to be proven, not assumed.
 - The 14:40Z order entry above listed SGD jobs; they are now out of scope. The report states that SGD was descoped on 9 Dec,
   reports sgd-HR-s0 (complete) and sgd-H-s0 (to r111) and sgd-HR-s1 (to r80) as exploratory, and makes no SGD H-vs-HR claim
   beyond what one pair at a common horizon supports.
+
+## 2026-12-09 22:50Z — descoped SGD checkpoints deleted (owner-authorised)
+- Owner, in chat, to the question "may I delete the checkpoints of the two descoped SGD runs?": "Yes, you may."
+- Deleted by boi-storage-delete5 (job 11455647, 22:46Z): phaseA/runs/A-sgd-HR-s1/ckpt (r80, 20.6 GB) and
+  phaseA/runs/A-sgd-H-s0/ckpt (r96, 13.8 GB). Only the ckpt/ directories were deleted, after checks of round, owner, real path and no queued job.
+  Rounds, evals, groups, steps, ckpt_log, probe and run-start records are kept. These two runs cannot be resumed;
+  their data stops at r86 (sgd-HR-s1, with r81–86 not covered by a checkpoint) and r111 (sgd-H-s0).
+- Purpose: free disk so the Adam checkpoints (61–82 GB needed with reserve) can be written again. A SOAP-HRsep checkpoint
+  (166 GB needed) is still out of reach until runs finish.

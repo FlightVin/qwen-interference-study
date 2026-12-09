@@ -1,0 +1,11 @@
+[2026-12-09 17:46:35] [+0s] ===== AE JOB START =====
+[2026-12-09 17:46:35] [+0s] exp=boi-storage-delete5  sha=c799b3d78301780294c76706f4f2ad819a0335da  job=11455647  node=babel-n5-32
+[2026-12-09 17:46:35] [+0s] restart=0  qos=preempt_cpu_qos  part=preempt
+[2026-12-09 17:46:35] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-storage-delete5-c799b3d git=c799b3d
+[2026-12-09 17:46:35] [+0s] PHASE delete -- running
+[2026-12-09 17:46:37] [+2s] PHASE delete -- ok
+[2026-12-09 17:46:37] [+2s] ===== AE JOB END  status=0  elapsed=2s =====
+[2026-12-09 17:46:37] [+2s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-storage-delete5/c799b3d-055fbfcb578a:
+[2026-12-09 17:46:37] [+2s]   drwxr-xr-x 2 vineethb vineethb    3 Dec  9 17:46 .
+[2026-12-09 17:46:37] [+2s]   drwxr-xr-x 3 vineethb vineethb    3 Dec  9 17:46 ..
+[2026-12-09 17:46:37] [+2s]   -rw-r--r-- 1 vineethb vineethb 1596 Dec  9 17:46 delete5.txt
