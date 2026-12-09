@@ -110,7 +110,9 @@
 ## Owner amendment 3 — intermediate Phase A report (due 11 Dec 16:00Z = 11:00 ET)
 - [x] Amendment recorded verbatim (OWNER-INSTRUCTIONS; 3960d7c)
 - [x] 16 queued Phase A jobs (5 resumes, 10 fresh primaries, replicate) moved to preempt, L40S kept (DECISIONS 02:05Z)
-- [ ] Hedge: when a general GPU frees and a preempt job is still pending, move that job to general (it has not started); fresh starts first (most rounds to r96)
+- [x] Hedge (04:40Z: preempt backfill ETA was 11 Dec 00Z; 8 fresh starts queued on general behind the running jobs, jobs 11449275–11449290, start automatically): when a general GPU frees and a preempt job is still pending, move that job to general (it has not started); fresh starts first (most rounds to r96)
+- [ ] Wave 2: as general runs reach r128, move the 5 resumes + adam-HRsep-s1, sgd-HRsep-s1, rep from preempt to general if preempt has not started them (resumes first; they need 2.5–9 h to r96)
+- [ ] Muon r64 evals (muon-H-s0 since 02:36Z, muon-HR-s0 since 03:25Z): confirm r64 line by 06:30Z, else inspect processes before any action
 - [ ] Every Phase A trajectory ≥ r96 by the data cutoff (target 11 Dec ≈06:00Z); track per run in each review
 - [x] Harvest cap 20 MB (owner; harness a0fc058)
 - [ ] export1 harvested (read-only live export, boi.export); refresh exports ≈ every 12 h; final export at cutoff
