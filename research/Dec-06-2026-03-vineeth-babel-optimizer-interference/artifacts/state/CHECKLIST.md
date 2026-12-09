@@ -132,7 +132,9 @@
       and seed, raw + smoothed curves, stalls/reach, held-out by 16 rounds, puzzles, cost (tokens, GPU-h), mechanism
       diagnostics (cosines, clipping, sqrt test, zero-gradient steps), incomplete runs flagged
 - [x] PDF toolchain: pypandoc-binary (pandoc 3.9) in ~/.venvs/qis-analysis + xelatex; test build passes
-- [ ] First full draft ✓ (21:00Z, export3 data, 17 pp PDF) → 3 independent subagents launched 21:05Z (claims vs code/data; comprehension without repo; prose + figures)
+- [x] First full draft ✓ (20:46Z, export3) → round-1 reviews done (claims 12 WRONG; comprehension; editor), records in reports/intermediate/review-round1/
+- [x] Rewrite → draft 2 ✓ (20:56Z, 21 pp): build adds 16-round block means, held-out item intervals, matched-round table, per-seed values at seed-mean R, MIN_R=16; figures fixed (SGD dropped from cross-optimizer figures)
+- [ ] Second reading of draft 2 (fresh claims check + fresh cold read, launched 20:57Z) → fixes → recompute headlines on the final cutoff export → inspect PDF
       → substantial rewrite → second reading → recompute headlines → inspect rendered PDF; review notes kept separate
 - [ ] Deliver reports/intermediate/report.md + report.pdf by 11 Dec 16:00Z; preserve that commit; milestone update
 - [ ] After all runs reach 128: update the report with complete results (intermediate version preserved)
