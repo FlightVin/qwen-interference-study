@@ -267,6 +267,26 @@ def pass1_ci(per_item, draws, seed=BOOT_SEED, B=HO_BOOT_B, level=0.95):
     return [float(np.quantile(m, a)), float(np.quantile(m, 1 - a))]
 
 
+def heldout_paired(x_run, ref_run, set_name, rnd, seed=BOOT_SEED, B=HO_BOOT_B, level=0.95):
+    """Paired-by-item held-out difference (x - ref) at one eval round: mean over the shared items of the per-item
+    success-rate difference, with a 95% bootstrap over items. None when either eval is missing."""
+    ex = next((e for e in (x_run or {}).get("evals", []) if e["round"] == rnd), None)
+    er = next((e for e in (ref_run or {}).get("evals", []) if e["round"] == rnd), None)
+    if ex is None or er is None:
+        return None
+    sx, sr = ex["sets"].get(set_name) or {}, er["sets"].get(set_name) or {}
+    px, pr = sx.get("per_item") or {}, sr.get("per_item") or {}
+    keys = sorted(k for k in px if k in pr and px[k] is not None and pr[k] is not None)
+    if not keys or not sx.get("draws") or not sr.get("draws"):
+        return None
+    d = np.array([px[k] / sx["draws"] - pr[k] / sr["draws"] for k in keys], dtype=float)
+    rng = np.random.default_rng(seed)
+    m = d[rng.integers(0, d.size, size=(B, d.size))].mean(axis=1)
+    a = (1 - level) / 2
+    return {"diff": float(d.mean()), "ci95": [float(np.quantile(m, a)), float(np.quantile(m, 1 - a))],
+            "n_items": int(d.size)}
+
+
 def heldout_rows(run, baseline):
     rows = []
     for e in ([{"round": 0, "sets": baseline.get("sets", {})}] if baseline else []) + list(run["evals"] if run else []):

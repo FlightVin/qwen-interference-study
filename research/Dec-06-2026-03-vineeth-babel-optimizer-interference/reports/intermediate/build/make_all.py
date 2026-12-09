@@ -245,6 +245,36 @@ def heldout(runs, baseline):
     write_json("heldout.json", out)
     write_md("heldout.md", "\n".join(md))
     heldout_matched(out)
+    heldout_paired_table(runs)
+
+
+def heldout_paired_table(runs):
+    """Paired-by-item held-out differences (condition - math-only) per optimizer, seed and eval round."""
+    rows, trs = [], []
+    for opt in D.OPTIMIZERS:
+        for s in D.SEEDS:
+            ref = runs.get(f"A-{opt}-H-s{s}")
+            for cond in ("HR", "HRsep"):
+                x = runs.get(f"A-{opt}-{cond}-s{s}")
+                if x is None or ref is None:
+                    continue
+                for rnd in [16, 32, 48, 64, 80, 96, 112, 128]:
+                    m = A.heldout_paired(x, ref, "math_heldout", rnd)
+                    p = A.heldout_paired(x, ref, "puzzle_heldout", rnd)
+                    if m is None:
+                        continue
+                    rows.append({"optimizer": opt, "seed": s, "condition": cond, "round": rnd, "math": m, "puzzle": p})
+                    trs.append([opt, s, f"{cond} - H", rnd, f"{100 * m['diff']:+.1f}", _ci(m["ci95"]),
+                                f"{100 * p['diff']:+.1f}" if p else "n/a", _ci(p["ci95"]) if p else ""])
+    write_json("heldout_paired.json", {"definition": "mean over held-out items of (condition success rate - math-only "
+                                       "success rate), same items, same eval round; 95% bootstrap over items "
+                                       "(2000 resamples)", "rows": rows})
+    write_md("heldout_paired.md", "\n".join([
+        "# Held-out pass@1: paired-by-item differences against math-only (points)", "",
+        "Mean over the 64 held-out items of the per-item success-rate difference at the same eval round. Interval: "
+        "95% bootstrap over items. It does not include seed-to-seed variation.", "",
+        table(["optimizer", "seed", "contrast", "round", "math diff", "math 95% interval", "puzzle diff",
+               "puzzle 95% interval"], trs)]))
 
 
 def _ci(c):
@@ -634,7 +664,7 @@ def main():
            f"{sum(1 for c in cov if c['status'] == 'incomplete')}; no valid rounds: "
            f"{sum(1 for c in cov if c['status'] == 'no valid rounds')}; not started: "
            f"{sum(1 for c in cov if c['status'].startswith('not started'))}.", "",
-           "Tables: coverage.md, contrasts.md, blocks.md, heldout_matched.md, stalls_reach.md, heldout.md, signal.md, mechanism.md, fields.md, "
+           "Tables: coverage.md, contrasts.md, blocks.md, heldout_matched.md, heldout_paired.md, stalls_reach.md, heldout.md, signal.md, mechanism.md, fields.md, "
            "cost.md, checks.md (JSON twins alongside).", "", "Figures (build/figures/): " + ", ".join(figs), "",
            f"Data checks raised {len(issues)} item(s); see checks.md."]
     write_md("INDEX.md", "\n".join(idx))

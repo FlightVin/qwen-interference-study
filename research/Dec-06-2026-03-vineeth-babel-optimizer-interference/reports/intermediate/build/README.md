@@ -13,7 +13,7 @@ Run from the study folder (research/Dec-06-2026-03-vineeth-babel-optimizer-inter
 PDF (in reports/intermediate/), pandoc from pypandoc-binary:
 
     PANDOC=$(~/.venvs/qis-analysis/bin/python -c "import pypandoc; print(pypandoc.get_pandoc_path())")
-    $PANDOC report.md -o report.pdf --pdf-engine=xelatex -V geometry:margin=1in -V mainfont="Helvetica Neue"
+    $PANDOC report.md -o report.pdf --pdf-engine=xelatex -H build/pdf-header.tex -V geometry:margin=1in -V mainfont="Helvetica Neue"
 
 Report drafts and their data:
-- Draft 1 and draft 2: export of 9 Dec 2026 20:28 UTC (boi-A-export3).
+- Drafts 1–3: export of 9 Dec 2026 20:28 UTC (boi-A-export3).
