@@ -120,7 +120,7 @@
 - [ ] Report: SGD section reframed as descoped/exploratory (sgd-HR-s0 r128, sgd-H-s0 r111, sgd-HR-s1 r80)
 - [ ] Owner decision pending: delete sgd-HR-s1 rolling checkpoint (r80, ~21 GB)? (not deleted; scope not expanded)
 - [ ] Every in-scope Phase A trajectory ≥ r96 by the data cutoff (target 11 Dec ≈06:00Z); track per run in each review
-- [ ] SOAP-HRsep runs have no checkpoint yet (guard skips: need >58 GB + 40 GB reserve, free 98 GB). Confirm a write at soap-HRsep-s0 r64/r80 and soap-HRsep-s1 r48 after adam-HR-s1 and soap-HR-s0 free ~105 GB (18:40Z review)
+- [ ] SOAP-HRsep checkpoints: soap-HRsep-s0 r64 written ✓ (21:32Z, free 181 GB); soap-HRsep-s1 r48 pending (≈22:40Z)
 - [x] adam-HR-s1 DONE r128 (19:39Z harvest): held-out math 10.35 / puzzle 51.76, panel 23.93 / 26.61; math truncation 21%
 - [x] soap-HR-s0 DONE r128 (19:50Z harvest): held-out math 15.43 / puzzle 46.88, panel 23.14 / 27.02; math truncation 21%
 - [ ] Report: show truncation next to every pass@1 (adam-HR-s1 math truncation 0.5% → 21% over training; fixed cap affects optimizers unequally)
@@ -132,7 +132,10 @@
       and seed, raw + smoothed curves, stalls/reach, held-out by 16 rounds, puzzles, cost (tokens, GPU-h), mechanism
       diagnostics (cosines, clipping, sqrt test, zero-gradient steps), incomplete runs flagged
 - [x] PDF toolchain: pypandoc-binary (pandoc 3.9) in ~/.venvs/qis-analysis + xelatex; test build passes
-- [ ] First full draft → 3 independent subagents (claims vs code/data; comprehension without repo; prose + figures)
+- [x] First full draft ✓ (20:46Z, export3) → round-1 reviews done (claims 12 WRONG; comprehension; editor), records in reports/intermediate/review-round1/
+- [x] Rewrite → draft 2 ✓ (20:56Z, 21 pp): build adds 16-round block means, held-out item intervals, matched-round table, per-seed values at seed-mean R, MIN_R=16; figures fixed (SGD dropped from cross-optimizer figures)
+- [x] Second reading of draft 2 ✓ (claims: 5 WRONG, 4 OVERCLAIM; cold read: paired held-out, primary window, length) → draft 3 ✓ (21:04Z, 20 pp; records in reports/intermediate/review-round2/)
+- [ ] At final cutoff (11 Dec ≈06Z): final export → validity.json → rebuild → recompute every headline number in report.md against build tables → quick claims check → PDF inspection → deliver by 16:00Z, tag/preserve commit, milestone update
       → substantial rewrite → second reading → recompute headlines → inspect rendered PDF; review notes kept separate
 - [ ] Deliver reports/intermediate/report.md + report.pdf by 11 Dec 16:00Z; preserve that commit; milestone update
 - [ ] After all runs reach 128: update the report with complete results (intermediate version preserved)
