@@ -222,3 +222,12 @@ through 128; panel at r64 and r128. Implementation and continuity argument: DECI
 Resource forecast (Phase A, 8 general L40S GPUs): ~25 jobs × ~25 h ≈ 560 GPU-hours remaining → Phase A training ends
 ~11 Dec (queue-dependent). Phases B–D at 128 rounds are forecast in the B screening plan (thinking answers ≈ 15k
 tokens make a B round ~1 GPU-hour on L40S), and the forecast goes to the owner before B–D primary training.
+
+## Amendment A3 — intermediate Phase A report (owner, 2026-12-09 ~01:55Z)
+All runs in all phases stay at 128 rounds; nothing is interrupted or shortened. A polished intermediate Phase A report
+(`reports/intermediate/report.{md,pdf}`, with the same scientific, writing and three-subagent review requirements) is
+due 2026-12-11 16:00Z (11:00 ET) from all verified results available then. Priority: ≥ 96 rounds for every Phase A
+trajectory by the deadline. Paired comparisons use a common training horizon (rounds 1–96 where both runs have them;
+the pre-registered 1–64 window is also reported); incomplete runs are identified; later rounds are shown where
+available. Training continues to 128 and the report is then updated with complete results; the intermediate version
+is preserved. Scheduling: the queued Phase A jobs run on the preempt pool (L40S), DECISIONS 2026-12-09 02:05Z.
