@@ -335,3 +335,19 @@ rewritten after commit, so continuity had to be proven, not assumed.
   a skipped checkpoint costs only preemption protection.
 - Would change this: free space ≥ ≈150 GB sustained (release fresh starts sooner); another write failure on a
   running job's "replace" path (then cancel that run at its next checkpoint and resume on the fixed code).
+
+## 2026-12-09 02:05Z — Amendment 3 scheduling: queued Phase A runs move to the preempt pool
+
+- Goal (amendment 3): every Phase A trajectory ≥ 96 rounds by the report data cutoff (target 11 Dec ≈06:00Z, ≈10 h
+  before the 16:00Z deadline), with all runs continuing to 128.
+- Evidence: on the 8 general GPUs alone, the last fresh starts would begin at ≈35–42 h and reach r96 at ≈52–58 h,
+  so they would miss the cutoff. preempt_qos allows 24 GPUs per user and has L40S nodes; recipes already handle
+  preemption (exit 143 → requeue → resume from the last committed checkpoint, or round 0 if none).
+- Decision: the 5 verified resumes and the 11 runs not yet started (10 primaries + the adam-H-s0 replicate) are
+  resubmitted on part=preempt with constraint=L40S kept (same GPU type as every general run, so pairs share hardware).
+  The 8 running general jobs are untouched (no interruption). Code 8561288 (guard: write or skip, never delete first).
+- Risk accepted: disk (≈77 GB free) cannot give every preempt run a checkpoint, so a preempted run without one
+  restarts from its last committed checkpoint or round 0 (exact state; logs are truncated to that round; no double
+  counting). Preemption is youngest-first with a 2-min grace.
+- Would change this: repeated preemptions of the same run (≥2) → move it back to general at the next free slot;
+  an NFS fault under the higher load → reduce concurrency.
