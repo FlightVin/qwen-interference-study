@@ -356,5 +356,6 @@ rewritten after commit, so continuity had to be proven, not assumed.
 
 - Owner: "You may raise it to 20MB. Please also push a fix to slurm agentic engineering that updates the limit to 20MB."
 - Done: harness default AE_HARVEST_MAX_KB 2048 → 20480 in bin/ae, config.example.sh, README and OPERATOR docs
-  (FlightVin/slurm-agentic-engineering main a0fc058; pushed over SSH, the HTTPS remote has no credentials). The study
-  config sets no override, so the 20 MB default applies here. The Phase A export (≈12 MB) is harvested normally.
+  (FlightVin/slurm-agentic-engineering main a0fc058; pushed over SSH, the HTTPS remote has no credentials). Correction (03:25Z):
+  the study config.sh did set AE_HARVEST_MAX_KB=2048 (missed by a truncated search; export1 was refused at 10 MB);
+  it is now 20480 there too. The Phase A export (≈10 MB) is harvested normally.
