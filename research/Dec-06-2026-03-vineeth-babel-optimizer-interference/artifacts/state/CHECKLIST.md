@@ -123,6 +123,7 @@
 - [ ] SOAP-HRsep checkpoints: soap-HRsep-s0 r64 written ✓ (21:32Z, free 181 GB); soap-HRsep-s1 r48 pending (≈22:40Z)
 - [x] adam-HR-s1 DONE r128 (19:39Z harvest): held-out math 10.35 / puzzle 51.76, panel 23.93 / 26.61; math truncation 21%
 - [x] soap-HR-s0 DONE r128 (19:50Z harvest): held-out math 15.43 / puzzle 46.88, panel 23.14 / 27.02; math truncation 21%
+- [x] adam-HRsep-s0 DONE r128 (21:42Z harvest): held-out math 9.08 / puzzle 43.36, panel 16.7 / 24.9; math truncation 24%. adam-H-s0-rep started
 - [ ] Report: show truncation next to every pass@1 (adam-HR-s1 math truncation 0.5% → 21% over training; fixed cap affects optimizers unequally)
 - [x] Verify adam-HR-s0 resumed from r64 (started 19:38Z; "start round 65" at 20:01Z)
 - [x] Harvest cap 20 MB (owner; harness a0fc058)
