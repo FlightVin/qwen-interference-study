@@ -1,0 +1,40 @@
+[2026-12-08 15:32:42] [+0s] exp=boi-ckpt-verify  sha=82d64a0dff23b0c33098ae80a36e830f3358e6fd  job=11445278  node=babel-p9-16
+[2026-12-08 15:32:42] [+0s] restart=0  qos=preempt_cpu_qos  part=preempt
+[2026-12-08 15:32:42] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-ckpt-verify-82d64a0 git=82d64a0
+[2026-12-08 15:32:42] [+0s] PHASE verify -- running
+[2026-12-08 15:36:04] [+202s] *** USR1: wrote preemption notice /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/run/boi-ckpt-verify/82d64a0-fa8d454b7b22/.ae-preempt-notice
+[2026-12-08 15:36:04] [+202s] *** USR1 with 10598s of walltime left -> this is PREEMPTION, not the limit.
+[2026-12-08 15:36:04] [+202s] *** NOT self-requeueing: Slurm requeues after the grace window, and the
+[2026-12-08 15:36:04] [+202s] *** child keeps running meanwhile and may still reach a checkpoint.
+[2026-12-08 15:36:04] [+202s] wait returned 138 (trapped signal) but PID 489830 alive -- resuming wait
+[2026-12-08T15:38:12.257] error: *** JOB 11445278 ON babel-p9-16 CANCELLED AT 2026-12-08T15:38:12 DUE TO PREEMPTION ***
+[2026-12-08 15:41:18] [+0s] ===== AE JOB START =====
+[2026-12-08 15:41:18] [+0s] exp=boi-ckpt-verify  sha=82d64a0dff23b0c33098ae80a36e830f3358e6fd  job=11445278  node=babel-t5-32
+[2026-12-08 15:41:18] [+0s] restart=1  qos=preempt_cpu_qos  part=preempt
+[2026-12-08 15:41:18] [+0s] *** REQUEUE ATTEMPT #1 (appending to same log) ***
+[2026-12-08 15:41:18] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-ckpt-verify-82d64a0 git=82d64a0
+[2026-12-08 15:41:18] [+0s] PHASE verify -- running
+[2026-12-08 16:08:57] {"run": "A-adam-HR-s0", "ok": true, "round": 64, "t": 256, "files": ["diag.pt", "opt.pt", "weights.pt"], "crc": {"diag.pt": "ok", "diag.pt_s": 1009, "opt.pt": "ok", "opt.pt_s": 426, "weights.pt": "ok", "weights.pt_s": 216}, "step_logged": true, "w_norm_saved": 2553.0078633159947, "w_norm_logged": 2553.007863315995, "w_rel_err": 1.7812218968092477e-16, "w_ok": true, "v_sum_saved": 0.2089968691156321, "v_sum_logged": 0.20899686911563206, "v_rel_err": 1.3280378664559103e-16, "v_ok": true}
+[2026-12-08 16:34:16] {"run": "A-adam-HRsep-s0", "ok": true, "round": 48, "t": 192, "files": ["cf.pt", "diag.pt", "opt.pt", "optR.pt", "weights.pt"], "crc": {"cf.pt": "ok", "cf.pt_s": 291, "diag.pt": "ok", "diag.pt_s": 0, "opt.pt": "ok", "opt.pt_s": 469, "optR.pt": "ok", "optR.pt_s": 519, "weights.pt": "ok", "weights.pt_s": 236}, "step_logged": true, "w_norm_saved": 2553.008108622392, "w_norm_logged": 2553.0081086223913, "w_rel_err": 1.7812217256601146e-16, "w_ok": true, "v_ok": null}
+[2026-12-08 17:17:11] {"run": "A-soap-HR-s1", "ok": true, "round": 48, "t": 192, "files": ["diag.pt", "opt.pt", "weights.pt"], "crc": {"diag.pt": "ok", "diag.pt_s": 251, "opt.pt": "ok", "opt.pt_s": 2090, "weights.pt": "ok", "weights.pt_s": 230}, "step_logged": true, "w_norm_saved": 2553.007704521175, "w_norm_logged": 2553.007704521175, "w_rel_err": 0.0, "w_ok": true, "v_ok": null}
+[2026-12-08 17:31:53] {"run": "A-muon-HR-s1", "ok": true, "round": 64, "t": 256, "files": ["diag.pt", "opt.pt", "weights.pt"], "crc": {"diag.pt": "ok", "diag.pt_s": 329, "opt.pt": "ok", "opt.pt_s": 290, "weights.pt": "ok", "weights.pt_s": 256}, "step_logged": true, "w_norm_saved": 2553.0102410731556, "w_norm_logged": 2553.010241073156, "w_rel_err": 1.7812202378605085e-16, "w_ok": true, "v_sum_saved": 0.00640896005771271, "v_sum_logged": 0.006408960057712709, "v_rel_err": 1.3533580021997452e-16, "v_ok": true}
+[2026-12-08 17:40:06] {"run": "A-muon-H-s1", "ok": true, "round": 112, "t": 448, "files": ["diag.pt", "opt.pt", "weights.pt"], "crc": {"diag.pt": "ok", "diag.pt_s": 0, "opt.pt": "ok", "opt.pt_s": 255, "weights.pt": "ok", "weights.pt_s": 235}, "step_logged": true, "w_norm_saved": 2553.0150428194565, "w_norm_logged": 2553.0150428194565, "w_rel_err": 0.0, "w_ok": true, "v_ok": null}
+[2026-12-08 17:51:56] {"run": "A-sgd-HR-s1", "ok": true, "round": 80, "t": 320, "files": ["diag.pt", "opt.pt", "weights.pt"], "crc": {"diag.pt": "ok", "diag.pt_s": 239, "opt.pt": "ok", "opt.pt_s": 239, "weights.pt": "ok", "weights.pt_s": 228}, "step_logged": true, "w_norm_saved": 2553.0069886198135, "w_norm_logged": 2553.006988619814, "w_rel_err": 1.7812225070809773e-16, "w_ok": true, "v_ok": null}
+[2026-12-08 18:23:31] {"run": "A-soap-H-s1", "ok": true, "round": 80, "t": 320, "files": ["diag.pt", "opt.pt", "weights.pt"], "crc": {"diag.pt": "ok", "diag.pt_s": 0, "opt.pt": "ok", "opt.pt_s": 1628, "weights.pt": "ok", "weights.pt_s": 263}, "step_logged": true, "w_norm_saved": 2553.0077368362836, "w_norm_logged": 2553.0077368362836, "w_rel_err": 0.0, "w_ok": true, "v_ok": null}
+[2026-12-08 18:23:31] [+9733s] PHASE verify -- ok
+[2026-12-08 18:23:31] [+9733s] ===== AE JOB END  status=0  elapsed=9733s =====
+[2026-12-08 18:23:31] [+9733s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-ckpt-verify/82d64a0-fa8d454b7b22:
+[2026-12-08 18:23:31] [+9733s]   drwxr-xr-x 2 vineethb vineethb    3 Dec  8 18:23 .
+[2026-12-08 18:23:31] [+9733s]   drwxr-xr-x 3 vineethb vineethb    3 Dec  8 15:32 ..
+[2026-12-08 18:23:31] [+9733s]   -rw-r--r-- 1 vineethb vineethb 2915 Dec  8 18:23 verify.jsonl
+[2026-12-08 18:26:39] [+0s] ===== AE JOB START =====
+[2026-12-08 18:26:39] [+0s] exp=boi-ckpt-verify  sha=82d64a0dff23b0c33098ae80a36e830f3358e6fd  job=11445278  node=babel-o9-16
+[2026-12-08 18:26:39] [+0s] restart=2  qos=preempt_cpu_qos  part=preempt
+[2026-12-08 18:26:39] [+0s] *** REQUEUE ATTEMPT #2 (appending to same log) ***
+[2026-12-08 18:26:40] [+1s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-ckpt-verify-82d64a0 git=82d64a0
+[2026-12-08 18:26:40] [+1s] PHASE verify -- already complete, skipping
+[2026-12-08 18:26:40] [+1s] ===== AE JOB END  status=0  elapsed=1s =====
+[2026-12-08 18:26:40] [+1s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-ckpt-verify/82d64a0-fa8d454b7b22:
+[2026-12-08 18:26:40] [+1s]   drwxr-xr-x 2 vineethb vineethb    3 Dec  8 18:23 .
+[2026-12-08 18:26:40] [+1s]   drwxr-xr-x 3 vineethb vineethb    3 Dec  8 15:32 ..
+[2026-12-08 18:26:40] [+1s]   -rw-r--r-- 1 vineethb vineethb 2915 Dec  8 18:23 verify.jsonl

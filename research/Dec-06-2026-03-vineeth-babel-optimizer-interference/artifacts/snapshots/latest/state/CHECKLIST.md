@@ -103,5 +103,6 @@
 - [ ] Phase A schedule and storage forecast after the incident; tell the owner (restarts cost)
 - [x] Code fix: the storage guard never deletes a committed checkpoint first ("replace" → "skip"; 8561288, unit test passes)
 - [x] 6 pending resumes resubmitted on 8561288 (00:50Z 9 Dec); 9 fresh starts held so resumes run first (DECISIONS 00:55Z)
+- [ ] Exploratory starvation metric (post hoc, labelled as such): per run and 16-round block, fraction of zero-math-gradient steps and update norm on those steps vs signal steps (muon-H-s1: 43%, equal norms 0.076 vs 0.078); compare optimizers at matched rounds
 - [ ] Release held fresh starts (resubmit --replace on current code, then let them run) as runs finish and free disk ≥ ≈110 GB per start
 - [ ] Watch running jobs on the old guard (soap-H-s0 next "replace" at r80; soap-HR-s0 at r64); a failed write → cancel at next checkpoint, resume on fixed code

@@ -149,3 +149,6 @@
 - 2026-12-08  **boi-storage-check8**  FAILED  sha=73676bcec2d973423314586d2ebf141ec4cfbeb1  job=11444119  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-storage-check8/
 - 2026-12-08  **boi-storage-check9**  COMPLETED  sha=4790ff32ee0e46ab4b0cbe5abfc80e004491f4da  job=11444157  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-storage-check9/
 - 2026-12-08  **boi-storage-incident-clean**  COMPLETED  sha=82d64a0dff23b0c33098ae80a36e830f3358e6fd  job=11445277  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-storage-incident-clean/
+- 2026-12-09  **boi-A-muon-H-s1**  COMPLETED  sha=20c3cbb187b5b385f0ee9de5b90190d16a79eba0  job=11435608  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-muon-H-s1/
+- 2026-12-09  **boi-ckpt-verify**  COMPLETED  sha=82d64a0dff23b0c33098ae80a36e830f3358e6fd  job=11445278  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-ckpt-verify/
+- 2026-12-09  **boi-storage-check10**  COMPLETED  sha=bc0b6fdc217dd9e634976b5bb0edf32706c7a7ed  job=11447228  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-storage-check10/
