@@ -114,10 +114,12 @@
 - [ ] Wave 2 (06:40Z order: soap-HR-s1, muon-HR-s1, adam-HR-s0, sgd-HR-s1, soap-H-s1; slots ≈ 10 Dec 06:30–18:30Z): as general runs reach r128, move the 5 resumes + adam-HRsep-s1, sgd-HRsep-s1, rep from preempt to general if preempt has not started them (resumes first; they need 2.5–9 h to r96)
 - [x] Checkpoint guard: first write sized from live state for all optimizers (df74617); 16 pending jobs resubmitted on it (05:50Z)
 - [x] Muon r64 evals: muon-H-s0 2 h 11 m, muon-HR-s0 2 h 56 m (06:40Z) — long generations, not hangs (muon-H-s0 since 02:36Z, muon-HR-s0 since 03:25Z): confirm r64 line by 06:30Z, else inspect processes before any action
+- [ ] Reviews are session-bound: 07:40–11:40Z missed (session blocked 6 h), logged in reviews 13:05Z
+- [ ] sgd-H-s0 zero math success r101–103: check truncation in export2 (grader-fault vs learning collapse)
 - [ ] Every Phase A trajectory ≥ r96 by the data cutoff (target 11 Dec ≈06:00Z); track per run in each review
 - [x] Harvest cap 20 MB (owner; harness a0fc058)
-- [ ] export1 harvested (read-only live export, boi.export); refresh exports ≈ every 12 h; final export at cutoff
-- [ ] Analysis + figure scripts in reports/intermediate/build/ (from artifacts/results only): primary endpoint at common
+- [ ] export1 harvested ✓ (03:09Z); export2 submitted 13:06Z (job 11452357); refresh ≈ every 12 h; final export at cutoff
+- [x] Analysis + figure scripts in reports/intermediate/build/ (13a3c6f, 11 tests pass; verified 13:00Z) (from artifacts/results only): primary endpoint at common
       horizons (1–64 pre-registered; 1–96 common), three contrasts (interference, intervention, residual) per optimizer
       and seed, raw + smoothed curves, stalls/reach, held-out by 16 rounds, puzzles, cost (tokens, GPU-h), mechanism
       diagnostics (cosines, clipping, sqrt test, zero-gradient steps), incomplete runs flagged
