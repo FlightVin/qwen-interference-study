@@ -4,22 +4,24 @@ GPU-hours = (round seconds + held-out eval seconds) / 3600, one GPU per run; sta
 
 | run | status | valid rounds | gen tokens / round | seconds / round | math tokens / answer | puzzle tokens / answer | GPU-h (valid) | GPU-h (logged incl. dropped) | job starts |
 |---|---|---|---|---|---|---|---|---|---|
-| A-sgd-H-s0 | incomplete | 65 | 411289 | 298 | 3213 | n/a | 9.85 | 9.85 | 1 |
-| A-sgd-HR-s0 | incomplete | 83 | 359991 | 275 | 1956 | 856 | 8.62 | 8.62 | 1 |
+| A-sgd-H-s0 | incomplete | 105 | 530924 | 418 | 4148 | n/a | 19.81 | 19.81 | 1 |
+| A-sgd-HR-s0 | DONE | 128 | 413810 | 347 | 2172 | 1060 | 18.63 | 18.63 | 1 |
 | A-sgd-HR-s1 | incomplete | 80 | 604160 | 478 | 3218 | 1502 | 16.42 | 18.85 | 2 |
 | A-adam-H-s1 | no valid rounds | 0 | n/a | n/a | n/a | n/a | 0.00 | 0.77 | 1 |
 | A-adam-HR-s0 | incomplete | 64 | 522874 | 425 | 3027 | 1058 | 10.98 | 14.34 | 3 |
-| A-adam-HR-s1 | incomplete | 63 | 454352 | 389 | 2591 | 959 | 8.11 | 8.11 | 1 |
-| A-adam-HRsep-s0 | incomplete | 58 | 452622 | 371 | 2583 | 953 | 7.29 | 7.29 | 3 |
+| A-adam-HR-s1 | incomplete | 111 | 541197 | 472 | 3036 | 1192 | 19.08 | 19.08 | 1 |
+| A-adam-HRsep-s0 | incomplete | 99 | 537931 | 450 | 2983 | 1220 | 17.16 | 17.16 | 3 |
 | A-adam-HRsep-s1 | no valid rounds | 0 | n/a | n/a | n/a | n/a | 0.00 | 12.80 | 2 |
-| A-soap-H-s0 | incomplete | 91 | 287566 | 247 | 2247 | n/a | 8.15 | 8.15 | 1 |
+| A-soap-H-s0 | DONE | 128 | 314641 | 273 | 2458 | n/a | 14.19 | 14.19 | 1 |
 | A-soap-H-s1 | incomplete | 80 | 356926 | 299 | 2788 | n/a | 9.57 | 12.56 | 2 |
-| A-soap-HR-s0 | incomplete | 63 | 399978 | 399 | 2533 | 592 | 7.98 | 7.98 | 1 |
+| A-soap-HR-s0 | incomplete | 109 | 479027 | 476 | 3059 | 683 | 17.80 | 17.80 | 1 |
 | A-soap-HR-s1 | incomplete | 48 | 594639 | 511 | 2956 | 1689 | 9.07 | 14.87 | 2 |
-| A-muon-H-s0 | incomplete | 63 | 457534 | 347 | 3574 | n/a | 8.15 | 8.15 | 1 |
+| A-soap-HRsep-s0 | incomplete | 32 | 348867 | 346 | 2192 | 534 | 3.68 | 3.68 | 1 |
+| A-soap-HRsep-s1 | incomplete | 3 | 318867 | 389 | 2036 | 455 | 0.32 | 0.32 | 1 |
+| A-muon-H-s0 | incomplete | 103 | 521384 | 409 | 4073 | n/a | 18.64 | 18.64 | 1 |
 | A-muon-H-s1 | DONE | 128 | 636286 | 583 | 4971 | n/a | 31.54 | 31.54 | 2 |
-| A-muon-HR-s0 | incomplete | 62 | 500890 | 415 | 2808 | 1105 | 8.68 | 8.68 | 1 |
+| A-muon-HR-s0 | incomplete | 95 | 625858 | 504 | 3152 | 1738 | 18.74 | 18.74 | 1 |
 | A-muon-HR-s1 | incomplete | 64 | 707795 | 607 | 3528 | 2002 | 17.44 | 24.33 | 2 |
 
-Total GPU-hours (valid): 161.9; logged incl. dropped: 196.9.
-Representative optimizer for the tokens figure: muon.
+Total GPU-hours (valid): 243.1; logged incl. dropped: 278.1.
+Representative optimizer for the tokens figure: soap.
