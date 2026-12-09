@@ -450,7 +450,7 @@ def main():
                 eng.llm.sleep(level=1)
                 torch.cuda.empty_cache()
                 ex_gb, free_gb = dir_gb(run_dir / "ckpt"), shutil.disk_usage(run_dir).free / 1e9
-                est_gb = store_gb(trainer) if trainer.separate else CKPT_DEFAULT_GB   # first write: sized from the state
+                est_gb = store_gb(trainer)   # first write: sized from the live state (every optimizer, not only HRsep)
                 plan = ckpt_plan(free_gb, ex_gb, default_gb=est_gb)
                 jl_append(run_dir / "ckpt_log.jsonl", {"round": r, "plan": plan, "free_gb": free_gb, "existing_gb": ex_gb,
                                                        "preempt": PREEMPT["flag"], "time": time.time()})
