@@ -388,3 +388,7 @@ Record this amendment and proceed autonomously.
 # Owner instruction — received 2026-12-09 ~14:35Z
 
 Prioritize Adam runs > SOAP > Muon > SGD.
+
+# Owner instruction — received 2026-12-09 ~14:50Z
+
+I'm cancelling remaining and running SGD runs from scope. Please use the freed up compute to resolve faster execution of Adam > SOAP > Muon.

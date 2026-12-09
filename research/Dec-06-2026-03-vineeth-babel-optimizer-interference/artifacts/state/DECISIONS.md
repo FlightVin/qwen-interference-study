@@ -381,3 +381,15 @@ rewritten after commit, so continuity had to be proven, not assumed.
   Within a tier, core H/HR pairs first, then HRsep, then the replicate.
 - Consequence for amendment 3 (≥ r96 by 11 Dec 06Z): forecast all Adam and SOAP runs and muon-HR-s1 reach r96; Muon HRsep
   and SGD runs that are not already running are expected to be incomplete at the cutoff and are reported as such.
+
+## 2026-12-09 14:55Z — SGD removed from scope (owner); queue order Adam > SOAP > Muon
+- Owner instruction (verbatim in OWNER-INSTRUCTIONS). Cancelled: sgd-H-s0 (running, job 11435733, at r111 of 128; never
+  resumed, so every logged round is valid), and the pending sgd-H-s1, sgd-HRsep-s0, sgd-HR-s1, sgd-HRsep-s1. sgd-HR-s0 had already
+  finished r128. All SGD data, logs and evaluations are kept. The sgd-HR-s1 rolling checkpoint (r80, ~21 GB) is NOT deleted:
+  deletion was not requested and the deletion scope is not expanded without the owner.
+- The freed general GPU goes to the next job by priority. Priority set with Slurm `nice` (spacing 100 so job age cannot reorder):
+  adam-H-s0 0, adam-H-s1 100, adam-HR-s0 200, adam-HRsep-s1 300, adam-H-s0-rep 400, soap-H-s1 500, soap-HR-s1 600,
+  muon-HR-s1 700, muon-HRsep-s0 800, muon-HRsep-s1 900.
+- The 14:40Z order entry above listed SGD jobs; they are now out of scope. The report states that SGD was descoped on 9 Dec,
+  reports sgd-HR-s0 (complete) and sgd-H-s0 (to r111) and sgd-HR-s1 (to r80) as exploratory, and makes no SGD H-vs-HR claim
+  beyond what one pair at a common horizon supports.
