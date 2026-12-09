@@ -1,4 +1,4 @@
-# STATE — study Dec-06-2026-03 (2026-12-07 09:45Z)
+# STATE — study Dec-06-2026-03 (2026-12-09 01:00Z)
 
 Objective: does adding hard puzzles slow GRPO math learning, and which mechanism (direction, clipping,
 optimizer state, sparse reward) explains it, across SGD/Adam/SOAP/Muon and four model/thinking phases.
@@ -17,15 +17,20 @@ Established:
 Uncertain / risks:
 - Whether H vs H+R differences exceed GPU run-to-run noise (same-seed replicate and adam-HR attempt-1 vs retry
   will measure it).
-- One NFS write error (adam-HR-s0 r32 checkpoint); retry queued from r16. A second failure → exclude node.
-- Storage 237 GB free (12:51Z, after the owner-confirmed pdc-study deletion; 10:42Z: 282 GB in 10 rolling checkpoints); completed runs remove theirs; seed-1 peak fits; guard in place.
+- Babel NFS incident (8 Dec ≈16:57–17:50Z): 10 runs failed or hung. All 7 committed fp32 checkpoints passed CRC-32 and
+  logged-weight-norm checks and are resumed from them; 4 runs without a usable checkpoint restart from round 0
+  (DECISIONS 2026-12-08 23:30Z).
+- Storage is the binding constraint: 62 GB free of 500 GB (00:43Z 9 Dec). Rolling checkpoints are 15–62 GB per run
+  (SOAP largest) and ≈440 GB is held, ≈250 GB of it by 6 queued resumes. Three running runs have no checkpoint yet
+  (guard skipped). The guard no longer deletes a committed checkpoint before writing (code 8561288); jobs started
+  earlier still carry the old delete-first path.
 
 Owner amendment 2 (2026-12-07 ~23:55Z): all 96 runs go to 128 rounds; the 10 completed 64-round runs restart from the
 original weights (old results archived in superseded-64r, not analysed); running runs are extended only from full
 fp32 checkpoints; no final weights kept. 64-round findings above are superseded descriptive context only.
 
-Next actions (2026-12-08 00:20Z): 3 runs extended from r48 (Muon H s1, SGD H+R s1, SOAP H s1); 5 running runs are
-cancelled at their next checkpoint and resumed on the 128-round code; 17 fresh restarts held and released as slots
-free. Phase A training ends ~11 Dec (8 general GPUs, ~560 GPU-hours) → pairing audit, paired effects (rounds 1–128
-and 1–64), stall/reach, sqrt test, replay decomposition, carry analysis → reviewed Phase A report → B–D (forecast to
-the owner first).
+Next actions (2026-12-09 01:00Z): 8 runs train; muon-H-s1 is in its round-128 eval (first run to finish). The 6
+verified resumes (fixed code) start first as GPUs free, because they hold disk; 9 fresh starts (4 restarts, 4 HRsep,
+the replicate) and the 2 SOAP HRsep runs stay held and are resubmitted on the fixed code when disk allows. Phase A
+training ends ≈13–14 Dec → pairing audit, paired effects (rounds 1–128 and 1–64), stall/reach, sqrt test, replay
+decomposition, carry analysis → reviewed Phase A report → B–D (forecast to the owner first).

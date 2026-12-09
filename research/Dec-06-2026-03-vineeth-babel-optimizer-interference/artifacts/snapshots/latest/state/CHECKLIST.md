@@ -101,4 +101,7 @@
 - [x] soap-H-s1 r80 and sgd-HR-s1 r80 verified (23:26Z); resubmitted (resume r81). All 7 checkpoints passed.
 - [x] Resubmitted from scratch: adam-H-s0, adam-H-s1, sgd-H-s1, adam-HRsep-s1
 - [ ] Phase A schedule and storage forecast after the incident; tell the owner (restarts cost)
-- [ ] Code fix before any further freeze: the storage guard's "replace" plan deletes the only checkpoint before writing — prefer "skip" (adam-HRsep-s1 lost its r48 this way)
+- [x] Code fix: the storage guard never deletes a committed checkpoint first ("replace" → "skip"; 8561288, unit test passes)
+- [x] 6 pending resumes resubmitted on 8561288 (00:50Z 9 Dec); 9 fresh starts held so resumes run first (DECISIONS 00:55Z)
+- [ ] Release held fresh starts (resubmit --replace on current code, then let them run) as runs finish and free disk ≥ ≈110 GB per start
+- [ ] Watch running jobs on the old guard (soap-H-s0 next "replace" at r80; soap-HR-s0 at r64); a failed write → cancel at next checkpoint, resume on fixed code

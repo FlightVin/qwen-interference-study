@@ -319,3 +319,19 @@ to round 0). Outcome: 7/7 committed checkpoints passed (max rel. err 1.8e-16); 6
 Partial, never-committed checkpoint folders are obsolete study checkpoints and were deleted (amendment 2).
 Why: amendment 2 forbids resuming without guaranteed full training-state continuity; four checkpoints had files
 rewritten after commit, so continuity had to be proven, not assumed.
+
+## 2026-12-09 00:55Z — Queue order by disk footprint; storage guard never deletes first
+
+- Evidence: 62 GB free of 500 GB (storage check10, 00:43Z). Six queued resumes hold ≈250 GB of verified checkpoints
+  while waiting; the next jobs by Slurm priority were 9 fresh starts, each of which adds a new 15–62 GB checkpoint.
+  The guard's delete-first "replace" plan fired three times in the last 8 h (adam-HR-s1 r48, soap-HR-s0 r48,
+  soap-H-s0 r64); it is the path that cost adam-HRsep-s1 its only checkpoint in the 8 Dec NFS incident.
+- Decision: (1) hold the 9 fresh starts (sgd-HRsep s0/s1, muon-HRsep s0/s1, adam-H-s0-rep, adam-H s0/s1, sgd-H-s1,
+  adam-HRsep-s1) so the 6 resumes run first; release them as runs finish and disk allows. (2) The guard now returns
+  "write" or "skip" only: a committed checkpoint is never deleted before its successor is committed (8561288).
+  (3) The 6 pending resumes were resubmitted on 8561288 before starting; held jobs are resubmitted on the fixed
+  code when released. Running jobs keep their code (no mid-run restarts).
+- Fairness: run order and the checkpoint guard do not touch training. Every run keeps its seed, config and data;
+  a skipped checkpoint costs only preemption protection.
+- Would change this: free space ≥ ≈150 GB sustained (release fresh starts sooner); another write failure on a
+  running job's "replace" path (then cancel that run at its next checkpoint and resume on the fixed code).
