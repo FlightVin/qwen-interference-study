@@ -106,3 +106,20 @@
 - [ ] Exploratory starvation metric (post hoc, labelled as such): per run and 16-round block, fraction of zero-math-gradient steps and update norm on those steps vs signal steps (muon-H-s1: 43%, equal norms 0.076 vs 0.078); compare optimizers at matched rounds
 - [ ] Release held fresh starts (resubmit --replace on current code, then let them run) as runs finish and free disk ≥ ≈110 GB per start
 - [ ] Watch running jobs on the old guard (soap-H-s0 next "replace" at r80; soap-HR-s0 at r64); a failed write → cancel at next checkpoint, resume on fixed code
+
+## Owner amendment 3 — intermediate Phase A report (due 11 Dec 16:00Z = 11:00 ET)
+- [x] Amendment recorded verbatim (OWNER-INSTRUCTIONS; 3960d7c)
+- [x] 16 queued Phase A jobs (5 resumes, 10 fresh primaries, replicate) moved to preempt, L40S kept (DECISIONS 02:05Z)
+- [ ] Hedge: when a general GPU frees and a preempt job is still pending, move that job to general (it has not started)
+- [ ] Every Phase A trajectory ≥ r96 by the data cutoff (target 11 Dec ≈06:00Z); track per run in each review
+- [x] Harvest cap 20 MB (owner; harness a0fc058)
+- [ ] export1 harvested (read-only live export, boi.export); refresh exports ≈ every 12 h; final export at cutoff
+- [ ] Analysis + figure scripts in reports/intermediate/build/ (from artifacts/results only): primary endpoint at common
+      horizons (1–64 pre-registered; 1–96 common), three contrasts (interference, intervention, residual) per optimizer
+      and seed, raw + smoothed curves, stalls/reach, held-out by 16 rounds, puzzles, cost (tokens, GPU-h), mechanism
+      diagnostics (cosines, clipping, sqrt test, zero-gradient steps), incomplete runs flagged
+- [ ] PDF toolchain: Markdown → PDF with a tested build command
+- [ ] First full draft → 3 independent subagents (claims vs code/data; comprehension without repo; prose + figures)
+      → substantial rewrite → second reading → recompute headlines → inspect rendered PDF; review notes kept separate
+- [ ] Deliver reports/intermediate/report.md + report.pdf by 11 Dec 16:00Z; preserve that commit; milestone update
+- [ ] After all runs reach 128: update the report with complete results (intermediate version preserved)

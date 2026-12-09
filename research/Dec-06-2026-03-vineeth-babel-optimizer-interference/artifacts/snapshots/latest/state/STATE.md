@@ -29,8 +29,10 @@ Owner amendment 2 (2026-12-07 ~23:55Z): all 96 runs go to 128 rounds; the 10 com
 original weights (old results archived in superseded-64r, not analysed); running runs are extended only from full
 fp32 checkpoints; no final weights kept. 64-round findings above are superseded descriptive context only.
 
-Next actions (2026-12-09 01:00Z): 8 runs train; muon-H-s1 is in its round-128 eval (first run to finish). The 6
-verified resumes (fixed code) start first as GPUs free, because they hold disk; 9 fresh starts (4 restarts, 4 HRsep,
-the replicate) and the 2 SOAP HRsep runs stay held and are resubmitted on the fixed code when disk allows. Phase A
-training ends ≈12 Dec 22Z (range 12 Dec evening – 14 Dec; ≈475 GPU-h left on 8 GPUs, forecast 01:45Z 9 Dec) → pairing audit, paired effects (rounds 1–128 and 1–64), stall/reach, sqrt test, replay
-decomposition, carry analysis → reviewed Phase A report → B–D (forecast to the owner first).
+Owner amendment 3 (2026-12-09 ~01:55Z): all runs stay at 128 rounds; an intermediate Phase A report (Markdown + PDF,
+fully reviewed) is due 11 Dec 16:00Z using all verified results then; every Phase A run should have ≥ 96 rounds;
+paired comparisons use a common horizon; incomplete runs are flagged; the report is updated after 128 rounds.
+
+Next actions (2026-12-09 03:20Z): 8 general runs train. The 16 remaining Phase A jobs wait on preempt (24-GPU cap,
+L40S) and move to general if a general GPU frees first. Read-only export (export1) feeds the report pipeline in
+reports/intermediate/build/. Data cutoff ≈11 Dec 06:00Z, then review, rewrite and PDF before 16:00Z.
