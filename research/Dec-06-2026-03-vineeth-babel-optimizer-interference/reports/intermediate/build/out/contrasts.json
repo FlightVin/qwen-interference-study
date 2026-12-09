@@ -437,6 +437,10 @@
     -2.5501844618055554,
     0.2712673611111111
    ],
+   "seed_effects": [
+    -0.1736111111111111,
+    -2.7994791666666665
+   ],
    "reason": "seeds recomputed at the smaller common horizon R=36"
   },
   {
@@ -537,13 +541,8 @@
    "R": 7,
    "n_valid_x": 7,
    "n_valid_ref": 128,
-   "effect": 1.2276785714285714,
-   "ci95": [
-    1.2276785714285714,
-    1.2276785714285714
-   ],
-   "boot_sd": 2.221001369016217e-16,
-   "reason": null,
+   "effect": null,
+   "reason": "only 7 shared rounds (< 16); no effect reported",
    "pairing_mismatch_rounds": []
   },
   {
@@ -551,14 +550,10 @@
    "contrast": "intervention",
    "horizon": "common_max",
    "seed": "mean",
-   "n_seeds": 2,
-   "R": 7,
-   "effect": 1.0044642857142856,
-   "ci95": [
-    1.0044642857142856,
-    1.0044642857142856
-   ],
-   "reason": "seeds recomputed at the smaller common horizon R=7"
+   "n_seeds": 1,
+   "R": null,
+   "effect": null,
+   "reason": "1 of 2 seeds available; no seed mean"
   },
   {
    "optimizer": "adam",
@@ -653,13 +648,8 @@
    "R": 7,
    "n_valid_x": 7,
    "n_valid_ref": 36,
-   "effect": -0.11160714285714286,
-   "ci95": [
-    -0.11160714285714286,
-    -0.11160714285714286
-   ],
-   "boot_sd": 2.7762517112702714e-17,
-   "reason": null,
+   "effect": null,
+   "reason": "only 7 shared rounds (< 16); no effect reported",
    "pairing_mismatch_rounds": []
   },
   {
@@ -667,14 +657,10 @@
    "contrast": "residual",
    "horizon": "common_max",
    "seed": "mean",
-   "n_seeds": 2,
-   "R": 7,
-   "effect": 0.33482142857142855,
-   "ci95": [
-    0.33482142857142855,
-    0.33482142857142855
-   ],
-   "reason": "seeds recomputed at the smaller common horizon R=7"
+   "n_seeds": 1,
+   "R": null,
+   "effect": null,
+   "reason": "1 of 2 seeds available; no seed mean"
   },
   {
    "optimizer": "soap",
@@ -800,6 +786,10 @@
     -2.1077473958333335,
     0.16276041666666666
    ],
+   "seed_effects": [
+    -1.4973958333333333,
+    0.048828125
+   ],
    "reason": "seeds recomputed at the smaller common horizon R=48"
   },
   {
@@ -915,6 +905,10 @@
    "ci95": [
     0.3449763808139539,
     2.5799418604651163
+   ],
+   "seed_effects": [
+    3.561046511627907,
+    -0.4178779069767442
    ],
    "reason": "seeds recomputed at the smaller common horizon R=43"
   },
@@ -1032,6 +1026,10 @@
     -0.390625,
     1.126453488372093
    ],
+   "seed_effects": [
+    1.907703488372093,
+    -0.7630813953488372
+   ],
    "reason": "seeds recomputed at the smaller common horizon R=43"
   },
   {
@@ -1080,7 +1078,11 @@
     2.1786499023437504,
     5.38330078125
    ],
-   "reason": null
+   "reason": null,
+   "seed_effects": [
+    2.86865234375,
+    4.6630859375
+   ]
   },
   {
    "optimizer": "muon",
@@ -1166,6 +1168,10 @@
    "ci95": [
     2.1786499023437504,
     5.38330078125
+   ],
+   "seed_effects": [
+    2.86865234375,
+    4.6630859375
    ],
    "reason": "seeds recomputed at the smaller common horizon R=64"
   },

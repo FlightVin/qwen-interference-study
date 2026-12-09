@@ -22,6 +22,7 @@ STEPS_PER_ROUND = 4
 BOOT_SEED = 20261209
 BOOT_B = 2000
 BOOT_BLOCK = 8
+MIN_R = 16                    # an effect needs >= 2 bootstrap blocks of shared rounds
 CONTRASTS = [  # name, condition, reference
     ("interference", "HR", "H"),
     ("intervention", "HRsep", "HR"),
@@ -105,6 +106,9 @@ def contrast_at(x_run, ref_run, R, seed=BOOT_SEED, task="math"):
     if nx < R or nr < R:
         out.update(effect=None, reason=f"needs {R} valid rounds; have {nx} and {nr}")
         return out
+    if R < MIN_R:
+        out.update(effect=None, reason=f"only {R} shared rounds (< {MIN_R}); no effect reported")
+        return out
     d = paired_diffs(series(x_run, task), series(ref_run, task), R)
     if d is None:
         out.update(effect=None, reason="missing per-round values")
@@ -153,7 +157,8 @@ def contrast_table(runs, optimizers, seeds, horizons=(64, 96)):
                     bm = np.mean([c["_boot"] for c in avail], axis=0)
                     lo, hi = ci_from(bm)
                     mean_row.update(R=avail[0]["R"], effect=float(np.mean([c["effect"] for c in avail])),
-                                    ci95=[lo, hi], reason=None)
+                                    ci95=[lo, hi], reason=None,
+                                    seed_effects=[float(c["effect"]) for c in avail])
                 elif len(avail) == len(seeds):
                     # seeds reach different common maxima: recompute both seeds at the smaller one
                     Rm = min(Rs)
@@ -162,6 +167,7 @@ def contrast_table(runs, optimizers, seeds, horizons=(64, 96)):
                     bm = np.mean([c["_boot"] for c in cs], axis=0)
                     lo, hi = ci_from(bm)
                     mean_row.update(R=Rm, effect=float(np.mean([c["effect"] for c in cs])), ci95=[lo, hi],
+                                    seed_effects=[float(c["effect"]) for c in cs],
                                     reason=f"seeds recomputed at the smaller common horizon R={Rm}")
                 else:
                     mean_row.update(R=None, effect=None,
@@ -243,6 +249,24 @@ def reach_summary(x, thr):
 
 
 # ---------------------------------------------------------------------------------------------- held-out
+HO_BOOT_B = 2000
+
+
+def pass1_ci(per_item, draws, seed=BOOT_SEED, B=HO_BOOT_B, level=0.95):
+    """95% percentile interval of pass@1 from a bootstrap over items (per_item = successes out of `draws`).
+    Reflects item sampling only, not seed-to-seed or draw noise beyond the items' own counts."""
+    if not per_item or not draws:
+        return None
+    k = np.array([v for v in per_item.values() if v is not None], dtype=float) / float(draws)
+    if k.size == 0:
+        return None
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, k.size, size=(B, k.size))
+    m = k[idx].mean(axis=1)
+    a = (1 - level) / 2
+    return [float(np.quantile(m, a)), float(np.quantile(m, 1 - a))]
+
+
 def heldout_rows(run, baseline):
     rows = []
     for e in ([{"round": 0, "sets": baseline.get("sets", {})}] if baseline else []) + list(run["evals"] if run else []):
@@ -251,6 +275,7 @@ def heldout_rows(run, baseline):
             row[f"{name}.pass1"] = st.get("pass1")
             row[f"{name}.truncation"] = st.get("truncation")
             row[f"{name}.mean_tokens"] = st.get("mean_tokens")
+            row[f"{name}.ci95"] = pass1_ci(st.get("per_item"), st.get("draws"))
         rows.append(row)
     return rows
 

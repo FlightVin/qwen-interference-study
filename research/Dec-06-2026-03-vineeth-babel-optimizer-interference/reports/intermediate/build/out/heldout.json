@@ -5,15 +5,31 @@
    "math_heldout.pass1": 0.041015625,
    "math_heldout.truncation": 0.001953125,
    "math_heldout.mean_tokens": 1998.99609375,
+   "math_heldout.ci95": [
+    0.02734375,
+    0.0576171875
+   ],
    "puzzle_heldout.pass1": 0.0322265625,
    "puzzle_heldout.truncation": 0.001953125,
    "puzzle_heldout.mean_tokens": 362.8125,
+   "puzzle_heldout.ci95": [
+    0.0205078125,
+    0.044921875
+   ],
    "math_panel.pass1": 0.1328125,
    "math_panel.truncation": 0.001953125,
    "math_panel.mean_tokens": 1858.60546875,
+   "math_panel.ci95": [
+    0.0810546875,
+    0.189453125
+   ],
    "puzzle_panel.pass1": 0.037298387096774195,
    "puzzle_panel.truncation": 0.017137096774193547,
-   "puzzle_panel.mean_tokens": 780.9889112903226
+   "puzzle_panel.mean_tokens": 780.9889112903226,
+   "puzzle_panel.ci95": [
+    0.015120967741935484,
+    0.06451612903225806
+   ]
   }
  ],
  "runs": {
@@ -26,60 +42,116 @@
      "math_heldout.pass1": 0.0380859375,
      "math_heldout.truncation": 0.0087890625,
      "math_heldout.mean_tokens": 2233.8330078125,
+     "math_heldout.ci95": [
+      0.0224609375,
+      0.05568847656249987
+     ],
      "puzzle_heldout.pass1": 0.0322265625,
      "puzzle_heldout.truncation": 0.0068359375,
-     "puzzle_heldout.mean_tokens": 442.7138671875
+     "puzzle_heldout.mean_tokens": 442.7138671875,
+     "puzzle_heldout.ci95": [
+      0.01953125,
+      0.046875
+     ]
     },
     {
      "round": 32,
      "math_heldout.pass1": 0.025390625,
      "math_heldout.truncation": 0.033203125,
      "math_heldout.mean_tokens": 2994.7783203125,
+     "math_heldout.ci95": [
+      0.0126953125,
+      0.041015625
+     ],
      "puzzle_heldout.pass1": 0.0556640625,
      "puzzle_heldout.truncation": 0.021484375,
-     "puzzle_heldout.mean_tokens": 731.9228515625
+     "puzzle_heldout.mean_tokens": 731.9228515625,
+     "puzzle_heldout.ci95": [
+      0.033203125,
+      0.08203125
+     ]
     },
     {
      "round": 48,
      "math_heldout.pass1": 0.0380859375,
      "math_heldout.truncation": 0.19921875,
      "math_heldout.mean_tokens": 4624.4228515625,
+     "math_heldout.ci95": [
+      0.01953125,
+      0.0595703125
+     ],
      "puzzle_heldout.pass1": 0.068359375,
      "puzzle_heldout.truncation": 0.08984375,
-     "puzzle_heldout.mean_tokens": 1389.541015625
+     "puzzle_heldout.mean_tokens": 1389.541015625,
+     "puzzle_heldout.ci95": [
+      0.0478515625,
+      0.0908203125
+     ]
     },
     {
      "round": 64,
      "math_heldout.pass1": 0.0224609375,
      "math_heldout.truncation": 0.3203125,
      "math_heldout.mean_tokens": 5216.7041015625,
+     "math_heldout.ci95": [
+      0.0107421875,
+      0.037109375
+     ],
      "puzzle_heldout.pass1": 0.048828125,
      "puzzle_heldout.truncation": 0.15625,
      "puzzle_heldout.mean_tokens": 1896.5234375,
+     "puzzle_heldout.ci95": [
+      0.0302734375,
+      0.0693359375
+     ],
      "math_panel.pass1": 0.056640625,
      "math_panel.truncation": 0.306640625,
      "math_panel.mean_tokens": 5254.908203125,
+     "math_panel.ci95": [
+      0.0283203125,
+      0.0908203125
+     ],
      "puzzle_panel.pass1": 0.056451612903225805,
      "puzzle_panel.truncation": 0.2872983870967742,
-     "puzzle_panel.mean_tokens": 3057.452620967742
+     "puzzle_panel.mean_tokens": 3057.452620967742,
+     "puzzle_panel.ci95": [
+      0.024193548387096774,
+      0.09274193548387097
+     ]
     },
     {
      "round": 80,
      "math_heldout.pass1": 0.013671875,
      "math_heldout.truncation": 0.4541015625,
      "math_heldout.mean_tokens": 5430.1435546875,
+     "math_heldout.ci95": [
+      0.0068359375,
+      0.021484375
+     ],
      "puzzle_heldout.pass1": 0.0146484375,
      "puzzle_heldout.truncation": 0.1259765625,
-     "puzzle_heldout.mean_tokens": 1418.2529296875
+     "puzzle_heldout.mean_tokens": 1418.2529296875,
+     "puzzle_heldout.ci95": [
+      0.005859375,
+      0.0244140625
+     ]
     },
     {
      "round": 96,
      "math_heldout.pass1": 0.013671875,
      "math_heldout.truncation": 0.75390625,
      "math_heldout.mean_tokens": 6792.921875,
+     "math_heldout.ci95": [
+      0.00390625,
+      0.025390625
+     ],
      "puzzle_heldout.pass1": 0.0078125,
      "puzzle_heldout.truncation": 0.1943359375,
-     "puzzle_heldout.mean_tokens": 1905.0830078125
+     "puzzle_heldout.mean_tokens": 1905.0830078125,
+     "puzzle_heldout.ci95": [
+      0.0029296875,
+      0.013671875
+     ]
     }
    ]
   },
@@ -92,84 +164,164 @@
      "math_heldout.pass1": 0.0537109375,
      "math_heldout.truncation": 0.0146484375,
      "math_heldout.mean_tokens": 2568.6005859375,
+     "math_heldout.ci95": [
+      0.037109375,
+      0.07131347656249987
+     ],
      "puzzle_heldout.pass1": 0.048828125,
      "puzzle_heldout.truncation": 0.0078125,
-     "puzzle_heldout.mean_tokens": 628.431640625
+     "puzzle_heldout.mean_tokens": 628.431640625,
+     "puzzle_heldout.ci95": [
+      0.033203125,
+      0.0654296875
+     ]
     },
     {
      "round": 32,
      "math_heldout.pass1": 0.03515625,
      "math_heldout.truncation": 0.009765625,
      "math_heldout.mean_tokens": 2064.8681640625,
+     "math_heldout.ci95": [
+      0.017578125,
+      0.05666503906249987
+     ],
      "puzzle_heldout.pass1": 0.076171875,
      "puzzle_heldout.truncation": 0.01171875,
-     "puzzle_heldout.mean_tokens": 593.2685546875
+     "puzzle_heldout.mean_tokens": 593.2685546875,
+     "puzzle_heldout.ci95": [
+      0.048828125,
+      0.1083984375
+     ]
     },
     {
      "round": 48,
      "math_heldout.pass1": 0.025390625,
      "math_heldout.truncation": 0.001953125,
      "math_heldout.mean_tokens": 1853.3603515625,
+     "math_heldout.ci95": [
+      0.015625,
+      0.03713378906249987
+     ],
      "puzzle_heldout.pass1": 0.10546875,
      "puzzle_heldout.truncation": 0.0126953125,
-     "puzzle_heldout.mean_tokens": 533.9853515625
+     "puzzle_heldout.mean_tokens": 533.9853515625,
+     "puzzle_heldout.ci95": [
+      0.07421875,
+      0.13869628906249987
+     ]
     },
     {
      "round": 64,
      "math_heldout.pass1": 0.0166015625,
      "math_heldout.truncation": 0.0126953125,
      "math_heldout.mean_tokens": 1944.5048828125,
+     "math_heldout.ci95": [
+      0.0078125,
+      0.0263671875
+     ],
      "puzzle_heldout.pass1": 0.169921875,
      "puzzle_heldout.truncation": 0.12109375,
      "puzzle_heldout.mean_tokens": 1298.23828125,
+     "puzzle_heldout.ci95": [
+      0.11911621093750005,
+      0.22951660156249987
+     ],
      "math_panel.pass1": 0.087890625,
      "math_panel.truncation": 0.025390625,
      "math_panel.mean_tokens": 1864.568359375,
+     "math_panel.ci95": [
+      0.0419921875,
+      0.140625
+     ],
      "puzzle_panel.pass1": 0.11491935483870967,
      "puzzle_panel.truncation": 0.20766129032258066,
-     "puzzle_panel.mean_tokens": 2349.0262096774195
+     "puzzle_panel.mean_tokens": 2349.0262096774195,
+     "puzzle_panel.ci95": [
+      0.06451612903225806,
+      0.17442036290322568
+     ]
     },
     {
      "round": 80,
      "math_heldout.pass1": 0.0185546875,
      "math_heldout.truncation": 0.037109375,
      "math_heldout.mean_tokens": 2088.2587890625,
+     "math_heldout.ci95": [
+      0.009765625,
+      0.0283203125
+     ],
      "puzzle_heldout.pass1": 0.1865234375,
      "puzzle_heldout.truncation": 0.138671875,
-     "puzzle_heldout.mean_tokens": 1374.4990234375
+     "puzzle_heldout.mean_tokens": 1374.4990234375,
+     "puzzle_heldout.ci95": [
+      0.134765625,
+      0.24609375
+     ]
     },
     {
      "round": 96,
      "math_heldout.pass1": 0.0146484375,
      "math_heldout.truncation": 0.07421875,
      "math_heldout.mean_tokens": 2683.896484375,
+     "math_heldout.ci95": [
+      0.0068359375,
+      0.0234375
+     ],
      "puzzle_heldout.pass1": 0.21484375,
      "puzzle_heldout.truncation": 0.1689453125,
-     "puzzle_heldout.mean_tokens": 1645.181640625
+     "puzzle_heldout.mean_tokens": 1645.181640625,
+     "puzzle_heldout.ci95": [
+      0.1455078125,
+      0.29787597656249987
+     ]
     },
     {
      "round": 112,
      "math_heldout.pass1": 0.0146484375,
      "math_heldout.truncation": 0.0927734375,
      "math_heldout.mean_tokens": 2835.8916015625,
+     "math_heldout.ci95": [
+      0.005859375,
+      0.025390625
+     ],
      "puzzle_heldout.pass1": 0.2744140625,
      "puzzle_heldout.truncation": 0.111328125,
-     "puzzle_heldout.mean_tokens": 1193.99609375
+     "puzzle_heldout.mean_tokens": 1193.99609375,
+     "puzzle_heldout.ci95": [
+      0.1942871093750001,
+      0.3603515625
+     ]
     },
     {
      "round": 128,
      "math_heldout.pass1": 0.009765625,
      "math_heldout.truncation": 0.2607421875,
      "math_heldout.mean_tokens": 3788.4287109375,
+     "math_heldout.ci95": [
+      0.00390625,
+      0.017578125
+     ],
      "puzzle_heldout.pass1": 0.3291015625,
      "puzzle_heldout.truncation": 0.3056640625,
      "puzzle_heldout.mean_tokens": 2737.0654296875,
+     "puzzle_heldout.ci95": [
+      0.24609375,
+      0.41701660156249987
+     ],
      "math_panel.pass1": 0.0498046875,
      "math_panel.truncation": 0.251953125,
      "math_panel.mean_tokens": 3516.791015625,
+     "math_panel.ci95": [
+      0.0224609375,
+      0.08203125
+     ],
      "puzzle_panel.pass1": 0.21370967741935484,
      "puzzle_panel.truncation": 0.5020161290322581,
-     "puzzle_panel.mean_tokens": 4417.344758064516
+     "puzzle_panel.mean_tokens": 4417.344758064516,
+     "puzzle_panel.ci95": [
+      0.13203125000000004,
+      0.30546874999999984
+     ]
     }
    ]
   },
@@ -182,51 +334,99 @@
      "math_heldout.pass1": 0.03515625,
      "math_heldout.truncation": 0.009765625,
      "math_heldout.mean_tokens": 2460.13671875,
+     "math_heldout.ci95": [
+      0.0205078125,
+      0.0517578125
+     ],
      "puzzle_heldout.pass1": 0.0947265625,
      "puzzle_heldout.truncation": 0.0087890625,
-     "puzzle_heldout.mean_tokens": 697.7705078125
+     "puzzle_heldout.mean_tokens": 697.7705078125,
+     "puzzle_heldout.ci95": [
+      0.0595703125,
+      0.1318359375
+     ]
     },
     {
      "round": 32,
      "math_heldout.pass1": 0.0400390625,
      "math_heldout.truncation": 0.0166015625,
      "math_heldout.mean_tokens": 3084.2099609375,
+     "math_heldout.ci95": [
+      0.025390625,
+      0.056640625
+     ],
      "puzzle_heldout.pass1": 0.1943359375,
      "puzzle_heldout.truncation": 0.0126953125,
-     "puzzle_heldout.mean_tokens": 1015.9560546875
+     "puzzle_heldout.mean_tokens": 1015.9560546875,
+     "puzzle_heldout.ci95": [
+      0.146484375,
+      0.24709472656249987
+     ]
     },
     {
      "round": 48,
      "math_heldout.pass1": 0.0302734375,
      "math_heldout.truncation": 0.0556640625,
      "math_heldout.mean_tokens": 3188.115234375,
+     "math_heldout.ci95": [
+      0.0185546875,
+      0.04296875
+     ],
      "puzzle_heldout.pass1": 0.232421875,
      "puzzle_heldout.truncation": 0.0908203125,
-     "puzzle_heldout.mean_tokens": 1533.7802734375
+     "puzzle_heldout.mean_tokens": 1533.7802734375,
+     "puzzle_heldout.ci95": [
+      0.17578125,
+      0.29201660156249987
+     ]
     },
     {
      "round": 64,
      "math_heldout.pass1": 0.021484375,
      "math_heldout.truncation": 0.123046875,
      "math_heldout.mean_tokens": 3668.638671875,
+     "math_heldout.ci95": [
+      0.0107421875,
+      0.0341796875
+     ],
      "puzzle_heldout.pass1": 0.2734375,
      "puzzle_heldout.truncation": 0.2109375,
      "puzzle_heldout.mean_tokens": 2279.025390625,
+     "puzzle_heldout.ci95": [
+      0.19626464843750005,
+      0.359375
+     ],
      "math_panel.pass1": 0.1005859375,
      "math_panel.truncation": 0.115234375,
      "math_panel.mean_tokens": 3479.7470703125,
+     "math_panel.ci95": [
+      0.0556640625,
+      0.1533203125
+     ],
      "puzzle_panel.pass1": 0.1743951612903226,
      "puzzle_panel.truncation": 0.3790322580645161,
-     "puzzle_panel.mean_tokens": 3782.7116935483873
+     "puzzle_panel.mean_tokens": 3782.7116935483873,
+     "puzzle_panel.ci95": [
+      0.10481350806451618,
+      0.2540574596774192
+     ]
     },
     {
      "round": 80,
      "math_heldout.pass1": 0.0146484375,
      "math_heldout.truncation": 0.5126953125,
      "math_heldout.mean_tokens": 6080.740234375,
+     "math_heldout.ci95": [
+      0.0068359375,
+      0.0234375
+     ],
      "puzzle_heldout.pass1": 0.1513671875,
      "puzzle_heldout.truncation": 0.525390625,
-     "puzzle_heldout.mean_tokens": 4549.5869140625
+     "puzzle_heldout.mean_tokens": 4549.5869140625,
+     "puzzle_heldout.ci95": [
+      0.10056152343750005,
+      0.20900878906249987
+     ]
     }
    ]
   },
@@ -239,27 +439,51 @@
      "math_heldout.pass1": 0.0361328125,
      "math_heldout.truncation": 0.0029296875,
      "math_heldout.mean_tokens": 1950.96484375,
+     "math_heldout.ci95": [
+      0.021484375,
+      0.052734375
+     ],
      "puzzle_heldout.pass1": 0.0302734375,
      "puzzle_heldout.truncation": 0.001953125,
-     "puzzle_heldout.mean_tokens": 368.6279296875
+     "puzzle_heldout.mean_tokens": 368.6279296875,
+     "puzzle_heldout.ci95": [
+      0.019506835937500043,
+      0.0419921875
+     ]
     },
     {
      "round": 32,
      "math_heldout.pass1": 0.0556640625,
      "math_heldout.truncation": 0.0087890625,
      "math_heldout.mean_tokens": 2227.8818359375,
+     "math_heldout.ci95": [
+      0.03515625,
+      0.080078125
+     ],
      "puzzle_heldout.pass1": 0.0361328125,
      "puzzle_heldout.truncation": 0.001953125,
-     "puzzle_heldout.mean_tokens": 383.58984375
+     "puzzle_heldout.mean_tokens": 383.58984375,
+     "puzzle_heldout.ci95": [
+      0.0224609375,
+      0.0517578125
+     ]
     },
     {
      "round": 48,
      "math_heldout.pass1": 0.0908203125,
      "math_heldout.truncation": 0.0634765625,
      "math_heldout.mean_tokens": 3352.365234375,
+     "math_heldout.ci95": [
+      0.056640625,
+      0.1337890625
+     ],
      "puzzle_heldout.pass1": 0.033203125,
      "puzzle_heldout.truncation": 0.005859375,
-     "puzzle_heldout.mean_tokens": 560.5546875
+     "puzzle_heldout.mean_tokens": 560.5546875,
+     "puzzle_heldout.ci95": [
+      0.0224609375,
+      0.044921875
+     ]
     }
    ]
   },
@@ -272,18 +496,34 @@
      "math_heldout.pass1": 0.064453125,
      "math_heldout.truncation": 0.0078125,
      "math_heldout.mean_tokens": 2756.55859375,
+     "math_heldout.ci95": [
+      0.04296875,
+      0.0888671875
+     ],
      "puzzle_heldout.pass1": 0.046875,
      "puzzle_heldout.truncation": 0.0,
-     "puzzle_heldout.mean_tokens": 438.662109375
+     "puzzle_heldout.mean_tokens": 438.662109375,
+     "puzzle_heldout.ci95": [
+      0.0341796875,
+      0.060546875
+     ]
     },
     {
      "round": 32,
      "math_heldout.pass1": 0.0869140625,
      "math_heldout.truncation": 0.029296875,
      "math_heldout.mean_tokens": 3402.212890625,
+     "math_heldout.ci95": [
+      0.0537109375,
+      0.126953125
+     ],
      "puzzle_heldout.pass1": 0.05859375,
      "puzzle_heldout.truncation": 0.0029296875,
-     "puzzle_heldout.mean_tokens": 574.5185546875
+     "puzzle_heldout.mean_tokens": 574.5185546875,
+     "puzzle_heldout.ci95": [
+      0.0390625,
+      0.0810546875
+     ]
     }
    ]
   },
@@ -296,42 +536,82 @@
      "math_heldout.pass1": 0.0751953125,
      "math_heldout.truncation": 0.0087890625,
      "math_heldout.mean_tokens": 2809.0703125,
+     "math_heldout.ci95": [
+      0.0546875,
+      0.0966796875
+     ],
      "puzzle_heldout.pass1": 0.1904296875,
      "puzzle_heldout.truncation": 0.0068359375,
-     "puzzle_heldout.mean_tokens": 753.3779296875
+     "puzzle_heldout.mean_tokens": 753.3779296875,
+     "puzzle_heldout.ci95": [
+      0.1513671875,
+      0.232421875
+     ]
     },
     {
      "round": 32,
      "math_heldout.pass1": 0.0810546875,
      "math_heldout.truncation": 0.0400390625,
      "math_heldout.mean_tokens": 3444.6962890625,
+     "math_heldout.ci95": [
+      0.0546875,
+      0.1083984375
+     ],
      "puzzle_heldout.pass1": 0.3134765625,
      "puzzle_heldout.truncation": 0.009765625,
-     "puzzle_heldout.mean_tokens": 977.8759765625
+     "puzzle_heldout.mean_tokens": 977.8759765625,
+     "puzzle_heldout.ci95": [
+      0.2578125,
+      0.369140625
+     ]
     },
     {
      "round": 48,
      "math_heldout.pass1": 0.111328125,
      "math_heldout.truncation": 0.0830078125,
      "math_heldout.mean_tokens": 3853.494140625,
+     "math_heldout.ci95": [
+      0.076171875,
+      0.1494140625
+     ],
      "puzzle_heldout.pass1": 0.4189453125,
      "puzzle_heldout.truncation": 0.017578125,
-     "puzzle_heldout.mean_tokens": 1139.9267578125
+     "puzzle_heldout.mean_tokens": 1139.9267578125,
+     "puzzle_heldout.ci95": [
+      0.3427734375,
+      0.49318847656249987
+     ]
     },
     {
      "round": 64,
      "math_heldout.pass1": 0.1357421875,
      "math_heldout.truncation": 0.1103515625,
      "math_heldout.mean_tokens": 4148.1962890625,
+     "math_heldout.ci95": [
+      0.09375,
+      0.1787109375
+     ],
      "puzzle_heldout.pass1": 0.3837890625,
      "puzzle_heldout.truncation": 0.041015625,
      "puzzle_heldout.mean_tokens": 1493.337890625,
+     "puzzle_heldout.ci95": [
+      0.2978271484375,
+      0.47072753906249987
+     ],
      "math_panel.pass1": 0.244140625,
      "math_panel.truncation": 0.06640625,
      "math_panel.mean_tokens": 3829.31640625,
+     "math_panel.ci95": [
+      0.16796875,
+      0.32131347656249987
+     ],
      "puzzle_panel.pass1": 0.24596774193548387,
      "puzzle_panel.truncation": 0.1159274193548387,
-     "puzzle_panel.mean_tokens": 2905.3931451612902
+     "puzzle_panel.mean_tokens": 2905.3931451612902,
+     "puzzle_panel.ci95": [
+      0.16532258064516128,
+      0.3316784274193547
+     ]
     }
    ]
   },
@@ -344,84 +624,164 @@
      "math_heldout.pass1": 0.056640625,
      "math_heldout.truncation": 0.0048828125,
      "math_heldout.mean_tokens": 2486.658203125,
+     "math_heldout.ci95": [
+      0.0390625,
+      0.0751953125
+     ],
      "puzzle_heldout.pass1": 0.1318359375,
      "puzzle_heldout.truncation": 0.01171875,
-     "puzzle_heldout.mean_tokens": 720.1416015625
+     "puzzle_heldout.mean_tokens": 720.1416015625,
+     "puzzle_heldout.ci95": [
+      0.0966796875,
+      0.1708984375
+     ]
     },
     {
      "round": 32,
      "math_heldout.pass1": 0.0625,
      "math_heldout.truncation": 0.0224609375,
      "math_heldout.mean_tokens": 2756.7138671875,
+     "math_heldout.ci95": [
+      0.0419921875,
+      0.08203125
+     ],
      "puzzle_heldout.pass1": 0.22265625,
      "puzzle_heldout.truncation": 0.0126953125,
-     "puzzle_heldout.mean_tokens": 842.697265625
+     "puzzle_heldout.mean_tokens": 842.697265625,
+     "puzzle_heldout.ci95": [
+      0.1689453125,
+      0.27734375
+     ]
     },
     {
      "round": 48,
      "math_heldout.pass1": 0.0693359375,
      "math_heldout.truncation": 0.04296875,
      "math_heldout.mean_tokens": 3161.513671875,
+     "math_heldout.ci95": [
+      0.046875,
+      0.091796875
+     ],
      "puzzle_heldout.pass1": 0.3134765625,
      "puzzle_heldout.truncation": 0.0859375,
-     "puzzle_heldout.mean_tokens": 1388.708984375
+     "puzzle_heldout.mean_tokens": 1388.708984375,
+     "puzzle_heldout.ci95": [
+      0.24118652343750005,
+      0.384765625
+     ]
     },
     {
      "round": 64,
      "math_heldout.pass1": 0.08203125,
      "math_heldout.truncation": 0.064453125,
      "math_heldout.mean_tokens": 3423.5625,
+     "math_heldout.ci95": [
+      0.05759277343750004,
+      0.10744628906249987
+     ],
      "puzzle_heldout.pass1": 0.400390625,
      "puzzle_heldout.truncation": 0.0693359375,
      "puzzle_heldout.mean_tokens": 1359.0439453125,
+     "puzzle_heldout.ci95": [
+      0.3193359375,
+      0.48146972656249987
+     ],
      "math_panel.pass1": 0.203125,
      "math_panel.truncation": 0.0380859375,
      "math_panel.mean_tokens": 3022.1025390625,
+     "math_panel.ci95": [
+      0.1376953125,
+      0.27248535156249987
+     ],
      "puzzle_panel.pass1": 0.20967741935483872,
      "puzzle_panel.truncation": 0.20161290322580644,
-     "puzzle_panel.mean_tokens": 3212.0534274193546
+     "puzzle_panel.mean_tokens": 3212.0534274193546,
+     "puzzle_panel.ci95": [
+      0.13608870967741934,
+      0.2903477822580644
+     ]
     },
     {
      "round": 80,
      "math_heldout.pass1": 0.09375,
      "math_heldout.truncation": 0.072265625,
      "math_heldout.mean_tokens": 3646.12890625,
+     "math_heldout.ci95": [
+      0.0654296875,
+      0.123046875
+     ],
      "puzzle_heldout.pass1": 0.5009765625,
      "puzzle_heldout.truncation": 0.1064453125,
-     "puzzle_heldout.mean_tokens": 2033.580078125
+     "puzzle_heldout.mean_tokens": 2033.580078125,
+     "puzzle_heldout.ci95": [
+      0.412109375,
+      0.5879150390624999
+     ]
     },
     {
      "round": 96,
      "math_heldout.pass1": 0.091796875,
      "math_heldout.truncation": 0.0849609375,
      "math_heldout.mean_tokens": 3717.375,
+     "math_heldout.ci95": [
+      0.0615234375,
+      0.12404785156249987
+     ],
      "puzzle_heldout.pass1": 0.4794921875,
      "puzzle_heldout.truncation": 0.125,
-     "puzzle_heldout.mean_tokens": 1691.8447265625
+     "puzzle_heldout.mean_tokens": 1691.8447265625,
+     "puzzle_heldout.ci95": [
+      0.3876953125,
+      0.5674072265624999
+     ]
     },
     {
      "round": 112,
      "math_heldout.pass1": 0.1220703125,
      "math_heldout.truncation": 0.1689453125,
      "math_heldout.mean_tokens": 4312.671875,
+     "math_heldout.ci95": [
+      0.0830078125,
+      0.1611328125
+     ],
      "puzzle_heldout.pass1": 0.478515625,
      "puzzle_heldout.truncation": 0.18359375,
-     "puzzle_heldout.mean_tokens": 2077.962890625
+     "puzzle_heldout.mean_tokens": 2077.962890625,
+     "puzzle_heldout.ci95": [
+      0.384765625,
+      0.572265625
+     ]
     },
     {
      "round": 128,
      "math_heldout.pass1": 0.103515625,
      "math_heldout.truncation": 0.212890625,
      "math_heldout.mean_tokens": 4599.1220703125,
+     "math_heldout.ci95": [
+      0.0654296875,
+      0.14453125
+     ],
      "puzzle_heldout.pass1": 0.517578125,
      "puzzle_heldout.truncation": 0.201171875,
      "puzzle_heldout.mean_tokens": 2233.1396484375,
+     "puzzle_heldout.ci95": [
+      0.4257568359375,
+      0.6074462890624999
+     ],
      "math_panel.pass1": 0.2392578125,
      "math_panel.truncation": 0.17578125,
      "math_panel.mean_tokens": 4181.1513671875,
+     "math_panel.ci95": [
+      0.1640625,
+      0.31640625
+     ],
      "puzzle_panel.pass1": 0.2661290322580645,
      "puzzle_panel.truncation": 0.38306451612903225,
-     "puzzle_panel.mean_tokens": 4056.826612903226
+     "puzzle_panel.mean_tokens": 4056.826612903226,
+     "puzzle_panel.ci95": [
+      0.1773941532258065,
+      0.3599042338709676
+     ]
     }
    ]
   },
@@ -434,69 +794,133 @@
      "math_heldout.pass1": 0.041015625,
      "math_heldout.truncation": 0.0029296875,
      "math_heldout.mean_tokens": 2279.0869140625,
+     "math_heldout.ci95": [
+      0.0263671875,
+      0.056640625
+     ],
      "puzzle_heldout.pass1": 0.1923828125,
      "puzzle_heldout.truncation": 0.0078125,
-     "puzzle_heldout.mean_tokens": 674.06640625
+     "puzzle_heldout.mean_tokens": 674.06640625,
+     "puzzle_heldout.ci95": [
+      0.14548339843750005,
+      0.244140625
+     ]
     },
     {
      "round": 32,
      "math_heldout.pass1": 0.0537109375,
      "math_heldout.truncation": 0.0146484375,
      "math_heldout.mean_tokens": 2760.80859375,
+     "math_heldout.ci95": [
+      0.0283203125,
+      0.0859375
+     ],
      "puzzle_heldout.pass1": 0.3115234375,
      "puzzle_heldout.truncation": 0.0146484375,
-     "puzzle_heldout.mean_tokens": 889.96875
+     "puzzle_heldout.mean_tokens": 889.96875,
+     "puzzle_heldout.ci95": [
+      0.24411621093750005,
+      0.3818359375
+     ]
     },
     {
      "round": 48,
      "math_heldout.pass1": 0.072265625,
      "math_heldout.truncation": 0.044921875,
      "math_heldout.mean_tokens": 3324.16796875,
+     "math_heldout.ci95": [
+      0.0478515625,
+      0.0966796875
+     ],
      "puzzle_heldout.pass1": 0.4072265625,
      "puzzle_heldout.truncation": 0.0869140625,
-     "puzzle_heldout.mean_tokens": 1546.841796875
+     "puzzle_heldout.mean_tokens": 1546.841796875,
+     "puzzle_heldout.ci95": [
+      0.3203125,
+      0.48828125
+     ]
     },
     {
      "round": 64,
      "math_heldout.pass1": 0.0751953125,
      "math_heldout.truncation": 0.0537109375,
      "math_heldout.mean_tokens": 3514.8818359375,
+     "math_heldout.ci95": [
+      0.0478515625,
+      0.10354003906249987
+     ],
      "puzzle_heldout.pass1": 0.4140625,
      "puzzle_heldout.truncation": 0.072265625,
      "puzzle_heldout.mean_tokens": 1338.8037109375,
+     "puzzle_heldout.ci95": [
+      0.3222167968750001,
+      0.5078613281249997
+     ],
      "math_panel.pass1": 0.1943359375,
      "math_panel.truncation": 0.046875,
      "math_panel.mean_tokens": 3225.9794921875,
+     "math_panel.ci95": [
+      0.12595214843750005,
+      0.265625
+     ],
      "puzzle_panel.pass1": 0.2006048387096774,
      "puzzle_panel.truncation": 0.14717741935483872,
-     "puzzle_panel.mean_tokens": 2567.579637096774
+     "puzzle_panel.mean_tokens": 2567.579637096774,
+     "puzzle_panel.ci95": [
+      0.12600806451612903,
+      0.27724294354838697
+     ]
     },
     {
      "round": 80,
      "math_heldout.pass1": 0.1025390625,
      "math_heldout.truncation": 0.1083984375,
      "math_heldout.mean_tokens": 3878.9736328125,
+     "math_heldout.ci95": [
+      0.0654296875,
+      0.1494140625
+     ],
      "puzzle_heldout.pass1": 0.37890625,
      "puzzle_heldout.truncation": 0.203125,
-     "puzzle_heldout.mean_tokens": 2584.822265625
+     "puzzle_heldout.mean_tokens": 2584.822265625,
+     "puzzle_heldout.ci95": [
+      0.2900390625,
+      0.46779785156249987
+     ]
     },
     {
      "round": 96,
      "math_heldout.pass1": 0.0625,
      "math_heldout.truncation": 0.1416015625,
      "math_heldout.mean_tokens": 3940.2919921875,
+     "math_heldout.ci95": [
+      0.03806152343750004,
+      0.0966796875
+     ],
      "puzzle_heldout.pass1": 0.41015625,
      "puzzle_heldout.truncation": 0.16015625,
-     "puzzle_heldout.mean_tokens": 2143.03515625
+     "puzzle_heldout.mean_tokens": 2143.03515625,
+     "puzzle_heldout.ci95": [
+      0.3203125,
+      0.5048828125
+     ]
     },
     {
      "round": 112,
      "math_heldout.pass1": 0.078125,
      "math_heldout.truncation": 0.158203125,
      "math_heldout.mean_tokens": 4161.4755859375,
+     "math_heldout.ci95": [
+      0.0478515625,
+      0.115234375
+     ],
      "puzzle_heldout.pass1": 0.4169921875,
      "puzzle_heldout.truncation": 0.1591796875,
-     "puzzle_heldout.mean_tokens": 2014.9658203125
+     "puzzle_heldout.mean_tokens": 2014.9658203125,
+     "puzzle_heldout.ci95": [
+      0.3203125,
+      0.51171875
+     ]
     }
    ]
   },
@@ -509,84 +933,164 @@
      "math_heldout.pass1": 0.0439453125,
      "math_heldout.truncation": 0.00390625,
      "math_heldout.mean_tokens": 2038.779296875,
+     "math_heldout.ci95": [
+      0.02734375,
+      0.06640625
+     ],
      "puzzle_heldout.pass1": 0.0234375,
      "puzzle_heldout.truncation": 0.001953125,
-     "puzzle_heldout.mean_tokens": 315.580078125
+     "puzzle_heldout.mean_tokens": 315.580078125,
+     "puzzle_heldout.ci95": [
+      0.0126953125,
+      0.0361328125
+     ]
     },
     {
      "round": 32,
      "math_heldout.pass1": 0.06640625,
      "math_heldout.truncation": 0.0029296875,
      "math_heldout.mean_tokens": 2261.6328125,
+     "math_heldout.ci95": [
+      0.0390625,
+      0.1025390625
+     ],
      "puzzle_heldout.pass1": 0.021484375,
      "puzzle_heldout.truncation": 0.0029296875,
-     "puzzle_heldout.mean_tokens": 340.9638671875
+     "puzzle_heldout.mean_tokens": 340.9638671875,
+     "puzzle_heldout.ci95": [
+      0.01171875,
+      0.033203125
+     ]
     },
     {
      "round": 48,
      "math_heldout.pass1": 0.05078125,
      "math_heldout.truncation": 0.013671875,
      "math_heldout.mean_tokens": 2456.0869140625,
+     "math_heldout.ci95": [
+      0.0322265625,
+      0.0693359375
+     ],
      "puzzle_heldout.pass1": 0.01953125,
      "puzzle_heldout.truncation": 0.0009765625,
-     "puzzle_heldout.mean_tokens": 296.7880859375
+     "puzzle_heldout.mean_tokens": 296.7880859375,
+     "puzzle_heldout.ci95": [
+      0.0107421875,
+      0.0302734375
+     ]
     },
     {
      "round": 64,
      "math_heldout.pass1": 0.0673828125,
      "math_heldout.truncation": 0.0322265625,
      "math_heldout.mean_tokens": 2949.126953125,
+     "math_heldout.ci95": [
+      0.0458984375,
+      0.08791503906249987
+     ],
      "puzzle_heldout.pass1": 0.015625,
      "puzzle_heldout.truncation": 0.0048828125,
      "puzzle_heldout.mean_tokens": 348.1416015625,
+     "puzzle_heldout.ci95": [
+      0.0078125,
+      0.0244140625
+     ],
      "math_panel.pass1": 0.185546875,
      "math_panel.truncation": 0.0205078125,
      "math_panel.mean_tokens": 2597.3076171875,
+     "math_panel.ci95": [
+      0.123046875,
+      0.24807128906249987
+     ],
      "puzzle_panel.pass1": 0.016129032258064516,
      "puzzle_panel.truncation": 0.02620967741935484,
-     "puzzle_panel.mean_tokens": 961.0241935483871
+     "puzzle_panel.mean_tokens": 961.0241935483871,
+     "puzzle_panel.ci95": [
+      0.005040322580645161,
+      0.03024193548387097
+     ]
     },
     {
      "round": 80,
      "math_heldout.pass1": 0.076171875,
      "math_heldout.truncation": 0.0419921875,
      "math_heldout.mean_tokens": 2998.951171875,
+     "math_heldout.ci95": [
+      0.0517578125,
+      0.1025390625
+     ],
      "puzzle_heldout.pass1": 0.01171875,
      "puzzle_heldout.truncation": 0.0078125,
-     "puzzle_heldout.mean_tokens": 341.4384765625
+     "puzzle_heldout.mean_tokens": 341.4384765625,
+     "puzzle_heldout.ci95": [
+      0.0048828125,
+      0.0205078125
+     ]
     },
     {
      "round": 96,
      "math_heldout.pass1": 0.0673828125,
      "math_heldout.truncation": 0.0830078125,
      "math_heldout.mean_tokens": 3413.72265625,
+     "math_heldout.ci95": [
+      0.04294433593750004,
+      0.095703125
+     ],
      "puzzle_heldout.pass1": 0.01953125,
      "puzzle_heldout.truncation": 0.025390625,
-     "puzzle_heldout.mean_tokens": 467.275390625
+     "puzzle_heldout.mean_tokens": 467.275390625,
+     "puzzle_heldout.ci95": [
+      0.009765625,
+      0.03125
+     ]
     },
     {
      "round": 112,
      "math_heldout.pass1": 0.08203125,
      "math_heldout.truncation": 0.10546875,
      "math_heldout.mean_tokens": 3727.1552734375,
+     "math_heldout.ci95": [
+      0.052734375,
+      0.11232910156249987
+     ],
      "puzzle_heldout.pass1": 0.025390625,
      "puzzle_heldout.truncation": 0.01953125,
-     "puzzle_heldout.mean_tokens": 393.37109375
+     "puzzle_heldout.mean_tokens": 393.37109375,
+     "puzzle_heldout.ci95": [
+      0.0126953125,
+      0.041015625
+     ]
     },
     {
      "round": 128,
      "math_heldout.pass1": 0.083984375,
      "math_heldout.truncation": 0.1318359375,
      "math_heldout.mean_tokens": 3953.9716796875,
+     "math_heldout.ci95": [
+      0.0576171875,
+      0.1142578125
+     ],
      "puzzle_heldout.pass1": 0.025390625,
      "puzzle_heldout.truncation": 0.025390625,
      "puzzle_heldout.mean_tokens": 419.8203125,
+     "puzzle_heldout.ci95": [
+      0.009765625,
+      0.044921875
+     ],
      "math_panel.pass1": 0.2109375,
      "math_panel.truncation": 0.0859375,
      "math_panel.mean_tokens": 3572.0224609375,
+     "math_panel.ci95": [
+      0.140625,
+      0.28125
+     ],
      "puzzle_panel.pass1": 0.004032258064516129,
      "puzzle_panel.truncation": 0.10383064516129033,
-     "puzzle_panel.mean_tokens": 1387.4637096774193
+     "puzzle_panel.mean_tokens": 1387.4637096774193,
+     "puzzle_panel.ci95": [
+      0.0010080645161290322,
+      0.008064516129032258
+     ]
     }
    ]
   },
@@ -599,51 +1103,99 @@
      "math_heldout.pass1": 0.0693359375,
      "math_heldout.truncation": 0.017578125,
      "math_heldout.mean_tokens": 2751.294921875,
+     "math_heldout.ci95": [
+      0.04489746093750004,
+      0.1005859375
+     ],
      "puzzle_heldout.pass1": 0.046875,
      "puzzle_heldout.truncation": 0.0029296875,
-     "puzzle_heldout.mean_tokens": 489.0546875
+     "puzzle_heldout.mean_tokens": 489.0546875,
+     "puzzle_heldout.ci95": [
+      0.033203125,
+      0.0634765625
+     ]
     },
     {
      "round": 32,
      "math_heldout.pass1": 0.072265625,
      "math_heldout.truncation": 0.029296875,
      "math_heldout.mean_tokens": 3008.9267578125,
+     "math_heldout.ci95": [
+      0.0458984375,
+      0.1064453125
+     ],
      "puzzle_heldout.pass1": 0.056640625,
      "puzzle_heldout.truncation": 0.00390625,
-     "puzzle_heldout.mean_tokens": 557.1796875
+     "puzzle_heldout.mean_tokens": 557.1796875,
+     "puzzle_heldout.ci95": [
+      0.041015625,
+      0.0732421875
+     ]
     },
     {
      "round": 48,
      "math_heldout.pass1": 0.0595703125,
      "math_heldout.truncation": 0.044921875,
      "math_heldout.mean_tokens": 3241.138671875,
+     "math_heldout.ci95": [
+      0.031225585937500043,
+      0.10061035156249987
+     ],
      "puzzle_heldout.pass1": 0.0673828125,
      "puzzle_heldout.truncation": 0.0029296875,
-     "puzzle_heldout.mean_tokens": 568.9208984375
+     "puzzle_heldout.mean_tokens": 568.9208984375,
+     "puzzle_heldout.ci95": [
+      0.046875,
+      0.0908203125
+     ]
     },
     {
      "round": 64,
      "math_heldout.pass1": 0.07421875,
      "math_heldout.truncation": 0.0703125,
      "math_heldout.mean_tokens": 3367.359375,
+     "math_heldout.ci95": [
+      0.0439453125,
+      0.1123046875
+     ],
      "puzzle_heldout.pass1": 0.0576171875,
      "puzzle_heldout.truncation": 0.0078125,
      "puzzle_heldout.mean_tokens": 633.9267578125,
+     "puzzle_heldout.ci95": [
+      0.041015625,
+      0.07424316406249987
+     ],
      "math_panel.pass1": 0.1787109375,
      "math_panel.truncation": 0.048828125,
      "math_panel.mean_tokens": 3154.7568359375,
+     "math_panel.ci95": [
+      0.1181640625,
+      0.2431640625
+     ],
      "puzzle_panel.pass1": 0.04233870967741935,
      "puzzle_panel.truncation": 0.0655241935483871,
-     "puzzle_panel.mean_tokens": 1645.8467741935483
+     "puzzle_panel.mean_tokens": 1645.8467741935483,
+     "puzzle_panel.ci95": [
+      0.019153225806451613,
+      0.06754032258064516
+     ]
     },
     {
      "round": 80,
      "math_heldout.pass1": 0.0654296875,
      "math_heldout.truncation": 0.076171875,
      "math_heldout.mean_tokens": 3244.8564453125,
+     "math_heldout.ci95": [
+      0.037109375,
+      0.1044921875
+     ],
      "puzzle_heldout.pass1": 0.0224609375,
      "puzzle_heldout.truncation": 0.04296875,
-     "puzzle_heldout.mean_tokens": 753.5791015625
+     "puzzle_heldout.mean_tokens": 753.5791015625,
+     "puzzle_heldout.ci95": [
+      0.013671875,
+      0.0322265625
+     ]
     }
    ]
   },
@@ -656,84 +1208,164 @@
      "math_heldout.pass1": 0.0556640625,
      "math_heldout.truncation": 0.00390625,
      "math_heldout.mean_tokens": 2278.6611328125,
+     "math_heldout.ci95": [
+      0.0400390625,
+      0.072265625
+     ],
      "puzzle_heldout.pass1": 0.125,
      "puzzle_heldout.truncation": 0.001953125,
-     "puzzle_heldout.mean_tokens": 545.171875
+     "puzzle_heldout.mean_tokens": 545.171875,
+     "puzzle_heldout.ci95": [
+      0.08984375,
+      0.162109375
+     ]
     },
     {
      "round": 32,
      "math_heldout.pass1": 0.0673828125,
      "math_heldout.truncation": 0.005859375,
      "math_heldout.mean_tokens": 2562.341796875,
+     "math_heldout.ci95": [
+      0.0458984375,
+      0.0908203125
+     ],
      "puzzle_heldout.pass1": 0.2001953125,
      "puzzle_heldout.truncation": 0.0029296875,
-     "puzzle_heldout.mean_tokens": 562.9453125
+     "puzzle_heldout.mean_tokens": 562.9453125,
+     "puzzle_heldout.ci95": [
+      0.14548339843750005,
+      0.25686035156249987
+     ]
     },
     {
      "round": 48,
      "math_heldout.pass1": 0.0830078125,
      "math_heldout.truncation": 0.017578125,
      "math_heldout.mean_tokens": 3136.70703125,
+     "math_heldout.ci95": [
+      0.05661621093750004,
+      0.11328125
+     ],
      "puzzle_heldout.pass1": 0.2900390625,
      "puzzle_heldout.truncation": 0.0009765625,
-     "puzzle_heldout.mean_tokens": 616.7724609375
+     "puzzle_heldout.mean_tokens": 616.7724609375,
+     "puzzle_heldout.ci95": [
+      0.22165527343750005,
+      0.3583984375
+     ]
     },
     {
      "round": 64,
      "math_heldout.pass1": 0.0927734375,
      "math_heldout.truncation": 0.0458984375,
      "math_heldout.mean_tokens": 3322.048828125,
+     "math_heldout.ci95": [
+      0.060546875,
+      0.130859375
+     ],
      "puzzle_heldout.pass1": 0.3427734375,
      "puzzle_heldout.truncation": 0.001953125,
      "puzzle_heldout.mean_tokens": 638.677734375,
+     "puzzle_heldout.ci95": [
+      0.267578125,
+      0.4150390625
+     ],
      "math_panel.pass1": 0.201171875,
      "math_panel.truncation": 0.01171875,
      "math_panel.mean_tokens": 3019.1865234375,
+     "math_panel.ci95": [
+      0.1357421875,
+      0.26953125
+     ],
      "puzzle_panel.pass1": 0.19556451612903225,
      "puzzle_panel.truncation": 0.023185483870967742,
-     "puzzle_panel.mean_tokens": 1646.116935483871
+     "puzzle_panel.mean_tokens": 1646.116935483871,
+     "puzzle_panel.ci95": [
+      0.12600806451612903,
+      0.2651209677419355
+     ]
     },
     {
      "round": 80,
      "math_heldout.pass1": 0.0869140625,
      "math_heldout.truncation": 0.078125,
      "math_heldout.mean_tokens": 3684.58984375,
+     "math_heldout.ci95": [
+      0.05859375,
+      0.1162109375
+     ],
      "puzzle_heldout.pass1": 0.3388671875,
      "puzzle_heldout.truncation": 0.0029296875,
-     "puzzle_heldout.mean_tokens": 704.34375
+     "puzzle_heldout.mean_tokens": 704.34375,
+     "puzzle_heldout.ci95": [
+      0.255859375,
+      0.419921875
+     ]
     },
     {
      "round": 96,
      "math_heldout.pass1": 0.0947265625,
      "math_heldout.truncation": 0.12109375,
      "math_heldout.mean_tokens": 4186.888671875,
+     "math_heldout.ci95": [
+      0.0625,
+      0.126953125
+     ],
      "puzzle_heldout.pass1": 0.44140625,
      "puzzle_heldout.truncation": 0.00390625,
-     "puzzle_heldout.mean_tokens": 868.8837890625
+     "puzzle_heldout.mean_tokens": 868.8837890625,
+     "puzzle_heldout.ci95": [
+      0.361328125,
+      0.5224853515624999
+     ]
     },
     {
      "round": 112,
      "math_heldout.pass1": 0.1376953125,
      "math_heldout.truncation": 0.1640625,
      "math_heldout.mean_tokens": 4549.16796875,
+     "math_heldout.ci95": [
+      0.09375,
+      0.185546875
+     ],
      "puzzle_heldout.pass1": 0.4736328125,
      "puzzle_heldout.truncation": 0.0146484375,
-     "puzzle_heldout.mean_tokens": 1140.19921875
+     "puzzle_heldout.mean_tokens": 1140.19921875,
+     "puzzle_heldout.ci95": [
+      0.3847412109375,
+      0.5625
+     ]
     },
     {
      "round": 128,
      "math_heldout.pass1": 0.154296875,
      "math_heldout.truncation": 0.2080078125,
      "math_heldout.mean_tokens": 4797.837890625,
+     "math_heldout.ci95": [
+      0.1064453125,
+      0.2080078125
+     ],
      "puzzle_heldout.pass1": 0.46875,
      "puzzle_heldout.truncation": 0.0478515625,
      "puzzle_heldout.mean_tokens": 1303.4150390625,
+     "puzzle_heldout.ci95": [
+      0.384765625,
+      0.5537353515624999
+     ],
      "math_panel.pass1": 0.2314453125,
      "math_panel.truncation": 0.1767578125,
      "math_panel.mean_tokens": 4512.982421875,
+     "math_panel.ci95": [
+      0.158203125,
+      0.30666503906249987
+     ],
      "puzzle_panel.pass1": 0.2701612903225806,
      "puzzle_panel.truncation": 0.13911290322580644,
-     "puzzle_panel.mean_tokens": 2855.515120967742
+     "puzzle_panel.mean_tokens": 2855.515120967742,
+     "puzzle_panel.ci95": [
+      0.17840221774193554,
+      0.36088709677419356
+     ]
     }
    ]
   },
@@ -746,27 +1378,51 @@
      "math_heldout.pass1": 0.0615234375,
      "math_heldout.truncation": 0.0166015625,
      "math_heldout.mean_tokens": 2837.833984375,
+     "math_heldout.ci95": [
+      0.0419921875,
+      0.0830078125
+     ],
      "puzzle_heldout.pass1": 0.103515625,
      "puzzle_heldout.truncation": 0.013671875,
-     "puzzle_heldout.mean_tokens": 1299.9658203125
+     "puzzle_heldout.mean_tokens": 1299.9658203125,
+     "puzzle_heldout.ci95": [
+      0.06640625,
+      0.1396484375
+     ]
     },
     {
      "round": 32,
      "math_heldout.pass1": 0.0791015625,
      "math_heldout.truncation": 0.0732421875,
      "math_heldout.mean_tokens": 3780.1689453125,
+     "math_heldout.ci95": [
+      0.0546875,
+      0.103515625
+     ],
      "puzzle_heldout.pass1": 0.2177734375,
      "puzzle_heldout.truncation": 0.0810546875,
-     "puzzle_heldout.mean_tokens": 2250.5947265625
+     "puzzle_heldout.mean_tokens": 2250.5947265625,
+     "puzzle_heldout.ci95": [
+      0.15036621093750005,
+      0.28518066406249987
+     ]
     },
     {
      "round": 48,
      "math_heldout.pass1": 0.0966796875,
      "math_heldout.truncation": 0.1162109375,
      "math_heldout.mean_tokens": 4088.96875,
+     "math_heldout.ci95": [
+      0.0654296875,
+      0.1279296875
+     ],
      "puzzle_heldout.pass1": 0.30078125,
      "puzzle_heldout.truncation": 0.0712890625,
-     "puzzle_heldout.mean_tokens": 2309.7216796875
+     "puzzle_heldout.mean_tokens": 2309.7216796875,
+     "puzzle_heldout.ci95": [
+      0.208984375,
+      0.39553222656249987
+     ]
     }
    ]
   },
@@ -779,27 +1435,51 @@
      "math_heldout.pass1": 0.0517578125,
      "math_heldout.truncation": 0.005859375,
      "math_heldout.mean_tokens": 2238.6572265625,
+     "math_heldout.ci95": [
+      0.0341796875,
+      0.072265625
+     ],
      "puzzle_heldout.pass1": 0.12109375,
      "puzzle_heldout.truncation": 0.0048828125,
-     "puzzle_heldout.mean_tokens": 447.337890625
+     "puzzle_heldout.mean_tokens": 447.337890625,
+     "puzzle_heldout.ci95": [
+      0.0859375,
+      0.1591796875
+     ]
     },
     {
      "round": 32,
      "math_heldout.pass1": 0.0615234375,
      "math_heldout.truncation": 0.01171875,
      "math_heldout.mean_tokens": 2881.6904296875,
+     "math_heldout.ci95": [
+      0.0419921875,
+      0.08498535156249987
+     ],
      "puzzle_heldout.pass1": 0.2607421875,
      "puzzle_heldout.truncation": 0.0078125,
-     "puzzle_heldout.mean_tokens": 628.0537109375
+     "puzzle_heldout.mean_tokens": 628.0537109375,
+     "puzzle_heldout.ci95": [
+      0.19528808593750005,
+      0.3251953125
+     ]
     },
     {
      "round": 48,
      "math_heldout.pass1": 0.1005859375,
      "math_heldout.truncation": 0.0859375,
      "math_heldout.mean_tokens": 3846.9462890625,
+     "math_heldout.ci95": [
+      0.0712890625,
+      0.1318359375
+     ],
      "puzzle_heldout.pass1": 0.349609375,
      "puzzle_heldout.truncation": 0.0185546875,
-     "puzzle_heldout.mean_tokens": 960.232421875
+     "puzzle_heldout.mean_tokens": 960.232421875,
+     "puzzle_heldout.ci95": [
+      0.2685302734375,
+      0.4296875
+     ]
     }
    ]
   },
@@ -812,18 +1492,34 @@
      "math_heldout.pass1": 0.048828125,
      "math_heldout.truncation": 0.025390625,
      "math_heldout.mean_tokens": 2561.228515625,
+     "math_heldout.ci95": [
+      0.0302734375,
+      0.0712890625
+     ],
      "puzzle_heldout.pass1": 0.0947265625,
      "puzzle_heldout.truncation": 0.0498046875,
-     "puzzle_heldout.mean_tokens": 1226.6455078125
+     "puzzle_heldout.mean_tokens": 1226.6455078125,
+     "puzzle_heldout.ci95": [
+      0.06735839843750005,
+      0.1259765625
+     ]
     },
     {
      "round": 32,
      "math_heldout.pass1": 0.064453125,
      "math_heldout.truncation": 0.0771484375,
      "math_heldout.mean_tokens": 3318.322265625,
+     "math_heldout.ci95": [
+      0.04296875,
+      0.0869140625
+     ],
      "puzzle_heldout.pass1": 0.19140625,
      "puzzle_heldout.truncation": 0.2080078125,
-     "puzzle_heldout.mean_tokens": 2521.4228515625
+     "puzzle_heldout.mean_tokens": 2521.4228515625,
+     "puzzle_heldout.ci95": [
+      0.1416015625,
+      0.244140625
+     ]
     }
    ]
   },
@@ -836,84 +1532,164 @@
      "math_heldout.pass1": 0.080078125,
      "math_heldout.truncation": 0.1279296875,
      "math_heldout.mean_tokens": 4488.453125,
+     "math_heldout.ci95": [
+      0.05661621093750004,
+      0.1064453125
+     ],
      "puzzle_heldout.pass1": 0.08203125,
      "puzzle_heldout.truncation": 0.009765625,
-     "puzzle_heldout.mean_tokens": 831.18359375
+     "puzzle_heldout.mean_tokens": 831.18359375,
+     "puzzle_heldout.ci95": [
+      0.060546875,
+      0.1044921875
+     ]
     },
     {
      "round": 32,
      "math_heldout.pass1": 0.0419921875,
      "math_heldout.truncation": 0.078125,
      "math_heldout.mean_tokens": 3764.666015625,
+     "math_heldout.ci95": [
+      0.0263671875,
+      0.0595703125
+     ],
      "puzzle_heldout.pass1": 0.0517578125,
      "puzzle_heldout.truncation": 0.0439453125,
-     "puzzle_heldout.mean_tokens": 924.3095703125
+     "puzzle_heldout.mean_tokens": 924.3095703125,
+     "puzzle_heldout.ci95": [
+      0.033203125,
+      0.072265625
+     ]
     },
     {
      "round": 48,
      "math_heldout.pass1": 0.0205078125,
      "math_heldout.truncation": 0.048828125,
      "math_heldout.mean_tokens": 3330.3837890625,
+     "math_heldout.ci95": [
+      0.0078125,
+      0.0361328125
+     ],
      "puzzle_heldout.pass1": 0.044921875,
      "puzzle_heldout.truncation": 0.076171875,
-     "puzzle_heldout.mean_tokens": 1336.28125
+     "puzzle_heldout.mean_tokens": 1336.28125,
+     "puzzle_heldout.ci95": [
+      0.03125,
+      0.05859375
+     ]
     },
     {
      "round": 64,
      "math_heldout.pass1": 0.025390625,
      "math_heldout.truncation": 0.2021484375,
      "math_heldout.mean_tokens": 3990.1201171875,
+     "math_heldout.ci95": [
+      0.0126953125,
+      0.0400390625
+     ],
      "puzzle_heldout.pass1": 0.0361328125,
      "puzzle_heldout.truncation": 0.1416015625,
      "puzzle_heldout.mean_tokens": 1836.3671875,
+     "puzzle_heldout.ci95": [
+      0.021484375,
+      0.0517578125
+     ],
      "math_panel.pass1": 0.0625,
      "math_panel.truncation": 0.203125,
      "math_panel.mean_tokens": 3914.6123046875,
+     "math_panel.ci95": [
+      0.0263671875,
+      0.10549316406249987
+     ],
      "puzzle_panel.pass1": 0.05040322580645161,
      "puzzle_panel.truncation": 0.2772177419354839,
-     "puzzle_panel.mean_tokens": 3284.1612903225805
+     "puzzle_panel.mean_tokens": 3284.1612903225805,
+     "puzzle_panel.ci95": [
+      0.023185483870967742,
+      0.08064516129032258
+     ]
     },
     {
      "round": 80,
      "math_heldout.pass1": 0.017578125,
      "math_heldout.truncation": 0.3740234375,
      "math_heldout.mean_tokens": 4682.5380859375,
+     "math_heldout.ci95": [
+      0.009765625,
+      0.0263671875
+     ],
      "puzzle_heldout.pass1": 0.04296875,
      "puzzle_heldout.truncation": 0.15234375,
-     "puzzle_heldout.mean_tokens": 1917.46484375
+     "puzzle_heldout.mean_tokens": 1917.46484375,
+     "puzzle_heldout.ci95": [
+      0.02734375,
+      0.0615234375
+     ]
     },
     {
      "round": 96,
      "math_heldout.pass1": 0.013671875,
      "math_heldout.truncation": 0.3955078125,
      "math_heldout.mean_tokens": 4433.396484375,
+     "math_heldout.ci95": [
+      0.00390625,
+      0.0263671875
+     ],
      "puzzle_heldout.pass1": 0.044921875,
      "puzzle_heldout.truncation": 0.3134765625,
-     "puzzle_heldout.mean_tokens": 2974.61328125
+     "puzzle_heldout.mean_tokens": 2974.61328125,
+     "puzzle_heldout.ci95": [
+      0.025390625,
+      0.06640625
+     ]
     },
     {
      "round": 112,
      "math_heldout.pass1": 0.00390625,
      "math_heldout.truncation": 0.439453125,
      "math_heldout.mean_tokens": 4313.9814453125,
+     "math_heldout.ci95": [
+      0.0,
+      0.0087890625
+     ],
      "puzzle_heldout.pass1": 0.0234375,
      "puzzle_heldout.truncation": 0.1787109375,
-     "puzzle_heldout.mean_tokens": 1790.8447265625
+     "puzzle_heldout.mean_tokens": 1790.8447265625,
+     "puzzle_heldout.ci95": [
+      0.01171875,
+      0.037109375
+     ]
     },
     {
      "round": 128,
      "math_heldout.pass1": 0.015625,
      "math_heldout.truncation": 0.0341796875,
      "math_heldout.mean_tokens": 1017.8759765625,
+     "math_heldout.ci95": [
+      0.00390625,
+      0.0322265625
+     ],
      "puzzle_heldout.pass1": 0.0283203125,
      "puzzle_heldout.truncation": 0.033203125,
      "puzzle_heldout.mean_tokens": 600.4912109375,
+     "puzzle_heldout.ci95": [
+      0.017578125,
+      0.04104003906249987
+     ],
      "math_panel.pass1": 0.052734375,
      "math_panel.truncation": 0.0595703125,
      "math_panel.mean_tokens": 1232.501953125,
+     "math_panel.ci95": [
+      0.017578125,
+      0.09375
+     ],
      "puzzle_panel.pass1": 0.04133064516129032,
      "puzzle_panel.truncation": 0.07862903225806452,
-     "puzzle_panel.mean_tokens": 1101.2469758064517
+     "puzzle_panel.mean_tokens": 1101.2469758064517,
+     "puzzle_panel.ci95": [
+      0.016129032258064516,
+      0.0715725806451613
+     ]
     }
    ]
   },
@@ -926,84 +1702,164 @@
      "math_heldout.pass1": 0.076171875,
      "math_heldout.truncation": 0.0478515625,
      "math_heldout.mean_tokens": 3364.9482421875,
+     "math_heldout.ci95": [
+      0.0498046875,
+      0.10646972656249987
+     ],
      "puzzle_heldout.pass1": 0.0595703125,
      "puzzle_heldout.truncation": 0.0048828125,
-     "puzzle_heldout.mean_tokens": 479.400390625
+     "puzzle_heldout.mean_tokens": 479.400390625,
+     "puzzle_heldout.ci95": [
+      0.041015625,
+      0.0791015625
+     ]
     },
     {
      "round": 32,
      "math_heldout.pass1": 0.068359375,
      "math_heldout.truncation": 0.2978515625,
      "math_heldout.mean_tokens": 5005.6923828125,
+     "math_heldout.ci95": [
+      0.046875,
+      0.091796875
+     ],
      "puzzle_heldout.pass1": 0.076171875,
      "puzzle_heldout.truncation": 0.0185546875,
-     "puzzle_heldout.mean_tokens": 600.8515625
+     "puzzle_heldout.mean_tokens": 600.8515625,
+     "puzzle_heldout.ci95": [
+      0.0556640625,
+      0.09865722656249987
+     ]
     },
     {
      "round": 48,
      "math_heldout.pass1": 0.0693359375,
      "math_heldout.truncation": 0.4404296875,
      "math_heldout.mean_tokens": 6130.0478515625,
+     "math_heldout.ci95": [
+      0.044921875,
+      0.09765625
+     ],
      "puzzle_heldout.pass1": 0.0986328125,
      "puzzle_heldout.truncation": 0.033203125,
-     "puzzle_heldout.mean_tokens": 1013.1484375
+     "puzzle_heldout.mean_tokens": 1013.1484375,
+     "puzzle_heldout.ci95": [
+      0.07421875,
+      0.125
+     ]
     },
     {
      "round": 64,
      "math_heldout.pass1": 0.0400390625,
      "math_heldout.truncation": 0.4111328125,
      "math_heldout.mean_tokens": 5914.7626953125,
+     "math_heldout.ci95": [
+      0.021484375,
+      0.0615234375
+     ],
      "puzzle_heldout.pass1": 0.0546875,
      "puzzle_heldout.truncation": 0.052734375,
      "puzzle_heldout.mean_tokens": 912.5859375,
+     "puzzle_heldout.ci95": [
+      0.0380859375,
+      0.072265625
+     ],
      "math_panel.pass1": 0.1044921875,
      "math_panel.truncation": 0.3291015625,
      "math_panel.mean_tokens": 5522.5341796875,
+     "math_panel.ci95": [
+      0.056640625,
+      0.1611328125
+     ],
      "puzzle_panel.pass1": 0.05342741935483871,
      "puzzle_panel.truncation": 0.2056451612903226,
-     "puzzle_panel.mean_tokens": 2445.1149193548385
+     "puzzle_panel.mean_tokens": 2445.1149193548385,
+     "puzzle_panel.ci95": [
+      0.029233870967741934,
+      0.0846774193548387
+     ]
     },
     {
      "round": 80,
      "math_heldout.pass1": 0.029296875,
      "math_heldout.truncation": 0.4677734375,
      "math_heldout.mean_tokens": 6190.9140625,
+     "math_heldout.ci95": [
+      0.015625,
+      0.048828125
+     ],
      "puzzle_heldout.pass1": 0.0478515625,
      "puzzle_heldout.truncation": 0.0322265625,
-     "puzzle_heldout.mean_tokens": 709.28125
+     "puzzle_heldout.mean_tokens": 709.28125,
+     "puzzle_heldout.ci95": [
+      0.0302734375,
+      0.06640625
+     ]
     },
     {
      "round": 96,
      "math_heldout.pass1": 0.021484375,
      "math_heldout.truncation": 0.3916015625,
      "math_heldout.mean_tokens": 5663.3125,
+     "math_heldout.ci95": [
+      0.010717773437500043,
+      0.03515625
+     ],
      "puzzle_heldout.pass1": 0.0478515625,
      "puzzle_heldout.truncation": 0.0439453125,
-     "puzzle_heldout.mean_tokens": 852.47265625
+     "puzzle_heldout.mean_tokens": 852.47265625,
+     "puzzle_heldout.ci95": [
+      0.0322265625,
+      0.0654296875
+     ]
     },
     {
      "round": 112,
      "math_heldout.pass1": 0.0185546875,
      "math_heldout.truncation": 0.212890625,
      "math_heldout.mean_tokens": 5025.2861328125,
+     "math_heldout.ci95": [
+      0.005859375,
+      0.0361328125
+     ],
      "puzzle_heldout.pass1": 0.0595703125,
      "puzzle_heldout.truncation": 0.0380859375,
-     "puzzle_heldout.mean_tokens": 917.5927734375
+     "puzzle_heldout.mean_tokens": 917.5927734375,
+     "puzzle_heldout.ci95": [
+      0.0390625,
+      0.0810546875
+     ]
     },
     {
      "round": 128,
      "math_heldout.pass1": 0.0126953125,
      "math_heldout.truncation": 0.13671875,
      "math_heldout.mean_tokens": 3800.5732421875,
+     "math_heldout.ci95": [
+      0.005859375,
+      0.021484375
+     ],
      "puzzle_heldout.pass1": 0.046875,
      "puzzle_heldout.truncation": 0.064453125,
      "puzzle_heldout.mean_tokens": 1098.75,
+     "puzzle_heldout.ci95": [
+      0.0283203125,
+      0.0673828125
+     ],
      "math_panel.pass1": 0.072265625,
      "math_panel.truncation": 0.13671875,
      "math_panel.mean_tokens": 3642.509765625,
+     "math_panel.ci95": [
+      0.0361328125,
+      0.1123046875
+     ],
      "puzzle_panel.pass1": 0.03528225806451613,
      "puzzle_panel.truncation": 0.1905241935483871,
-     "puzzle_panel.mean_tokens": 2381.670362903226
+     "puzzle_panel.mean_tokens": 2381.670362903226,
+     "puzzle_panel.ci95": [
+      0.016129032258064516,
+      0.06149193548387097
+     ]
     }
    ]
   },
@@ -1016,69 +1872,133 @@
      "math_heldout.pass1": 0.0498046875,
      "math_heldout.truncation": 0.0078125,
      "math_heldout.mean_tokens": 2396.6318359375,
+     "math_heldout.ci95": [
+      0.0283203125,
+      0.0771484375
+     ],
      "puzzle_heldout.pass1": 0.181640625,
      "puzzle_heldout.truncation": 0.0029296875,
-     "puzzle_heldout.mean_tokens": 534.3544921875
+     "puzzle_heldout.mean_tokens": 534.3544921875,
+     "puzzle_heldout.ci95": [
+      0.1328125,
+      0.2353515625
+     ]
     },
     {
      "round": 32,
      "math_heldout.pass1": 0.0498046875,
      "math_heldout.truncation": 0.041015625,
      "math_heldout.mean_tokens": 3084.3984375,
+     "math_heldout.ci95": [
+      0.0302734375,
+      0.0732421875
+     ],
      "puzzle_heldout.pass1": 0.2353515625,
      "puzzle_heldout.truncation": 0.0146484375,
-     "puzzle_heldout.mean_tokens": 1255.634765625
+     "puzzle_heldout.mean_tokens": 1255.634765625,
+     "puzzle_heldout.ci95": [
+      0.1796875,
+      0.2919921875
+     ]
     },
     {
      "round": 48,
      "math_heldout.pass1": 0.0478515625,
      "math_heldout.truncation": 0.1142578125,
      "math_heldout.mean_tokens": 3583.9453125,
+     "math_heldout.ci95": [
+      0.0283203125,
+      0.0693359375
+     ],
      "puzzle_heldout.pass1": 0.26171875,
      "puzzle_heldout.truncation": 0.044921875,
-     "puzzle_heldout.mean_tokens": 1520.271484375
+     "puzzle_heldout.mean_tokens": 1520.271484375,
+     "puzzle_heldout.ci95": [
+      0.185546875,
+      0.33793945312499973
+     ]
     },
     {
      "round": 64,
      "math_heldout.pass1": 0.0478515625,
      "math_heldout.truncation": 0.2734375,
      "math_heldout.mean_tokens": 4753.1884765625,
+     "math_heldout.ci95": [
+      0.02734375,
+      0.0712890625
+     ],
      "puzzle_heldout.pass1": 0.2314453125,
      "puzzle_heldout.truncation": 0.123046875,
      "puzzle_heldout.mean_tokens": 2786.34375,
+     "puzzle_heldout.ci95": [
+      0.154296875,
+      0.3193359375
+     ],
      "math_panel.pass1": 0.111328125,
      "math_panel.truncation": 0.263671875,
      "math_panel.mean_tokens": 4677.5478515625,
+     "math_panel.ci95": [
+      0.064453125,
+      0.1640625
+     ],
      "puzzle_panel.pass1": 0.09475806451612903,
      "puzzle_panel.truncation": 0.34375,
-     "puzzle_panel.mean_tokens": 4447.997983870968
+     "puzzle_panel.mean_tokens": 4447.997983870968,
+     "puzzle_panel.ci95": [
+      0.04334677419354839,
+      0.15625
+     ]
     },
     {
      "round": 80,
      "math_heldout.pass1": 0.0419921875,
      "math_heldout.truncation": 0.2001953125,
      "math_heldout.mean_tokens": 3984.2861328125,
+     "math_heldout.ci95": [
+      0.0234375,
+      0.0634765625
+     ],
      "puzzle_heldout.pass1": 0.21484375,
      "puzzle_heldout.truncation": 0.0693359375,
-     "puzzle_heldout.mean_tokens": 2386.61328125
+     "puzzle_heldout.mean_tokens": 2386.61328125,
+     "puzzle_heldout.ci95": [
+      0.1376953125,
+      0.298828125
+     ]
     },
     {
      "round": 96,
      "math_heldout.pass1": 0.048828125,
      "math_heldout.truncation": 0.1533203125,
      "math_heldout.mean_tokens": 3653.6611328125,
+     "math_heldout.ci95": [
+      0.021484375,
+      0.080078125
+     ],
      "puzzle_heldout.pass1": 0.2587890625,
      "puzzle_heldout.truncation": 0.2841796875,
-     "puzzle_heldout.mean_tokens": 4155.7783203125
+     "puzzle_heldout.mean_tokens": 4155.7783203125,
+     "puzzle_heldout.ci95": [
+      0.17185058593750005,
+      0.34765625
+     ]
     },
     {
      "round": 112,
      "math_heldout.pass1": 0.0234375,
      "math_heldout.truncation": 0.052734375,
      "math_heldout.mean_tokens": 2714.986328125,
+     "math_heldout.ci95": [
+      0.01171875,
+      0.0390625
+     ],
      "puzzle_heldout.pass1": 0.2451171875,
      "puzzle_heldout.truncation": 0.216796875,
-     "puzzle_heldout.mean_tokens": 3838.546875
+     "puzzle_heldout.mean_tokens": 3838.546875,
+     "puzzle_heldout.ci95": [
+      0.15915527343750005,
+      0.33791503906249987
+     ]
     }
    ]
   },
@@ -1091,42 +2011,82 @@
      "math_heldout.pass1": 0.05078125,
      "math_heldout.truncation": 0.025390625,
      "math_heldout.mean_tokens": 2734.423828125,
+     "math_heldout.ci95": [
+      0.0341796875,
+      0.0693359375
+     ],
      "puzzle_heldout.pass1": 0.2978515625,
      "puzzle_heldout.truncation": 0.01171875,
-     "puzzle_heldout.mean_tokens": 1049.6748046875
+     "puzzle_heldout.mean_tokens": 1049.6748046875,
+     "puzzle_heldout.ci95": [
+      0.2314453125,
+      0.3623046875
+     ]
     },
     {
      "round": 32,
      "math_heldout.pass1": 0.0673828125,
      "math_heldout.truncation": 0.13671875,
      "math_heldout.mean_tokens": 3966.2646484375,
+     "math_heldout.ci95": [
+      0.0439453125,
+      0.091796875
+     ],
      "puzzle_heldout.pass1": 0.384765625,
      "puzzle_heldout.truncation": 0.119140625,
-     "puzzle_heldout.mean_tokens": 2238.52734375
+     "puzzle_heldout.mean_tokens": 2238.52734375,
+     "puzzle_heldout.ci95": [
+      0.2978271484375,
+      0.47072753906249987
+     ]
     },
     {
      "round": 48,
      "math_heldout.pass1": 0.048828125,
      "math_heldout.truncation": 0.2822265625,
      "math_heldout.mean_tokens": 4738.83203125,
+     "math_heldout.ci95": [
+      0.03125,
+      0.0673828125
+     ],
      "puzzle_heldout.pass1": 0.318359375,
      "puzzle_heldout.truncation": 0.3212890625,
-     "puzzle_heldout.mean_tokens": 3462.220703125
+     "puzzle_heldout.mean_tokens": 3462.220703125,
+     "puzzle_heldout.ci95": [
+      0.23337402343750005,
+      0.4072265625
+     ]
     },
     {
      "round": 64,
      "math_heldout.pass1": 0.0400390625,
      "math_heldout.truncation": 0.3623046875,
      "math_heldout.mean_tokens": 5231.1435546875,
+     "math_heldout.ci95": [
+      0.025390625,
+      0.0556640625
+     ],
      "puzzle_heldout.pass1": 0.265625,
      "puzzle_heldout.truncation": 0.3642578125,
      "puzzle_heldout.mean_tokens": 4090.5537109375,
+     "puzzle_heldout.ci95": [
+      0.201171875,
+      0.3388671875
+     ],
      "math_panel.pass1": 0.15234375,
      "math_panel.truncation": 0.3349609375,
      "math_panel.mean_tokens": 4858.86328125,
+     "math_panel.ci95": [
+      0.091796875,
+      0.2197265625
+     ],
      "puzzle_panel.pass1": 0.11290322580645161,
      "puzzle_panel.truncation": 0.5151209677419355,
-     "puzzle_panel.mean_tokens": 5752.2651209677415
+     "puzzle_panel.mean_tokens": 5752.2651209677415,
+     "puzzle_panel.ci95": [
+      0.05846774193548387,
+      0.17540322580645162
+     ]
     }
    ]
   }

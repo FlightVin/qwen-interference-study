@@ -139,9 +139,12 @@ def contrasts(runs):
                 continue
             ci = f"[{r['ci95'][0]:.2f}, {r['ci95'][1]:.2f}]" if r.get("ci95") else ""
             mm = r.get("pairing_mismatch_rounds") or []
+            se = ", ".join(f"{v:.2f}" for v in r["seed_effects"]) if r.get("seed_effects") else ""
             trs.append([r["optimizer"], A.CONTRAST_LABEL[r["contrast"]], r["seed"], f(r.get("R")),
-                        f(r.get("effect")), ci, (r.get("reason") or "") + (f" ITEM MISMATCH rounds {mm}" if mm else "")])
-        md += [table(["optimizer", "contrast", "seed", "R", "effect (pts)", "95% interval", "note"], trs), ""]
+                        f(r.get("effect")), ci, se,
+                        (r.get("reason") or "") + (f" ITEM MISMATCH rounds {mm}" if mm else "")])
+        md += [table(["optimizer", "contrast", "seed", "R", "effect (pts)", "95% interval",
+                      "seed 0, seed 1 at this R (mean rows)", "note"], trs), ""]
     md += ["## Replicate (same seed, GPU nondeterminism reference)", ""]
     for r in rep:
         if not r.get("available"):
@@ -226,16 +229,79 @@ def heldout(runs, baseline):
         rows = A.heldout_rows(r, None)
         out["runs"][rid] = {"status": status_of(r), "valid_rounds": r["last_valid_round"], "evals": rows}
         for e in rows:
-            trs.append([rid, e["round"], f(e.get("math_heldout.pass1"), 2, True), f(e.get("math_heldout.truncation"), 2, True),
-                        f(e.get("puzzle_heldout.pass1"), 2, True), f(e.get("puzzle_heldout.truncation"), 2, True)])
+            trs.append([rid, e["round"], f(e.get("math_heldout.pass1"), 2, True), _ci(e.get("math_heldout.ci95")),
+                        f(e.get("math_heldout.truncation"), 2, True),
+                        f(e.get("puzzle_heldout.pass1"), 2, True), _ci(e.get("puzzle_heldout.ci95")),
+                        f(e.get("puzzle_heldout.truncation"), 2, True)])
             if "math_panel.pass1" in e:
                 prs.append([rid, e["round"], f(e.get("math_panel.pass1"), 2, True), f(e.get("puzzle_panel.pass1"), 2, True)])
-    md += [table(["run", "round", "math pass1 %", "math truncated %", "puzzle pass1 %", "puzzle truncated %"], trs), "",
+    md += [table(["run", "round", "math pass1 %", "math 95% item interval", "math truncated %", "puzzle pass1 %",
+                  "puzzle 95% item interval", "puzzle truncated %"], trs), "",
+           "Item interval: 95% percentile bootstrap over the 64 items (2000 resamples, fixed seed). It reflects which "
+           "items were drawn, not seed-to-seed variation.", "",
            "## Common panel (64 math + 62 puzzle items, unscreened) at baseline, round 64, round 128", "",
            table(["run", "round", "panel math pass1 %", "panel puzzle pass1 %"],
                  [["baseline", 0, f(b.get("math_panel.pass1"), 2, True), f(b.get("puzzle_panel.pass1"), 2, True)]] + prs)]
     write_json("heldout.json", out)
     write_md("heldout.md", "\n".join(md))
+    heldout_matched(out)
+
+
+def _ci(c):
+    return f"[{100 * c[0]:.1f}, {100 * c[1]:.1f}]" if c else ""
+
+
+def heldout_matched(out):
+    """One row per optimizer x condition x seed; one column per eval round: 'math / puzzle (math truncated %)'."""
+    rounds = [16, 32, 48, 64, 80, 96, 112, 128]
+    trs = []
+    for rid in expected_ids():
+        ent = out["runs"].get(rid)
+        if not ent:
+            continue
+        by = {e["round"]: e for e in ent["evals"]}
+        cells = []
+        for rr in rounds:
+            e = by.get(rr)
+            cells.append("" if e is None else
+                         f"{100 * e['math_heldout.pass1']:.1f} / {100 * e['puzzle_heldout.pass1']:.1f} "
+                         f"({100 * e['math_heldout.truncation']:.0f})")
+        trs.append([rid] + cells)
+    md = ["# Held-out pass@1 at matched eval rounds", "",
+          "Cell = math pass@1 % / puzzle pass@1 % (math truncated %). Blank = no valid eval at that round.", "",
+          table(["run"] + [f"r{r}" for r in rounds], trs)]
+    write_md("heldout_matched.md", "\n".join(md))
+
+
+def blocks(runs, size=16):
+    """Training success (math, puzzle) and math truncation, mean per 16-round block, per run."""
+    out, trs = {}, []
+    for rid in expected_ids():
+        r = runs.get(rid)
+        if r is None or A.n_valid(r) == 0:
+            continue
+        n = A.n_valid(r)
+        rows = []
+        for b0 in range(0, n, size):
+            rr = r["rounds"][b0:min(b0 + size, n)]
+            def m(task, fld):
+                v = [x[task][fld] for x in rr if x.get(task) and x[task].get(fld) is not None]
+                return (sum(v) / len(v)) if v else None
+            row = {"block": b0 // size + 1, "rounds": f"{b0 + 1}-{b0 + len(rr)}", "n_rounds": len(rr),
+                   "math": m("math", "success"), "puzzle": m("puzzle", "success"),
+                   "math_trunc": m("math", "truncation")}
+            rows.append(row)
+            trs.append([rid, row["rounds"], f(row["math"], 1, True), f(row["puzzle"], 1, True),
+                        f(row["math_trunc"], 1, True), "partial" if len(rr) < size else ""])
+        out[rid] = rows
+    write_json("blocks.json", out)
+    write_md("blocks.md", "\n".join([
+        "# Training success per 16-round block (%)", "",
+        "Mean over the block's valid rounds of per-round success on the round's training answers (math: 128 "
+        "answers; puzzle: 128 answers in mixed runs). Math truncated = share of math training answers at the "
+        "token limit.", "",
+        table(["run", "rounds", "math success %", "puzzle success %", "math truncated %", "note"], trs)]))
+    return out
 
 
 def signal(runs, item_base):
@@ -542,6 +608,7 @@ def main():
     crow, rep = contrasts(runs)
     stalls_reach(runs)
     heldout(runs, baseline)
+    blocks(runs)
     sig = signal(runs, item_base)
     mech, pooled, ratios = mechanism(runs)
     fields(runs)
@@ -553,11 +620,12 @@ def main():
     figs = []
     for opt in D.OPTIMIZERS:
         figs += F.fig_curves(runs, opt, FIG)
-    figs += F.fig_effects(crow, D.OPTIMIZERS, FIG)
-    figs += F.fig_heldout(runs, baseline, D.OPTIMIZERS, FIG)
-    figs += F.fig_signal(sig, runs, D.OPTIMIZERS, FIG)
-    figs += F.fig_mechanism(mech, runs, D.OPTIMIZERS, FIG)
-    figs += F.fig_norm_ratio(ratios, D.OPTIMIZERS, FIG)
+    core = [o for o in D.OPTIMIZERS if o != "sgd"]   # SGD descoped 9 Dec: per-optimizer curves only
+    figs += F.fig_effects(crow, core, FIG)
+    figs += F.fig_heldout(runs, baseline, core, FIG)
+    figs += F.fig_signal(sig, runs, core, FIG)
+    figs += F.fig_mechanism(mech, runs, core, FIG)
+    figs += F.fig_norm_ratio(ratios, [o for o in core if o != "muon"], FIG)
     figs += F.fig_cost(runs, rep_opt, FIG)
 
     idx = [f"# Build index (export {exp['manifest_time']})", "",
@@ -566,7 +634,7 @@ def main():
            f"{sum(1 for c in cov if c['status'] == 'incomplete')}; no valid rounds: "
            f"{sum(1 for c in cov if c['status'] == 'no valid rounds')}; not started: "
            f"{sum(1 for c in cov if c['status'].startswith('not started'))}.", "",
-           "Tables: coverage.md, contrasts.md, stalls_reach.md, heldout.md, signal.md, mechanism.md, fields.md, "
+           "Tables: coverage.md, contrasts.md, blocks.md, heldout_matched.md, stalls_reach.md, heldout.md, signal.md, mechanism.md, fields.md, "
            "cost.md, checks.md (JSON twins alongside).", "", "Figures (build/figures/): " + ", ".join(figs), "",
            f"Data checks raised {len(issues)} item(s); see checks.md."]
     write_md("INDEX.md", "\n".join(idx))
