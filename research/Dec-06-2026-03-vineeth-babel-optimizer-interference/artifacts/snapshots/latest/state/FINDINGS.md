@@ -152,3 +152,4 @@
 - 2026-12-09  **boi-A-muon-H-s1**  COMPLETED  sha=20c3cbb187b5b385f0ee9de5b90190d16a79eba0  job=11435608  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-muon-H-s1/
 - 2026-12-09  **boi-ckpt-verify**  COMPLETED  sha=82d64a0dff23b0c33098ae80a36e830f3358e6fd  job=11445278  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-ckpt-verify/
 - 2026-12-09  **boi-storage-check10**  COMPLETED  sha=bc0b6fdc217dd9e634976b5bb0edf32706c7a7ed  job=11447228  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-storage-check10/
+- 2026-12-09  **boi-A-export1**  COMPLETED  sha=957a9e7b222635394dab12fd74998e6d7993e3eb  job=11448599  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-export1/
