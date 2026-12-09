@@ -120,6 +120,7 @@
 - [ ] Report: SGD section reframed as descoped/exploratory (sgd-HR-s0 r128, sgd-H-s0 r111, sgd-HR-s1 r80)
 - [ ] Owner decision pending: delete sgd-HR-s1 rolling checkpoint (r80, ~21 GB)? (not deleted; scope not expanded)
 - [ ] Every in-scope Phase A trajectory ≥ r96 by the data cutoff (target 11 Dec ≈06:00Z); track per run in each review
+- [ ] SOAP-HRsep runs have no checkpoint yet (guard skips: need >58 GB + 40 GB reserve, free 98 GB). Confirm a write at soap-HRsep-s0 r64/r80 and soap-HRsep-s1 r48 after adam-HR-s1 and soap-HR-s0 free ~105 GB (18:40Z review)
 - [x] Harvest cap 20 MB (owner; harness a0fc058)
 - [ ] export1 harvested ✓ (03:09Z); export2 submitted 13:06Z (job 11452357); refresh ≈ every 12 h; final export at cutoff
 - [x] Analysis + figure scripts in reports/intermediate/build/ (13a3c6f, 11 tests pass; verified 13:00Z) (from artifacts/results only): primary endpoint at common
