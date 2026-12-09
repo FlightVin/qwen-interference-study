@@ -32,5 +32,5 @@ fp32 checkpoints; no final weights kept. 64-round findings above are superseded 
 Next actions (2026-12-09 01:00Z): 8 runs train; muon-H-s1 is in its round-128 eval (first run to finish). The 6
 verified resumes (fixed code) start first as GPUs free, because they hold disk; 9 fresh starts (4 restarts, 4 HRsep,
 the replicate) and the 2 SOAP HRsep runs stay held and are resubmitted on the fixed code when disk allows. Phase A
-training ends ≈13–14 Dec → pairing audit, paired effects (rounds 1–128 and 1–64), stall/reach, sqrt test, replay
+training ends ≈12 Dec 22Z (range 12 Dec evening – 14 Dec; ≈475 GPU-h left on 8 GPUs, forecast 01:45Z 9 Dec) → pairing audit, paired effects (rounds 1–128 and 1–64), stall/reach, sqrt test, replay
 decomposition, carry analysis → reviewed Phase A report → B–D (forecast to the owner first).
