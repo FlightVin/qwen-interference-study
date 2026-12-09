@@ -126,7 +126,7 @@
 - [ ] Report: show truncation next to every pass@1 (adam-HR-s1 math truncation 0.5% → 21% over training; fixed cap affects optimizers unequally)
 - [x] Verify adam-HR-s0 resumed from r64 (started 19:38Z; "start round 65" at 20:01Z)
 - [x] Harvest cap 20 MB (owner; harness a0fc058)
-- [ ] export1 harvested ✓ (03:09Z); export2 submitted 13:06Z (job 11452357); refresh ≈ every 12 h; final export at cutoff
+- [ ] export1 harvested ✓ (03:09Z); export2 ✓ 13:08Z; export3 ✓ 20:28Z (job 11454803; validity.json updated: adam-HR-s0, adam-H-s1 now training); refresh ≈ every 12 h; final export at cutoff
 - [x] Analysis + figure scripts in reports/intermediate/build/ (13a3c6f, 11 tests pass; verified 13:00Z) (from artifacts/results only): primary endpoint at common
       horizons (1–64 pre-registered; 1–96 common), three contrasts (interference, intervention, residual) per optimizer
       and seed, raw + smoothed curves, stalls/reach, held-out by 16 rounds, puzzles, cost (tokens, GPU-h), mechanism
