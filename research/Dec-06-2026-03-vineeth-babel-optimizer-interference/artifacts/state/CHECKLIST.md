@@ -115,8 +115,11 @@
 - [x] Checkpoint guard: first write sized from live state for all optimizers (df74617); 16 pending jobs resubmitted on it (05:50Z)
 - [x] Muon r64 evals: muon-H-s0 2 h 11 m, muon-HR-s0 2 h 56 m (06:40Z) — long generations, not hangs (muon-H-s0 since 02:36Z, muon-HR-s0 since 03:25Z): confirm r64 line by 06:30Z, else inspect processes before any action
 - [ ] Reviews are session-bound: 07:40–11:40Z missed (session blocked 6 h), logged in reviews 13:05Z
-- [ ] sgd-H-s0 zero math success r101–103: check truncation in export2 (grader-fault vs learning collapse)
-- [ ] Every Phase A trajectory ≥ r96 by the data cutoff (target 11 Dec ≈06:00Z); track per run in each review
+- [x] sgd-H-s0 zero math success r101–103: held-out math truncation 75% at r96 (export2) → length blow-up, consistent with learning collapse; run descoped at r111
+- [x] Owner 14:35Z/14:50Z: priority Adam > SOAP > Muon; SGD descoped (5 jobs cancelled, data kept); nice order set (DECISIONS 14:55Z)
+- [ ] Report: SGD section reframed as descoped/exploratory (sgd-HR-s0 r128, sgd-H-s0 r111, sgd-HR-s1 r80)
+- [ ] Owner decision pending: delete sgd-HR-s1 rolling checkpoint (r80, ~21 GB)? (not deleted; scope not expanded)
+- [ ] Every in-scope Phase A trajectory ≥ r96 by the data cutoff (target 11 Dec ≈06:00Z); track per run in each review
 - [x] Harvest cap 20 MB (owner; harness a0fc058)
 - [ ] export1 harvested ✓ (03:09Z); export2 submitted 13:06Z (job 11452357); refresh ≈ every 12 h; final export at cutoff
 - [x] Analysis + figure scripts in reports/intermediate/build/ (13a3c6f, 11 tests pass; verified 13:00Z) (from artifacts/results only): primary endpoint at common
