@@ -124,7 +124,7 @@
 - [x] adam-HR-s1 DONE r128 (19:39Z harvest): held-out math 10.35 / puzzle 51.76, panel 23.93 / 26.61; math truncation 21%
 - [x] soap-HR-s0 DONE r128 (19:50Z harvest): held-out math 15.43 / puzzle 46.88, panel 23.14 / 27.02; math truncation 21%
 - [ ] Report: show truncation next to every pass@1 (adam-HR-s1 math truncation 0.5% → 21% over training; fixed cap affects optimizers unequally)
-- [ ] Verify adam-HR-s0 resumed from r64 (started 19:38Z)
+- [x] Verify adam-HR-s0 resumed from r64 (started 19:38Z; "start round 65" at 20:01Z)
 - [x] Harvest cap 20 MB (owner; harness a0fc058)
 - [ ] export1 harvested ✓ (03:09Z); export2 submitted 13:06Z (job 11452357); refresh ≈ every 12 h; final export at cutoff
 - [x] Analysis + figure scripts in reports/intermediate/build/ (13a3c6f, 11 tests pass; verified 13:00Z) (from artifacts/results only): primary endpoint at common
