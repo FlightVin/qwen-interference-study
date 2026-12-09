@@ -351,3 +351,10 @@ rewritten after commit, so continuity had to be proven, not assumed.
   counting). Preemption is youngest-first with a 2-min grace.
 - Would change this: repeated preemptions of the same run (≥2) → move it back to general at the next free slot;
   an NFS fault under the higher load → reduce concurrency.
+
+## 2026-12-09 03:20Z — Harvest cap raised to 20 MB (owner instruction)
+
+- Owner: "You may raise it to 20MB. Please also push a fix to slurm agentic engineering that updates the limit to 20MB."
+- Done: harness default AE_HARVEST_MAX_KB 2048 → 20480 in bin/ae, config.example.sh, README and OPERATOR docs
+  (FlightVin/slurm-agentic-engineering main a0fc058; pushed over SSH, the HTTPS remote has no credentials). The study
+  config sets no override, so the 20 MB default applies here. The Phase A export (≈12 MB) is harvested normally.
