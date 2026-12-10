@@ -160,5 +160,8 @@
 - [x] 07:40Z review: rep r96 ckpt ✓; soap-HR-s1 loading r48 (confirm r49); adam-H-s0 r128 eval
 - [x] soap-HR-s1 "start round 49" confirmed 08:06Z
 - [x] adam-H-s0 DONE r128 (09:34Z); harvested; held-out math 7.32 / puzzles 3.22
-- [ ] muon-HR-s1 pending (Resources: no idle general L40S) → confirm "start round 65"; coverage risk if still pending at 13Z
+- [x] muon-HR-s1 started t5-24 ≈ 09:37Z
+- [ ] Confirm muon-HR-s1 "start round 65"
 - [x] 08:40Z review: adam-H-s1 r96 ckpt ✓ (147 GB free); soap-HRsep-s1 r80 (no ckpt, needs 166); Adam r81–96 gaps 2.9/4.5 vs replicate +7.6
+- [x] 09:40Z review: adam-HR-s0 r96 ckpt ✓; adam-HRsep-s1 long r64 eval (GPU 100%, busy); Adam r81–96 gaps 2.3/4.5; replicate r97–112 +6.9
+- [ ] Report (exploratory): Adam separate-state s0 below math-only by ≈10 (r97–112) while SOAP separate-state tracks math-only; check adam-HRsep-s1 r65–96
