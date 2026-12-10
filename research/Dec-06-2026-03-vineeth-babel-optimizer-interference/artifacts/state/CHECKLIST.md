@@ -167,3 +167,5 @@
 - [ ] Report (exploratory): Adam separate-state mixed across seeds (s0 ≈ −10 in r97–112; s1 ≈ +1 in r49–64); SOAP separate-state tracks math-only; recheck adam-HRsep-s1 r65–96
 - [x] 10:40Z review: adam-HRsep-s1 r64 ckpt ✓ at 168 GB free; SOAP HRsep checkpoints now fit (166) → expect free ≈ 42 GB after soap-HRsep-s1 first write (accepted)
 - [ ] adam-H-s0-rep DONE → harvest; confirm muon-HRsep-s0 starts
+- [x] 11:40Z review: soap-HRsep-s0 r112 ckpt ✓ (first since r64); concurrent-write risk 12–14Z recorded (soap-HRsep-s1 first write + soap-HR-s1 r64 + adam-H-s1 r112), no intervention
+- [ ] Report: SOAP s0 shared-state gap peaks 8 (r81–96) and closes to ≈1 by r113–128 → "delay, not lower ceiling" (one seed); compare held-out r128 soap-H-s0 vs soap-HR-s0
