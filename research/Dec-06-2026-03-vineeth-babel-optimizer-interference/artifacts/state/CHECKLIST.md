@@ -178,7 +178,7 @@
 - [x] soap-HRsep-s1 restart "start round 1" 14:21Z (p9-16)
 - [x] muon-HRsep-s0 FAILED 14:01Z (NFS EINTR on log append); resubmitted 11463714 from r16
 - [x] Free space 124 GB at 14:41Z (check16): lazy NFS reclaim; no .nfs files
-- [ ] Confirm muon-HRsep-s0 "start round 17"
+- [x] Confirm muon-HRsep-s0 "start round 17" (16:59Z)
 - [x] Build supports validity.json "substitute" (tested on simulated restart); export6 recipe exports phaseA/archive too
 - [ ] At cutoff: submit export6; pull export + export_archive; validity.json substitute {"A-soap-HRsep-s1": "../export_archive/A-soap-HRsep-s1-attempt1"}; flag crash + restart in report
 - [ ] Report: state that no single-seed HR−H effect at R=96 exceeds the same-seed replicate gap (+4.62)
@@ -187,6 +187,11 @@
 - [x] 15:40Z review: adam-HRsep-s1 r80 write stuck > 70 min (check17: sizes final, mtimes advancing → NFS resend loop)
 - [x] 16:40Z: adam-HRsep-s1 r80 write hung 2 h 10 min → cancelled 16:41Z (node v9-28 draining, Kill task failed); resubmitted job 11465313 nice 0 (resume r64); clean3 SKIPPED (same-name pending job) → clean4 by job id
 - [x] clean4 deleted ckpt.tmp2483574 (16:49Z; committed r64 intact)
-- [ ] Confirm adam-HRsep-s1 "start round 65"; watch its r80 write (> 3 h hang → report at last complete round, flagged)
-- [ ] muon-HRsep-s1 r16 write hung since 16:13Z (check18): if still hung while an Adam/SOAP job waits for a GPU → cancel and restart from r1 (no committed ckpt)
+- [x] adam-HRsep-s1 "start round 65" (17:25Z)
+- [ ] adam-HRsep-s1 restart: watch its r80 write (> 3 h hang → report at last complete round, flagged)
+- [x] muon-HRsep-s1 r16 write completed after 3126 s (slow, not hung)
 - [x] Escalated nas5 NFS instability to owner (16:55Z; second I/O hang)
+
+- [x] adam-H-s1 DONE r128 + harvested (held-out math 10.16 vs HR 10.35; puzzles 4.4 vs 51.8)
+- [x] soap-HRsep-s0 DONE r128 + harvested (held-out math H 8.4 / HR 15.4 / HRsep 12.4; puzzles 2.5 / 46.9 / 45.4)
+- [ ] Report: at r128, held-out math of puzzle-mixed runs ≥ math-only on SOAP s0 and Adam s1 (within held-out noise); puzzle gain large — use as generalization evidence with CIs
