@@ -445,3 +445,12 @@ rewritten after commit, so continuity had to be proven, not assumed.
 - The tracked 9 Dec draft `reports/intermediate/report.pdf` is removed (recoverable from git history), so no PDF sits beside the delivered Markdown.
 - The rewrite removes pandoc-only syntax (image width attributes) so report.md renders as plain Markdown. The final check renders the Markdown and confirms every image and table, in place of the PDF inspection.
 - The figure files (PNG used by report.md) and the analysis build are unchanged. `pdf-header.tex` and the figure PDFs stay as build files only; no report PDF is produced.
+
+## 2026-12-10 20:15Z — soap-HR-s1 r80 write failed; archive r1–80, resume from r48; report soap s1 at r80
+- **Event.** The r80 checkpoint write (62 GB) began at 18:54Z, concurrent with muon-HRsep-s0 r32 (19:10Z) and muon-HR-s1 r96 (19:36Z). At 20:11Z it failed with `RuntimeError: basic_ios::clear: iostream error` in torch.save (the same signature as 00:17Z and 13:34Z). The job exited FAILED. The last committed checkpoint is r48 (written 7 Dec). This is the third failure from concurrent large writes on nas5.
+- **Decision.**
+  1. Archive every log of this attempt (r1–80, including the r80 eval) to `phaseA/archive/A-soap-HR-s1-attempt-r80/` with byte-identical verification (boi-storage-archive3), because a resume truncates logs to r48. Delete the partial `ckpt.tmp3840002` only after verification (no meta.json).
+  2. Resume soap-HR-s1 from the fp32 r48 checkpoint with optimizer state, submitted only after the archive is checked. Rounds 49–80 rerun from the same state; this is a resume, not a reset, and not from BF16.
+  3. **Intermediate report:** use the archived attempt for soap-HR-s1 (substitute in validity.json). The SOAP s1 pair is reported at a common horizon of r80, flagged. The resumed run reaches r96 at about 13Z on 11 Dec, which is too late for the cutoff and review.
+  4. **Final r128 update:** use the resumed run. Rounds 49–80 of the archived attempt vs the resume, from the same r48 state, are a third same-state replicate reference (GPU nondeterminism only).
+- **Not changed.** Checkpoint cadence and the guard code are pinned per job. The concurrent-write risk is recorded as the main study limitation on infrastructure; it does not bias the comparisons, because affected runs are resumed from exact fp32 state.
