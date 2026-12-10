@@ -1,10 +1,11 @@
 {
  "note": "Last valid round for runs that are NOT currently training and logged rounds past their last committed checkpoint. Rounds, evals, steps and groups after this round are dropped when loading (they will be recomputed on resume). A value of 0 means the run has no valid data yet. Runs not listed: every round present in the export is valid. Runs absent from the export have no data yet.",
- "export": "boi-A-export3",
+ "export": "boi-A-export4",
  "runs": {
   "A-soap-HR-s1": 48,
   "A-muon-HR-s1": 64,
   "A-sgd-HR-s1": 80,
-  "A-soap-H-s1": 80
+  "A-soap-H-s1": 80,
+  "A-adam-HR-s0": 64
  }
 }

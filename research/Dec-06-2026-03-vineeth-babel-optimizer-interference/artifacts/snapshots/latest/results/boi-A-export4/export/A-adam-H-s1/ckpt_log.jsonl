@@ -1,0 +1,3 @@
+{"round": 16, "plan": "write", "free_gb": 97.684291584, "existing_gb": 0.0, "preempt": false, "time": 1796841000.331222}
+{"round": 32, "plan": "write", "free_gb": 180.829028352, "existing_gb": 20.647200158, "preempt": false, "time": 1796846849.9084554}
+{"round": 48, "plan": "skip", "free_gb": 54.727278592, "existing_gb": 20.647200153, "preempt": false, "time": 1796855415.562944}

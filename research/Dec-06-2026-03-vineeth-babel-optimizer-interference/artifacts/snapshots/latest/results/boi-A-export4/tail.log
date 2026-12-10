@@ -1,0 +1,11 @@
+[2026-12-09 19:41:09] [+0s] ===== AE JOB START =====
+[2026-12-09 19:41:09] [+0s] exp=boi-A-export4  sha=fecfe9541d89487f36c04268c1fc2008c9dc4788  job=11456345  node=babel-n5-28
+[2026-12-09 19:41:09] [+0s] restart=0  qos=preempt_cpu_qos  part=preempt
+[2026-12-09 19:41:09] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-A-export4-fecfe95 git=fecfe95
+[2026-12-09 19:41:09] [+0s] PHASE export -- running
+[2026-12-09 19:41:48] [+39s] PHASE export -- ok
+[2026-12-09 19:41:48] [+39s] ===== AE JOB END  status=0  elapsed=39s =====
+[2026-12-09 19:41:48] [+39s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-A-export4/fecfe95-2f7920efe85e:
+[2026-12-09 19:41:48] [+39s]   drwxr-xr-x  3 vineethb vineethb  3 Dec  9 19:41 .
+[2026-12-09 19:41:48] [+39s]   drwxr-xr-x  3 vineethb vineethb  3 Dec  9 19:41 ..
+[2026-12-09 19:41:48] [+39s]   drwxr-xr-x 22 vineethb vineethb 23 Dec  9 19:41 export
