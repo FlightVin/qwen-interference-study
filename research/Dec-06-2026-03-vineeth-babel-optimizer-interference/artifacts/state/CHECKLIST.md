@@ -158,4 +158,6 @@
 - [ ] Report (trigger met 07:40Z: replicate r81–96 +7.6 vs Adam gaps 2.9–3.9): present Adam as "direction consistent on both seeds; size not resolved against replicate spread ≈ 4–8"
 - [x] soap-H-s1 DONE r128 (07:30Z); harvested; held-out math 6.15 / puzzles 2.34; soap-HR-s1 started on o9-32 (confirm r49)
 - [x] 07:40Z review: rep r96 ckpt ✓; soap-HR-s1 loading r48 (confirm r49); adam-H-s0 r128 eval
-- [ ] Confirm soap-HR-s1 "start round 49"; adam-H-s0 DONE → harvest, confirm muon-HR-s1 starts r65
+- [x] soap-HR-s1 "start round 49" confirmed 08:06Z
+- [ ] adam-H-s0 DONE → harvest, confirm muon-HR-s1 starts r65
+- [x] 08:40Z review: adam-H-s1 r96 ckpt ✓ (147 GB free); soap-HRsep-s1 r80 (no ckpt, needs 166); Adam r81–96 gaps 2.9/4.5 vs replicate +7.6
