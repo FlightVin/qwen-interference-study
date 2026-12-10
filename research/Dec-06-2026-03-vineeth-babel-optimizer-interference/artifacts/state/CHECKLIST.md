@@ -122,8 +122,11 @@
 - [ ] Every in-scope Phase A trajectory ≥ r96 by the data cutoff (target 11 Dec ≈06:00Z); track per run in each review
 - [x] 22:40Z: adam-HRsep-s1 r80 write watched (check21/22) → FAILED 23:15Z (iostream); archive6 verified; resumed from r64 as job 11469076
 - [ ] Report: Adam s1 separate-state at r80 from archive (validity substitute "A-adam-HRsep-s1": "../export_archive/A-adam-HRsep-s1-attempt-r80"), flagged
-- [ ] Stagger adam-HRsep-s1 resumed r80 write (≈05Z+) against soap-HR-s1 r80 write
-- [ ] soap-HRsep-s1 r32 write open since 20:25Z (full sizes ≈22:56Z) — confirm commit or failure (failure → restart from r1; report unaffected)
+- [ ] Stagger adam-HRsep-s1 resumed r80 write (≈05Z+) against soap-HR-s1 r80 write (resume confirmed: start round 65)
+- [x] soap-HRsep-s1 r32 write FAILED 23:24Z; cancelled 23:40Z; archive7 verified (attempt2-r32); fresh restart job 11469259 running 23:50Z
+- [ ] soap-HRsep-s1 restart r16 write (126 GB, ≈04–05Z): stagger against adam-HRsep-s1 r80 and soap-HR-s1 r80
+- [ ] Free space: 116 GB SOAP partial deleted 23:42Z but df freed ≈6 GB — recheck ≈00:45Z (soap-HR-s1 r64 write needs ≈102 GB)
+- [ ] muon-HRsep-s0 r32 training round very low (math 1.6%, pz 3.1%) — watch r33–36
 - [ ] SOAP-HRsep checkpoints: soap-HRsep-s0 r64 written ✓ (21:32Z, free 181 GB); soap-HRsep-s1 r48 SKIPPED (22:36Z, 55 GB free; needs 166 GB) — runs without checkpoint until disk frees (≈ 09Z 10 Dec)
 - [x] adam-HR-s1 DONE r128 (19:39Z harvest): held-out math 10.35 / puzzle 51.76, panel 23.93 / 26.61; math truncation 21%
 - [x] soap-HR-s0 DONE r128 (19:50Z harvest): held-out math 15.43 / puzzle 46.88, panel 23.14 / 27.02; math truncation 21%
