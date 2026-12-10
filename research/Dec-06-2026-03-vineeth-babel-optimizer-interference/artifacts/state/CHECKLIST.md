@@ -169,3 +169,4 @@
 - [ ] adam-H-s0-rep DONE → harvest; confirm muon-HRsep-s0 starts
 - [x] 11:40Z review: soap-HRsep-s0 r112 ckpt ✓ (first since r64); concurrent-write risk 12–14Z recorded (soap-HRsep-s1 first write + soap-HR-s1 r64 + adam-H-s1 r112), no intervention
 - [ ] Report: SOAP s0 shared-state gap peaks 8 (r81–96) and closes to ≈1 by r113–128 → "delay, not lower ceiling" (one seed); compare held-out r128 soap-H-s0 vs soap-HR-s0
+- [ ] Report: held-out math at r128 favours shared-state on SOAP s0 (15.4 vs 8.4) despite slower training math; noisy between evals → use build held-out trajectories + CIs, not point values; state generalization direction separately
