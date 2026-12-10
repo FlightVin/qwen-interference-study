@@ -156,3 +156,4 @@
 - [x] 05:40Z review: r80 checkpoints adam-HR-s0 ✓ adam-H-s1 ✓, rep skipped (concurrent-write race, guard worked); Adam r65–80 gaps 6.0 / 7.9 vs replicate +4.2
 - [x] 06:40Z review: soap-HRsep-s0 r96 ✓ (ckpt r64 kept); SOAP s0 r81–96 math-only 37.0 / shared 29.0 [76.0] / separate 36.2 [72.4]; Adam replicate partial r81–96 offset ≈ +7
 - [ ] Report: if the Adam replicate offset stays ≥ 7 for r81–96, present Adam as "direction consistent, size not resolved"
+- [x] soap-H-s1 DONE r128 (07:30Z); harvested; held-out math 6.15 / puzzles 2.34; soap-HR-s1 started on o9-32 (confirm r49)
