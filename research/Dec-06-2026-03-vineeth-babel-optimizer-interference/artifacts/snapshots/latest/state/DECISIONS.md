@@ -454,3 +454,8 @@ rewritten after commit, so continuity had to be proven, not assumed.
   3. **Intermediate report:** use the archived attempt for soap-HR-s1 (substitute in validity.json). The SOAP s1 pair is reported at a common horizon of r80, flagged. The resumed run reaches r96 at about 13Z on 11 Dec, which is too late for the cutoff and review.
   4. **Final r128 update:** use the resumed run. Rounds 49–80 of the archived attempt vs the resume, from the same r48 state, are a third same-state replicate reference (GPU nondeterminism only).
 - **Not changed.** Checkpoint cadence and the guard code are pinned per job. The concurrent-write risk is recorded as the main study limitation on infrastructure; it does not bias the comparisons, because affected runs are resumed from exact fp32 state.
+
+## 2026-12-10 20:35Z — muon-HRsep-s0 r32 write failed; archive r1–32, resume from r16
+- Same iostream failure as soap-HR-s1 at 20:11Z, in the same three-writer window. archive4 verified r1–32 and then removed the partial ckpt.tmp. Resumed from the fp32 r16 checkpoint at nice 800.
+- Report: muon-HRsep-s0 is flagged incomplete. The cutoff build uses the longer of the resumed run's committed rounds and the archived r1–32 (validity substitute if the archive is longer).
+- Pattern: every failure today had two or more large writes in flight. This supports the concurrent-writer explanation over random nas5 faults. It does not bias the comparisons, because affected runs resume from exact fp32 state.

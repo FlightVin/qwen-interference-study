@@ -204,3 +204,6 @@
 - [ ] Final r128 update: archived soap-HR-s1 r49–80 vs resumed r49–80 = same-state replicate reference
 - [x] Owner instruction 10 Dec ~19:55Z: Markdown report only, no PDF — recorded (OWNER-INSTRUCTIONS, STATE, DECISIONS); stale report.pdf removed
 - [ ] Report rewrite: remove pandoc-only syntax (e.g. `{width=62%}` after images, LaTeX-only constructs) so report.md renders as plain Markdown; drop the PDF build command from the report
+- [x] muon-HRsep-s0 r32 write FAILED 20:19Z → archive4 verified r1–32 → partial ckpt deleted → resubmitted from r16 (nice 800)
+- [ ] Confirm muon-HRsep-s0 "start round 17" (second resume)
+- [ ] At cutoff: muon-HRsep-s0 — use the longer of resumed committed rounds vs archive A-muon-HRsep-s0-attempt-r32 (substitute if archive longer)
