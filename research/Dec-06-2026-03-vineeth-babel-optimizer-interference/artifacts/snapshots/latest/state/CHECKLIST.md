@@ -175,7 +175,9 @@
 - [x] 12:40Z review: adam-H-s1 r112 ckpt ✓ (188 GB free); muon-HRsep-s0 fresh r1 started 11:41Z; Adam r97–112 gaps 3.7/3.6 vs replicate +6.9
 - [x] INCIDENT 13:34Z soap-HRsep-s1 first ckpt write failed (iostream; concurrent with muon-HRsep-s0 r16 write); job cancelled 13:43Z (hung)
 - [x] archive2 verified (r1–96, cmp) and partial ckpt.tmp deleted; restart 11463299 released ≈ 14:00Z
-- [ ] Confirm soap-HRsep-s1 restart "start round 1"; recheck free space (38 GB right after delete)
+- [x] soap-HRsep-s1 restart "start round 1" 14:21Z (p9-16)
+- [x] muon-HRsep-s0 FAILED 14:01Z (NFS EINTR on log append); resubmitted 11463714 from r16
+- [ ] Confirm muon-HRsep-s0 "start round 17"; recheck free space (38 GB right after delete)
 - [x] Build supports validity.json "substitute" (tested on simulated restart); export6 recipe exports phaseA/archive too
 - [ ] At cutoff: submit export6; pull export + export_archive; validity.json substitute {"A-soap-HRsep-s1": "../export_archive/A-soap-HRsep-s1-attempt1"}; flag crash + restart in report
 - [ ] Report: state that no single-seed HR−H effect at R=96 exceeds the same-seed replicate gap (+4.62)
