@@ -114,7 +114,7 @@
 - [ ] Wave 2 (06:40Z order: soap-HR-s1, muon-HR-s1, adam-HR-s0, sgd-HR-s1, soap-H-s1; slots ≈ 10 Dec 06:30–18:30Z): as general runs reach r128, move the 5 resumes + adam-HRsep-s1, sgd-HRsep-s1, rep from preempt to general if preempt has not started them (resumes first; they need 2.5–9 h to r96)
 - [x] Checkpoint guard: first write sized from live state for all optimizers (df74617); 16 pending jobs resubmitted on it (05:50Z)
 - [x] Muon r64 evals: muon-H-s0 2 h 11 m, muon-HR-s0 2 h 56 m (06:40Z) — long generations, not hangs (muon-H-s0 since 02:36Z, muon-HR-s0 since 03:25Z): confirm r64 line by 06:30Z, else inspect processes before any action
-- [ ] Reviews are session-bound: 07:40–11:40Z missed (session blocked 6 h), logged in reviews 13:05Z
+- [ ] Reviews are session-bound: 07:40–11:40Z missed (session blocked 6 h), logged in reviews 13:05Z; 01:40Z 10 Dec interrupted by a GitHub/Babel connectivity failure, logged 02:45Z
 - [x] sgd-H-s0 zero math success r101–103: held-out math truncation 75% at r96 (export2) → length blow-up, consistent with learning collapse; run descoped at r111
 - [x] Owner 14:35Z/14:50Z: priority Adam > SOAP > Muon; SGD descoped (5 jobs cancelled, data kept); nice order set (DECISIONS 14:55Z)
 - [ ] Report: SGD section reframed as descoped/exploratory (sgd-HR-s0 r128, sgd-H-s0 r111, sgd-HR-s1 r80)
@@ -145,7 +145,8 @@
 - [ ] Report: compare one-seed H-vs-HR gaps against the same-seed replicate spread (adam-H-s0-rep), not only the round bootstrap — replicate gap +1.2 (r1–16), +3.9 (r17–32), +5.5 (r33–42); blocks.md now has a noise-reference table (make_all.replicate_gap, tested on export4); report text still to use it at the cutoff rewrite
 - [x] 00:20Z 10 Dec: adam-HR-s0 r80 checkpoint write failed (NFS I/O, not full); r64 intact; partial deleted (clean2); resubmitted job 11456251 nice 200 from r64
 - [x] export4 harvested (00:41Z); validity.json → export4, adam-HR-s0 = 64; scratch rebuild OK (11 tests pass)
-- [ ] Confirm adam-HR-s0 resume prints 'start round 65' (job 11456251)
+- [x] adam-HR-s0 resume printed 'start round 65' (01:22Z) ✓
 - [x] 00:40Z (10 Dec) review: soap-H-s1 resumed r81 ✓; export4 ✓; replicate gap ≈ Adam s0 H–HR gap → noise yardstick
 - [ ] export5 ≈ 13Z 10 Dec
 - [x] muon-HR-s0 DONE r128 (00:58Z); harvested; held-out math 3.81 / puzzles 15.04; adam-HR-s0 started on n5-24
+- [x] 02:40Z (10 Dec) review: 87 GB free (check15), no orphans; replicate gap r33–48 +6.7, r49–63 +3.1
