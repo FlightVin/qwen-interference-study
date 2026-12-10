@@ -161,7 +161,9 @@
 - [x] soap-HR-s1 "start round 49" confirmed 08:06Z
 - [x] adam-H-s0 DONE r128 (09:34Z); harvested; held-out math 7.32 / puzzles 3.22
 - [x] muon-HR-s1 started t5-24 ≈ 09:37Z
-- [ ] Confirm muon-HR-s1 "start round 65"
+- [x] muon-HR-s1 "start round 65" confirmed 09:52Z
 - [x] 08:40Z review: adam-H-s1 r96 ckpt ✓ (147 GB free); soap-HRsep-s1 r80 (no ckpt, needs 166); Adam r81–96 gaps 2.9/4.5 vs replicate +7.6
 - [x] 09:40Z review: adam-HR-s0 r96 ckpt ✓; adam-HRsep-s1 long r64 eval (GPU 100%, busy); Adam r81–96 gaps 2.3/4.5; replicate r97–112 +6.9
-- [ ] Report (exploratory): Adam separate-state s0 below math-only by ≈10 (r97–112) while SOAP separate-state tracks math-only; check adam-HRsep-s1 r65–96
+- [ ] Report (exploratory): Adam separate-state mixed across seeds (s0 ≈ −10 in r97–112; s1 ≈ +1 in r49–64); SOAP separate-state tracks math-only; recheck adam-HRsep-s1 r65–96
+- [x] 10:40Z review: adam-HRsep-s1 r64 ckpt ✓ at 168 GB free; SOAP HRsep checkpoints now fit (166) → expect free ≈ 42 GB after soap-HRsep-s1 first write (accepted)
+- [ ] adam-H-s0-rep DONE → harvest; confirm muon-HRsep-s0 starts
