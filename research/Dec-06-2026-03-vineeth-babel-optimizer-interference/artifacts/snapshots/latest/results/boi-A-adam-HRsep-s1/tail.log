@@ -1,0 +1,40 @@
+[2026-12-10 18:14:59] 
+[2026-12-10 18:14:59] Original exception was:
+[2026-12-10 18:14:59] Traceback (most recent call last):
+[2026-12-10 18:14:59]   File "<frozen runpy>", line 198, in _run_module_as_main
+[2026-12-10 18:14:59]   File "<frozen runpy>", line 88, in _run_code
+[2026-12-10 18:14:59]   File "/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-A-adam-HRsep-s1-50a0483/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/code/boi/run.py", line 535, in <module>
+[2026-12-10 18:14:59]     main()
+[2026-12-10 18:14:59]   File "/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-A-adam-HRsep-s1-50a0483/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/code/boi/run.py", line 458, in main
+[2026-12-10 18:14:59]     secs = save_ckpt(run_dir, trainer, r, {"run_id": a.run_id})
+[2026-12-10 18:14:59]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-10 18:14:59]   File "/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-A-adam-HRsep-s1-50a0483/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/code/boi/run.py", line 175, in save_ckpt
+[2026-12-10 18:14:59]     list(ex.map(lambda kv: torch.save(kv[1], tmp / kv[0]), parts.items()))
+[2026-12-10 18:14:59]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+[2026-12-10 18:14:59]     yield _result_or_cancel(fs.pop())
+[2026-12-10 18:14:59]           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-10 18:14:59]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+[2026-12-10 18:14:59]     return fut.result(timeout)
+[2026-12-10 18:14:59]            ^^^^^^^^^^^^^^^^^^^
+[2026-12-10 18:14:59]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+[2026-12-10 18:14:59]     return self.__get_result()
+[2026-12-10 18:14:59]            ^^^^^^^^^^^^^^^^^^^
+[2026-12-10 18:14:59]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+[2026-12-10 18:14:59]     raise self._exception
+[2026-12-10 18:14:59]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+[2026-12-10 18:14:59]     result = self.fn(*self.args, **self.kwargs)
+[2026-12-10 18:14:59]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-10 18:14:59]   File "/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-A-adam-HRsep-s1-50a0483/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/code/boi/run.py", line 175, in <lambda>
+[2026-12-10 18:14:59]     list(ex.map(lambda kv: torch.save(kv[1], tmp / kv[0]), parts.items()))
+[2026-12-10 18:14:59]                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-10 18:14:59]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/torch/serialization.py", line 1002, in save
+[2026-12-10 18:14:59]     with _open_zipfile_writer(f) as opened_zipfile:
+[2026-12-10 18:14:59]          ^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-10 18:14:59]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/torch/serialization.py", line 834, in __exit__
+[2026-12-10 18:14:59]     self.file_like.write_end_of_file()
+[2026-12-10 18:14:59] RuntimeError: basic_ios::clear: iostream error
+[2026-12-10 18:15:01] CUDA Error: invalid argument at /workspace/csrc/cumem_allocator.cpp:258
+[2026-12-10 18:15:17] [+22647s] PHASE train -- FAILED (status 1)
+[2026-12-10 18:15:17] [+22647s] ===== AE JOB END  status=1  elapsed=22647s =====
+[2026-12-10 18:15:17] [+22647s] NOT complete. If this was a preemption Slurm has already requeued the
+[2026-12-10 18:15:17] [+22647s] same JobID; a dependent afterany job correctly stays PENDING.

@@ -1,0 +1,37 @@
+== host babel-p5-16 2026-12-10T23:17:57Z
+nas5:/srv/nfs/data/user_data/vineethb  500G  447G   54G  90% /data/user_data/vineethb
+run dir:
+total 8136
+drwxr-xr-x  4 vineethb vineethb      15 Dec 10 17:03 .
+drwxr-xr-x 24 vineethb vineethb      24 Dec 10 08:56 ..
+drwxr-xr-x  2 vineethb vineethb       8 Dec 10 05:10 ckpt
+-rw-r--r--  1 vineethb vineethb    1295 Dec 10 17:03 ckpt_log.jsonl
+drwxr-xr-x  2 vineethb vineethb       7 Dec 10 17:03 ckpt.tmp2662943
+-rw-r--r--  1 vineethb vineethb   23372 Dec 10 17:03 evals.jsonl
+-rw-r--r--  1 vineethb vineethb 1570828 Dec 10 15:40 groups.jsonl
+-rw-r--r--  1 vineethb vineethb   92317 Dec  9 15:01 probe0.pt
+-rw-r--r--  1 vineethb vineethb  129710 Dec 10 17:03 rounds.jsonl
+-rw-r--r--  1 vineethb vineethb    4529 Dec  7 18:30 run_start_1796686254.json
+-rw-r--r--  1 vineethb vineethb    4531 Dec  7 20:11 run_start_1796692284.json
+-rw-r--r--  1 vineethb vineethb    4530 Dec  9 15:01 run_start_1796846468.json
+-rw-r--r--  1 vineethb vineethb    4531 Dec 10 12:25 run_start_1796923508.json
+-rw-r--r--  1 vineethb vineethb   55339 Dec 10 11:57 schedule.json
+-rw-r--r--  1 vineethb vineethb 9326035 Dec 10 15:44 steps.jsonl
+same-name jobs: none
+ARCHIVED ckpt_log.jsonl 1295
+ARCHIVED evals.jsonl 23372
+ARCHIVED groups.jsonl 1570828
+ARCHIVED probe0.pt 92317
+ARCHIVED rounds.jsonl 129710
+ARCHIVED run_start_1796686254.json 4529
+ARCHIVED run_start_1796692284.json 4531
+ARCHIVED run_start_1796846468.json 4530
+ARCHIVED run_start_1796923508.json 4531
+ARCHIVED schedule.json 55339
+ARCHIVED steps.jsonl 9326035
+archived last round: 80
+DELETE A-adam-HRsep-s1/ckpt.tmp2662943: 40G cf.pt diag.pt opt.pt optR.pt weights.pt 
+  removed
+committed ckpt round: 64
+nas5:/srv/nfs/data/user_data/vineethb  500G  407G   94G  82% /data/user_data/vineethb
+== end 2026-12-10T23:18:23Z

@@ -120,7 +120,10 @@
 - [ ] Report: SGD section reframed as descoped/exploratory (sgd-HR-s0 r128, sgd-H-s0 r111, sgd-HR-s1 r80)
 - [x] Descoped SGD checkpoints sgd-HR-s1 r80 (20.6 GB) and sgd-H-s0 r96 (13.8 GB): owner approved ≈22:44Z; deleted by storage-delete5 (22:46Z); verify free space at 23:40Z review
 - [ ] Every in-scope Phase A trajectory ≥ r96 by the data cutoff (target 11 Dec ≈06:00Z); track per run in each review
-- [ ] 22:40Z: adam-HRsep-s1 r80 write opt.pt stuck at 1.4 GB since 22:32Z (check21); recheck after soap-HRsep-s1 r32 write completes (check22); still stuck at ≈23:30Z → hang procedure (archive r1–80, resume r64, report at r80 flagged)
+- [x] 22:40Z: adam-HRsep-s1 r80 write watched (check21/22) → FAILED 23:15Z (iostream); archive6 verified; resumed from r64 as job 11469076
+- [ ] Report: Adam s1 separate-state at r80 from archive (validity substitute "A-adam-HRsep-s1": "../export_archive/A-adam-HRsep-s1-attempt-r80"), flagged
+- [ ] Stagger adam-HRsep-s1 resumed r80 write (≈05Z+) against soap-HR-s1 r80 write
+- [ ] soap-HRsep-s1 r32 write open since 20:25Z (full sizes ≈22:56Z) — confirm commit or failure (failure → restart from r1; report unaffected)
 - [ ] SOAP-HRsep checkpoints: soap-HRsep-s0 r64 written ✓ (21:32Z, free 181 GB); soap-HRsep-s1 r48 SKIPPED (22:36Z, 55 GB free; needs 166 GB) — runs without checkpoint until disk frees (≈ 09Z 10 Dec)
 - [x] adam-HR-s1 DONE r128 (19:39Z harvest): held-out math 10.35 / puzzle 51.76, panel 23.93 / 26.61; math truncation 21%
 - [x] soap-HR-s0 DONE r128 (19:50Z harvest): held-out math 15.43 / puzzle 46.88, panel 23.14 / 27.02; math truncation 21%
