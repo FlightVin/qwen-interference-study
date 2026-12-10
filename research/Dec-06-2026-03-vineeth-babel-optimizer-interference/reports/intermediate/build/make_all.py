@@ -324,14 +324,42 @@ def blocks(runs, size=16):
             trs.append([rid, row["rounds"], f(row["math"], 1, True), f(row["puzzle"], 1, True),
                         f(row["math_trunc"], 1, True), "partial" if len(rr) < size else ""])
         out[rid] = rows
-    write_json("blocks.json", out)
+    rep = replicate_gap(runs, size)
+    write_json("blocks.json", {**out, "_replicate_gap": rep})
+    rtrs = [[g["rounds"], f(g["original"], 1, True), f(g["replicate"], 1, True), ("n/a" if g["gap"] is None else f"{100 * g['gap']:+.1f}"),
+             "partial" if g["partial"] else ""] for g in rep]
     write_md("blocks.md", "\n".join([
         "# Training success per 16-round block (%)", "",
         "Mean over the block's valid rounds of per-round success on the round's training answers (math: 128 "
         "answers; puzzle: 128 answers in mixed runs). Math truncated = share of math training answers at the "
         "token limit.", "",
-        table(["run", "rounds", "math success %", "puzzle success %", "math truncated %", "note"], trs)]))
+        table(["run", "rounds", "math success %", "puzzle success %", "math truncated %", "note"], trs), "",
+        "## Noise reference: same-seed replicate (Adam, math-only, seed 0)", "",
+        "The replicate repeats A-adam-H-s0 with the same seed, items, code and GPU type. Only GPU run-to-run "
+        "nondeterminism differs. The gap is replicate minus original, over the rounds both runs have in the block. "
+        "A one-seed difference between conditions that is not larger than this gap cannot be told apart from noise.", "",
+        table(["rounds", "original math %", "replicate math %", "gap (points)", "note"], rtrs) if rtrs
+        else "(replicate has no valid rounds yet)"]))
     return out
+
+
+def replicate_gap(runs, size=16, orig="A-adam-H-s0", rep="A-adam-H-s0-rep"):
+    """Per block: math success of the same-seed replicate minus the original, over the rounds both runs have
+    (a partial block is matched round for round)."""
+    ro, rr = runs.get(orig), runs.get(rep)
+    if ro is None or rr is None:
+        return []
+    n = min(A.n_valid(ro), A.n_valid(rr))
+    res = []
+    for b0 in range(0, n, size):
+        b1 = min(b0 + size, n)
+        def mean(r):
+            v = [x["math"]["success"] for x in r["rounds"][b0:b1] if x.get("math") and x["math"].get("success") is not None]
+            return sum(v) / len(v) if v else None
+        o, p = mean(ro), mean(rr)
+        res.append({"rounds": f"{b0 + 1}-{b1}", "n_rounds": b1 - b0, "original": o, "replicate": p,
+                    "gap": (p - o) if (o is not None and p is not None) else None, "partial": (b1 - b0) < size})
+    return res
 
 
 def signal(runs, item_base):
