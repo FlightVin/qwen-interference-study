@@ -142,7 +142,7 @@
 - [ ] After all runs reach 128: update the report with complete results (intermediate version preserved)
 - [x] 22:40Z review: storage-check12 (51 GB free; ckpts 452 GB); adam-H-s1 r48 + adam-H-s0-rep r16 + soap-HRsep-s1 r48 checkpoints skipped; replicate r1 matches
 - [x] 23:40Z review: storage 83 GB free after SGD deletion (check13); Adam checkpoints fit again; replicate vs original r17–31 gap 3.5 pts (noise yardstick for the report)
-- [ ] Report: compare one-seed H-vs-HR gaps against the same-seed replicate spread (adam-H-s0-rep), not only the round bootstrap — replicate gap 3.9 (r17–32), ≈ 5 (r33–48); add a replicate-gap row to blocks/contrasts as the noise reference
+- [ ] Report: compare one-seed H-vs-HR gaps against the same-seed replicate spread (adam-H-s0-rep), not only the round bootstrap — replicate gap +1.2 (r1–16), +3.9 (r17–32), +5.5 (r33–42); blocks.md now has a noise-reference table (make_all.replicate_gap, tested on export4); report text still to use it at the cutoff rewrite
 - [x] 00:20Z 10 Dec: adam-HR-s0 r80 checkpoint write failed (NFS I/O, not full); r64 intact; partial deleted (clean2); resubmitted job 11456251 nice 200 from r64
 - [x] export4 harvested (00:41Z); validity.json → export4, adam-HR-s0 = 64; scratch rebuild OK (11 tests pass)
 - [ ] Confirm adam-HR-s0 resume prints 'start round 65' (job 11456251)
