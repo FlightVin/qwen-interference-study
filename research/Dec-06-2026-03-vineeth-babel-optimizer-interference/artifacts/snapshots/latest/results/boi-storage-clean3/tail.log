@@ -1,0 +1,11 @@
+[2026-12-10 11:47:38] [+0s] ===== AE JOB START =====
+[2026-12-10 11:47:38] [+0s] exp=boi-storage-clean3  sha=50a048352cd813f94c877ae901728a05c2d49cae  job=11465311  node=babel-aa9-20
+[2026-12-10 11:47:38] [+0s] restart=0  qos=preempt_cpu_qos  part=preempt
+[2026-12-10 11:47:38] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-storage-clean3-50a0483 git=50a0483
+[2026-12-10 11:47:38] [+0s] PHASE clean -- running
+[2026-12-10 11:47:58] [+20s] PHASE clean -- ok
+[2026-12-10 11:47:58] [+20s] ===== AE JOB END  status=0  elapsed=20s =====
+[2026-12-10 11:47:58] [+20s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-storage-clean3/50a0483-f1390b4e1548:
+[2026-12-10 11:47:58] [+20s]   drwxr-xr-x 2 vineethb vineethb   3 Dec 10 11:47 .
+[2026-12-10 11:47:58] [+20s]   drwxr-xr-x 3 vineethb vineethb   3 Dec 10 11:47 ..
+[2026-12-10 11:47:58] [+20s]   -rw-r--r-- 1 vineethb vineethb 292 Dec 10 11:47 clean.txt

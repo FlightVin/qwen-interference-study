@@ -1,0 +1,6 @@
+== host babel-aa9-20 2026-12-10T16:47:38Z
+nas5:/srv/nfs/data/user_data/vineethb  500G  417G   84G  84% /data/user_data/vineethb
+SKIP owning job in queue
+committed ckpt round: 64
+nas5:/srv/nfs/data/user_data/vineethb  500G  417G   84G  84% /data/user_data/vineethb
+== end 2026-12-10T16:47:58Z

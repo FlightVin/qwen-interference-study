@@ -185,4 +185,8 @@
 - [x] 14:40Z review: soap-HR-s1 r64 ckpt skipped (41 GB, before reclaim); Adam s1 gap closed by r113–128 (29.3 vs 29.7)
 - [ ] Report: shared-state gap closes late on 2 of 3 complete pairs (SOAP s0, Adam s1) → "slower early, similar by r128"; check adam-HR-s0 r113–128
 - [x] 15:40Z review: adam-HRsep-s1 r80 write stuck > 70 min (check17: sizes final, mtimes advancing → NFS resend loop)
-- [ ] 16:40Z: if adam-HRsep-s1 still has no "checkpoint r80" → cancel, verify + delete partial ckpt.tmp2483574, resubmit from r64
+- [x] 16:40Z: adam-HRsep-s1 r80 write hung 2 h 10 min → cancelled 16:41Z (node v9-28 draining, Kill task failed); resubmitted job 11465313 nice 0 (resume r64); clean3 SKIPPED (same-name pending job) → clean4 by job id
+- [x] clean4 deleted ckpt.tmp2483574 (16:49Z; committed r64 intact)
+- [ ] Confirm adam-HRsep-s1 "start round 65"; watch its r80 write (> 3 h hang → report at last complete round, flagged)
+- [ ] muon-HRsep-s1 r16 write hung since 16:13Z (check18): if still hung while an Adam/SOAP job waits for a GPU → cancel and restart from r1 (no committed ckpt)
+- [x] Escalated nas5 NFS instability to owner (16:55Z; second I/O hang)
