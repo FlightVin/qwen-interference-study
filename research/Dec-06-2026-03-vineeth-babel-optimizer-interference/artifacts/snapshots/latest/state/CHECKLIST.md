@@ -147,7 +147,8 @@
 - [x] export4 harvested (00:41Z); validity.json → export4, adam-HR-s0 = 64; scratch rebuild OK (11 tests pass)
 - [x] adam-HR-s0 resume printed 'start round 65' (01:22Z) ✓
 - [x] 00:40Z (10 Dec) review: soap-H-s1 resumed r81 ✓; export4 ✓; replicate gap ≈ Adam s0 H–HR gap → noise yardstick
-- [ ] export5 ≈ 13Z 10 Dec
+- [x] export5 submitted 12:45Z (job 11462670)
+- [ ] Pull export5; update validity.json (adam-HR-s0, soap-H-s1 no longer stale; soap-HR-s1, muon-HR-s1 training); rebuild in scratch; check headline numbers
 - [x] muon-HR-s0 DONE r128 (00:58Z); harvested; held-out math 3.81 / puzzles 15.04; adam-HR-s0 started on n5-24
 - [x] 02:40Z (10 Dec) review: 87 GB free (check15), no orphans; replicate gap r33–48 +6.7, r49–63 +3.1
 - [x] 03:40Z review: adam-H-s0 r96 ✓ (ckpt r96), soap-H-s1 r96 ✓ (ckpt r80 kept); soap-HRsep-s1 long r64 eval, GPU 100% (not hung); replicate gap r49–64 +4.1
@@ -171,3 +172,4 @@
 - [ ] Report: SOAP s0 shared-state gap peaks 8 (r81–96) and closes to ≈1 by r113–128 → "delay, not lower ceiling" (one seed); compare held-out r128 soap-H-s0 vs soap-HR-s0
 - [ ] Report: held-out math at r128 favours shared-state on SOAP s0 (15.4 vs 8.4) despite slower training math; noisy between evals → use build held-out trajectories + CIs, not point values; state generalization direction separately
 - [ ] Report: use same-seed held-out gap (+4.3 math, +6.5 panel at r128) as the held-out noise reference; truncation also drifts between same-seed runs (4.6% vs 21.6%)
+- [x] 12:40Z review: adam-H-s1 r112 ckpt ✓ (188 GB free); muon-HRsep-s0 fresh r1 started 11:41Z; Adam r97–112 gaps 3.7/3.6 vs replicate +6.9
