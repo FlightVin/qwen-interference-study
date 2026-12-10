@@ -1,0 +1,11 @@
+[2026-12-10 17:41:52] [+0s] ===== AE JOB START =====
+[2026-12-10 17:41:52] [+0s] exp=boi-storage-check21  sha=7796b1fbfc7c6f2b862cf89c91b09a5577d2ed4b  job=11468766  node=babel-l5-20
+[2026-12-10 17:41:52] [+0s] restart=0  qos=preempt_cpu_qos  part=preempt
+[2026-12-10 17:41:52] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-storage-check21-7796b1f git=7796b1f
+[2026-12-10 17:41:52] [+0s] PHASE check -- running
+[2026-12-10 17:42:52] [+60s] PHASE check -- ok
+[2026-12-10 17:42:52] [+60s] ===== AE JOB END  status=0  elapsed=60s =====
+[2026-12-10 17:42:52] [+60s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-storage-check21/7796b1f-10293d746ea3:
+[2026-12-10 17:42:52] [+60s]   drwxr-xr-x 2 vineethb vineethb    3 Dec 10 17:42 .
+[2026-12-10 17:42:52] [+60s]   drwxr-xr-x 3 vineethb vineethb    3 Dec 10 17:41 ..
+[2026-12-10 17:42:52] [+60s]   -rw-r--r-- 1 vineethb vineethb 6761 Dec 10 17:42 check21.txt
