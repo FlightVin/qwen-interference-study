@@ -196,3 +196,4 @@
 - [x] adam-H-s1 DONE r128 + harvested (held-out math 10.16 vs HR 10.35; puzzles 4.4 vs 51.8)
 - [x] soap-HRsep-s0 DONE r128 + harvested (held-out math H 8.4 / HR 15.4 / HRsep 12.4; puzzles 2.5 / 46.9 / 45.4)
 - [ ] Report: at r128, held-out math of puzzle-mixed runs ≥ math-only on SOAP s0 and Adam s1 (within held-out noise); puzzle gain large — use as generalization evidence with CIs
+- [ ] 19–21Z: four checkpoint writes may overlap (muon-HRsep-s0 r32, muon-HR-s1 r96, soap-HR-s1 r80, adam-HRsep-s1 r80) — check each completes; failure → resume at once
