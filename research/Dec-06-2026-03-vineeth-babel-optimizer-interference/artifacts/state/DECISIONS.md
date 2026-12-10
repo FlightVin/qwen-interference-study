@@ -459,3 +459,8 @@ rewritten after commit, so continuity had to be proven, not assumed.
 - Same iostream failure as soap-HR-s1 at 20:11Z, in the same three-writer window. archive4 verified r1–32 and then removed the partial ckpt.tmp. Resumed from the fp32 r16 checkpoint at nice 800.
 - Report: muon-HRsep-s0 is flagged incomplete. The cutoff build uses the longer of the resumed run's committed rounds and the archived r1–32 (validity substitute if the archive is longer).
 - Pattern: every failure today had two or more large writes in flight. This supports the concurrent-writer explanation over random nas5 faults. It does not bias the comparisons, because affected runs resume from exact fp32 state.
+
+## 2026-12-10 20:41Z — Stagger large checkpoint writes by hand
+- Every write failure today had two or more large writes in flight, and single writes have all succeeded. Running jobs cannot change their checkpoint cadence, because the code is pinned.
+- Rule from now: when a large write is in progress and a lower-priority job is about to start one, cancel the lower-priority job before its write, if it has a committed checkpoint and loses little. Archive its logs first and resubmit it with a delayed StartTime so its next write falls in a quiet window. Never cancel a job that is in the middle of a write.
+- Applied: muon-HRsep-s1 cancelled in its r32 eval (loses r17–31; archive5 verified), so it does not overlap soap-HRsep-s1's 126 GB r32 write (that run has no committed checkpoint). Resubmitted with StartTime 21:43Z.
