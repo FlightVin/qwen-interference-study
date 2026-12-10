@@ -412,3 +412,8 @@ rewritten after commit, so continuity had to be proven, not assumed.
   writing at the same time can both pass and dip below the 40 GB reserve (seen here: ≈ 20 GB minimum). A failed write never
   touches the committed checkpoint, so the cost is at most one lost checkpoint interval. A code change mid-matrix would put
   running and resubmitted jobs on different guard code, so none is made.
+
+## 2026-12-10 07:45Z — Adam effect size reported against the replicate spread
+- Trigger set at 06:40Z: if the same-seed replicate offset stays at 7 points or more for rounds 81–96, the report presents Adam as "direction consistent, size not resolved".
+- Observed: the replicate offset for rounds 81–96 was +7.6 points. The Adam shared-state gaps were 2.9 points (seed 0, partial) and 3.9 points (seed 1).
+- Decision: the intermediate report states the Adam direction (math-only above shared-state on both seeds in every block). It quotes no Adam effect size without the replicate spread of about 4–8 points next to it. Runs are unchanged.
