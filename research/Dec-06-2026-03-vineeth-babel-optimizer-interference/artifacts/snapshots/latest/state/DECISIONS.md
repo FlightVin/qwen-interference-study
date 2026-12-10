@@ -417,3 +417,19 @@ rewritten after commit, so continuity had to be proven, not assumed.
 - Trigger set at 06:40Z: if the same-seed replicate offset stays at 7 points or more for rounds 81–96, the report presents Adam as "direction consistent, size not resolved".
 - Observed: the replicate offset for rounds 81–96 was +7.6 points. The Adam shared-state gaps were 2.9 points (seed 0, partial) and 3.9 points (seed 1).
 - Decision: the intermediate report states the Adam direction (math-only above shared-state on both seeds in every block). It quotes no Adam effect size without the replicate spread of about 4–8 points next to it. Runs are unchanged.
+
+## 2026-12-10 13:50Z — soap-HRsep-s1 crashed at its first checkpoint (r96); archive attempt 1, restart from r1
+- **Event.**
+  - At r96 (12:47Z) soap-HRsep-s1 began its first checkpoint write (126 GB; guard: 188 GB free).
+  - At 13:05Z muon-HRsep-s0 began its r16 write (guard: 102 GB free, need sized from live state), while the SOAP write was still in progress.
+  - At 13:34Z the SOAP write failed with `RuntimeError: basic_ios::clear: iostream error`, the same signature as adam-HR-s0 at 00:17Z.
+  - The process then hung in CUDA teardown; the job showed RUNNING with no progress, so it was cancelled at 13:43Z.
+  - The run had never committed a checkpoint.
+- **Cause.** The known concurrent-writer race: the guard reads free space at the start and does not count bytes still to come from a write already in progress. This is the second failure of this kind (adam-HR-s0 00:17Z). Muon's write succeeded.
+- **Decision.**
+  1. Archive every log of attempt 1 (rounds, evals, steps, groups, ckpt log, schedule, probe, run_start; r1–96 including the r96 eval) to `phaseA/archive/A-soap-HRsep-s1-attempt1/` and verify byte-identical copies. Only then delete the partial `ckpt.tmp125460` (no meta.json).
+  2. Restart soap-HRsep-s1 from r1 with the same seed and the same code. `git diff df74617 HEAD -- code/` is empty. This is a fresh start, not a mid-run reset of optimizer state, and it does not resume from BF16.
+  3. **Intermediate report (r96 horizon):** use attempt 1 for soap-HRsep-s1. It is a complete, uninterrupted trajectory through r96 with its r96 eval. Flag in the report that this run crashed after r96 and was restarted.
+  4. **Final r128 update:** use the restarted run (r1–128). Report attempt 1 vs restart at matching rounds as a second same-seed replicate (SOAP), labelled as such.
+- **Safety.** The restart job was submitted with `afterany` on the archive job and then **held** by hand. It is released only after the archive output is checked, so a failed archive cannot let the restart truncate the logs. archive1 aborted correctly because the held restart has the same job name. archive2 accepts only a user-held same-name job.
+- **Not changed.** The guard code is pinned per job. A shared write reservation would only work if every writer used it, so it is recorded as a known limitation for any future study.

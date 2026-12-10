@@ -1,0 +1,16 @@
+== host babel-n9-32 2026-12-10T13:45:03Z
+nas5:/srv/nfs/data/user_data/vineethb  500G  469G   32G  94% /data/user_data/vineethb
+run dir:
+total 9634
+drwxr-xr-x  3 vineethb vineethb       11 Dec 10 07:46 .
+drwxr-xr-x 23 vineethb vineethb       23 Dec 10 06:40 ..
+-rw-r--r--  1 vineethb vineethb      729 Dec 10 07:46 ckpt_log.jsonl
+drwxr-xr-x  2 vineethb vineethb        7 Dec 10 07:46 ckpt.tmp125460
+-rw-r--r--  1 vineethb vineethb    27331 Dec 10 07:46 evals.jsonl
+-rw-r--r--  1 vineethb vineethb  1882807 Dec 10 06:40 groups.jsonl
+-rw-r--r--  1 vineethb vineethb    92317 Dec  9 07:44 probe0.pt
+-rw-r--r--  1 vineethb vineethb   156477 Dec 10 07:46 rounds.jsonl
+-rw-r--r--  1 vineethb vineethb     4530 Dec  9 07:44 run_start_1796820242.json
+-rw-r--r--  1 vineethb vineethb    55339 Dec  9 07:39 schedule.json
+-rw-r--r--  1 vineethb vineethb 11218564 Dec 10 06:42 steps.jsonl
+ABORT owning job in queue

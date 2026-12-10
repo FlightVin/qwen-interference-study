@@ -275,3 +275,6 @@
 {"expid":"boi-A-export4","jobid":"11456345","sha":"fecfe9541d89487f36c04268c1fc2008c9dc4788","expsha":"2f7920efe85e","submitted":"2026-12-10T00:40:04Z","deps":""}
 {"expid":"boi-storage-check15","jobid":"11457295","sha":"8144e7a99dad992628eb48517b7b5e4d37a2329c","expsha":"32eda7d5cdd6","submitted":"2026-12-10T02:39:25Z","deps":""}
 {"expid":"boi-A-export5","jobid":"11462670","sha":"45b0c6dd1a450a96903946a3460abf0f00383e47","expsha":"2f7920efe85e","submitted":"2026-12-10T12:40:24Z","deps":""}
+{"expid":"boi-storage-archive1","jobid":"11463296","sha":"ff86c923b95e1df183d41011b218935014351cf0","expsha":"e1922b78f017","submitted":"2026-12-10T13:44:34Z","deps":""}
+{"expid":"boi-A-soap-HRsep-s1","jobid":"11463299","sha":"ff86c923b95e1df183d41011b218935014351cf0","expsha":"a30505385b91","submitted":"2026-12-10T13:44:54Z","deps":"boi-storage-archive1"}
+{"expid":"boi-storage-archive2","jobid":"11463315","sha":"e8b9b91633593fe15cb96d2c5edfb5d821809ae0","expsha":"40c2d8bdd47f","submitted":"2026-12-10T13:47:07Z","deps":""}

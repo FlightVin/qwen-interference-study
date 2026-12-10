@@ -148,7 +148,7 @@
 - [x] adam-HR-s0 resume printed 'start round 65' (01:22Z) ✓
 - [x] 00:40Z (10 Dec) review: soap-H-s1 resumed r81 ✓; export4 ✓; replicate gap ≈ Adam s0 H–HR gap → noise yardstick
 - [x] export5 submitted 12:45Z (job 11462670)
-- [ ] Pull export5; update validity.json (adam-HR-s0, soap-H-s1 no longer stale; soap-HR-s1, muon-HR-s1 training); rebuild in scratch; check headline numbers
+- [x] export5 pulled; scratch rebuild with validity {sgd-HR-s1: 80}; 11 tests pass; replicate +4.62 at R=96 ≥ every single-seed HR−H effect
 - [x] muon-HR-s0 DONE r128 (00:58Z); harvested; held-out math 3.81 / puzzles 15.04; adam-HR-s0 started on n5-24
 - [x] 02:40Z (10 Dec) review: 87 GB free (check15), no orphans; replicate gap r33–48 +6.7, r49–63 +3.1
 - [x] 03:40Z review: adam-H-s0 r96 ✓ (ckpt r96), soap-H-s1 r96 ✓ (ckpt r80 kept); soap-HRsep-s1 long r64 eval, GPU 100% (not hung); replicate gap r49–64 +4.1
@@ -173,3 +173,7 @@
 - [ ] Report: held-out math at r128 favours shared-state on SOAP s0 (15.4 vs 8.4) despite slower training math; noisy between evals → use build held-out trajectories + CIs, not point values; state generalization direction separately
 - [ ] Report: use same-seed held-out gap (+4.3 math, +6.5 panel at r128) as the held-out noise reference; truncation also drifts between same-seed runs (4.6% vs 21.6%)
 - [x] 12:40Z review: adam-H-s1 r112 ckpt ✓ (188 GB free); muon-HRsep-s0 fresh r1 started 11:41Z; Adam r97–112 gaps 3.7/3.6 vs replicate +6.9
+- [ ] INCIDENT 13:34Z soap-HRsep-s1 first ckpt write failed (iostream; concurrent with muon-HRsep-s0 r16 write); job cancelled 13:43Z (hung)
+- [ ] archive2 (job 11463315) verified → release restart 11463299 (held) → confirm "start round 1"
+- [ ] Final export: also export phaseA/archive/A-soap-HRsep-s1-attempt1; build uses attempt 1 for soap-HRsep-s1 at r96 (flag crash + restart in report)
+- [ ] Report: state that no single-seed HR−H effect at R=96 exceeds the same-seed replicate gap (+4.62)
