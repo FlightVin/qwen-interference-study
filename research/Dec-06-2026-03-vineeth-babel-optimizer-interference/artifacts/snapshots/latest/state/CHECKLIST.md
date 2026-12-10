@@ -155,5 +155,7 @@
 - [ ] Report: describe the replicate as a persistent offset (≈ +4 from r17 on), not per-block noise; state n = 2 per cell limits
 - [x] 05:40Z review: r80 checkpoints adam-HR-s0 ✓ adam-H-s1 ✓, rep skipped (concurrent-write race, guard worked); Adam r65–80 gaps 6.0 / 7.9 vs replicate +4.2
 - [x] 06:40Z review: soap-HRsep-s0 r96 ✓ (ckpt r64 kept); SOAP s0 r81–96 math-only 37.0 / shared 29.0 [76.0] / separate 36.2 [72.4]; Adam replicate partial r81–96 offset ≈ +7
-- [ ] Report: if the Adam replicate offset stays ≥ 7 for r81–96, present Adam as "direction consistent, size not resolved"
+- [ ] Report (trigger met 07:40Z: replicate r81–96 +7.6 vs Adam gaps 2.9–3.9): present Adam as "direction consistent on both seeds; size not resolved against replicate spread ≈ 4–8"
 - [x] soap-H-s1 DONE r128 (07:30Z); harvested; held-out math 6.15 / puzzles 2.34; soap-HR-s1 started on o9-32 (confirm r49)
+- [x] 07:40Z review: rep r96 ckpt ✓; soap-HR-s1 loading r48 (confirm r49); adam-H-s0 r128 eval
+- [ ] Confirm soap-HR-s1 "start round 49"; adam-H-s0 DONE → harvest, confirm muon-HR-s1 starts r65
