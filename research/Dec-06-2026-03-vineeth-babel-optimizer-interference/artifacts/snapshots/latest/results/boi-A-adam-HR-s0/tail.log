@@ -1,40 +1,40 @@
-[2026-12-09 19:17:52]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[2026-12-09 19:17:52]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/requests/adapters.py", line 668, in send
-[2026-12-09 19:17:52]     main()
-[2026-12-09 19:17:52]   File "/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-A-adam-HR-s0-6c09984/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/code/boi/run.py", line 458, in main
-[2026-12-09 19:17:52]     self.cert_verify(conn, request.url, verify, cert)
-[2026-12-09 19:17:52]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/requests/adapters.py", line 332, in cert_verify
-[2026-12-09 19:17:52]     secs = save_ckpt(run_dir, trainer, r, {"run_id": a.run_id})
-[2026-12-09 19:17:52]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[2026-12-09 19:17:52]   File "/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-A-adam-HR-s0-6c09984/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/code/boi/run.py", line 175, in save_ckpt
-[2026-12-09 19:17:52]     list(ex.map(lambda kv: torch.save(kv[1], tmp / kv[0]), parts.items()))
-[2026-12-09 19:17:52]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
-[2026-12-09 19:17:52]     raise OSError(
-[2026-12-09 19:17:52] OSError: Could not find a suitable TLS CA certificate bundle, invalid path: /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/certifi/cacert.pem
-[2026-12-09 19:17:52]     yield _result_or_cancel(fs.pop())
-[2026-12-09 19:17:52]           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[2026-12-09 19:17:52]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
-[2026-12-09 19:17:52]     return fut.result(timeout)
-[2026-12-09 19:17:52]            ^^^^^^^^^^^^^^^^^^^
-[2026-12-09 19:17:52]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 456, in result
-[2026-12-09 19:17:52]     return self.__get_result()
-[2026-12-09 19:17:52]            ^^^^^^^^^^^^^^^^^^^
-[2026-12-09 19:17:52]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
-[2026-12-09 19:17:52]     raise self._exception
-[2026-12-09 19:17:52]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 59, in run
-[2026-12-09 19:17:52]     result = self.fn(*self.args, **self.kwargs)
-[2026-12-09 19:17:52]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[2026-12-09 19:17:52]   File "/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-A-adam-HR-s0-6c09984/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/code/boi/run.py", line 175, in <lambda>
-[2026-12-09 19:17:52]     list(ex.map(lambda kv: torch.save(kv[1], tmp / kv[0]), parts.items()))
-[2026-12-09 19:17:52]                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[2026-12-09 19:17:52]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/torch/serialization.py", line 1002, in save
-[2026-12-09 19:17:52]     with _open_zipfile_writer(f) as opened_zipfile:
-[2026-12-09 19:17:52]          ^^^^^^^^^^^^^^^^^^^^^^^
-[2026-12-09 19:17:52]   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/torch/serialization.py", line 834, in __exit__
-[2026-12-09 19:17:52]     self.file_like.write_end_of_file()
-[2026-12-09 19:17:52] RuntimeError: basic_ios::clear: iostream error
-[2026-12-09 19:17:54] CUDA Error: invalid argument at /workspace/csrc/cumem_allocator.cpp:258
-[2026-12-09 19:18:10] [+16776s] PHASE train -- FAILED (status 1)
-[2026-12-09 19:18:10] [+16776s] ===== AE JOB END  status=1  elapsed=16776s =====
-[2026-12-09 19:18:10] [+16776s] NOT complete. If this was a preemption Slurm has already requeued the
-[2026-12-09 19:18:10] [+16776s] same JobID; a dependent afterany job correctly stays PENDING.
+[2026-12-10 11:46:36] (MainProcess pid=1634522) INFO 12-10 11:46:36 [cumem.py:282] CuMemAllocator: sleep freed 26.69 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.26 GiB is discarded directly.
+[2026-12-10 11:46:37] (MainProcess pid=1634522) INFO 12-10 11:46:37 [gpu_worker.py:303] Sleep mode freed 29.77 GiB memory, 7.73 GiB memory is still in use.
+[2026-12-10 11:46:37] (MainProcess pid=1634522) INFO 12-10 11:46:37 [abstract.py:355] It took 1.282772 seconds to fall asleep.
+[2026-12-10 11:49:17] [rank0]:[W1210 11:49:17.058810798 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 4454350848 bytes (free: 3632463872, total: 47695921152).
+[2026-12-10 11:51:23] (MainProcess pid=1634522) INFO 12-10 11:51:23 [abstract.py:373] It took 0.571033 seconds to wake up tags ['weights'].
+[2026-12-10 11:51:24] (MainProcess pid=1634522) INFO 12-10 11:51:24 [abstract.py:373] It took 0.547884 seconds to wake up tags ['kv_cache'].
+[2026-12-10 11:51:24] (MainProcess pid=1634522) INFO 12-10 11:51:24 [scheduler.py:2691] setting pause state to UNPAUSED
+[2026-12-10 11:51:24] (MainProcess pid=1634522) INFO 12-10 11:51:24 [block_pool.py:864] Successfully reset prefix cache
+[2026-12-10 11:51:24] [run] r127 math=0.492 pz=0.914 rollout=316s behavior=24s train=257s probe=4s sync=1s
+[2026-12-10 11:58:31] (MainProcess pid=1634522) INFO 12-10 11:58:31 [scheduler.py:2691] setting pause state to PAUSED_NEW
+[2026-12-10 11:58:31] (MainProcess pid=1634522) INFO 12-10 11:58:31 [block_pool.py:864] Successfully reset prefix cache
+[2026-12-10 11:58:31] (MainProcess pid=1634522) INFO 12-10 11:58:31 [cumem.py:282] CuMemAllocator: sleep freed 26.69 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.26 GiB is discarded directly.
+[2026-12-10 11:58:32] (MainProcess pid=1634522) INFO 12-10 11:58:32 [gpu_worker.py:303] Sleep mode freed 29.77 GiB memory, 7.73 GiB memory is still in use.
+[2026-12-10 11:58:32] (MainProcess pid=1634522) INFO 12-10 11:58:32 [abstract.py:355] It took 0.385017 seconds to fall asleep.
+[2026-12-10 12:01:26] [rank0]:[W1210 12:01:26.055214297 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 3219128320 bytes (free: 667090944, total: 47695921152).
+[2026-12-10 12:03:14] (MainProcess pid=1634522) INFO 12-10 12:03:14 [abstract.py:373] It took 0.544068 seconds to wake up tags ['weights'].
+[2026-12-10 12:03:15] (MainProcess pid=1634522) INFO 12-10 12:03:15 [abstract.py:373] It took 0.698041 seconds to wake up tags ['kv_cache'].
+[2026-12-10 12:03:15] (MainProcess pid=1634522) INFO 12-10 12:03:15 [scheduler.py:2691] setting pause state to UNPAUSED
+[2026-12-10 12:03:15] (MainProcess pid=1634522) INFO 12-10 12:03:15 [block_pool.py:864] Successfully reset prefix cache
+[2026-12-10 13:57:14] Timeout during comparison
+[2026-12-10 13:57:16] Timeout during comparison
+[2026-12-10 14:43:22] [run] r128 math=0.328 pz=0.805 rollout=427s behavior=30s train=247s probe=4s sync=1s eval=9606s
+[2026-12-10 14:43:52] [+67499s] PHASE train -- ok
+[2026-12-10 14:43:52] [+67499s] PHASE distill -- running
+[2026-12-10 14:43:55] [+67502s] PHASE distill -- ok
+[2026-12-10 14:43:55] [+67502s] ===== AE JOB END  status=0  elapsed=67502s =====
+[2026-12-10 14:43:55] [+67502s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-A-adam-HR-s0/61584b1-261be09e9030:
+[2026-12-10 14:43:55] [+67502s]   drwxr-xr-x 2 vineethb vineethb     13 Dec 10 14:43 .
+[2026-12-10 14:43:55] [+67502s]   drwxr-xr-x 7 vineethb vineethb      7 Dec  9 19:58 ..
+[2026-12-10 14:43:55] [+67502s]   -rw-r--r-- 1 vineethb vineethb     57 Dec 10 14:43 DONE.json
+[2026-12-10 14:43:55] [+67502s]   -rw-r--r-- 1 vineethb vineethb  38992 Dec 10 14:43 evals.jsonl
+[2026-12-10 14:43:55] [+67502s]   -rw-r--r-- 1 vineethb vineethb 726118 Dec 10 14:43 groups.jsonl.gz
+[2026-12-10 14:43:55] [+67502s]   -rw-r--r-- 1 vineethb vineethb 194947 Dec 10 14:43 rounds.jsonl
+[2026-12-10 14:43:55] [+67502s]   -rw-r--r-- 1 vineethb vineethb   4290 Dec 10 14:43 run_start_1796617292.json
+[2026-12-10 14:43:55] [+67502s]   -rw-r--r-- 1 vineethb vineethb   4291 Dec 10 14:43 run_start_1796669141.json
+[2026-12-10 14:43:55] [+67502s]   -rw-r--r-- 1 vineethb vineethb   4399 Dec 10 14:43 run_start_1796690288.json
+[2026-12-10 14:43:55] [+67502s]   -rw-r--r-- 1 vineethb vineethb   4399 Dec 10 14:43 run_start_1796846462.json
+[2026-12-10 14:43:55] [+67502s]   -rw-r--r-- 1 vineethb vineethb   4399 Dec 10 14:43 run_start_1796865751.json
+[2026-12-10 14:43:55] [+67502s]   -rw-r--r-- 1 vineethb vineethb  55339 Dec 10 14:43 schedule.json
+[2026-12-10 14:43:55] [+67502s]   -rw-r--r-- 1 vineethb vineethb 459847 Dec 10 14:43 steps.jsonl.gz
