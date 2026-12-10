@@ -148,3 +148,4 @@
 - [ ] Confirm adam-HR-s0 resume prints 'start round 65' (job 11456251)
 - [x] 00:40Z (10 Dec) review: soap-H-s1 resumed r81 ✓; export4 ✓; replicate gap ≈ Adam s0 H–HR gap → noise yardstick
 - [ ] export5 ≈ 13Z 10 Dec
+- [x] muon-HR-s0 DONE r128 (00:58Z); harvested; held-out math 3.81 / puzzles 15.04; adam-HR-s0 started on n5-24
