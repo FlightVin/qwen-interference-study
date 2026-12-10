@@ -1,0 +1,7 @@
+== host babel-p5-28 2026-12-10T00:25:17Z
+nas5:/srv/nfs/data/user_data/vineethb  500G  476G   25G  96% /data/user_data/vineethb
+DELETE A-adam-HR-s0/ckpt.tmp2378689: diag.pt opt.pt weights.pt 
+  removed
+committed ckpt round: 64
+nas5:/srv/nfs/data/user_data/vineethb  500G  437G   64G  88% /data/user_data/vineethb
+== end 2026-12-10T00:25:38Z

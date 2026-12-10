@@ -143,3 +143,5 @@
 - [x] 22:40Z review: storage-check12 (51 GB free; ckpts 452 GB); adam-H-s1 r48 + adam-H-s0-rep r16 + soap-HRsep-s1 r48 checkpoints skipped; replicate r1 matches
 - [x] 23:40Z review: storage 83 GB free after SGD deletion (check13); Adam checkpoints fit again; replicate vs original r17–31 gap 3.5 pts (noise yardstick for the report)
 - [ ] Report: compare one-seed H-vs-HR gaps against the same-seed replicate spread (adam-H-s0-rep), not only the round bootstrap
+- [x] 00:20Z 10 Dec: adam-HR-s0 r80 checkpoint write failed (NFS I/O, not full); r64 intact; partial deleted (clean2); resubmitted job 11456251 nice 200 from r64
+- [ ] export4: set validity.json adam-HR-s0 = 64 unless it is training again by then; confirm its resume prints 'start round 65'

@@ -1,0 +1,49 @@
+== host babel-p5-28 2026-12-10T00:23:12Z
+nas5:/srv/nfs/data/user_data/vineethb  500G  476G   25G  96% /data/user_data/vineethb
+nas5:/srv/nfs/data/user_data/vineethb 51427561 156103 51271458    1% /data/user_data/vineethb
+== cacert
+total 745
+drwxr-xr-x   4 vineethb vineethb      9 Dec  6 13:56 .
+drwxr-xr-x 444 vineethb vineethb    458 Dec  6 14:08 ..
+-rw-r--r--   2 vineethb vineethb 223646 Dec  6 13:50 cacert.pem
+-rw-r--r--   2 vineethb vineethb   3394 Dec  6 13:50 core.py
+-rw-r--r--   2 vineethb vineethb     94 Dec  6 13:50 __init__.py
+-rw-r--r--   2 vineethb vineethb    243 Dec  6 13:50 __main__.py
+drwxr-xr-x   2 vineethb vineethb      4 Dec  6 13:56 __pycache__
+-rw-r--r--   2 vineethb vineethb      0 Dec  6 13:50 py.typed
+drwxr-xr-x   2 vineethb vineethb      4 Dec  6 13:55 tests
+== /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HR-s0
+total 7114
+drwxr-xr-x  5 vineethb vineethb      16 Dec  9 18:50 .
+drwxr-xr-x 22 vineethb vineethb      22 Dec  9 16:41 ..
+drwxr-xr-x  2 vineethb vineethb       8 Dec  7 03:40 attempt1
+drwxr-xr-x  2 vineethb vineethb       6 Dec  8 00:04 ckpt
+-rw-r--r--  1 vineethb vineethb     911 Dec  9 18:50 ckpt_log.jsonl
+drwxr-xr-x  2 vineethb vineethb       5 Dec  9 18:50 ckpt.tmp2378689
+-rw-r--r--  1 vineethb vineethb   23395 Dec  9 18:50 evals.jsonl
+-rw-r--r--  1 vineethb vineethb 1606589 Dec  9 17:49 groups.jsonl
+-rw-r--r--  1 vineethb vineethb   92317 Dec  6 23:21 probe0.pt
+-rw-r--r--  1 vineethb vineethb  121779 Dec  9 18:50 rounds.jsonl
+-rw-r--r--  1 vineethb vineethb    4290 Dec  6 23:21 run_start_1796617292.json
+-rw-r--r--  1 vineethb vineethb    4291 Dec  7 13:45 run_start_1796669141.json
+-rw-r--r--  1 vineethb vineethb    4399 Dec  7 19:38 run_start_1796690288.json
+-rw-r--r--  1 vineethb vineethb    4399 Dec  9 15:01 run_start_1796846462.json
+-rw-r--r--  1 vineethb vineethb   55339 Dec  9 14:38 schedule.json
+-rw-r--r--  1 vineethb vineethb 8039022 Dec  9 17:53 steps.jsonl
+-- ckpt meta_round=64
+   /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HR-s0/ckpt/diag.pt 21251202046 2026-12-08 00:04:18.452403943 -0500
+   /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HR-s0/ckpt/meta.json 31475 2026-12-08 00:04:19.418403221 -0500
+   /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HR-s0/ckpt/opt.pt 13764768303 2026-12-08 00:02:18.106493853 -0500
+   /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HR-s0/ckpt/weights.pt 6882399695 2026-12-08 00:01:05.784547882 -0500
+-- ckpt.tmp2378689 meta_round=NONE
+   /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HR-s0/ckpt.tmp2378689/diag.pt 21251202046 2026-12-09 19:17:49.884568225 -0500
+   /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HR-s0/ckpt.tmp2378689/opt.pt 13764768303 2026-12-09 19:03:34.523806392 -0500
+   /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HR-s0/ckpt.tmp2378689/weights.pt 6882399695 2026-12-09 18:51:52.178835419 -0500
+{"round": 64, "plan": "write", "free_gb": 202.02389504, "existing_gb": 41.898401524, "preempt": false, "time": 1796706010.274486}
+{"round": 80, "plan": "write", "free_gb": 159.584878592, "existing_gb": 41.898401519, "preempt": false, "time": 1796718362.1697297}
+{"round": 80, "plan": "write", "free_gb": 88.521834496, "existing_gb": 41.898401519, "preempt": false, "time": 1796860234.8868387}
+{"round": 80, "math": {"success": 0.125, "n": 128, "all_wrong": 4, "all_right": 
+{"round": 80, "t": 320, "sets": {"math_heldout": {"per_item": {"aime-2003-II-7":
+== all orphans
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HR-s0/ckpt.tmp2378689 39G meta=no
+== end 2026-12-10T00:23:14Z

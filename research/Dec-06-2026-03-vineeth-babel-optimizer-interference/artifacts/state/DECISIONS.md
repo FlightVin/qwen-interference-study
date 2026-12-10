@@ -402,3 +402,13 @@ rewritten after commit, so continuity had to be proven, not assumed.
   their data stops at r86 (sgd-HR-s1, with r81–86 not covered by a checkpoint) and r111 (sgd-H-s0).
 - Purpose: free disk so the Adam checkpoints (61–82 GB needed with reserve) can be written again. A SOAP-HRsep checkpoint
   (166 GB needed) is still out of reach until runs finish.
+
+## 2026-12-10 00:25Z — adam-HR-s0 checkpoint-write failure: resume from r64
+- The r80 checkpoint write failed with an NFS I/O error; the disk was not full (≈ 20 GB minimum free). The committed r64 fp32 checkpoint is intact.
+  The never-committed partial (ckpt.tmp2378689, 39 GB, no meta.json) was deleted by boi-storage-clean2 under the 8 Dec
+  incident rule. The run was resubmitted (job 11456251, nice 200) to resume from r64; rounds 65–80 run again and the
+  abandoned attempt's r65–80 records are excluded (validity 64 until the run trains again).
+- Known limitation, not changed now: ckpt_plan checks free space per run with no shared reservation. Two runs that start
+  writing at the same time can both pass and dip below the 40 GB reserve (seen here: ≈ 20 GB minimum). A failed write never
+  touches the committed checkpoint, so the cost is at most one lost checkpoint interval. A code change mid-matrix would put
+  running and resubmitted jobs on different guard code, so none is made.
