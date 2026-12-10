@@ -183,7 +183,8 @@
 - [ ] At cutoff: submit export6; pull export + export_archive; validity.json substitute {"A-soap-HRsep-s1": "../export_archive/A-soap-HRsep-s1-attempt1"}; flag crash + restart in report
 - [ ] Report: state that no single-seed HR−H effect at R=96 exceeds the same-seed replicate gap (+4.62)
 - [x] 14:40Z review: soap-HR-s1 r64 ckpt skipped (41 GB, before reclaim); Adam s1 gap closed by r113–128 (29.3 vs 29.7)
-- [ ] Report: shared-state gap closes late on 2 of 3 complete pairs (SOAP s0, Adam s1) → "slower early, similar by r128"; check adam-HR-s0 r113–128
+- [ ] Report: shared-state gap closes late on 2 of 3 complete pairs (SOAP s0 −1.1, Adam s1 −0.9 at r113–128) but NOT on Adam s0 (−6.7 at r113–127, inside replicate spread) → "inconsistent late closing; not resolved at n = 2" (checked 17:40Z)
+- [ ] Harvest adam-HR-s0 at DONE (≈19Z); compare r128 held-out with adam-H-s0 (7.32 math)
 - [x] 15:40Z review: adam-HRsep-s1 r80 write stuck > 70 min (check17: sizes final, mtimes advancing → NFS resend loop)
 - [x] 16:40Z: adam-HRsep-s1 r80 write hung 2 h 10 min → cancelled 16:41Z (node v9-28 draining, Kill task failed); resubmitted job 11465313 nice 0 (resume r64); clean3 SKIPPED (same-name pending job) → clean4 by job id
 - [x] clean4 deleted ckpt.tmp2483574 (16:49Z; committed r64 intact)
