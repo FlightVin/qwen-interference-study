@@ -392,3 +392,9 @@ Prioritize Adam runs > SOAP > Muon > SGD.
 # Owner instruction — received 2026-12-09 ~14:50Z
 
 I'm cancelling remaining and running SGD runs from scope. Please use the freed up compute to resolve faster execution of Adam > SOAP > Muon.
+
+# Owner instruction — received 2026-12-10 ~19:55Z (chat), recorded verbatim
+
+> Deliver the Markdown and PDF report,
+
+We only need a markdown report. You are not to create a PDF report.

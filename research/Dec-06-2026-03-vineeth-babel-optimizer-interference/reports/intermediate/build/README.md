@@ -10,10 +10,7 @@ Run from the study folder (research/Dec-06-2026-03-vineeth-babel-optimizer-inter
 - Validity: `validity.json` lists, for runs that are not training at export time, the last round covered by a committed checkpoint. Later logged rounds are dropped (they are repeated on resume).
 - Outputs: tables in out/ (Markdown + JSON), figures in figures/ (PNG + PDF).
 
-PDF (in reports/intermediate/), pandoc from pypandoc-binary:
-
-    PANDOC=$(~/.venvs/qis-analysis/bin/python -c "import pypandoc; print(pypandoc.get_pandoc_path())")
-    $PANDOC report.md -o report.pdf --pdf-engine=xelatex -H build/pdf-header.tex -V geometry:margin=1in -V mainfont="Helvetica Neue"
+The report is Markdown only (owner instruction, 10 Dec 2026): no PDF is built. report.md uses the PNG figures.
 
 Report drafts and their data:
 - Drafts 1–3: export of 9 Dec 2026 20:28 UTC (boi-A-export3).

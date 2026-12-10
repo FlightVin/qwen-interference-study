@@ -35,4 +35,6 @@ paired comparisons use a common horizon; incomplete runs are flagged; the report
 
 Next actions (2026-12-09 03:20Z): 8 general runs train. The 16 remaining Phase A jobs wait on preempt (24-GPU cap,
 L40S) and move to general if a general GPU frees first. Read-only export (export1) feeds the report pipeline in
-reports/intermediate/build/. Data cutoff ≈11 Dec 06:00Z, then review, rewrite and PDF before 16:00Z.
+reports/intermediate/build/. Data cutoff ≈11 Dec 06:00Z, then review and rewrite before 16:00Z.
+
+Owner instruction (2026-12-10 ~19:55Z): the intermediate report is Markdown only. No PDF is created; this supersedes the PDF part of amendment 3. The stale 9 Dec report.pdf draft was removed from reports/intermediate/ (kept in git history).

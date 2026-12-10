@@ -439,3 +439,9 @@ rewritten after commit, so continuity had to be proven, not assumed.
 - **Action.** Cancelled job 11452835 at 16:41Z. Slurm could not kill the task (the process was in an uninterruptible NFS wait); node babel-v9-28 is now draining for reboot ("Kill task failed"). After the job left the queue (16:46Z), boi-storage-clean3 deleted only the partial `ckpt.tmp2483574`. Resubmitted as job 11465313 (sha 50a0483, nice 0), which resumes from the committed fp32 r64 checkpoint with optimizer state. Rounds 65–80 rerun; the validity rule drops the old r65–80 records.
 - **Not changed.** Checkpoint cadence (every 16 rounds). Data for r96 (train and eval records) is written before the r96 checkpoint, so a hang at r96 does not delay the cutoff data. A hang at r80 of the restart would; if it exceeds about 3 h, the run is reported at its last complete round and flagged.
 - **Second I/O hang.** At 16:45Z muon-HRsep-s1's r16 write (started 16:13Z) showed the same pattern (check18: final sizes, meta.json written, mtimes advancing). This meets the escalation rule set at 14:40Z; the nas5 instability is escalated to the owner.
+
+## 2026-12-10 19:55Z — Intermediate report is Markdown only (owner instruction)
+- The owner instructed: "We only need a markdown report. You are not to create a PDF report." This supersedes the PDF part of amendment 3 and the PDF steps in the review plan.
+- The tracked 9 Dec draft `reports/intermediate/report.pdf` is removed (recoverable from git history), so no PDF sits beside the delivered Markdown.
+- The rewrite removes pandoc-only syntax (image width attributes) so report.md renders as plain Markdown. The final check renders the Markdown and confirms every image and table, in place of the PDF inspection.
+- The figure files (PNG used by report.md) and the analysis build are unchanged. `pdf-header.tex` and the figure PDFs stay as build files only; no report PDF is produced.

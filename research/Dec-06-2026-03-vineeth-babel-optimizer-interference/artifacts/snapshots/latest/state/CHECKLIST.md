@@ -136,9 +136,9 @@
 - [x] First full draft ✓ (20:46Z, export3) → round-1 reviews done (claims 12 WRONG; comprehension; editor), records in reports/intermediate/review-round1/
 - [x] Rewrite → draft 2 ✓ (20:56Z, 21 pp): build adds 16-round block means, held-out item intervals, matched-round table, per-seed values at seed-mean R, MIN_R=16; figures fixed (SGD dropped from cross-optimizer figures)
 - [x] Second reading of draft 2 ✓ (claims: 5 WRONG, 4 OVERCLAIM; cold read: paired held-out, primary window, length) → draft 3 ✓ (21:04Z, 20 pp; records in reports/intermediate/review-round2/)
-- [ ] At final cutoff (11 Dec ≈06Z): final export → validity.json → rebuild → recompute every headline number in report.md against build tables → quick claims check → PDF inspection → deliver by 16:00Z, tag/preserve commit, milestone update
-      → substantial rewrite → second reading → recompute headlines → inspect rendered PDF; review notes kept separate
-- [ ] Deliver reports/intermediate/report.md + report.pdf by 11 Dec 16:00Z; preserve that commit; milestone update
+- [ ] At final cutoff (11 Dec ≈06Z): final export → validity.json → rebuild → recompute every headline number in report.md against build tables → quick claims check → deliver by 16:00Z, tag/preserve commit, milestone update
+      → substantial rewrite → second reading → recompute headlines → check the Markdown renders (images, tables); review notes kept separate
+- [ ] Deliver reports/intermediate/report.md (Markdown only — owner instruction 10 Dec ~19:55Z: no PDF) by 11 Dec 16:00Z; preserve that commit; milestone update
 - [ ] After all runs reach 128: update the report with complete results (intermediate version preserved)
 - [x] 22:40Z review: storage-check12 (51 GB free; ckpts 452 GB); adam-H-s1 r48 + adam-H-s0-rep r16 + soap-HRsep-s1 r48 checkpoints skipped; replicate r1 matches
 - [x] 23:40Z review: storage 83 GB free after SGD deletion (check13); Adam checkpoints fit again; replicate vs original r17–31 gap 3.5 pts (noise yardstick for the report)
@@ -199,3 +199,5 @@
 - [ ] 19–21Z: four checkpoint writes may overlap (muon-HRsep-s0 r32, muon-HR-s1 r96, soap-HR-s1 r80, adam-HRsep-s1 r80) — check each completes; failure → resume at once
 - [x] muon-HR-s1 reached r96 (19:36Z) — in scope for the intermediate report
 - [ ] soap-HR-s1 r80 write (since 18:54Z): never cancel (r48 fallback cannot reach r96); if not done by ≈01Z → report soap-HR-s1 at r80, flagged
+- [x] Owner instruction 10 Dec ~19:55Z: Markdown report only, no PDF — recorded (OWNER-INSTRUCTIONS, STATE, DECISIONS); stale report.pdf removed
+- [ ] Report rewrite: remove pandoc-only syntax (e.g. `{width=62%}` after images, LaTeX-only constructs) so report.md renders as plain Markdown; drop the PDF build command from the report

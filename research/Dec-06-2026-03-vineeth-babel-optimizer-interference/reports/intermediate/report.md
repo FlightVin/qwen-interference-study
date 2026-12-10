@@ -175,7 +175,7 @@ Few pairs reach the fixed windows yet. Where a window is not available, we repor
 
 ## 4.1 Optimization
 
-![Adam: math and puzzle training success per round. Thin lines: per round; thick lines: 8-round trailing mean. Compare the orange (shared-state) and blue (math-only) lines.](build/figures/curves_adam.png){width=62%}
+![Adam: math and puzzle training success per round. Thin lines: per round; thick lines: 8-round trailing mean. Compare the orange (shared-state) and blue (math-only) lines.](build/figures/curves_adam.png)
 
 | Run | Rounds 1–16 | 17–32 | 33–48 | 49–64 | 113–128 |
 |---|---|---|---|---|---|
@@ -205,14 +205,14 @@ Math training success rises in all Adam runs. With puzzles, it is a little lower
 - The prediction √s is 0.32–0.37. After round 8, the measured size is 0.02–0.14 above the prediction.
 - With separate states, the math update is 0.95–1.07 of its math-only size.
 
-![Relative math update size per 8-round block (1 = the size in the paired math-only run). Black crosses: the prediction √s for Adam. The Adam curves stop at round 56, where the paired math-only runs end.](build/figures/norm_ratio.png){width=80%}
+![Relative math update size per 8-round block (1 = the size in the paired math-only run). Black crosses: the prediction √s for Adam. The Adam curves stop at round 56, where the paired math-only runs end.](build/figures/norm_ratio.png)
 
 Two other causes were possible:
 
 - **Shared clip.** Clipping binds on 79.0% of Adam shared-state updates, against 5.1% in math-only runs. These rates pool runs that cover different rounds. Adam divides by the root of the second moment, so a constant scale on the gradient cancels. The clip can change the update size only through its change from step to step. As pre-registered, we expect this effect to be smaller than the √s effect. The separate-state runs change both the state and the clip, so they cannot separate the two causes.
 - **Gradient conflict.** The cosine between the math and puzzle gradients is about 0.004 before Adam's transform and about 0.0003 after it. These values cover the updates in which both tasks have a gradient. With 1.7 billion weights, near-zero cosines are expected even for related tasks. Thus this test is weak, and gradient conflict does not appear to be the cause.
 
-![Gradient geometry and clipping per 8-round block, all optimizers. Top two rows: cosine between the math and puzzle gradients, before and after the optimizer's transform. Bottom row: share of updates in which clipping binds.](build/figures/mechanism.png){width=80%}
+![Gradient geometry and clipping per 8-round block, all optimizers. Top two rows: cosine between the math and puzzle gradients, before and after the optimizer's transform. Bottom row: share of updates in which clipping binds.](build/figures/mechanism.png)
 
 The math update is two to three times smaller with puzzles, but math training success falls by less than 3 points. We have not yet tested why a smaller update costs so little.
 
@@ -243,7 +243,7 @@ An Adam shared-state round takes 430–500 seconds, about twice the 220–230 se
 
 ## 5.1 Optimization
 
-![SOAP: math and puzzle training success per round.](build/figures/curves_soap.png){width=62%}
+![SOAP: math and puzzle training success per round.](build/figures/curves_soap.png)
 
 | Run | Rounds 1–16 | 17–32 | 33–48 | 49–64 | 81–96 | 113–128 |
 |---|---|---|---|---|---|---|
@@ -311,7 +311,7 @@ Without puzzles, held-out puzzle pass@1 stays between 1.2% and 6.7%. With puzzle
 
 ## 5.3 Cost
 
-![SOAP: math training success against the total number of generated tokens (all tasks). At an equal number of tokens, the math-only runs are ahead.](build/figures/cost_tokens_soap.png){width=65%}
+![SOAP: math training success against the total number of generated tokens (all tasks). At an equal number of tokens, the math-only runs are ahead.](build/figures/cost_tokens_soap.png)
 
 A full SOAP shared-state run takes about 24 GPU-hours, against 14 for math-only. At an equal number of generated tokens, math-only training reaches a higher math training success, because a mixed run spends part of its tokens on puzzles. Separate-state seed 0 comes close to math-only training. This view matches tokens, not GPU time. Per round, a SOAP mixed run costs 1.8 times the time of a math-only run but only 1.6 times the tokens. Thus the token view understates the cost of mixed training.
 
@@ -319,7 +319,7 @@ A full SOAP shared-state run takes about 24 GPU-hours, against 14 for math-only.
 
 ## 6.1 Optimization
 
-![Muon: math and puzzle training success per round.](build/figures/curves_muon.png){width=62%}
+![Muon: math and puzzle training success per round.](build/figures/curves_muon.png)
 
 | Run | Rounds 1–16 | 17–32 | 33–48 | 49–64 | 81–96 | 113–128 |
 |---|---|---|---|---|---|---|
@@ -345,7 +345,7 @@ For Muon, math training success is higher with puzzles in both seeds. This resul
 - **The math learning signal disappears.** For math-only seed 0, the share of updates with no math gradient rises from 31% in rounds 1–16 to 88% in rounds 97–112. Over the same rounds, the share of informative math groups falls from 41% to 6%. For seed 1, updates with no math gradient rise from 31% to 58%.
 - **Answers get longer.** In math-only training, 2% of math training answers are truncated in rounds 1–16. The share reaches 59% in rounds 97–112 (seed 0) and 48% in rounds 81–96 (seed 1).
 
-![Math learning signal per 16-round block. Top: share of updates with no math gradient. Bottom: share of informative math groups; the dash-dot line is the share expected from the starting model.](build/figures/signal.png){width=80%}
+![Math learning signal per 16-round block. Top: share of updates with no math gradient. Bottom: share of informative math groups; the dash-dot line is the share expected from the starting model.](build/figures/signal.png)
 
 In Adam and SOAP, the share of updates with no math gradient shows no lasting rise. In a Muon shared-state run, the puzzle gradient still moves the weights when the math gradient is zero. This can explain why puzzles help Muon. Another explanation: the math-only reference is degraded, so any change helps. We have not tested either explanation.
 
@@ -397,9 +397,9 @@ A Muon math-only run takes 23–32 GPU-hours, against 14 for SOAP. A mixed round
 
 Table 10. Summary of the paired effects, in points. R is the number of shared rounds.
 
-![Paired effects on math training success, with 95% round-bootstrap intervals. Points below zero mean slower math with puzzles. Shade marks the window: rounds 1–64 (light), 1–96 (mid), all shared rounds (dark).](build/figures/paired_effects.png){width=95%}
+![Paired effects on math training success, with 95% round-bootstrap intervals. Points below zero mean slower math with puzzles. Shade marks the window: rounds 1–64 (light), 1–96 (mid), all shared rounds (dark).](build/figures/paired_effects.png)
 
-![Held-out pass@1 for math (top) and puzzles (middle), and the share of truncated held-out math answers (bottom), per run. Dotted line: before training.](build/figures/heldout.png){width=80%}
+![Held-out pass@1 for math (top) and puzzles (middle), and the share of truncated held-out math answers (bottom), per run. Dotted line: before training.](build/figures/heldout.png)
 
 The two measures of math learning do not always agree:
 
@@ -494,7 +494,7 @@ SGD with momentum (learning rate 2.5e-3) was in the original plan. We removed it
 - The math-only run stopped at round 111. By round 96, 75% of its held-out math answers reached the length limit.
 - A second shared-state run stopped at round 80.
 
-![SGD: math and puzzle training success per round (exploratory).](build/figures/curves_sgd.png){width=55%}
+![SGD: math and puzzle training success per round (exploratory).](build/figures/curves_sgd.png)
 
 # Appendix D. Reproducibility
 
@@ -502,10 +502,5 @@ One build script makes all numbers, tables and figures. It reads the exported tr
 
     python reports/intermediate/build/make_all.py --export <exported training logs>
     python reports/intermediate/build/test_analysis.py   # 11 tests
-
-The PDF is built in `reports/intermediate/` with pandoc and XeLaTeX:
-
-    pandoc report.md -o report.pdf --pdf-engine=xelatex \
-        -H build/pdf-header.tex -V geometry:margin=1in -V mainfont="Helvetica Neue"
 
 The exact environment and export path are in `reports/intermediate/build/README.md`. Per-run held-out pass@1 values with item intervals are in the build table `heldout.md`. The paired-by-item differences are in `heldout_paired.md`.
