@@ -184,3 +184,5 @@
 - [ ] Report: state that no single-seed HR−H effect at R=96 exceeds the same-seed replicate gap (+4.62)
 - [x] 14:40Z review: soap-HR-s1 r64 ckpt skipped (41 GB, before reclaim); Adam s1 gap closed by r113–128 (29.3 vs 29.7)
 - [ ] Report: shared-state gap closes late on 2 of 3 complete pairs (SOAP s0, Adam s1) → "slower early, similar by r128"; check adam-HR-s0 r113–128
+- [x] 15:40Z review: adam-HRsep-s1 r80 write stuck > 70 min (check17: sizes final, mtimes advancing → NFS resend loop)
+- [ ] 16:40Z: if adam-HRsep-s1 still has no "checkpoint r80" → cancel, verify + delete partial ckpt.tmp2483574, resubmit from r64
