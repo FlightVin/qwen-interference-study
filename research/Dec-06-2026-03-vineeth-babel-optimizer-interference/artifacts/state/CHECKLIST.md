@@ -199,13 +199,13 @@
 - [ ] 19–21Z: four checkpoint writes may overlap (muon-HRsep-s0 r32, muon-HR-s1 r96, soap-HR-s1 r80, adam-HRsep-s1 r80) — check each completes; failure → resume at once
 - [x] muon-HR-s1 reached r96 (19:36Z) — in scope for the intermediate report
 - [x] soap-HR-s1 r80 write FAILED 20:11Z (iostream) → archive3 verified r1–80 → partial ckpt deleted → resubmitted job 11467478 from r48 (nice 0)
-- [ ] Confirm soap-HR-s1 "start round 49"
+- [x] soap-HR-s1 "start round 49" (21:01Z)
 - [ ] At cutoff: validity.json substitute also {"A-soap-HR-s1": "../export_archive/A-soap-HR-s1-attempt-r80"}; export6 must export phaseA/archive (check it picks up both archive folders); SOAP s1 pair at common horizon r80, flagged
 - [ ] Final r128 update: archived soap-HR-s1 r49–80 vs resumed r49–80 = same-state replicate reference
 - [x] Owner instruction 10 Dec ~19:55Z: Markdown report only, no PDF — recorded (OWNER-INSTRUCTIONS, STATE, DECISIONS); stale report.pdf removed
 - [ ] Report rewrite: remove pandoc-only syntax (e.g. `{width=62%}` after images, LaTeX-only constructs) so report.md renders as plain Markdown; drop the PDF build command from the report
 - [x] muon-HRsep-s0 r32 write FAILED 20:19Z → archive4 verified r1–32 → partial ckpt deleted → resubmitted from r16 (nice 800)
-- [ ] Confirm muon-HRsep-s0 "start round 17" (second resume)
+- [x] muon-HRsep-s0 "start round 17" (20:56Z, second resume)
 - [ ] At cutoff: muon-HRsep-s0 — use the longer of resumed committed rounds vs archive A-muon-HRsep-s0-attempt-r32 (substitute if archive longer)
 - [x] muon-HRsep-s1 cancelled 20:41Z before its r32 write (stagger vs soap-HRsep-s1 126 GB write); archive5 verified r1–31; resubmitted job 11467804 nice 800, StartTime 21:43Z
 - [ ] Confirm "start round 17" for muon-HRsep-s1 after 21:43Z
