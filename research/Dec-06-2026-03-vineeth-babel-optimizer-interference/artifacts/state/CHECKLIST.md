@@ -150,3 +150,4 @@
 - [ ] export5 ≈ 13Z 10 Dec
 - [x] muon-HR-s0 DONE r128 (00:58Z); harvested; held-out math 3.81 / puzzles 15.04; adam-HR-s0 started on n5-24
 - [x] 02:40Z (10 Dec) review: 87 GB free (check15), no orphans; replicate gap r33–48 +6.7, r49–63 +3.1
+- [x] 03:40Z review: adam-H-s0 r96 ✓ (ckpt r96), soap-H-s1 r96 ✓ (ckpt r80 kept); soap-HRsep-s1 long r64 eval, GPU 100% (not hung); replicate gap r49–64 +4.1
