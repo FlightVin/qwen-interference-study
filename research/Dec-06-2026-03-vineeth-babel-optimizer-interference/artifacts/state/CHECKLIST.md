@@ -159,5 +159,6 @@
 - [x] soap-H-s1 DONE r128 (07:30Z); harvested; held-out math 6.15 / puzzles 2.34; soap-HR-s1 started on o9-32 (confirm r49)
 - [x] 07:40Z review: rep r96 ckpt ✓; soap-HR-s1 loading r48 (confirm r49); adam-H-s0 r128 eval
 - [x] soap-HR-s1 "start round 49" confirmed 08:06Z
-- [ ] adam-H-s0 DONE → harvest, confirm muon-HR-s1 starts r65
+- [x] adam-H-s0 DONE r128 (09:34Z); harvested; held-out math 7.32 / puzzles 3.22
+- [ ] muon-HR-s1 pending (Resources: no idle general L40S) → confirm "start round 65"; coverage risk if still pending at 13Z
 - [x] 08:40Z review: adam-H-s1 r96 ckpt ✓ (147 GB free); soap-HRsep-s1 r80 (no ckpt, needs 166); Adam r81–96 gaps 2.9/4.5 vs replicate +7.6

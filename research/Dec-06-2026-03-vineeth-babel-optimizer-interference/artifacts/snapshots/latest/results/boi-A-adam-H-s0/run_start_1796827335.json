@@ -39,11 +39,11 @@
  },
  "cond": "H",
  "seed": 0,
- "rounds": 64,
- "git_sha": "1bdfb117730bdb7bf780eafc05be59684d7a178c",
- "boi_hash": "a5dd8408e948dd06",
- "slurm_job": "11424205",
- "host": "babel-q9-20",
+ "rounds": 128,
+ "git_sha": "df7461733512e95282a7cc77ed99633d69963316",
+ "boi_hash": "d8c4b753bb69d4ee",
+ "slurm_job": "11449821",
+ "host": "babel-m5-24",
  "split_dir": "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/selected",
  "split_sha": {
   "math_heldout.json": "dcdf346501730bf730cb4eef67e4341ed2eb0b5f87da1e5480457387e1cc39ad",
@@ -108,7 +108,12 @@
   },
   "opt_store_bytes": 0,
   "diag_store_bytes": 0,
-  "resident": false
+  "resident": false,
+  "separate": false,
+  "optR_store_bytes": 0,
+  "cf_store_bytes": 0,
+  "cf_weights": 0,
+  "cf_layers": []
  },
  "resumed_from_round": 0,
  "probe": {
