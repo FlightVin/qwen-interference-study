@@ -50,6 +50,14 @@ def load_validity(path: Path = BUILD / "validity.json") -> dict:
     return {k: int(v) for k, v in d["runs"].items()}
 
 
+def load_substitutes(path: Path = BUILD / "validity.json") -> dict:
+    """Optional 'substitute' map in validity.json: run id -> directory (relative to the export directory) holding an
+    archived attempt of that run to analyse in its place, e.g. a run whose first attempt crashed with no checkpoint
+    after the report horizon and was restarted from round 1 (the restart truncates the live logs)."""
+    d = json.loads(Path(path).read_text())
+    return dict(d.get("substitute", {}))
+
+
 def contiguous_last(rounds: list) -> int:
     have = {r["round"] for r in rounds}
     n = 0
@@ -108,7 +116,7 @@ def load_run(d: Path, rid: str, validity: dict, manifest_entry: dict | None) -> 
     return run
 
 
-def load_export(export_dir: Path, validity: dict) -> dict:
+def load_export(export_dir: Path, validity: dict, substitutes: dict | None = None) -> dict:
     export_dir = Path(export_dir)
     man_p = export_dir / "MANIFEST.json"
     manifest = json.loads(man_p.read_text()) if man_p.exists() else {"runs": {}}
@@ -117,7 +125,19 @@ def load_export(export_dir: Path, validity: dict) -> dict:
         if parse_run_id(d.name) is None:
             continue
         runs[d.name] = load_run(d, d.name, validity, manifest["runs"].get(d.name))
-    return {"manifest_time": manifest.get("time_utc"), "export_dir": str(export_dir), "runs": runs}
+    subs = {}
+    for rid, rel in (substitutes or {}).items():
+        sd = (export_dir / rel).resolve()
+        if parse_run_id(rid) is None or not (sd / "rounds.jsonl").exists():
+            raise FileNotFoundError(f"substitute for {rid}: no rounds.jsonl in {sd}")
+        live = runs.get(rid)
+        runs[rid] = load_run(sd, rid, validity, None)
+        runs[rid]["substituted_from"] = str(sd)
+        runs[rid]["live_attempt_last_round"] = live["logged_last_round"] if live else 0
+        subs[rid] = {"from": str(sd), "valid_rounds": runs[rid]["last_valid_round"],
+                     "live_attempt_rounds": runs[rid]["live_attempt_last_round"]}
+    return {"manifest_time": manifest.get("time_utc"), "export_dir": str(export_dir), "runs": runs,
+            "substitutes": subs}
 
 
 # ---------------------------------------------------------------------------------------------- baselines

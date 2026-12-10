@@ -173,7 +173,9 @@
 - [ ] Report: held-out math at r128 favours shared-state on SOAP s0 (15.4 vs 8.4) despite slower training math; noisy between evals → use build held-out trajectories + CIs, not point values; state generalization direction separately
 - [ ] Report: use same-seed held-out gap (+4.3 math, +6.5 panel at r128) as the held-out noise reference; truncation also drifts between same-seed runs (4.6% vs 21.6%)
 - [x] 12:40Z review: adam-H-s1 r112 ckpt ✓ (188 GB free); muon-HRsep-s0 fresh r1 started 11:41Z; Adam r97–112 gaps 3.7/3.6 vs replicate +6.9
-- [ ] INCIDENT 13:34Z soap-HRsep-s1 first ckpt write failed (iostream; concurrent with muon-HRsep-s0 r16 write); job cancelled 13:43Z (hung)
-- [ ] archive2 (job 11463315) verified → release restart 11463299 (held) → confirm "start round 1"
-- [ ] Final export: also export phaseA/archive/A-soap-HRsep-s1-attempt1; build uses attempt 1 for soap-HRsep-s1 at r96 (flag crash + restart in report)
+- [x] INCIDENT 13:34Z soap-HRsep-s1 first ckpt write failed (iostream; concurrent with muon-HRsep-s0 r16 write); job cancelled 13:43Z (hung)
+- [x] archive2 verified (r1–96, cmp) and partial ckpt.tmp deleted; restart 11463299 released 14:15Z
+- [ ] Confirm soap-HRsep-s1 restart "start round 1"; recheck free space (38 GB right after delete)
+- [x] Build supports validity.json "substitute" (tested on simulated restart); export6 recipe exports phaseA/archive too
+- [ ] At cutoff: submit export6; pull export + export_archive; validity.json substitute {"A-soap-HRsep-s1": "../export_archive/A-soap-HRsep-s1-attempt1"}; flag crash + restart in report
 - [ ] Report: state that no single-seed HR−H effect at R=96 exceeds the same-seed replicate gap (+4.62)

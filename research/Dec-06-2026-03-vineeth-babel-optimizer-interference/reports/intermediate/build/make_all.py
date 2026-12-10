@@ -105,10 +105,15 @@ def coverage(runs, exp, validity):
                  for r in rows])]
     if extra:
         md += ["", "Runs in the export outside the planned Phase A set (not analysed): " + ", ".join(extra)]
+    for rid, sub in sorted((exp.get("substitutes") or {}).items()):
+        md += ["", f"{rid}: analysed from an archived earlier attempt ({sub['valid_rounds']} valid rounds). That attempt "
+               f"crashed while writing its first checkpoint and the run was restarted from round 1; the restart "
+               f"(now at round {sub['live_attempt_rounds']}) is not used in this build."]
     unknown = sorted(set(validity) - set(runs))
     if unknown:
         md += ["", "validity.json lists runs absent from this export: " + ", ".join(unknown)]
-    write_json("coverage.json", {"export": exp["export_dir"], "export_time": exp["manifest_time"], "runs": rows})
+    write_json("coverage.json", {"export": exp["export_dir"], "export_time": exp["manifest_time"], "runs": rows,
+                                 "substitutes": exp.get("substitutes") or {}})
     write_md("coverage.md", "\n".join(md))
     return rows
 
@@ -657,7 +662,7 @@ def main():
                     help="optimizer for the success-vs-tokens figure (default: most valid rounds across its runs)")
     a = ap.parse_args()
     validity = D.load_validity(Path(a.validity))
-    exp = D.load_export(Path(a.export), validity)
+    exp = D.load_export(Path(a.export), validity, D.load_substitutes(Path(a.validity)))
     runs = exp["runs"]
     baseline = D.load_eval_baseline()
     item_base = D.load_item_baselines()
