@@ -1,0 +1,40 @@
+[2026-12-10 05:28:57] (MainProcess pid=2873608) INFO 12-10 05:28:57 [abstract.py:373] It took 0.516947 seconds to wake up tags ['kv_cache'].
+[2026-12-10 05:28:57] (MainProcess pid=2873608) INFO 12-10 05:28:57 [scheduler.py:2691] setting pause state to UNPAUSED
+[2026-12-10 05:28:57] (MainProcess pid=2873608) INFO 12-10 05:28:57 [block_pool.py:864] Successfully reset prefix cache
+[2026-12-10 05:28:57] [run] r126 math=0.391 rollout=231s behavior=18s train=91s probe=5s sync=1s
+[2026-12-10 05:31:35] (MainProcess pid=2873608) INFO 12-10 05:31:35 [scheduler.py:2691] setting pause state to PAUSED_NEW
+[2026-12-10 05:31:35] (MainProcess pid=2873608) INFO 12-10 05:31:35 [block_pool.py:864] Successfully reset prefix cache
+[2026-12-10 05:31:35] (MainProcess pid=2873608) INFO 12-10 05:31:35 [cumem.py:282] CuMemAllocator: sleep freed 26.69 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.26 GiB is discarded directly.
+[2026-12-10 05:31:35] (MainProcess pid=2873608) INFO 12-10 05:31:35 [gpu_worker.py:303] Sleep mode freed 29.79 GiB memory, 7.65 GiB memory is still in use.
+[2026-12-10 05:31:35] (MainProcess pid=2873608) INFO 12-10 05:31:35 [abstract.py:355] It took 0.341374 seconds to fall asleep.
+[2026-12-10 05:34:23] (MainProcess pid=2873608) INFO 12-10 05:34:23 [abstract.py:373] It took 0.589562 seconds to wake up tags ['weights'].
+[2026-12-10 05:34:24] (MainProcess pid=2873608) INFO 12-10 05:34:24 [abstract.py:373] It took 0.566947 seconds to wake up tags ['kv_cache'].
+[2026-12-10 05:34:24] (MainProcess pid=2873608) INFO 12-10 05:34:24 [scheduler.py:2691] setting pause state to UNPAUSED
+[2026-12-10 05:34:24] (MainProcess pid=2873608) INFO 12-10 05:34:24 [block_pool.py:864] Successfully reset prefix cache
+[2026-12-10 05:34:24] [run] r127 math=0.523 rollout=158s behavior=13s train=149s probe=5s sync=1s
+[2026-12-10 05:35:28] (MainProcess pid=2873608) INFO 12-10 05:35:28 [scheduler.py:2691] setting pause state to PAUSED_NEW
+[2026-12-10 05:35:28] (MainProcess pid=2873608) INFO 12-10 05:35:28 [block_pool.py:864] Successfully reset prefix cache
+[2026-12-10 05:35:28] (MainProcess pid=2873608) INFO 12-10 05:35:28 [cumem.py:282] CuMemAllocator: sleep freed 26.69 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.26 GiB is discarded directly.
+[2026-12-10 05:35:29] (MainProcess pid=2873608) INFO 12-10 05:35:29 [gpu_worker.py:303] Sleep mode freed 29.79 GiB memory, 7.65 GiB memory is still in use.
+[2026-12-10 05:35:29] (MainProcess pid=2873608) INFO 12-10 05:35:29 [abstract.py:355] It took 1.666038 seconds to fall asleep.
+[2026-12-10 05:37:09] (MainProcess pid=2873608) INFO 12-10 05:37:09 [abstract.py:373] It took 0.556678 seconds to wake up tags ['weights'].
+[2026-12-10 05:37:10] (MainProcess pid=2873608) INFO 12-10 05:37:10 [abstract.py:373] It took 0.511154 seconds to wake up tags ['kv_cache'].
+[2026-12-10 05:37:10] (MainProcess pid=2873608) INFO 12-10 05:37:10 [scheduler.py:2691] setting pause state to UNPAUSED
+[2026-12-10 05:37:10] (MainProcess pid=2873608) INFO 12-10 05:37:10 [block_pool.py:864] Successfully reset prefix cache
+[2026-12-10 06:31:18] Timeout during comparison
+[2026-12-10 06:40:07] [run] r128 math=0.555 rollout=64s behavior=11s train=84s probe=5s sync=1s eval=3777s
+[2026-12-10 06:40:20] [+50314s] PHASE train -- ok
+[2026-12-10 06:40:20] [+50314s] PHASE distill -- running
+[2026-12-10 06:40:20] [+50314s] PHASE distill -- ok
+[2026-12-10 06:40:20] [+50314s] ===== AE JOB END  status=0  elapsed=50314s =====
+[2026-12-10 06:40:20] [+50314s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-A-adam-H-s0-rep/6c09984-2eb6dd8e687c:
+[2026-12-10 06:40:20] [+50314s]   drwxr-xr-x 2 vineethb vineethb     10 Dec 10 06:40 .
+[2026-12-10 06:40:20] [+50314s]   drwxr-xr-x 3 vineethb vineethb      3 Dec  9 16:41 ..
+[2026-12-10 06:40:20] [+50314s]   -rw-r--r-- 1 vineethb vineethb     57 Dec 10 06:40 DONE.json
+[2026-12-10 06:40:20] [+50314s]   -rw-r--r-- 1 vineethb vineethb  38873 Dec 10 06:40 evals.jsonl
+[2026-12-10 06:40:20] [+50314s]   -rw-r--r-- 1 vineethb vineethb 353401 Dec 10 06:40 groups.jsonl.gz
+[2026-12-10 06:40:20] [+50314s]   -rw-r--r-- 1 vineethb vineethb 598474 Dec 10 06:40 layers.jsonl.gz
+[2026-12-10 06:40:20] [+50314s]   -rw-r--r-- 1 vineethb vineethb 131872 Dec 10 06:40 rounds.jsonl
+[2026-12-10 06:40:20] [+50314s]   -rw-r--r-- 1 vineethb vineethb   4400 Dec 10 06:40 run_start_1796852544.json
+[2026-12-10 06:40:20] [+50314s]   -rw-r--r-- 1 vineethb vineethb  55339 Dec 10 06:40 schedule.json
+[2026-12-10 06:40:20] [+50314s]   -rw-r--r-- 1 vineethb vineethb 126356 Dec 10 06:40 steps.jsonl.gz
