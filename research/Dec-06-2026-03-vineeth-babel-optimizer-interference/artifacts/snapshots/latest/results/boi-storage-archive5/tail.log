@@ -1,0 +1,11 @@
+[2026-12-10 15:42:41] [+0s] ===== AE JOB START =====
+[2026-12-10 15:42:41] [+0s] exp=boi-storage-archive5  sha=8d54583756152536faacbacbdfab8adf7a54f061  job=11467789  node=babel-n5-32
+[2026-12-10 15:42:41] [+0s] restart=0  qos=preempt_cpu_qos  part=preempt
+[2026-12-10 15:42:41] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-storage-archive5-8d54583 git=8d54583
+[2026-12-10 15:42:41] [+0s] PHASE archive -- running
+[2026-12-10 15:43:06] [+25s] PHASE archive -- ok
+[2026-12-10 15:43:06] [+25s] ===== AE JOB END  status=0  elapsed=25s =====
+[2026-12-10 15:43:06] [+25s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-storage-archive5/8d54583-dd9f0b5b6945:
+[2026-12-10 15:43:06] [+25s]   drwxr-xr-x 2 vineethb vineethb    3 Dec 10 15:43 .
+[2026-12-10 15:43:06] [+25s]   drwxr-xr-x 3 vineethb vineethb    3 Dec 10 15:42 ..
+[2026-12-10 15:43:06] [+25s]   -rw-r--r-- 1 vineethb vineethb 1294 Dec 10 15:43 archive.txt

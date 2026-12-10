@@ -207,3 +207,6 @@
 - [x] muon-HRsep-s0 r32 write FAILED 20:19Z → archive4 verified r1–32 → partial ckpt deleted → resubmitted from r16 (nice 800)
 - [ ] Confirm muon-HRsep-s0 "start round 17" (second resume)
 - [ ] At cutoff: muon-HRsep-s0 — use the longer of resumed committed rounds vs archive A-muon-HRsep-s0-attempt-r32 (substitute if archive longer)
+- [x] muon-HRsep-s1 cancelled 20:41Z before its r32 write (stagger vs soap-HRsep-s1 126 GB write); archive5 verified r1–31; resubmitted job 11467804 nice 800, StartTime 21:43Z
+- [ ] Confirm "start round 17" for muon-HRsep-s1 after 21:43Z
+- [ ] Watch soap-HRsep-s1 r32 write (126 GB, since 20:25Z) and adam-HRsep-s1 r80 write (≈21:50Z); on adam failure → archive r1–80, report at r80, resume r64

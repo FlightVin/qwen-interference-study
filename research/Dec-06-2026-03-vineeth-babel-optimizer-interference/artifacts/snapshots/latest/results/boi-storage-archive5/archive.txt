@@ -1,0 +1,29 @@
+== host babel-n5-32 2026-12-10T20:42:41Z
+nas5:/srv/nfs/data/user_data/vineethb  500G  319G  182G  64% /data/user_data/vineethb
+run dir:
+total 3880
+drwxr-xr-x  3 vineethb vineethb      11 Dec 10 12:05 .
+drwxr-xr-x 24 vineethb vineethb      24 Dec 10 08:56 ..
+drwxr-xr-x  2 vineethb vineethb       8 Dec 10 11:28 ckpt
+-rw-r--r--  1 vineethb vineethb     123 Dec 10 11:13 ckpt_log.jsonl
+-rw-r--r--  1 vineethb vineethb    3927 Dec 10 11:13 evals.jsonl
+-rw-r--r--  1 vineethb vineethb  628089 Dec 10 14:54 groups.jsonl
+-rw-r--r--  1 vineethb vineethb   92317 Dec 10 09:03 probe0.pt
+-rw-r--r--  1 vineethb vineethb   50195 Dec 10 14:47 rounds.jsonl
+-rw-r--r--  1 vineethb vineethb    4537 Dec 10 09:02 run_start_1796911373.json
+-rw-r--r--  1 vineethb vineethb   55339 Dec 10 08:56 schedule.json
+-rw-r--r--  1 vineethb vineethb 4108344 Dec 10 14:57 steps.jsonl
+same-name jobs: none
+ARCHIVED ckpt_log.jsonl 123
+ARCHIVED evals.jsonl 3927
+ARCHIVED groups.jsonl 628089
+ARCHIVED probe0.pt 92317
+ARCHIVED rounds.jsonl 50195
+ARCHIVED run_start_1796911373.json 4537
+ARCHIVED schedule.json 55339
+ARCHIVED steps.jsonl 4108344
+archived last round: 31
+no ckpt.tmp* present
+committed ckpt round: 16
+nas5:/srv/nfs/data/user_data/vineethb  500G  319G  182G  64% /data/user_data/vineethb
+== end 2026-12-10T20:43:06Z
