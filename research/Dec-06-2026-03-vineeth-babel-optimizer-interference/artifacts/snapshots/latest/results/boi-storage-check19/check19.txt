@@ -1,0 +1,117 @@
+== host babel-aa9-20 2026-12-10T19:40:44Z
+nas5:/srv/nfs/data/user_data/vineethb  500G  308G  193G  62% /data/user_data/vineethb
+== A-adam-HR-s0
+  ckpt: round=96
+    ckpt/diag.pt 21251202046 2026-12-10 04:33:32.399328581 -0500
+    ckpt/meta.json 31464 2026-12-10 04:33:32.851328112 -0500
+    ckpt/opt.pt 13764768303 2026-12-10 04:31:31.603466884 -0500
+    ckpt/weights.pt 6882399695 2026-12-10 04:29:28.086627035 -0500
+{"round": 96, "plan": "write", "free_gb": 147.096338432, "existing_gb": 41.898401519, "preempt": false, "time": 1796894936.344244}
+{"round": 112, "plan": "skip", "free_gb": 40.791703552, "existing_gb": 41.898401508, "preempt": false, "time": 1796911064.0942676}
+{"round": 127, "math": {"success": 0.4921875, "n": 128, "all
+A-adam-HR-s1 DONE
+A-adam-HRsep-s0 DONE
+== A-adam-HRsep-s1
+  ckpt: round=64
+    ckpt/cf.pt 8456682213 2026-12-10 05:08:18.669866764 -0500
+    ckpt/diag.pt 1243 2026-12-10 05:06:58.888963031 -0500
+    ckpt/meta.json 31461 2026-12-10 05:10:37.172701428 -0500
+    ckpt/opt.pt 13764768303 2026-12-10 05:10:36.738701942 -0500
+    ckpt/optR.pt 13764768929 2026-12-10 05:09:19.844793481 -0500
+    ckpt/weights.pt 6882399695 2026-12-10 05:07:24.927931588 -0500
+{"round": 64, "plan": "write", "free_gb": 167.597047808, "existing_gb": 42.868651854, "preempt": false, "time": 1796897218.0850294}
+{"round": 80, "plan": "write", "free_gb": 160.123846656, "existing_gb": 42.868651844, "preempt": false, "time": 1796912960.4831805}
+{"round": 75, "math": {"success": 0.234375, "n": 128, "all_w
+A-adam-H-s0 DONE
+A-adam-H-s0-rep DONE
+A-adam-H-s1 DONE
+A-muon-HR-s0 DONE
+== A-muon-HR-s1
+  ckpt: round=80
+    ckpt/diag.pt 9372814303 2026-12-10 10:08:45.567962583 -0500
+    ckpt/meta.json 31468 2026-12-10 10:07:31.348059486 -0500
+    ckpt/opt.pt 8127566075 2026-12-10 10:08:33.974977883 -0500
+    ckpt/weights.pt 6882399695 2026-12-10 10:06:10.280160203 -0500
+  ckpt.tmp1248206: round=NONE
+    ckpt.tmp1248206/diag.pt 88080384 2026-12-10 14:37:33.202100077 -0500
+    ckpt.tmp1248206/opt.pt 92274688 2026-12-10 14:37:33.202100077 -0500
+    ckpt.tmp1248206/weights.pt 6882399695 2026-12-10 14:40:44.770908386 -0500
+{"round": 80, "plan": "write", "free_gb": 130.65781248, "existing_gb": 24.382811537, "preempt": false, "time": 1796914138.2213337}
+{"round": 96, "plan": "write", "free_gb": 216.261459968, "existing_gb": 24.382811541, "preempt": false, "time": 1796931366.0936399}
+{"round": 96, "math": {"success": 0.1640625, "n": 128, "all_
+== A-muon-HRsep-s0
+  ckpt: round=16
+    ckpt/cf.pt 4832763167 2026-12-10 08:07:07.436273067 -0500
+    ckpt/diag.pt 1243 2026-12-10 08:05:20.954410470 -0500
+    ckpt/meta.json 31495 2026-12-10 08:28:41.599634415 -0500
+    ckpt/opt.pt 8127566075 2026-12-10 09:35:35.807135534 -0500
+    ckpt/optR.pt 8127566505 2026-12-10 09:34:17.117243654 -0500
+    ckpt/weights.pt 6882399695 2026-12-10 09:24:24.227073105 -0500
+  ckpt.tmp295738: round=NONE
+    ckpt.tmp295738/cf.pt 4832763167 2026-12-10 14:35:10.234246800 -0500
+    ckpt.tmp295738/diag.pt 1243 2026-12-10 14:12:04.450671183 -0500
+    ckpt.tmp295738/opt.pt 2247098368 2026-12-10 14:40:44.854908304 -0500
+    ckpt.tmp295738/optR.pt 0 2026-12-10 14:11:48.712688408 -0500
+    ckpt.tmp295738/weights.pt 0 2026-12-10 14:11:44.209693337 -0500
+{"round": 16, "plan": "write", "free_gb": 101.564022784, "existing_gb": 0.0, "preempt": false, "time": 1796907920.1599894}
+{"round": 32, "plan": "write", "free_gb": 227.481223168, "existing_gb": 27.97032818, "preempt": false, "time": 1796929827.1604803}
+{"round": 32, "math": {"success": 0.0859375, "n": 128, "all_
+== A-muon-HRsep-s1
+  ckpt: round=16
+    ckpt/cf.pt 4832763167 2026-12-10 12:26:41.615050330 -0500
+    ckpt/diag.pt 1243 2026-12-10 11:13:25.189555452 -0500
+    ckpt/meta.json 31495 2026-12-10 11:28:35.664407934 -0500
+    ckpt/opt.pt 8127566075 2026-12-10 12:40:59.874068757 -0500
+    ckpt/optR.pt 8127566505 2026-12-10 12:40:31.015100635 -0500
+    ckpt/weights.pt 6882399695 2026-12-10 12:39:27.545168337 -0500
+{"round": 16, "plan": "write", "free_gb": 117.338800128, "existing_gb": 0.0, "preempt": false, "time": 1796919204.3232071}
+{"round": 30, "math": {"success": 0.203125, "n": 128, "all_w
+A-muon-H-s0 DONE
+A-muon-H-s1 DONE
+A-sgd-HR-s0 DONE
+== A-sgd-HR-s1
+{"round": 64, "plan": "write", "free_gb": 202.017603584, "existing_gb": 20.647184947, "preempt": false, "time": 1796706306.720694}
+{"round": 80, "plan": "write", "free_gb": 117.905031168, "existing_gb": 20.647184956, "preempt": false, "time": 1796728112.3440034}
+{"round": 86, "math": {"success": 0.0234375, "n": 128, "all_
+== A-sgd-H-s0
+{"round": 80, "plan": "skip", "free_gb": 92.676292608, "existing_gb": 0.0, "preempt": false, "time": 1796798285.2191122}
+{"round": 96, "plan": "write", "free_gb": 111.33779968, "existing_gb": 0.0, "preempt": false, "time": 1796814782.3930209}
+{"round": 111, "math": {"success": 0.03125, "n": 128, "all_w
+A-soap-HR-s0 DONE
+== A-soap-HR-s1
+  ckpt: round=48
+    ckpt/diag.pt 6882377051 2026-12-07 22:05:37.485140435 -0500
+    ckpt/meta.json 31490 2026-12-07 22:10:51.723991713 -0500
+    ckpt/opt.pt 48091266315 2026-12-07 22:10:50.512992482 -0500
+    ckpt/weights.pt 6882399695 2026-12-07 22:05:06.775158390 -0500
+  ckpt.tmp3840002: round=NONE
+    ckpt.tmp3840002/diag.pt 6882377051 2026-12-10 14:40:45.104908061 -0500
+    ckpt.tmp3840002/opt.pt 1270874112 2026-12-10 14:12:58.910611576 -0500
+    ckpt.tmp3840002/weights.pt 6882399695 2026-12-10 14:16:00.260415561 -0500
+{"round": 64, "plan": "skip", "free_gb": 40.791703552, "existing_gb": 61.856074551, "preempt": false, "time": 1796911187.0309145}
+{"round": 80, "plan": "write", "free_gb": 236.054380544, "existing_gb": 61.856074551, "preempt": false, "time": 1796928856.0147014}
+{"round": 80, "math": {"success": 0.6796875, "n": 128, "all_
+A-soap-HRsep-s0 DONE
+== A-soap-HRsep-s1
+{"round": 96, "plan": "write", "free_gb": 188.047425536, "existing_gb": 0.0, "preempt": false, "time": 1796906807.4759595}
+{"round": 16, "plan": "skip", "free_gb": 89.386909696, "existing_gb": 0.0, "preempt": false, "time": 1796921019.1477513}
+{"round": 31, "math": {"success": 0.1796875, "n": 128, "all_
+A-soap-H-s0 DONE
+A-soap-H-s1 DONE
+ORPHAN /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-muon-HR-s1/ckpt.tmp1248206
+ORPHAN /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-muon-HRsep-s0/ckpt.tmp295738
+ORPHAN /data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-soap-HR-s1/ckpt.tmp3840002
+== 60 s later: tmp files of the three writers
+    A-soap-HR-s1/ckpt.tmp3840002/diag.pt 6882377051 2026-12-10 14:41:33.018861345 -0500
+    A-soap-HR-s1/ckpt.tmp3840002/opt.pt 1270874112 2026-12-10 14:12:58.910611576 -0500
+    A-soap-HR-s1/ckpt.tmp3840002/weights.pt 6882399695 2026-12-10 14:16:00.260415561 -0500
+    A-muon-HRsep-s0/ckpt.tmp295738/cf.pt 4832763167 2026-12-10 14:35:10.234246800 -0500
+    A-muon-HRsep-s0/ckpt.tmp295738/diag.pt 1243 2026-12-10 14:12:04.450671183 -0500
+    A-muon-HRsep-s0/ckpt.tmp295738/opt.pt 2796552192 2026-12-10 14:41:32.886861478 -0500
+    A-muon-HRsep-s0/ckpt.tmp295738/optR.pt 0 2026-12-10 14:11:48.712688408 -0500
+    A-muon-HRsep-s0/ckpt.tmp295738/weights.pt 0 2026-12-10 14:11:44.209693337 -0500
+    A-muon-HR-s1/ckpt.tmp1248206/diag.pt 92274688 2026-12-10 14:41:17.484876597 -0500
+    A-muon-HR-s1/ckpt.tmp1248206/opt.pt 1948254208 2026-12-10 14:41:43.628850711 -0500
+    A-muon-HR-s1/ckpt.tmp1248206/weights.pt 6882399695 2026-12-10 14:41:17.855876236 -0500
+nas5:/srv/nfs/data/user_data/vineethb  500G  309G  192G  62% /data/user_data/vineethb
+== end 2026-12-10T19:41:45Z
