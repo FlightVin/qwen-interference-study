@@ -133,7 +133,8 @@
 - [ ] Free space: 116 GB SOAP partial still unreclaimed at 00:42Z (100 GB free) — recheck ≈03Z
 - [x] Report limitation: nas5 write failures and archived attempts — in delivered report §3/§8
 - [x] try_save_ckpt validated live: muon-HRsep-s0 r48 write failed 07:35Z, caught, run continued on r16
-- [ ] Final update: confirm muon-HR-s1 DONE (≈09Z, panel eval); soap-HRsep-s1 first checkpoint (r48, 126 GB); muon-HRsep-s0 next ckpt r64
+- [x] muon-HR-s1 DONE 07:41Z (harvested)
+- [ ] Final update: soap-HRsep-s1 first checkpoint (r48, 126 GB); muon-HRsep-s0 next ckpt r64
 - [x] muon-HRsep-s0 r32 write failed again 23:57Z (alone); archive8 verified
 - [ ] muon-HRsep-s0 r32 training round very low (math 1.6%, pz 3.1%) — watch r33–36
 - [ ] SOAP-HRsep checkpoints: soap-HRsep-s0 r64 written ✓ (21:32Z, free 181 GB); soap-HRsep-s1 r48 SKIPPED (22:36Z, 55 GB free; needs 166 GB) — runs without checkpoint until disk frees (≈ 09Z 10 Dec)
