@@ -124,7 +124,10 @@
 - [ ] Report: Adam s1 separate-state at r80 from archive (validity substitute "A-adam-HRsep-s1": "../export_archive/A-adam-HRsep-s1-attempt-r80"), flagged
 - [ ] Stagger adam-HRsep-s1 resumed r80 write (≈05Z+) against soap-HR-s1 r80 write (resume confirmed: start round 65)
 - [x] soap-HRsep-s1 r32 write FAILED 23:24Z; cancelled 23:40Z; archive7 verified (attempt2-r32); fresh restart job 11469259 running 23:50Z
-- [ ] soap-HRsep-s1 restart r16 write (126 GB, ≈04–05Z): stagger against adam-HRsep-s1 r80 and soap-HR-s1 r80
+- [x] try_save_ckpt (failed write → skip, keep committed ckpt) tested (cpu-tests9 91/91) and deployed 00:23Z to adam-HRsep-s1, soap-HRsep-s1, muon-HRsep-s1, muon-HRsep-s0 (sha 79820a5)
+- [ ] Confirm the 4 moved jobs start ("start round 65/17/17", soap fresh r1); muon-HR-s1 r112 and soap-HR-s1 r64 writes (old code) confirmed
+- [ ] Report limitation: nas5 write failures (6) and restarts/attempt archives per run; list in appendix
+- [x] muon-HRsep-s0 r32 write failed again 23:57Z (alone); archive8 verified
 - [ ] Free space: 116 GB SOAP partial deleted 23:42Z but df freed ≈6 GB — recheck ≈00:45Z (soap-HR-s1 r64 write needs ≈102 GB)
 - [ ] muon-HRsep-s0 r32 training round very low (math 1.6%, pz 3.1%) — watch r33–36
 - [ ] SOAP-HRsep checkpoints: soap-HRsep-s0 r64 written ✓ (21:32Z, free 181 GB); soap-HRsep-s1 r48 SKIPPED (22:36Z, 55 GB free; needs 166 GB) — runs without checkpoint until disk frees (≈ 09Z 10 Dec)

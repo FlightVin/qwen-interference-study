@@ -1,0 +1,80 @@
+_ test_failed_checkpoint_write_keeps_committed_and_trajectory[opt.pt-adam-0.001] _
+tests/test_separate.py:391: in test_failed_checkpoint_write_keeps_committed_and_trajectory
+    assert torch.equal(p, q)
+E   assert False
+E    +  where False = <built-in method equal of type object at 0x149af5ec2f20>(Parameter containing:\ntensor([[ 0.0155, -0.0257, -0.0020,  ...,  0.0216, -0.0107, -0.0309],\n        [-0.0256, -0.0346,...0, -0.0126,  0.0040],\n        [-0.0626,  0.0188, -0.0039,  ...,  0.0005, -0.0121,  0.0108]],\n       requires_grad=True), Parameter containing:\ntensor([[ 0.0150, -0.0267, -0.0009,  ...,  0.0211, -0.0102, -0.0311],\n        [-0.0258, -0.0353,...7, -0.0121,  0.0040],\n        [-0.0627,  0.0177, -0.0027,  ...,  0.0001, -0.0115,  0.0106]],\n       requires_grad=True))
+E    +    where <built-in method equal of type object at 0x149af5ec2f20> = torch.equal
+_ test_failed_checkpoint_write_keeps_committed_and_trajectory[opt.pt-soap-0.001] _
+tests/test_separate.py:391: in test_failed_checkpoint_write_keeps_committed_and_trajectory
+    assert torch.equal(p, q)
+E   assert False
+E    +  where False = <built-in method equal of type object at 0x149af5ec2f20>(Parameter containing:\ntensor([[ 0.0197, -0.0218, -0.0006,  ...,  0.0153, -0.0080, -0.0316],\n        [-0.0191, -0.0327,...3, -0.0116,  0.0048],\n        [-0.0555,  0.0223, -0.0072,  ..., -0.0045, -0.0106,  0.0147]],\n       requires_grad=True), Parameter containing:\ntensor([[ 2.0394e-02, -2.4339e-02, -1.7678e-03,  ...,  1.6079e-02,\n         -7.5986e-03, -3.1093...    [-5.7143e-02,  2.1446e-02, -6.6866e-03,  ..., -4.3799e-03,\n         -1.0030e-02,  1.4996e-02]], requires_grad=True))
+E    +    where <built-in method equal of type object at 0x149af5ec2f20> = torch.equal
+_ test_failed_checkpoint_write_keeps_committed_and_trajectory[opt.pt-muon-0.001] _
+tests/test_separate.py:391: in test_failed_checkpoint_write_keeps_committed_and_trajectory
+    assert torch.equal(p, q)
+E   assert False
+E    +  where False = <built-in method equal of type object at 0x149af5ec2f20>(Parameter containing:\ntensor([[ 0.0153, -0.0259, -0.0020,  ...,  0.0216, -0.0109, -0.0307],\n        [-0.0257, -0.0349,...1, -0.0128,  0.0044],\n        [-0.0627,  0.0186, -0.0038,  ...,  0.0004, -0.0123,  0.0112]],\n       requires_grad=True), Parameter containing:\ntensor([[ 1.5011e-02, -2.7037e-02, -9.4165e-04,  ...,  2.1022e-02,\n         -1.0206e-02, -3.0969...    [-6.2850e-02,  1.7557e-02, -2.7876e-03,  ..., -9.9880e-06,\n         -1.1459e-02,  1.0818e-02]], requires_grad=True))
+E    +    where <built-in method equal of type object at 0x149af5ec2f20> = torch.equal
+_ test_failed_checkpoint_write_keeps_committed_and_trajectory[optR.pt-sgd-0.05] _
+tests/test_separate.py:391: in test_failed_checkpoint_write_keeps_committed_and_trajectory
+    assert torch.equal(p, q)
+E   assert False
+E    +  where False = <built-in method equal of type object at 0x149af5ec2f20>(Parameter containing:\ntensor([[ 0.0220, -0.0250, -0.0037,  ...,  0.0154, -0.0084, -0.0292],\n        [-0.0184, -0.0337,...6, -0.0102,  0.0057],\n        [-0.0561,  0.0194, -0.0058,  ..., -0.0055, -0.0093,  0.0121]],\n       requires_grad=True), Parameter containing:\ntensor([[ 0.0220, -0.0250, -0.0036,  ...,  0.0154, -0.0084, -0.0292],\n        [-0.0185, -0.0337,...6, -0.0102,  0.0056],\n        [-0.0562,  0.0194, -0.0057,  ..., -0.0055, -0.0094,  0.0121]],\n       requires_grad=True))
+E    +    where <built-in method equal of type object at 0x149af5ec2f20> = torch.equal
+_ test_failed_checkpoint_write_keeps_committed_and_trajectory[optR.pt-adam-0.001] _
+tests/test_separate.py:391: in test_failed_checkpoint_write_keeps_committed_and_trajectory
+    assert torch.equal(p, q)
+E   assert False
+E    +  where False = <built-in method equal of type object at 0x149af5ec2f20>(Parameter containing:\ntensor([[ 0.0155, -0.0257, -0.0020,  ...,  0.0216, -0.0107, -0.0309],\n        [-0.0256, -0.0346,...0, -0.0126,  0.0040],\n        [-0.0626,  0.0188, -0.0039,  ...,  0.0005, -0.0121,  0.0108]],\n       requires_grad=True), Parameter containing:\ntensor([[ 0.0150, -0.0267, -0.0009,  ...,  0.0211, -0.0102, -0.0311],\n        [-0.0258, -0.0353,...7, -0.0121,  0.0040],\n        [-0.0627,  0.0177, -0.0027,  ...,  0.0001, -0.0115,  0.0106]],\n       requires_grad=True))
+E    +    where <built-in method equal of type object at 0x149af5ec2f20> = torch.equal
+_ test_failed_checkpoint_write_keeps_committed_and_trajectory[optR.pt-soap-0.001] _
+tests/test_separate.py:391: in test_failed_checkpoint_write_keeps_committed_and_trajectory
+    assert torch.equal(p, q)
+E   assert False
+E    +  where False = <built-in method equal of type object at 0x149af5ec2f20>(Parameter containing:\ntensor([[ 0.0197, -0.0218, -0.0006,  ...,  0.0153, -0.0080, -0.0316],\n        [-0.0191, -0.0327,...3, -0.0116,  0.0048],\n        [-0.0555,  0.0223, -0.0072,  ..., -0.0045, -0.0106,  0.0147]],\n       requires_grad=True), Parameter containing:\ntensor([[ 2.0394e-02, -2.4339e-02, -1.7678e-03,  ...,  1.6079e-02,\n         -7.5986e-03, -3.1093...    [-5.7143e-02,  2.1446e-02, -6.6866e-03,  ..., -4.3799e-03,\n         -1.0030e-02,  1.4996e-02]], requires_grad=True))
+E    +    where <built-in method equal of type object at 0x149af5ec2f20> = torch.equal
+_ test_failed_checkpoint_write_keeps_committed_and_trajectory[optR.pt-muon-0.001] _
+tests/test_separate.py:391: in test_failed_checkpoint_write_keeps_committed_and_trajectory
+    assert torch.equal(p, q)
+E   assert False
+E    +  where False = <built-in method equal of type object at 0x149af5ec2f20>(Parameter containing:\ntensor([[ 0.0153, -0.0259, -0.0020,  ...,  0.0216, -0.0109, -0.0307],\n        [-0.0257, -0.0349,...1, -0.0128,  0.0044],\n        [-0.0627,  0.0186, -0.0038,  ...,  0.0004, -0.0123,  0.0112]],\n       requires_grad=True), Parameter containing:\ntensor([[ 1.5011e-02, -2.7037e-02, -9.4165e-04,  ...,  2.1022e-02,\n         -1.0206e-02, -3.0969...    [-6.2850e-02,  1.7557e-02, -2.7876e-03,  ..., -9.9880e-06,\n         -1.1459e-02,  1.0818e-02]], requires_grad=True))
+E    +    where <built-in method equal of type object at 0x149af5ec2f20> = torch.equal
+_ test_failed_checkpoint_write_keeps_committed_and_trajectory[rename-sgd-0.05] _
+tests/test_separate.py:391: in test_failed_checkpoint_write_keeps_committed_and_trajectory
+    assert torch.equal(p, q)
+E   assert False
+E    +  where False = <built-in method equal of type object at 0x149af5ec2f20>(Parameter containing:\ntensor([[ 0.0220, -0.0250, -0.0037,  ...,  0.0154, -0.0084, -0.0292],\n        [-0.0184, -0.0337,...6, -0.0102,  0.0057],\n        [-0.0561,  0.0194, -0.0058,  ..., -0.0055, -0.0093,  0.0121]],\n       requires_grad=True), Parameter containing:\ntensor([[ 0.0220, -0.0250, -0.0036,  ...,  0.0154, -0.0084, -0.0292],\n        [-0.0185, -0.0337,...6, -0.0102,  0.0056],\n        [-0.0562,  0.0194, -0.0057,  ..., -0.0055, -0.0094,  0.0121]],\n       requires_grad=True))
+E    +    where <built-in method equal of type object at 0x149af5ec2f20> = torch.equal
+_ test_failed_checkpoint_write_keeps_committed_and_trajectory[rename-adam-0.001] _
+tests/test_separate.py:391: in test_failed_checkpoint_write_keeps_committed_and_trajectory
+    assert torch.equal(p, q)
+E   assert False
+E    +  where False = <built-in method equal of type object at 0x149af5ec2f20>(Parameter containing:\ntensor([[ 0.0155, -0.0257, -0.0020,  ...,  0.0216, -0.0107, -0.0309],\n        [-0.0256, -0.0346,...0, -0.0126,  0.0040],\n        [-0.0626,  0.0188, -0.0039,  ...,  0.0005, -0.0121,  0.0108]],\n       requires_grad=True), Parameter containing:\ntensor([[ 0.0150, -0.0267, -0.0009,  ...,  0.0211, -0.0102, -0.0311],\n        [-0.0258, -0.0353,...7, -0.0121,  0.0040],\n        [-0.0627,  0.0177, -0.0027,  ...,  0.0001, -0.0115,  0.0106]],\n       requires_grad=True))
+E    +    where <built-in method equal of type object at 0x149af5ec2f20> = torch.equal
+_ test_failed_checkpoint_write_keeps_committed_and_trajectory[rename-soap-0.001] _
+tests/test_separate.py:391: in test_failed_checkpoint_write_keeps_committed_and_trajectory
+    assert torch.equal(p, q)
+E   assert False
+E    +  where False = <built-in method equal of type object at 0x149af5ec2f20>(Parameter containing:\ntensor([[ 0.0197, -0.0218, -0.0006,  ...,  0.0153, -0.0080, -0.0316],\n        [-0.0191, -0.0327,...3, -0.0116,  0.0048],\n        [-0.0555,  0.0223, -0.0072,  ..., -0.0045, -0.0106,  0.0147]],\n       requires_grad=True), Parameter containing:\ntensor([[ 2.0394e-02, -2.4339e-02, -1.7678e-03,  ...,  1.6079e-02,\n         -7.5986e-03, -3.1093...    [-5.7143e-02,  2.1446e-02, -6.6866e-03,  ..., -4.3799e-03,\n         -1.0030e-02,  1.4996e-02]], requires_grad=True))
+E    +    where <built-in method equal of type object at 0x149af5ec2f20> = torch.equal
+_ test_failed_checkpoint_write_keeps_committed_and_trajectory[rename-muon-0.001] _
+tests/test_separate.py:391: in test_failed_checkpoint_write_keeps_committed_and_trajectory
+    assert torch.equal(p, q)
+E   assert False
+E    +  where False = <built-in method equal of type object at 0x149af5ec2f20>(Parameter containing:\ntensor([[ 0.0153, -0.0259, -0.0020,  ...,  0.0216, -0.0109, -0.0307],\n        [-0.0257, -0.0349,...1, -0.0128,  0.0044],\n        [-0.0627,  0.0186, -0.0038,  ...,  0.0004, -0.0123,  0.0112]],\n       requires_grad=True), Parameter containing:\ntensor([[ 1.5011e-02, -2.7037e-02, -9.4165e-04,  ...,  2.1022e-02,\n         -1.0206e-02, -3.0969...    [-6.2850e-02,  1.7557e-02, -2.7876e-03,  ..., -9.9880e-06,\n         -1.1459e-02,  1.0818e-02]], requires_grad=True))
+E    +    where <built-in method equal of type object at 0x149af5ec2f20> = torch.equal
+=========================== short test summary info ============================
+FAILED tests/test_separate.py::test_failed_checkpoint_write_keeps_committed_and_trajectory[opt.pt-sgd-0.05]
+FAILED tests/test_separate.py::test_failed_checkpoint_write_keeps_committed_and_trajectory[opt.pt-adam-0.001]
+FAILED tests/test_separate.py::test_failed_checkpoint_write_keeps_committed_and_trajectory[opt.pt-soap-0.001]
+FAILED tests/test_separate.py::test_failed_checkpoint_write_keeps_committed_and_trajectory[opt.pt-muon-0.001]
+FAILED tests/test_separate.py::test_failed_checkpoint_write_keeps_committed_and_trajectory[optR.pt-sgd-0.05]
+FAILED tests/test_separate.py::test_failed_checkpoint_write_keeps_committed_and_trajectory[optR.pt-adam-0.001]
+FAILED tests/test_separate.py::test_failed_checkpoint_write_keeps_committed_and_trajectory[optR.pt-soap-0.001]
+FAILED tests/test_separate.py::test_failed_checkpoint_write_keeps_committed_and_trajectory[optR.pt-muon-0.001]
+FAILED tests/test_separate.py::test_failed_checkpoint_write_keeps_committed_and_trajectory[rename-sgd-0.05]
+FAILED tests/test_separate.py::test_failed_checkpoint_write_keeps_committed_and_trajectory[rename-adam-0.001]
+FAILED tests/test_separate.py::test_failed_checkpoint_write_keeps_committed_and_trajectory[rename-soap-0.001]
+FAILED tests/test_separate.py::test_failed_checkpoint_write_keeps_committed_and_trajectory[rename-muon-0.001]
+12 failed, 10 passed, 69 deselected in 174.81s (0:02:54)
