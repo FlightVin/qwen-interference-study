@@ -189,6 +189,21 @@ def save_ckpt(run_dir: Path, trainer, rnd: int, extra: dict):
     return time.time() - t0
 
 
+def try_save_ckpt(run_dir: Path, trainer, rnd: int, extra: dict):
+    """save_ckpt that survives a failed write (nas5 NFS 'basic_ios::clear: iostream error', 10 Dec 2026).
+    A failed write is treated like a guard 'skip': the partial ckpt.tmp* is removed, the last committed checkpoint is
+    kept (restored from ckpt.old if the failure hit between the two renames), and training continues. Training state is
+    only read by a save, so the trajectory is unchanged. Returns (seconds, None) or (None, error string)."""
+    try:
+        return save_ckpt(run_dir, trainer, rnd, extra), None
+    except (OSError, RuntimeError) as e:
+        shutil.rmtree(run_dir / f"ckpt.tmp{os.getpid()}", ignore_errors=True)
+        final, old = run_dir / "ckpt", run_dir / "ckpt.old"
+        if not final.exists() and (old / "meta.json").exists():
+            os.replace(old, final)
+        return None, f"{type(e).__name__}: {e}"
+
+
 CKPT_DEFAULT_GB, CKPT_RESERVE_GB = 70.0, 40.0
 
 
@@ -455,8 +470,13 @@ def main():
                 jl_append(run_dir / "ckpt_log.jsonl", {"round": r, "plan": plan, "free_gb": free_gb, "existing_gb": ex_gb,
                                                        "preempt": PREEMPT["flag"], "time": time.time()})
                 if plan != "skip":
-                    secs = save_ckpt(run_dir, trainer, r, {"run_id": a.run_id})
-                    print(f"[run] checkpoint r{r} {secs:.0f}s ({plan}, free {free_gb:.0f} GB)", flush=True)
+                    secs, err = try_save_ckpt(run_dir, trainer, r, {"run_id": a.run_id})
+                    if err is None:
+                        print(f"[run] checkpoint r{r} {secs:.0f}s ({plan}, free {free_gb:.0f} GB)", flush=True)
+                    else:
+                        jl_append(run_dir / "ckpt_log.jsonl", {"round": r, "plan": "failed", "error": err[:500],
+                                                               "time": time.time()})
+                        print(f"[run] checkpoint r{r} FAILED, continuing on the last committed checkpoint: {err}", flush=True)
                 else:
                     print(f"[run] checkpoint r{r} SKIPPED: free {free_gb:.0f} GB", flush=True)
                 refresh_vllm(eng, trainer, check=False)

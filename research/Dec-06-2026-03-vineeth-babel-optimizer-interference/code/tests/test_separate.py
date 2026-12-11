@@ -341,3 +341,58 @@ def test_carry_records(rule, lr, small_clip):
             tr_.apply(replay=rp)
     for p, q in zip(a.params, b.params):
         assert torch.equal(p, q)                         # the carry replay does not alter the trajectory
+
+
+@pytest.mark.parametrize("rule,lr", RULES)
+@pytest.mark.parametrize("fail_part", ["opt.pt", "optR.pt", "rename"])
+def test_failed_checkpoint_write_keeps_committed_and_trajectory(rule, lr, fail_part, tmp_path, small_clip, monkeypatch):
+    """A failed write (nas5 iostream error, 10 Dec) must not kill training, must leave the last committed
+    checkpoint loadable, must leave no ckpt.tmp*, and must not change the training trajectory."""
+    import os
+    import boi.run as R
+    bs = batches(7, 6)
+    a = make_sep(rule, lr)
+    for mp, pz in bs:
+        grads(a, mp, pz)
+        a.apply(replay=False)
+    b = make_sep(rule, lr)
+    for mp, pz in bs[:2]:
+        grads(b, mp, pz)
+        b.apply(replay=False)
+    secs, err = R.try_save_ckpt(tmp_path, b, 2, {})          # committed r2
+    assert err is None
+    for mp, pz in bs[2:4]:
+        grads(b, mp, pz)
+        b.apply(replay=False)
+    real_save, real_replace = torch.save, os.replace
+    if fail_part == "rename":                                 # fail between the two renames (ckpt -> ckpt.old done)
+        calls = []
+        def bad_replace(src, dst):
+            calls.append((src, dst))
+            if str(src).endswith(f"ckpt.tmp{os.getpid()}"):
+                raise OSError(5, "Input/output error")
+            return real_replace(src, dst)
+        monkeypatch.setattr(R.os, "replace", bad_replace)
+    else:
+        def bad_save(obj, f, *x, **k):
+            if str(f).endswith(fail_part):
+                raise RuntimeError("basic_ios::clear: iostream error")
+            return real_save(obj, f, *x, **k)
+        monkeypatch.setattr(torch, "save", bad_save)
+    secs, err = R.try_save_ckpt(tmp_path, b, 4, {})
+    monkeypatch.undo()
+    assert secs is None and err and ("iostream" in err or "Input/output" in err)
+    assert not list(tmp_path.glob("ckpt.tmp*")) and not (tmp_path / "ckpt.old").exists()
+    assert R.json.load(open(tmp_path / "ckpt" / "meta.json"))["round"] == 2
+    for mp, pz in bs[4:]:                                     # training continues unchanged
+        grads(b, mp, pz)
+        b.apply(replay=False)
+    for p, q in zip(a.params, b.params):
+        assert torch.equal(p, q)
+    c = make_sep(rule, lr, seed=123)                          # the kept r2 checkpoint still resumes exactly
+    R.load_ckpt(tmp_path, c)
+    for mp, pz in bs[2:]:
+        grads(c, mp, pz)
+        c.apply(replay=False)
+    for p, q in zip(a.params, c.params):
+        assert torch.equal(p, q)
