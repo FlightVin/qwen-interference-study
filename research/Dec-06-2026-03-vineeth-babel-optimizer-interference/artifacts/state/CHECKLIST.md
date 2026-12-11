@@ -127,7 +127,7 @@
 - [x] try_save_ckpt (failed write → skip, keep committed ckpt) tested (cpu-tests9 91/91) and deployed 00:23Z to adam-HRsep-s1, soap-HRsep-s1, muon-HRsep-s1, muon-HRsep-s0 (sha 79820a5)
 - [x] Moved jobs started: soap-HRsep-s1 r1 (00:29Z), muon-HRsep-s1 r17 (00:53Z), muon-HRsep-s0 r17 (00:54Z), adam-HRsep-s1 r65 (01:26Z, job 11469624)
 - [x] muon-HR-s1 r112 write committed 01:41Z (2422 s)
-- [x] soap-HR-s1 r64 write failed 03:11Z (old code); archive9 verified (attempt2-r64); resumed r48 on new code (job 11471373) — confirm "start round 49"
+- [x] soap-HR-s1 r64 write failed 03:11Z (old code); archive9 verified (attempt2-r64); resumed r48 on new code (job 11471373) — "start round 49" confirmed 04:43Z
 - [ ] Reviews 02:40Z and 03:40Z missed (session idle 01:50–04:35Z); logged in reviews 2026-12-11
 - [ ] If a second library-load failure: copy venv to node-local disk at job start
 - [ ] Free space: 116 GB SOAP partial still unreclaimed at 00:42Z (100 GB free) — recheck ≈03Z
