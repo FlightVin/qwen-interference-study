@@ -8,13 +8,13 @@ Pooled over all valid steps of the listed runs (both seeds where available). Cos
 | sgd | HR | A-sgd-HR-s0 (128), A-sgd-HR-s1 (80) | 832 | 0.0262 (n=328) | 0.0262 (n=328) | -0.0454 | 82.9 | 0.5357 | n/a | n/a | n/a | n/a | 0.1311 | 0.1341 |
 | adam | H | A-adam-H-s0 (128), A-adam-H-s1 (128) | 1024 | n/a | n/a | n/a | 8.2 | 0.9869 | n/a | n/a | n/a | n/a | n/a | n/a |
 | adam | HR | A-adam-HR-s0 (128), A-adam-HR-s1 (128) | 1024 | 0.0045 (n=683) | 0.0004 (n=682) | -0.0092 | 78.4 | 0.6406 | n/a | n/a | n/a | 0.1539 | 0.1539 | n/a |
-| adam | HRsep | A-adam-HRsep-s0 (128), A-adam-HRsep-s1 (80) | 832 | 0.0091 (n=533) | 0.0006 (n=532) | -0.0038 | n/a | n/a | 14.8 | 71.8 | 80.8 | 0.2972 | 0.2972 | n/a |
+| adam | HRsep | A-adam-HRsep-s0 (128), A-adam-HRsep-s1 (127) | 1020 | 0.0108 (n=640) | 0.0010 (n=639) | -0.0042 | n/a | n/a | 14.9 | 68.4 | 77.9 | 0.3034 | 0.3034 | n/a |
 | soap | H | A-soap-H-s0 (128), A-soap-H-s1 (128) | 1024 | n/a | n/a | n/a | 11.9 | 0.9736 | n/a | n/a | n/a | n/a | n/a | n/a |
-| soap | HR | A-soap-HR-s0 (128), A-soap-HR-s1 (80) | 832 | 0.0008 (n=508) | -0.0000 (n=507) | -0.0101 | 66.8 | 0.6897 | n/a | n/a | n/a | n/a | 0.1709 | n/a |
-| soap | HRsep | A-soap-HRsep-s0 (128), A-soap-HRsep-s1 (96) | 896 | 0.0021 (n=559) | -0.0000 (n=558) | -0.0003 | n/a | n/a | 8.0 | 63.5 | 70.0 | 0.2897 | 0.2904 | n/a |
+| soap | HR | A-soap-HR-s0 (128), A-soap-HR-s1 (95) | 892 | 0.0010 (n=537) | -0.0001 (n=536) | -0.0100 | 65.4 | 0.7018 | n/a | n/a | n/a | n/a | 0.1823 | n/a |
+| soap | HRsep | A-soap-HRsep-s0 (128), A-soap-HRsep-s1 (96) | 896 | 0.0010 (n=483) | 0.0000 (n=482) | -0.0004 | n/a | n/a | 9.2 | 56.4 | 63.3 | 0.3258 | 0.3265 | n/a |
 | muon | H | A-muon-H-s0 (128), A-muon-H-s1 (128) | 1024 | n/a | n/a | n/a | 5.3 | 0.9825 | n/a | n/a | n/a | n/a | n/a | n/a |
-| muon | HR | A-muon-HR-s0 (128), A-muon-HR-s1 (127) | 1020 | 0.0111 (n=468) | 0.0000 (n=467) | -0.0074 | 50.8 | 0.8146 | n/a | n/a | n/a | 0.2718 | 0.2081 | 0.3155 |
-| muon | HRsep | A-muon-HRsep-s0 (47), A-muon-HRsep-s1 (47) | 376 | 0.0106 (n=179) | -0.0000 (n=178) | -0.0011 | n/a | n/a | 4.8 | 55.3 | 62.2 | 0.3970 | 0.2692 | 0.3102 |
+| muon | HR | A-muon-HR-s0 (128), A-muon-HR-s1 (128) | 1024 | 0.0112 (n=470) | 0.0000 (n=469) | -0.0074 | 51.0 | 0.8141 | n/a | n/a | n/a | 0.2719 | 0.2082 | 0.3151 |
+| muon | HRsep | A-muon-HRsep-s0 (76), A-muon-HRsep-s1 (79) | 620 | 0.0128 (n=238) | 0.0000 (n=237) | -0.0013 | n/a | n/a | 4.2 | 43.4 | 50.6 | 0.3849 | 0.2710 | 0.2732 |
 
 ## Math update size relative to the paired math-only run (per 8-round block)
 
@@ -25,12 +25,12 @@ Pooled over all valid steps of the listed runs (both seeds where available). Cos
 - adam|HR|s0 (rounds 1-128): b1: 0.677 (sqrt s 0.365); b2: 0.376 (sqrt s 0.361); b3: 0.351 (sqrt s 0.334); b4: 0.351 (sqrt s 0.322); b5: 0.396 (sqrt s 0.329); b6: 0.369 (sqrt s 0.334); b7: 0.408 (sqrt s 0.336); b8: 0.420 (sqrt s 0.339); b9: 0.506 (sqrt s 0.354); b10: 0.501 (sqrt s 0.371); b11: 0.581 (sqrt s 0.386); b12: 0.568 (sqrt s 0.405); b13: 0.587 (sqrt s 0.423); b14: 0.614 (sqrt s 0.442); b15: 0.625 (sqrt s 0.463); b16: 0.670 (sqrt s 0.483)
 - adam|HR|s1 (rounds 1-128): b1: 0.510 (sqrt s 0.364); b2: 0.477 (sqrt s 0.339); b3: 0.358 (sqrt s 0.333); b4: 0.384 (sqrt s 0.324); b5: 0.357 (sqrt s 0.339); b6: 0.401 (sqrt s 0.338); b7: 0.384 (sqrt s 0.341); b8: 0.444 (sqrt s 0.351); b9: 0.511 (sqrt s 0.369); b10: 0.481 (sqrt s 0.387); b11: 0.615 (sqrt s 0.413); b12: 0.699 (sqrt s 0.450); b13: 0.619 (sqrt s 0.477); b14: 0.636 (sqrt s 0.493); b15: 0.635 (sqrt s 0.513); b16: 0.640 (sqrt s 0.527)
 - adam|HRsep|s0 (rounds 1-128): b1: 0.992; b2: 0.989; b3: 0.947; b4: 1.001; b5: 1.025; b6: 1.018; b7: 1.069; b8: 1.218; b9: 1.200; b10: 1.154; b11: 1.202; b12: 1.109; b13: 1.178; b14: 1.043; b15: 0.996; b16: 1.026
-- adam|HRsep|s1 (rounds 1-80): b1: 0.976; b2: 1.078; b3: 1.029; b4: 1.012; b5: 1.011; b6: 1.015; b7: 0.947; b8: 0.913; b9: 0.924; b10: 0.899
+- adam|HRsep|s1 (rounds 1-127): b1: 0.976; b2: 1.078; b3: 1.029; b4: 1.012; b5: 1.011; b6: 1.015; b7: 0.947; b8: 0.913; b9: 1.031; b10: 0.908; b11: 0.949; b12: 1.008; b13: 0.980; b14: 1.041; b15: 1.043
 - soap|HR|s0 (rounds 1-128): b1: 0.564 [1 steps missing]; b2: 0.593; b3: 0.540; b4: 0.556; b5: 0.543; b6: 0.623; b7: 0.642; b8: 0.552; b9: 0.678; b10: 0.580; b11: 0.562; b12: 0.679; b13: 0.649; b14: 0.568; b15: 0.703; b16: 0.707
-- soap|HR|s1 (rounds 1-80): b1: 0.511 [1 steps missing]; b2: 0.515; b3: 0.624; b4: 0.718; b5: 0.751; b6: 0.703; b7: 0.671; b8: 0.750; b9: 0.740; b10: 0.650
+- soap|HR|s1 (rounds 1-95): b1: 0.511 [1 steps missing]; b2: 0.515; b3: 0.624; b4: 0.718; b5: 0.751; b6: 0.703; b7: 0.720; b8: 0.773; b9: 0.802; b10: 0.722; b11: 0.649
 - soap|HRsep|s0 (rounds 1-128): b1: 1.032; b2: 0.975; b3: 1.224; b4: 1.043; b5: 1.000; b6: 0.975; b7: 0.932; b8: 0.862; b9: 0.958; b10: 0.997; b11: 0.860; b12: 0.875; b13: 0.985; b14: 0.829; b15: 0.900; b16: 1.081
-- soap|HRsep|s1 (rounds 1-96): b1: 0.990; b2: 0.898; b3: 1.022; b4: 1.085; b5: 1.217; b6: 1.104; b7: 1.060; b8: 1.113; b9: 1.138; b10: 0.999; b11: 0.840; b12: 0.988
+- soap|HRsep|s1 (rounds 1-96): b1: 0.965; b2: 0.984; b3: 1.030; b4: 1.246; b5: 1.161; b6: 1.005; b7: 1.004; b8: 1.195; b9: 1.032; b10: 0.949; b11: 1.046; b12: 0.915
 - muon|HR|s0: not computed (u_H attributed on a fraction 0.181 of weights only (Muon: AdamW fallback tensors); not comparable with ||u|| of the H run)
 - muon|HR|s1: not computed (u_H attributed on a fraction 0.181 of weights only (Muon: AdamW fallback tensors); not comparable with ||u|| of the H run)
-- muon|HRsep|s0 (rounds 1-47): b1: 0.966; b2: 0.975; b3: 0.974; b4: 0.989; b5: 0.966
-- muon|HRsep|s1 (rounds 1-47): b1: 1.014; b2: 1.008; b3: 1.016; b4: 0.998; b5: 0.993
+- muon|HRsep|s0 (rounds 1-76): b1: 0.966; b2: 0.975; b3: 0.974; b4: 0.989; b5: 0.966; b6: 0.966; b7: 0.984; b8: 0.962; b9: 0.981
+- muon|HRsep|s1 (rounds 1-79): b1: 1.014; b2: 1.008; b3: 1.016; b4: 0.998; b5: 0.993; b6: 0.985; b7: 0.975; b8: 0.979; b9: 1.013

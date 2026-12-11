@@ -4,37 +4,37 @@ Status per condition over all valid steps of runs with that condition. `present,
 
 | planned diagnostic | H | HR | HRsep |
 |---|---|---|---|
-| gradient norms of g_H, g_R | present, 4028-4028 of 4028 steps non-null | present, 3708-3708 of 3708 steps non-null | present, 2104-2104 of 2104 steps non-null |
-| dot product and signed cosine of g_H, g_R | not planned | present, 1987-3708 of 3708 steps non-null | present, 1271-2104 of 2104 steps non-null |
-| absolute overlap, negative-coordinate fraction | not planned | present, 1987-1987 of 3708 steps non-null | present, 1271-1271 of 2104 steps non-null |
-| cross term 2 g_H.g_R | not planned | present, 3708-3708 of 3708 steps non-null | ABSENT (valid runs so far: adam, soap, muon) |
-| norm share and energy share | not planned | present, 3476-3476 of 3708 steps non-null | present, 1998-1998 of 2104 steps non-null |
+| gradient norms of g_H, g_R | present, 4028-4028 of 4028 steps non-null | present, 3772-3772 of 3772 steps non-null | present, 2536-2536 of 2536 steps non-null |
+| dot product and signed cosine of g_H, g_R | not planned | present, 2018-3772 of 3772 steps non-null | present, 1361-2536 of 2536 steps non-null |
+| absolute overlap, negative-coordinate fraction | not planned | present, 2018-2018 of 3772 steps non-null | present, 1361-1361 of 2536 steps non-null |
+| cross term 2 g_H.g_R | not planned | present, 3772-3772 of 3772 steps non-null | ABSENT (valid runs so far: adam, soap, muon) |
+| norm share and energy share | not planned | present, 3536-3536 of 3772 steps non-null | present, 2328-2328 of 2536 steps non-null |
 | geometry per layer (L00..Lnn, embed, norm) | ABSENT (valid runs so far: sgd, adam, soap, muon) | ABSENT (valid runs so far: sgd, adam, soap, muon) | ABSENT (valid runs so far: adam, soap, muon) |
-| within-task cancellation g1.g2 | present, 4028-4028 of 4028 steps non-null | present, 3708-3708 of 3708 steps non-null | present, 2104-2104 of 2104 steps non-null |
-| pre-clip norm, joint clip coefficient, post-clip norm, clipped flag | present, 4028-4028 of 4028 steps non-null | present, 3708-3708 of 3708 steps non-null | not planned |
-| math-alone clip coefficient (local comparison) | present, 4028-4028 of 4028 steps non-null | present, 3708-3708 of 3708 steps non-null | present, 2104-2104 of 2104 steps non-null |
-| separate clip coefficients c_H, c_R, counterfactual shared coefficient | not planned | not planned | present, 2104-2104 of 2104 steps non-null |
-| clipped task norms and shares after clipping | not planned | not planned | present, 1998-2104 of 2104 steps non-null |
-| optimizer-corrected cosine (frozen pre-step transform) | not planned | present, 1984-1984 of 3708 steps non-null | present, 1268-1268 of 2104 steps non-null |
-| cosine of attributable updates u_H, u_R | not planned | present, 3702-3702 of 3708 steps non-null | present, 2099-2099 of 2104 steps non-null |
-| update norm, relative motion | present, 4028-4028 of 4028 steps non-null | present, 3708-3708 of 3708 steps non-null | present, 2104-2104 of 2104 steps non-null |
-| attributable update norms of u_H, u_R | not planned | present, 3706-3706 of 3708 steps non-null | present, 2104-2104 of 2104 steps non-null |
-| g.u cross terms | present, 4028-4028 of 4028 steps non-null | present, 3706-3708 of 3708 steps non-null | present, 2104-2104 of 2104 steps non-null |
-| update energy by rule group | present, 4028-4028 of 4028 steps non-null | present, 3708-3708 of 3708 steps non-null | present, 2104-2104 of 2104 steps non-null |
-| momentum share and momentum cosine (SGD, Muon) | not planned | present, 1850-1852 of 3708 steps non-null (none for adam, soap) | present, 375-376 of 2104 steps non-null (none for adam, soap) |
-| finite-change check (replay steps) | present, 708-708 of 4028 steps non-null | present, 627-627 of 3708 steps non-null | present, 407-407 of 2104 steps non-null |
-| nonlinear attribution U(0), U(H), U(R), U(HR) (replay steps) | present, 1007-1007 of 4028 steps non-null | present, 927-927 of 3708 steps non-null | present, 526-526 of 2104 steps non-null |
-| Adam second-moment sums v_H, v_R, s_coord | not planned | present, 2044-2044 of 3708 steps non-null (none for sgd, soap) | present, 2102-2104 of 2104 steps non-null |
-| v = v_H + v_R + 2 v_X check on the tensor subset | not planned | present, 2044-2044 of 3708 steps non-null (none for sgd, soap) | ABSENT (valid runs so far: adam, soap, muon) |
-| scalar EMA energy share | not planned | present, 3708-3708 of 3708 steps non-null | present, 2104-2104 of 2104 steps non-null |
+| within-task cancellation g1.g2 | present, 4028-4028 of 4028 steps non-null | present, 3772-3772 of 3772 steps non-null | present, 2536-2536 of 2536 steps non-null |
+| pre-clip norm, joint clip coefficient, post-clip norm, clipped flag | present, 4028-4028 of 4028 steps non-null | present, 3772-3772 of 3772 steps non-null | not planned |
+| math-alone clip coefficient (local comparison) | present, 4028-4028 of 4028 steps non-null | present, 3772-3772 of 3772 steps non-null | present, 2536-2536 of 2536 steps non-null |
+| separate clip coefficients c_H, c_R, counterfactual shared coefficient | not planned | not planned | present, 2536-2536 of 2536 steps non-null |
+| clipped task norms and shares after clipping | not planned | not planned | present, 2328-2536 of 2536 steps non-null |
+| optimizer-corrected cosine (frozen pre-step transform) | not planned | present, 2015-2015 of 3772 steps non-null | present, 1358-1358 of 2536 steps non-null |
+| cosine of attributable updates u_H, u_R | not planned | present, 3766-3766 of 3772 steps non-null | present, 2531-2531 of 2536 steps non-null |
+| update norm, relative motion | present, 4028-4028 of 4028 steps non-null | present, 3772-3772 of 3772 steps non-null | present, 2536-2536 of 2536 steps non-null |
+| attributable update norms of u_H, u_R | not planned | present, 3770-3770 of 3772 steps non-null | present, 2536-2536 of 2536 steps non-null |
+| g.u cross terms | present, 4028-4028 of 4028 steps non-null | present, 3770-3772 of 3772 steps non-null | present, 2536-2536 of 2536 steps non-null |
+| update energy by rule group | present, 4028-4028 of 4028 steps non-null | present, 3772-3772 of 3772 steps non-null | present, 2536-2536 of 2536 steps non-null |
+| momentum share and momentum cosine (SGD, Muon) | not planned | present, 1854-1856 of 3772 steps non-null (none for adam, soap) | present, 619-620 of 2536 steps non-null (none for adam, soap) |
+| finite-change check (replay steps) | present, 708-708 of 4028 steps non-null | present, 640-640 of 3772 steps non-null | present, 473-473 of 2536 steps non-null |
+| nonlinear attribution U(0), U(H), U(R), U(HR) (replay steps) | present, 1007-1007 of 4028 steps non-null | present, 943-943 of 3772 steps non-null | present, 634-634 of 2536 steps non-null |
+| Adam second-moment sums v_H, v_R, s_coord | not planned | present, 2048-2048 of 3772 steps non-null (none for sgd, soap) | present, 2534-2536 of 2536 steps non-null |
+| v = v_H + v_R + 2 v_X check on the tensor subset | not planned | present, 2048-2048 of 3772 steps non-null (none for sgd, soap) | ABSENT (valid runs so far: adam, soap, muon) |
+| scalar EMA energy share | not planned | present, 3772-3772 of 3772 steps non-null | present, 2536-2536 of 2536 steps non-null |
 | per-layer share s | not planned | ABSENT (valid runs so far: sgd, adam, soap, muon) | ABSENT (valid runs so far: adam, soap, muon) |
-| per-task state norms (m, v) | not planned | not planned | present, 2104-2104 of 2104 steps non-null |
-| first-moment cosine m_H, m_R | not planned | not planned | present, 2099-2099 of 2104 steps non-null |
-| signed cross projections | not planned | not planned | present, 1633-1636 of 2104 steps non-null |
-| displacement residual of dtheta vs u_H + u_R | not planned | not planned | present, 2102-2102 of 2104 steps non-null |
-| counterfactual replay SS/SI/PS/PI | not planned | not planned | present, 2104-2104 of 2104 steps non-null |
-| policy drift per step (k3, abs log ratio, ratio > 2, rho outside 1 +- 0.2, clip active) | present, 4028-4028 of 4028 steps non-null | present, 3708-3708 of 3708 steps non-null | present, 2104-2104 of 2104 steps non-null |
-| answer entropy in signal groups | present, 4028-4028 of 4028 steps non-null | present, 3708-3708 of 3708 steps non-null | present, 2104-2104 of 2104 steps non-null |
+| per-task state norms (m, v) | not planned | not planned | present, 2536-2536 of 2536 steps non-null |
+| first-moment cosine m_H, m_R | not planned | not planned | present, 2531-2531 of 2536 steps non-null |
+| signed cross projections | not planned | not planned | present, 1817-1872 of 2536 steps non-null |
+| displacement residual of dtheta vs u_H + u_R | not planned | not planned | present, 2534-2534 of 2536 steps non-null |
+| counterfactual replay SS/SI/PS/PI | not planned | not planned | present, 2536-2536 of 2536 steps non-null |
+| policy drift per step (k3, abs log ratio, ratio > 2, rho outside 1 +- 0.2, clip active) | present, 4028-4028 of 4028 steps non-null | present, 3772-3772 of 3772 steps non-null | present, 2536-2536 of 2536 steps non-null |
+| answer entropy in signal groups | present, 4028-4028 of 4028 steps non-null | present, 3772-3772 of 3772 steps non-null | present, 2536-2536 of 2536 steps non-null |
 
 ## Notes
 

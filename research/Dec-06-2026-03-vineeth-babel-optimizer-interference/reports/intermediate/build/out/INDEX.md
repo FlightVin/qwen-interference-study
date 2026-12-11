@@ -1,6 +1,6 @@
-# Build index (export 2026-12-11T06:47:21Z)
+# Build index (export 2026-12-11T19:37:37Z)
 
-Export: `artifacts/results/boi-A-export6/export`. Validity: `validity.json`. Runs in export: 22; DONE: 14; incomplete with valid rounds: 8; no valid rounds: 0; not started: 3.
+Export: `artifacts/results/boi-A-export7/export`. Validity: `validity.json`. Runs in export: 22; DONE: 15; incomplete with valid rounds: 7; no valid rounds: 0; not started: 3.
 
 Tables: coverage.md, contrasts.md, blocks.md, heldout_matched.md, heldout_paired.md, stalls_reach.md, heldout.md, signal.md, mechanism.md, fields.md, cost.md, checks.md (JSON twins alongside).
 

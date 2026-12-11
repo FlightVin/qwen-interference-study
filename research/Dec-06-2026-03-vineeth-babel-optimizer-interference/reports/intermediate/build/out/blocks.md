@@ -68,7 +68,10 @@ Mean over the block's valid rounds of per-round success on the round's training 
 | A-adam-HRsep-s1 | 17-32 | 12.7 | 29.2 | 3.9 |  |
 | A-adam-HRsep-s1 | 33-48 | 18.0 | 50.0 | 11.6 |  |
 | A-adam-HRsep-s1 | 49-64 | 24.7 | 59.1 | 19.2 |  |
-| A-adam-HRsep-s1 | 65-80 | 27.1 | 56.1 | 23.1 |  |
+| A-adam-HRsep-s1 | 65-80 | 26.9 | 58.8 | 23.8 |  |
+| A-adam-HRsep-s1 | 81-96 | 28.6 | 65.7 | 23.2 |  |
+| A-adam-HRsep-s1 | 97-112 | 30.6 | 65.1 | 19.5 |  |
+| A-adam-HRsep-s1 | 113-127 | 26.9 | 65.5 | 23.9 | partial |
 | A-soap-H-s0 | 1-16 | 4.3 | n/a | 0.6 |  |
 | A-soap-H-s0 | 17-32 | 9.7 | n/a | 0.7 |  |
 | A-soap-H-s0 | 33-48 | 16.4 | n/a | 1.1 |  |
@@ -96,8 +99,9 @@ Mean over the block's valid rounds of per-round success on the round's training 
 | A-soap-HR-s1 | 1-16 | 5.6 | 9.7 | 0.8 |  |
 | A-soap-HR-s1 | 17-32 | 11.5 | 28.3 | 2.9 |  |
 | A-soap-HR-s1 | 33-48 | 21.4 | 46.1 | 8.8 |  |
-| A-soap-HR-s1 | 49-64 | 29.8 | 52.1 | 11.2 |  |
-| A-soap-HR-s1 | 65-80 | 34.9 | 55.1 | 17.2 |  |
+| A-soap-HR-s1 | 49-64 | 27.8 | 53.0 | 12.6 |  |
+| A-soap-HR-s1 | 65-80 | 33.6 | 56.2 | 14.2 |  |
+| A-soap-HR-s1 | 81-95 | 37.9 | 58.4 | 15.3 | partial |
 | A-soap-HRsep-s0 | 1-16 | 5.5 | 10.0 | 0.5 |  |
 | A-soap-HRsep-s0 | 17-32 | 11.5 | 38.8 | 0.9 |  |
 | A-soap-HRsep-s0 | 33-48 | 20.6 | 59.3 | 3.7 |  |
@@ -106,12 +110,12 @@ Mean over the block's valid rounds of per-round success on the round's training 
 | A-soap-HRsep-s0 | 81-96 | 36.2 | 72.4 | 22.7 |  |
 | A-soap-HRsep-s0 | 97-112 | 40.5 | 74.3 | 25.7 |  |
 | A-soap-HRsep-s0 | 113-128 | 41.2 | 74.1 | 24.0 |  |
-| A-soap-HRsep-s1 | 1-16 | 5.5 | 8.8 | 1.2 |  |
-| A-soap-HRsep-s1 | 17-32 | 10.6 | 27.8 | 4.8 |  |
-| A-soap-HRsep-s1 | 33-48 | 20.3 | 45.7 | 10.4 |  |
-| A-soap-HRsep-s1 | 49-64 | 30.5 | 58.9 | 12.9 |  |
-| A-soap-HRsep-s1 | 65-80 | 33.1 | 63.4 | 18.4 |  |
-| A-soap-HRsep-s1 | 81-96 | 36.5 | 70.1 | 20.3 |  |
+| A-soap-HRsep-s1 | 1-16 | 5.4 | 6.4 | 1.2 |  |
+| A-soap-HRsep-s1 | 17-32 | 12.9 | 16.4 | 2.0 |  |
+| A-soap-HRsep-s1 | 33-48 | 20.8 | 28.0 | 2.6 |  |
+| A-soap-HRsep-s1 | 49-64 | 26.3 | 38.5 | 3.6 |  |
+| A-soap-HRsep-s1 | 65-80 | 30.8 | 43.1 | 4.7 |  |
+| A-soap-HRsep-s1 | 81-96 | 33.9 | 43.2 | 8.0 |  |
 | A-muon-H-s0 | 1-16 | 7.1 | n/a | 2.3 |  |
 | A-muon-H-s0 | 17-32 | 9.5 | n/a | 12.4 |  |
 | A-muon-H-s0 | 33-48 | 8.3 | n/a | 14.3 |  |
@@ -143,13 +147,17 @@ Mean over the block's valid rounds of per-round success on the round's training 
 | A-muon-HR-s1 | 65-80 | 20.7 | 58.3 | 34.2 |  |
 | A-muon-HR-s1 | 81-96 | 19.6 | 59.1 | 29.8 |  |
 | A-muon-HR-s1 | 97-112 | 17.5 | 56.2 | 31.6 |  |
-| A-muon-HR-s1 | 113-127 | 13.3 | 50.4 | 29.8 | partial |
+| A-muon-HR-s1 | 113-128 | 13.3 | 51.3 | 29.8 |  |
 | A-muon-HRsep-s0 | 1-16 | 5.1 | 14.9 | 0.8 |  |
 | A-muon-HRsep-s0 | 17-32 | 10.8 | 25.1 | 5.1 |  |
-| A-muon-HRsep-s0 | 33-47 | 11.1 | 29.2 | 16.3 | partial |
+| A-muon-HRsep-s0 | 33-48 | 11.3 | 28.9 | 16.2 |  |
+| A-muon-HRsep-s0 | 49-64 | 2.7 | 32.0 | 57.5 |  |
+| A-muon-HRsep-s0 | 65-76 | 0.0 | 31.8 | 93.8 | partial |
 | A-muon-HRsep-s1 | 1-16 | 7.2 | 13.3 | 2.4 |  |
 | A-muon-HRsep-s1 | 17-32 | 14.4 | 31.2 | 5.1 |  |
-| A-muon-HRsep-s1 | 33-47 | 16.4 | 37.6 | 10.8 | partial |
+| A-muon-HRsep-s1 | 33-48 | 15.8 | 36.6 | 10.3 |  |
+| A-muon-HRsep-s1 | 49-64 | 9.9 | 27.4 | 12.8 |  |
+| A-muon-HRsep-s1 | 65-79 | 5.7 | 27.1 | 41.0 | partial |
 | A-adam-H-s0-rep | 1-16 | 6.3 | n/a | 0.9 |  |
 | A-adam-H-s0-rep | 17-32 | 12.1 | n/a | 1.4 |  |
 | A-adam-H-s0-rep | 33-48 | 19.8 | n/a | 2.4 |  |

@@ -1,6 +1,6 @@
 {
- "export": "artifacts/results/boi-A-export6/export",
- "export_time": "2026-12-11T06:47:21Z",
+ "export": "artifacts/results/boi-A-export7/export",
+ "export_time": "2026-12-11T19:37:37Z",
  "runs": [
   {
    "run": "A-sgd-H-s0",
@@ -174,12 +174,12 @@
    "seed": 1,
    "replicate": false,
    "status": "incomplete",
-   "logged_rounds": 80,
-   "valid_rounds": 80,
+   "logged_rounds": 127,
+   "valid_rounds": 127,
    "validity_rule_applied": false,
    "rounds_dropped": 0,
-   "last_heldout_eval_round": 80,
-   "valid_steps": 320,
+   "last_heldout_eval_round": 112,
+   "valid_steps": 508,
    "done": false
   },
   {
@@ -234,12 +234,12 @@
    "seed": 1,
    "replicate": false,
    "status": "incomplete",
-   "logged_rounds": 80,
-   "valid_rounds": 80,
+   "logged_rounds": 95,
+   "valid_rounds": 95,
    "validity_rule_applied": false,
    "rounds_dropped": 0,
    "last_heldout_eval_round": 80,
-   "valid_steps": 320,
+   "valid_steps": 380,
    "done": false
   },
   {
@@ -323,14 +323,14 @@
    "condition": "HR",
    "seed": 1,
    "replicate": false,
-   "status": "incomplete",
-   "logged_rounds": 127,
-   "valid_rounds": 127,
+   "status": "DONE",
+   "logged_rounds": 128,
+   "valid_rounds": 128,
    "validity_rule_applied": false,
    "rounds_dropped": 0,
-   "last_heldout_eval_round": 112,
-   "valid_steps": 508,
-   "done": false
+   "last_heldout_eval_round": 128,
+   "valid_steps": 512,
+   "done": true
   },
   {
    "run": "A-muon-HRsep-s0",
@@ -339,12 +339,12 @@
    "seed": 0,
    "replicate": false,
    "status": "incomplete",
-   "logged_rounds": 47,
-   "valid_rounds": 47,
+   "logged_rounds": 76,
+   "valid_rounds": 76,
    "validity_rule_applied": false,
    "rounds_dropped": 0,
-   "last_heldout_eval_round": 32,
-   "valid_steps": 188,
+   "last_heldout_eval_round": 64,
+   "valid_steps": 304,
    "done": false
   },
   {
@@ -354,12 +354,12 @@
    "seed": 1,
    "replicate": false,
    "status": "incomplete",
-   "logged_rounds": 47,
-   "valid_rounds": 47,
+   "logged_rounds": 79,
+   "valid_rounds": 79,
    "validity_rule_applied": false,
    "rounds_dropped": 0,
-   "last_heldout_eval_round": 32,
-   "valid_steps": 188,
+   "last_heldout_eval_round": 64,
+   "valid_steps": 316,
    "done": false
   },
   {
@@ -378,21 +378,5 @@
    "done": true
   }
  ],
- "substitutes": {
-  "A-soap-HRsep-s1": {
-   "from": "/Users/vineethbhat/Desktop/Courses/deep-rl/project/qwen-interference-study/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-export6/export_archive/A-soap-HRsep-s1-attempt1",
-   "valid_rounds": 96,
-   "live_attempt_rounds": 47
-  },
-  "A-soap-HR-s1": {
-   "from": "/Users/vineethbhat/Desktop/Courses/deep-rl/project/qwen-interference-study/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-export6/export_archive/A-soap-HR-s1-attempt-r80",
-   "valid_rounds": 80,
-   "live_attempt_rounds": 58
-  },
-  "A-adam-HRsep-s1": {
-   "from": "/Users/vineethbhat/Desktop/Courses/deep-rl/project/qwen-interference-study/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-A-export6/export_archive/A-adam-HRsep-s1-attempt-r80",
-   "valid_rounds": 80,
-   "live_attempt_rounds": 80
-  }
- }
+ "substitutes": {}
 }

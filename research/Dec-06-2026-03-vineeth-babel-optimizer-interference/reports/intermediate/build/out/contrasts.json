@@ -502,7 +502,7 @@
    "horizon": 64,
    "seed": 1,
    "R": 64,
-   "n_valid_x": 80,
+   "n_valid_x": 127,
    "n_valid_ref": 128,
    "effect": 6.689453125,
    "ci95": [
@@ -554,10 +554,15 @@
    "horizon": 96,
    "seed": 1,
    "R": 96,
-   "n_valid_x": 80,
+   "n_valid_x": 127,
    "n_valid_ref": 128,
-   "effect": null,
-   "reason": "needs 96 valid rounds; have 80 and 128",
+   "effect": 6.819661458333333,
+   "ci95": [
+    4.760538736979167,
+    9.041748046874998
+   ],
+   "boot_sd": 1.082462949331482,
+   "reason": null,
    "pairing_mismatch_rounds": []
   },
   {
@@ -565,10 +570,18 @@
    "contrast": "intervention",
    "horizon": 96,
    "seed": "mean",
-   "n_seeds": 1,
-   "R": null,
-   "effect": null,
-   "reason": "1 of 2 seeds available; no seed mean"
+   "n_seeds": 2,
+   "R": 96,
+   "effect": 3.706868489583333,
+   "ci95": [
+    2.5227864583333335,
+    5.192260742187498
+   ],
+   "reason": null,
+   "seed_effects": [
+    0.5940755208333334,
+    6.819661458333333
+   ]
   },
   {
    "optimizer": "adam",
@@ -592,15 +605,15 @@
    "contrast": "intervention",
    "horizon": "common_max",
    "seed": 1,
-   "R": 80,
-   "n_valid_x": 80,
+   "R": 127,
+   "n_valid_x": 127,
    "n_valid_ref": 128,
-   "effect": 6.97265625,
+   "effect": 5.62869094488189,
    "ci95": [
-    4.599365234375,
-    9.385009765624998
+    4.059885580708661,
+    8.009504183070865
    ],
-   "boot_sd": 1.2238578912942972,
+   "boot_sd": 1.009129421462216,
    "reason": null,
    "pairing_mismatch_rounds": []
   },
@@ -610,17 +623,17 @@
    "horizon": "common_max",
    "seed": "mean",
    "n_seeds": 2,
-   "R": 80,
-   "effect": 4.2041015625,
+   "R": 127,
+   "effect": 2.3222194881889764,
    "ci95": [
-    2.9052734375,
-    5.537353515624998
+    1.177872785433071,
+    3.8632658710629917
    ],
    "seed_effects": [
-    1.435546875,
-    6.97265625
+    -0.984251968503937,
+    5.62869094488189
    ],
-   "reason": "seeds recomputed at the smaller common horizon R=80"
+   "reason": "seeds recomputed at the smaller common horizon R=127"
   },
   {
    "optimizer": "adam",
@@ -645,7 +658,7 @@
    "horizon": 64,
    "seed": 1,
    "R": 64,
-   "n_valid_x": 80,
+   "n_valid_x": 127,
    "n_valid_ref": 128,
    "effect": 0.76904296875,
    "ci95": [
@@ -697,10 +710,15 @@
    "horizon": 96,
    "seed": 1,
    "R": 96,
-   "n_valid_x": 80,
+   "n_valid_x": 127,
    "n_valid_ref": 128,
-   "effect": null,
-   "reason": "needs 96 valid rounds; have 80 and 128",
+   "effect": 0.8056640625,
+   "ci95": [
+    -0.4557291666666667,
+    1.701049804687499
+   ],
+   "boot_sd": 0.5559239021938177,
+   "reason": null,
    "pairing_mismatch_rounds": []
   },
   {
@@ -708,10 +726,18 @@
    "contrast": "residual",
    "horizon": 96,
    "seed": "mean",
-   "n_seeds": 1,
-   "R": null,
-   "effect": null,
-   "reason": "1 of 2 seeds available; no seed mean"
+   "n_seeds": 2,
+   "R": 96,
+   "effect": -0.49641927083333337,
+   "ci95": [
+    -1.4691162109374998,
+    0.46396891276041613
+   ],
+   "reason": null,
+   "seed_effects": [
+    -1.7985026041666667,
+    0.8056640625
+   ]
   },
   {
    "optimizer": "adam",
@@ -735,15 +761,15 @@
    "contrast": "residual",
    "horizon": "common_max",
    "seed": 1,
-   "R": 80,
-   "n_valid_x": 80,
+   "R": 127,
+   "n_valid_x": 127,
    "n_valid_ref": 128,
-   "effect": 0.6640625,
+   "effect": 0.4121555118110236,
    "ci95": [
-    -0.888671875,
-    1.50390625
+    -0.43076402559055094,
+    1.6795337106299204
    ],
-   "boot_sd": 0.6025893686107914,
+   "boot_sd": 0.5345457496403602,
    "reason": null,
    "pairing_mismatch_rounds": []
   },
@@ -753,17 +779,17 @@
    "horizon": "common_max",
    "seed": "mean",
    "n_seeds": 2,
-   "R": 80,
-   "effect": -0.15625,
+   "R": 127,
+   "effect": -1.7285925196850394,
    "ci95": [
-    -1.3626708984374993,
-    0.5714111328124993
+    -2.8298013041338583,
+    -0.39977546751968535
    ],
    "seed_effects": [
-    -0.9765625,
-    0.6640625
+    -3.8693405511811023,
+    0.4121555118110236
    ],
-   "reason": "seeds recomputed at the smaller common horizon R=80"
+   "reason": "seeds recomputed at the smaller common horizon R=127"
   },
   {
    "optimizer": "soap",
@@ -788,14 +814,14 @@
    "horizon": 64,
    "seed": 1,
    "R": 64,
-   "n_valid_x": 80,
+   "n_valid_x": 95,
    "n_valid_ref": 128,
-   "effect": 0.86669921875,
+   "effect": 0.37841796875,
    "ci95": [
-    -1.0867309570312496,
-    1.9534301757812482
+    -1.2698364257812496,
+    1.5872192382812482
    ],
-   "boot_sd": 0.7909936983206689,
+   "boot_sd": 0.7406488593933205,
    "reason": null,
    "pairing_mismatch_rounds": []
   },
@@ -806,15 +832,15 @@
    "seed": "mean",
    "n_seeds": 2,
    "R": 64,
-   "effect": -0.445556640625,
+   "effect": -0.689697265625,
    "ci95": [
-    -1.751708984375,
-    0.39688110351562417
+    -1.8679809570312496,
+    0.16494750976562417
    ],
    "reason": null,
    "seed_effects": [
     -1.7578125,
-    0.86669921875
+    0.37841796875
    ]
   },
   {
@@ -840,10 +866,10 @@
    "horizon": 96,
    "seed": 1,
    "R": 96,
-   "n_valid_x": 80,
+   "n_valid_x": 95,
    "n_valid_ref": 128,
    "effect": null,
-   "reason": "needs 96 valid rounds; have 80 and 128",
+   "reason": "needs 96 valid rounds; have 95 and 128",
    "pairing_mismatch_rounds": []
   },
   {
@@ -878,15 +904,15 @@
    "contrast": "interference",
    "horizon": "common_max",
    "seed": 1,
-   "R": 80,
-   "n_valid_x": 80,
+   "R": 95,
+   "n_valid_x": 95,
    "n_valid_ref": 128,
-   "effect": 1.435546875,
+   "effect": 1.2171052631578947,
    "ci95": [
-    -0.126953125,
-    3.5549316406249987
+    -0.4525082236842101,
+    2.5662006578947345
    ],
-   "boot_sd": 0.9545707147983861,
+   "boot_sd": 0.7885085545497618,
    "reason": null,
    "pairing_mismatch_rounds": []
   },
@@ -896,17 +922,17 @@
    "horizon": "common_max",
    "seed": "mean",
    "n_seeds": 2,
-   "R": 80,
-   "effect": -0.546875,
+   "R": 95,
+   "effect": -1.1266447368421053,
    "ci95": [
-    -1.484375,
-    0.8302001953124993
+    -2.3067434210526314,
+    0.016447368421052547
    ],
    "seed_effects": [
-    -2.529296875,
-    1.435546875
+    -3.4703947368421053,
+    1.2171052631578947
    ],
-   "reason": "seeds recomputed at the smaller common horizon R=80"
+   "reason": "seeds recomputed at the smaller common horizon R=95"
   },
   {
    "optimizer": "soap",
@@ -932,13 +958,13 @@
    "seed": 1,
    "R": 64,
    "n_valid_x": 96,
-   "n_valid_ref": 80,
-   "effect": -0.341796875,
+   "n_valid_ref": 95,
+   "effect": -0.2197265625,
    "ci95": [
-    -1.1474609375,
-    0.439453125
+    -1.220703125,
+    1.1721801757812482
    ],
-   "boot_sd": 0.4096388961106617,
+   "boot_sd": 0.5985350701303349,
    "reason": null,
    "pairing_mismatch_rounds": []
   },
@@ -949,15 +975,15 @@
    "seed": "mean",
    "n_seeds": 2,
    "R": 64,
-   "effect": 2.252197265625,
+   "effect": 2.313232421875,
    "ci95": [
-    1.18408203125,
-    3.3816528320312482
+    1.2388610839843752,
+    3.594970703125
    ],
    "reason": null,
    "seed_effects": [
     4.84619140625,
-    -0.341796875
+    -0.2197265625
    ]
   },
   {
@@ -984,9 +1010,9 @@
    "seed": 1,
    "R": 96,
    "n_valid_x": 96,
-   "n_valid_ref": 80,
+   "n_valid_ref": 95,
    "effect": null,
-   "reason": "needs 96 valid rounds; have 96 and 80",
+   "reason": "needs 96 valid rounds; have 96 and 95",
    "pairing_mismatch_rounds": []
   },
   {
@@ -1021,15 +1047,15 @@
    "contrast": "intervention",
    "horizon": "common_max",
    "seed": 1,
-   "R": 80,
+   "R": 95,
    "n_valid_x": 96,
-   "n_valid_ref": 80,
-   "effect": -0.634765625,
+   "n_valid_ref": 95,
+   "effect": -1.324013157894737,
    "ci95": [
-    -1.5827636718749987,
-    0.205078125
+    -2.582442434210526,
+    0.06661184210525867
    ],
-   "boot_sd": 0.46602498010824495,
+   "boot_sd": 0.6916746305622163,
    "reason": null,
    "pairing_mismatch_rounds": []
   },
@@ -1039,17 +1065,17 @@
    "horizon": "common_max",
    "seed": "mean",
    "n_seeds": 2,
-   "R": 80,
-   "effect": 2.314453125,
+   "R": 95,
+   "effect": 2.0559210526315788,
    "ci95": [
-    1.3669433593750004,
-    3.4133300781249987
+    1.1842105263157896,
+    3.289473684210526
    ],
    "seed_effects": [
-    5.263671875,
-    -0.634765625
+    5.435855263157895,
+    -1.324013157894737
    ],
-   "reason": "seeds recomputed at the smaller common horizon R=80"
+   "reason": "seeds recomputed at the smaller common horizon R=95"
   },
   {
    "optimizer": "soap",
@@ -1076,12 +1102,12 @@
    "R": 64,
    "n_valid_x": 96,
    "n_valid_ref": 128,
-   "effect": 0.52490234375,
+   "effect": 0.15869140625,
    "ci95": [
-    -1.2820434570312496,
-    1.6970825195312482
+    -0.72021484375,
+    1.1843872070312482
    ],
-   "boot_sd": 0.782119911569959,
+   "boot_sd": 0.4821303974462796,
    "reason": null,
    "pairing_mismatch_rounds": []
   },
@@ -1092,15 +1118,15 @@
    "seed": "mean",
    "n_seeds": 2,
    "R": 64,
-   "effect": 1.806640625,
+   "effect": 1.62353515625,
    "ci95": [
-    0.6040954589843752,
-    2.765045166015624
+    0.7933044433593752,
+    2.636871337890624
    ],
    "reason": null,
    "seed_effects": [
     3.08837890625,
-    0.52490234375
+    0.15869140625
    ]
   },
   {
@@ -1128,12 +1154,12 @@
    "R": 96,
    "n_valid_x": 96,
    "n_valid_ref": 128,
-   "effect": 0.830078125,
+   "effect": -0.23600260416666666,
    "ci95": [
-    -0.6022135416666666,
-    2.1000162760416643
+    -1.0823567708333333,
+    0.6917317708333334
    ],
-   "boot_sd": 0.6926375001580267,
+   "boot_sd": 0.46234439713797065,
    "reason": null,
    "pairing_mismatch_rounds": []
   },
@@ -1144,15 +1170,15 @@
    "seed": "mean",
    "n_seeds": 2,
    "R": 96,
-   "effect": 1.4811197916666667,
+   "effect": 0.9480794270833334,
    "ci95": [
-    0.5655924479166667,
-    2.644856770833333
+    0.25217692057291685,
+    2.08740234375
    ],
    "reason": null,
    "seed_effects": [
     2.1321614583333335,
-    0.830078125
+    -0.23600260416666666
    ]
   },
   {
@@ -1180,12 +1206,12 @@
    "R": 96,
    "n_valid_x": 96,
    "n_valid_ref": 128,
-   "effect": 0.830078125,
+   "effect": -0.23600260416666666,
    "ci95": [
-    -0.6022135416666666,
-    2.1000162760416643
+    -1.0823567708333333,
+    0.6917317708333334
    ],
-   "boot_sd": 0.6926375001580267,
+   "boot_sd": 0.46234439713797065,
    "reason": null,
    "pairing_mismatch_rounds": []
   },
@@ -1196,14 +1222,14 @@
    "seed": "mean",
    "n_seeds": 2,
    "R": 96,
-   "effect": 1.4811197916666667,
+   "effect": 0.9480794270833334,
    "ci95": [
-    0.5655924479166667,
-    2.644856770833333
+    0.25217692057291685,
+    2.08740234375
    ],
    "seed_effects": [
     2.1321614583333335,
-    0.830078125
+    -0.23600260416666666
    ],
    "reason": "seeds recomputed at the smaller common horizon R=96"
   },
@@ -1230,7 +1256,7 @@
    "horizon": 64,
    "seed": 1,
    "R": 64,
-   "n_valid_x": 127,
+   "n_valid_x": 128,
    "n_valid_ref": 128,
    "effect": 4.6630859375,
    "ci95": [
@@ -1282,7 +1308,7 @@
    "horizon": 96,
    "seed": 1,
    "R": 96,
-   "n_valid_x": 127,
+   "n_valid_x": 128,
    "n_valid_ref": 128,
    "effect": 6.8115234375,
    "ci95": [
@@ -1333,15 +1359,15 @@
    "contrast": "interference",
    "horizon": "common_max",
    "seed": 1,
-   "R": 127,
-   "n_valid_x": 127,
+   "R": 128,
+   "n_valid_x": 128,
    "n_valid_ref": 128,
-   "effect": 6.87746062992126,
+   "effect": 6.793212890625,
    "ci95": [
-    5.179164616141733,
-    8.975301427165354
+    5.163421630859375,
+    8.935699462890625
    ],
-   "boot_sd": 0.9713230016884385,
+   "boot_sd": 0.9685528854128883,
    "reason": null,
    "pairing_mismatch_rounds": []
   },
@@ -1351,17 +1377,17 @@
    "horizon": "common_max",
    "seed": "mean",
    "n_seeds": 2,
-   "R": 127,
-   "effect": 6.9574311023622055,
+   "R": 128,
+   "effect": 6.9183349609375,
    "ci95": [
-    5.413308932086615,
-    8.892178272637794
+    5.3893280029296875,
+    8.8836669921875
    ],
+   "reason": null,
    "seed_effects": [
-    7.03740157480315,
-    6.87746062992126
-   ],
-   "reason": "seeds recomputed at the smaller common horizon R=127"
+    7.04345703125,
+    6.793212890625
+   ]
   },
   {
    "optimizer": "muon",
@@ -1369,10 +1395,15 @@
    "horizon": 64,
    "seed": 0,
    "R": 64,
-   "n_valid_x": 47,
+   "n_valid_x": 76,
    "n_valid_ref": 128,
-   "effect": null,
-   "reason": "needs 64 valid rounds; have 47 and 128",
+   "effect": -4.00390625,
+   "ci95": [
+    -7.007751464843748,
+    -0.5859375
+   ],
+   "boot_sd": 1.6587758641406434,
+   "reason": null,
    "pairing_mismatch_rounds": []
   },
   {
@@ -1381,10 +1412,15 @@
    "horizon": 64,
    "seed": 1,
    "R": 64,
-   "n_valid_x": 47,
-   "n_valid_ref": 127,
-   "effect": null,
-   "reason": "needs 64 valid rounds; have 47 and 127",
+   "n_valid_x": 79,
+   "n_valid_ref": 128,
+   "effect": -3.23486328125,
+   "ci95": [
+    -5.688781738281249,
+    -1.15966796875
+   ],
+   "boot_sd": 1.199820893051441,
+   "reason": null,
    "pairing_mismatch_rounds": []
   },
   {
@@ -1392,10 +1428,18 @@
    "contrast": "intervention",
    "horizon": 64,
    "seed": "mean",
-   "n_seeds": 0,
-   "R": null,
-   "effect": null,
-   "reason": "0 of 2 seeds available; no seed mean"
+   "n_seeds": 2,
+   "R": 64,
+   "effect": -3.619384765625,
+   "ci95": [
+    -5.450592041015625,
+    -1.409912109375
+   ],
+   "reason": null,
+   "seed_effects": [
+    -4.00390625,
+    -3.23486328125
+   ]
   },
   {
    "optimizer": "muon",
@@ -1403,10 +1447,10 @@
    "horizon": 96,
    "seed": 0,
    "R": 96,
-   "n_valid_x": 47,
+   "n_valid_x": 76,
    "n_valid_ref": 128,
    "effect": null,
-   "reason": "needs 96 valid rounds; have 47 and 128",
+   "reason": "needs 96 valid rounds; have 76 and 128",
    "pairing_mismatch_rounds": []
   },
   {
@@ -1415,10 +1459,10 @@
    "horizon": 96,
    "seed": 1,
    "R": 96,
-   "n_valid_x": 47,
-   "n_valid_ref": 127,
+   "n_valid_x": 79,
+   "n_valid_ref": 128,
    "effect": null,
-   "reason": "needs 96 valid rounds; have 47 and 127",
+   "reason": "needs 96 valid rounds; have 79 and 128",
    "pairing_mismatch_rounds": []
   },
   {
@@ -1436,15 +1480,15 @@
    "contrast": "intervention",
    "horizon": "common_max",
    "seed": 0,
-   "R": 47,
-   "n_valid_x": 47,
+   "R": 76,
+   "n_valid_x": 76,
    "n_valid_ref": 128,
-   "effect": -1.1136968085106382,
+   "effect": -6.157483552631579,
    "ci95": [
-    -1.9115691489361701,
-    0.3162400265957424
+    -10.516036184210526,
+    -1.8295127467105277
    ],
-   "boot_sd": 0.5852727660415031,
+   "boot_sd": 2.2006612989434005,
    "reason": null,
    "pairing_mismatch_rounds": []
   },
@@ -1453,15 +1497,15 @@
    "contrast": "intervention",
    "horizon": "common_max",
    "seed": 1,
-   "R": 47,
-   "n_valid_x": 47,
-   "n_valid_ref": 127,
-   "effect": -1.6123670212765957,
+   "R": 79,
+   "n_valid_x": 79,
+   "n_valid_ref": 128,
+   "effect": -5.2215189873417724,
    "ci95": [
-    -3.091755319148936,
-    -0.8144946808510638
+    -8.386075949367088,
+    -2.224584651898737
    ],
-   "boot_sd": 0.5832289660778343,
+   "boot_sd": 1.5830818397007524,
    "reason": null,
    "pairing_mismatch_rounds": []
   },
@@ -1471,62 +1515,80 @@
    "horizon": "common_max",
    "seed": "mean",
    "n_seeds": 2,
-   "R": 47,
-   "effect": -1.363031914893617,
+   "R": 76,
+   "effect": -5.530427631578947,
    "ci95": [
-    -2.160904255319149,
-    -0.581574135638299
+    -8.0029296875,
+    -2.764956825657896
+   ],
+   "seed_effects": [
+    -6.157483552631579,
+    -4.903371710526316
+   ],
+   "reason": "seeds recomputed at the smaller common horizon R=76"
+  },
+  {
+   "optimizer": "muon",
+   "contrast": "residual",
+   "horizon": 64,
+   "seed": 0,
+   "R": 64,
+   "n_valid_x": 76,
+   "n_valid_ref": 128,
+   "effect": -1.13525390625,
+   "ci95": [
+    -4.30908203125,
+    2.44140625
+   ],
+   "boot_sd": 1.7099915521220606,
+   "reason": null,
+   "pairing_mismatch_rounds": []
+  },
+  {
+   "optimizer": "muon",
+   "contrast": "residual",
+   "horizon": 64,
+   "seed": 1,
+   "R": 64,
+   "n_valid_x": 79,
+   "n_valid_ref": 128,
+   "effect": 1.42822265625,
+   "ci95": [
+    0.15838623046875053,
+    3.4060668945312482
+   ],
+   "boot_sd": 0.8198534596374071,
+   "reason": null,
+   "pairing_mismatch_rounds": []
+  },
+  {
+   "optimizer": "muon",
+   "contrast": "residual",
+   "horizon": 64,
+   "seed": "mean",
+   "n_seeds": 2,
+   "R": 64,
+   "effect": 0.146484375,
+   "ci95": [
+    -1.446533203125,
+    2.2222900390624964
    ],
    "reason": null,
    "seed_effects": [
-    -1.1136968085106382,
-    -1.6123670212765957
+    -1.13525390625,
+    1.42822265625
    ]
   },
   {
    "optimizer": "muon",
    "contrast": "residual",
-   "horizon": 64,
-   "seed": 0,
-   "R": 64,
-   "n_valid_x": 47,
-   "n_valid_ref": 128,
-   "effect": null,
-   "reason": "needs 64 valid rounds; have 47 and 128",
-   "pairing_mismatch_rounds": []
-  },
-  {
-   "optimizer": "muon",
-   "contrast": "residual",
-   "horizon": 64,
-   "seed": 1,
-   "R": 64,
-   "n_valid_x": 47,
-   "n_valid_ref": 128,
-   "effect": null,
-   "reason": "needs 64 valid rounds; have 47 and 128",
-   "pairing_mismatch_rounds": []
-  },
-  {
-   "optimizer": "muon",
-   "contrast": "residual",
-   "horizon": 64,
-   "seed": "mean",
-   "n_seeds": 0,
-   "R": null,
-   "effect": null,
-   "reason": "0 of 2 seeds available; no seed mean"
-  },
-  {
-   "optimizer": "muon",
-   "contrast": "residual",
    "horizon": 96,
    "seed": 0,
    "R": 96,
-   "n_valid_x": 47,
+   "n_valid_x": 76,
    "n_valid_ref": 128,
    "effect": null,
-   "reason": "needs 96 valid rounds; have 47 and 128",
+   "reason": "needs 96 valid rounds; have 76 and 128",
    "pairing_mismatch_rounds": []
   },
   {
@@ -1535,10 +1597,10 @@
    "horizon": 96,
    "seed": 1,
    "R": 96,
-   "n_valid_x": 47,
+   "n_valid_x": 79,
    "n_valid_ref": 128,
    "effect": null,
-   "reason": "needs 96 valid rounds; have 47 and 128",
+   "reason": "needs 96 valid rounds; have 79 and 128",
    "pairing_mismatch_rounds": []
   },
   {
@@ -1556,15 +1618,15 @@
    "contrast": "residual",
    "horizon": "common_max",
    "seed": 0,
-   "R": 47,
-   "n_valid_x": 47,
+   "R": 76,
+   "n_valid_x": 76,
    "n_valid_ref": 128,
-   "effect": 0.8144946808510638,
+   "effect": -1.840049342105263,
    "ci95": [
-    -1.2965425531914894,
-    3.307845744680851
+    -4.924187911184211,
+    1.4190995065789445
    ],
-   "boot_sd": 1.1966517400115382,
+   "boot_sd": 1.628282154745267,
    "reason": null,
    "pairing_mismatch_rounds": []
   },
@@ -1573,15 +1635,15 @@
    "contrast": "residual",
    "horizon": "common_max",
    "seed": 1,
-   "R": 47,
-   "n_valid_x": 47,
+   "R": 79,
+   "n_valid_x": 79,
    "n_valid_ref": 128,
-   "effect": 2.1110372340425534,
+   "effect": 0.692246835443038,
    "ci95": [
-    0.5979886968085114,
-    4.222074468085107
+    -0.9797765031645557,
+    2.6404272151898733
    ],
-   "boot_sd": 0.9376067968949987,
+   "boot_sd": 0.9008443333544656,
    "reason": null,
    "pairing_mismatch_rounds": []
   },
@@ -1591,17 +1653,17 @@
    "horizon": "common_max",
    "seed": "mean",
    "n_seeds": 2,
-   "R": 47,
-   "effect": 1.4627659574468086,
+   "R": 76,
+   "effect": -0.48828124999999994,
    "ci95": [
-    0.18263796542553223,
-    3.08344414893617
+    -2.2359426398026314,
+    1.3878752055921044
    ],
-   "reason": null,
    "seed_effects": [
-    0.8144946808510638,
-    2.1110372340425534
-   ]
+    -1.840049342105263,
+    0.8634868421052632
+   ],
+   "reason": "seeds recomputed at the smaller common horizon R=76"
   }
  ],
  "replicate": [
