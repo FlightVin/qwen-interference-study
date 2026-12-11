@@ -125,8 +125,9 @@
 - [ ] Stagger adam-HRsep-s1 resumed r80 write (≈05Z+) against soap-HR-s1 r80 write (resume confirmed: start round 65)
 - [x] soap-HRsep-s1 r32 write FAILED 23:24Z; cancelled 23:40Z; archive7 verified (attempt2-r32); fresh restart job 11469259 running 23:50Z
 - [x] try_save_ckpt (failed write → skip, keep committed ckpt) tested (cpu-tests9 91/91) and deployed 00:23Z to adam-HRsep-s1, soap-HRsep-s1, muon-HRsep-s1, muon-HRsep-s0 (sha 79820a5)
-- [ ] Confirm moved jobs start: soap-HRsep-s1 r1 ✓ (00:29Z); muon-HRsep-s1/s0 "start round 17"; adam-HRsep-s1 (relaunch 11469624 after libtorch load failure) "start round 65"
-- [ ] muon-HR-s1 r112 and soap-HR-s1 r64 writes (old code, ≈01:00–01:30Z): confirm or apply archive-and-resume
+- [x] Moved jobs started: soap-HRsep-s1 r1 (00:29Z), muon-HRsep-s1 r17 (00:53Z), muon-HRsep-s0 r17 (00:54Z), adam-HRsep-s1 r65 (01:26Z, job 11469624)
+- [x] muon-HR-s1 r112 write committed 01:41Z (2422 s)
+- [ ] soap-HR-s1 r64 (old code; eval since 00:12Z): confirm SKIP or write; failure → archive, resume r48 on new code
 - [ ] If a second library-load failure: copy venv to node-local disk at job start
 - [ ] Free space: 116 GB SOAP partial still unreclaimed at 00:42Z (100 GB free) — recheck ≈03Z
 - [ ] Report limitation: nas5 write failures (6) and restarts/attempt archives per run; list in appendix
