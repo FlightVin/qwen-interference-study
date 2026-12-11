@@ -233,7 +233,8 @@
 - [ ] Final update: soap-HR-s1 r49–64 run twice from the same r48 checkpoint (archived attempt vs resumed) → second same-state noise reference (label as re-run segment)
 - [x] soap-HR-s1 r64 write COMMITTED 10:47Z (952 s, ≈65 MB/s; nas5 recovered)
 - [x] adam-HRsep-s1 r96 COMMITTED 11:42Z (253 s); soap-HRsep-s1 r64 COMMITTED 12:19Z (1673 s; first ckpt of attempt 3)
-- [ ] muon-HRsep-s0 r64 write after its eval (s1 done 14:45Z)
-- [ ] muon-HRsep-s0 r64 panel eval (since 11:30Z; 15:45Z py-spy: in LLM.generate step loop, GPU 100%): if no r64 by ≈17:30Z → two py-spy dumps; livelock → cancel, resume r16
+- [ ] muon-HRsep-s0 r80 write (≈21Z); still on r16
+- [x] muon-HRsep-s0 r64 eval finished 15:44Z (15284 s, not hung); r64 ckpt SKIPPED (free 62 GB) → still on r16; next try r80 (≈21Z)
 - [x] muon-HRsep-s1 r64 COMMITTED 14:45Z (253 s)
-- [ ] SOAP r80 writes: soap-HRsep-s1 (from 15:02Z), soap-HR-s1 (from 15:28Z)
+- [x] SOAP r80: soap-HRsep-s1 COMMITTED 15:57Z; soap-HR-s1 FAILED 15:44Z (space race with the concurrent 126 GB write; caught; on r64)
+- [ ] Before B–D code freeze: checkpoint guard must reserve in-flight bytes of other runs' writes (shared reservation file); full volume also risks log-append crashes
