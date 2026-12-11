@@ -234,4 +234,4 @@
 - [x] soap-HR-s1 r64 write COMMITTED 10:47Z (952 s, ≈65 MB/s; nas5 recovered)
 - [x] adam-HRsep-s1 r96 COMMITTED 11:42Z (253 s); soap-HRsep-s1 r64 COMMITTED 12:19Z (1673 s; first ckpt of attempt 3)
 - [ ] muon-HRsep-s0 / muon-HRsep-s1 r64 writes after panel evals (≈13:30–15:30Z); both on r16 until then
-- [ ] muon-HRsep-s0 r64 panel eval (since ≈11:30Z): if no r64 by ≈15:45Z → inspect node (GPU util, py-spy) before acting
+- [ ] muon-HRsep-s0 r64 panel eval (since ≈11:30Z; GPU 100% at 14:40Z): if no r64 by ≈16:00Z → py-spy dump before acting
