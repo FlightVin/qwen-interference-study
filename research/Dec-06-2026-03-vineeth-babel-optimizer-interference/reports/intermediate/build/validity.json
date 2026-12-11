@@ -1,11 +1,12 @@
 {
- "note": "Last valid round for runs that are NOT currently training and logged rounds past their last committed checkpoint. Rounds, evals, steps and groups after this round are dropped when loading (they will be recomputed on resume). A value of 0 means the run has no valid data yet. Runs not listed: every round present in the export is valid. Runs absent from the export have no data yet.",
- "export": "boi-A-export4",
+ "note": "Last valid round for runs that are NOT training at export time and logged rounds past their last committed checkpoint (rounds after it are dropped). Runs not listed: every round present in the export is valid. 'substitute': run id -> archived attempt (relative to the export directory) analysed in place of the live run directory; chosen by rule before outcomes were inspected (DECISIONS 2026-12-10 13:50Z, 20:15Z, 23:25Z).",
+ "export": "boi-A-export6",
  "runs": {
-  "A-soap-HR-s1": 48,
-  "A-muon-HR-s1": 64,
-  "A-sgd-HR-s1": 80,
-  "A-soap-H-s1": 80,
-  "A-adam-HR-s0": 64
+  "A-sgd-HR-s1": 80
+ },
+ "substitute": {
+  "A-soap-HRsep-s1": "../export_archive/A-soap-HRsep-s1-attempt1",
+  "A-soap-HR-s1": "../export_archive/A-soap-HR-s1-attempt-r80",
+  "A-adam-HRsep-s1": "../export_archive/A-adam-HRsep-s1-attempt-r80"
  }
 }
