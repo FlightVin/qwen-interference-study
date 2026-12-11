@@ -1,5 +1,5 @@
 {
- "export": "../../../artifacts/results/boi-A-export6/export",
+ "export": "artifacts/results/boi-A-export6/export",
  "export_time": "2026-12-11T06:47:21Z",
  "runs": [
   {
