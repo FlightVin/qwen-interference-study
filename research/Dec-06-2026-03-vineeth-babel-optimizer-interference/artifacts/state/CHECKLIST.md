@@ -240,3 +240,5 @@
 - [ ] Before B–D code freeze: checkpoint guard must reserve in-flight bytes of other runs' writes (shared reservation file); full volume also risks log-append crashes
 - [x] Report refreshed in place to cutoff 19:37Z (export7), owner request 19:35Z; commit 81924d2
 - [x] SOAP HRsep s1 attempt 1 vs 3: identical run_start config and schedule.json; round 1 identical; code differs only in checkpoint save (df74617→79820a5) → the 26.9-pt puzzle gap is GPU nondeterminism (19:55Z)
+- [x] r96/r80 writes 11 Dec: soap-HR-s1 r96 (20:59Z), muon-HRsep-s1 r80 (20:48Z), soap-HRsep-s1 r96 (19:52Z) all COMMITTED
+- [ ] Missed hourly review 20:40Z (owner interrupted the tool call; owner questions handled instead) — logged
