@@ -122,7 +122,7 @@
 - [ ] Every in-scope Phase A trajectory ≥ r96 by the data cutoff (target 11 Dec ≈06:00Z); track per run in each review
 - [x] 22:40Z: adam-HRsep-s1 r80 write watched (check21/22) → FAILED 23:15Z (iostream); archive6 verified; resumed from r64 as job 11469076
 - [ ] Report: Adam s1 separate-state at r80 from archive (validity substitute "A-adam-HRsep-s1": "../export_archive/A-adam-HRsep-s1-attempt-r80"), flagged
-- [ ] Stagger adam-HRsep-s1 resumed r80 write (≈05Z+) against soap-HR-s1 r80 write (resume confirmed: start round 65)
+- [x] Stagger adam-HRsep-s1 resumed r80 write (committed 07:14Z)
 - [x] soap-HRsep-s1 r32 write FAILED 23:24Z; cancelled 23:40Z; archive7 verified (attempt2-r32); fresh restart job 11469259 running 23:50Z
 - [x] try_save_ckpt (failed write → skip, keep committed ckpt) tested (cpu-tests9 91/91) and deployed 00:23Z to adam-HRsep-s1, soap-HRsep-s1, muon-HRsep-s1, muon-HRsep-s0 (sha 79820a5)
 - [x] Moved jobs started: soap-HRsep-s1 r1 (00:29Z), muon-HRsep-s1 r17 (00:53Z), muon-HRsep-s0 r17 (00:54Z), adam-HRsep-s1 r65 (01:26Z, job 11469624)
@@ -227,3 +227,5 @@
 - [x] muon-HRsep-s1 cancelled 20:41Z before its r32 write (stagger vs soap-HRsep-s1 126 GB write); archive5 verified r1–31; resubmitted job 11467804 nice 800, StartTime 21:43Z → moved to 00:00Z (21:42Z) to stagger after tonight's four large writes
 - [ ] Confirm "start round 17" for muon-HRsep-s1 after 00:00Z
 - [ ] Watch soap-HRsep-s1 r32 write (126 GB, since 20:25Z) and adam-HRsep-s1 r80 write (≈21:50Z); on adam failure → archive r1–80, report at r80, resume r64
+- [ ] r48 writes (11 Dec 08:43Z, check27): soap-HRsep-s1 ≈118/126 GB (commit ≈09:05Z); muon-HRsep-s1 slow (0.6 MB/s); hang rule: no growth by ≈11:30Z → cancel, resume r16
+- [ ] Final r128 update: forecast adam-HRsep-s1 ≈18–20Z 11 Dec; SOAP pair ≈01–04Z, Muon HRsep ≈04–08Z 12 Dec
