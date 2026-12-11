@@ -497,3 +497,10 @@ rewritten after commit, so continuity had to be proven, not assumed.
 - The tag study03-intermediate-report-2026-12-11 is not moved (no force-push of tags); it preserves the first version.
 - Noise rule change in the report: puzzle training effects are no longer called "far beyond noise", because the SOAP HRsep s1 restart differs from its first attempt by up to 26.9 points of puzzle training success. To check before the final update: config/code/data identity of the two attempts.
 - 19:55Z: checked. The two SOAP HRsep s1 attempts have identical run_start configuration (only git_sha, host, job and code hash differ) and identical schedule.json, and round 1 is identical (math 5.47%, puzzles 2.34%). The code diff df74617→79820a5 touches only checkpoint saving. Conclusion: the up-to-26.9-point puzzle divergence is GPU nondeterminism. Report item 8 updated.
+
+## 2026-12-11 ≈21:00Z — Muon collapse log check (owner request), added to the report
+- Post hoc, exploratory, no new compute: build/muon_collapse.py on export7. Findings:
+  - Muon's math update is the same size with and without a math gradient (0.97–1.00), against 0.82–0.89 for Adam and SOAP.
+  - Muon answers lengthen in rounds 17–32, before the zero-gradient share rises.
+  - The zero-gradient share does not predict later truncation. Truncation weakly predicts a later zero-gradient share, but the same holds for Adam and SOAP.
+- Report: Section 6.1 Table 10a and interpretation; Summary item 3; Section 9; Appendix D command. Framed as consistent-with, not causal. Testing the cause needs new runs (lower Muon LR; skip updates without a math gradient), which are not scheduled.
