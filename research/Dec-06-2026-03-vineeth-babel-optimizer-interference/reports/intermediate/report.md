@@ -183,6 +183,18 @@ Bold = complete. The Adam repeat is complete (128 rounds). Appendix C lists the 
 
 For the SOAP separate-state run, the two attempts are two complete runs from round 1. Section 1 (item 8) compares them. These details come from the run records, not from the build tables.
 
+**Status at 20:25 UTC (after the data cutoff; not in the tables).** The five unfinished runs continue to round 128:
+
+| Run | Progress | Last saved checkpoint |
+|---|---|---|
+| Adam separate-state, seed 1 | round 127; final evaluation running | round 112 |
+| SOAP shared-state, seed 1 | round 95; round-96 evaluation running | round 64 |
+| SOAP separate-state, seed 1 | round 97 | round 96 |
+| Muon separate-state, seed 0 | round 77 (math training success still 0%) | round 16 |
+| Muon separate-state, seed 1 | round 79; round-80 evaluation running | round 64 |
+
+We expect the Adam run to finish on 11 December, the SOAP runs on 12 December at about 01:00–04:00 UTC, and the Muon runs on 12 December at about 08:00–16:00 UTC. The final update follows about 4–6 hours after the last run.
+
 **Rounds after the last checkpoint.** The five running runs have logged rounds after their last saved checkpoint. If a run stops before its next checkpoint, it runs these rounds again, and the final update will use the second run of them.
 
 **Resumed runs.** Some runs resumed from full fp32 checkpoints with their optimizer state. We never resume from bf16 weights, and we never reset an optimizer state. A resumed run runs again the rounds after its last checkpoint. We use only the second run of these rounds. Because of GPU nondeterminism, the second run follows the same distribution as the first, not the same path.
