@@ -1,0 +1,566 @@
+{
+ "time_utc": "2026-12-11T06:47:21Z",
+ "runs": {
+  "A-adam-H-s0": {
+   "rounds": 128,
+   "last_round": 128,
+   "eval_rounds": [
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    112,
+    128
+   ],
+   "done": true,
+   "steps": 512,
+   "sha256": {
+    "DONE.json": "256b0378011cd2d93cd2818c7466919b261729d692420356e906825b1f3acde4",
+    "ckpt_log.jsonl": "0f9813a4afe2fcbd4835f4ba147a806020e2dbfa7ecfe8e0862a40e2d74e66e0",
+    "evals.jsonl": "a8e6771e11088379bc11b50f3f4b9bedbd7f53378ba93d7638917912deeba492",
+    "groups.jsonl.gz": "b096ba069d2e95f1e57f1b45592e343ff9db157c96899c43d9df28fc045d82f4",
+    "rounds.jsonl": "2321ff49f3ff08ec23fe779253c44f8184616a0cfe17fbccd57856a316705603",
+    "run_start_1796827335.json": "ceb37a66993be69e370e2b5008eced75b76020ff4eb08ebf756dc222494140e1",
+    "schedule.json": "433a44b24a2ef4e28a8bb719db8e97c0b0e2462961c6639f3fcb86dc49df6a08",
+    "steps.jsonl.gz": "264326f025c31bb420b0975600ff9becc36500025f9a4862845cb42df01a4e22"
+   }
+  },
+  "A-adam-H-s0-rep": {
+   "rounds": 128,
+   "last_round": 128,
+   "eval_rounds": [
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    112,
+    128
+   ],
+   "done": true,
+   "steps": 512,
+   "sha256": {
+    "DONE.json": "ac81dd699102bed6f7e6b6cb6b4bf39e30ecd936b5329f8c971310459af70bd0",
+    "ckpt_log.jsonl": "8cf39dea31514ca313139dee7a9f1836abd6b2aa4d608301e0b354c6dd08e53b",
+    "evals.jsonl": "50b60c5be0e1f0bcf1a6cebe527b12975ac16f80303f34ee142ed2140c456736",
+    "groups.jsonl.gz": "79827c5a4fb3238a5a5181bfe461feb1443e7e1b48330bd0bbc8de78178aa4c2",
+    "rounds.jsonl": "9f5303eef0009228f0abb22d8608f8caff8f14ff1e9b65b65a354c3cdd2a685b",
+    "run_start_1796852544.json": "50da87aa3da487dcea1e109c1b3ca4179e5eed1d752ce326391741fb481c74cc",
+    "schedule.json": "433a44b24a2ef4e28a8bb719db8e97c0b0e2462961c6639f3fcb86dc49df6a08",
+    "steps.jsonl.gz": "9e9008a56069e1fbc5f677a448bc8f2fa6de19fb189a1221a894a22f29c25cfe"
+   }
+  },
+  "A-adam-H-s1": {
+   "rounds": 128,
+   "last_round": 128,
+   "eval_rounds": [
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    112,
+    128
+   ],
+   "done": true,
+   "steps": 512,
+   "sha256": {
+    "DONE.json": "7f78617961061d5744323eb3eaa174505720a025df3aa400eb920d09591e07fc",
+    "ckpt_log.jsonl": "1afdc105fb5b2b51cfb0a03eb110d9b94e65f1448bd4b26d4ec3d72f8a7aa920",
+    "evals.jsonl": "c1bc97cd5470e782f66b8058ae8759a0a0652a77fcb10156b9cfbdaa2b055f40",
+    "groups.jsonl.gz": "f6b5e14a825629b5afb9546c27869acb9f10968764420db83dfcdc1e39a1d29f",
+    "rounds.jsonl": "d8565f7d9814f6f87a4746acd3b2562d1a22ab483531d5b5d5c31a3659e47d8c",
+    "run_start_1796744474.json": "3cae6fd8c4e9f32dd2406b7cdf7c97d2ca73768f10562f9922fa52179dca5d4f",
+    "run_start_1796837080.json": "d630aad2cabc3afe9f70c3195fdf5e953228bfcf7a28ce387ade89ff119cc036",
+    "schedule.json": "614b912a6480fe67d6f794358380db03d27dffba57a08e8c9fd8ea0b7863c242",
+    "steps.jsonl.gz": "7a196e2881a826161fcde4d185c809e1e8278bcbfa8018e6e9c4207309af4fae"
+   }
+  },
+  "A-adam-HR-s0": {
+   "rounds": 128,
+   "last_round": 128,
+   "eval_rounds": [
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    112,
+    128
+   ],
+   "done": true,
+   "steps": 512,
+   "sha256": {
+    "DONE.json": "02e93d625dc010a9c7b31e1571547c08ed2c007c7847a0c85fda339b9dd412d8",
+    "ckpt_log.jsonl": "83644e848dcd9bc12b205f75a961b9fabdcce0f38e8172b9540c97a555379826",
+    "evals.jsonl": "45de09d3f739e19aa9306f4ec0d271f0a6361e48166a00a5c021ffd117826b9d",
+    "groups.jsonl.gz": "dcc4141dad4ad9608128afd6178e44966a5b426ad409adad54e94cf7c886e1d1",
+    "rounds.jsonl": "a5e15f75debba9e0239a4cd8f3608d78973468ab7184b30c3c4a0ad0cbe8d3e1",
+    "run_start_1796617292.json": "22b6b7d6423de97958f4244f5e4674eb07dcb73ce645f2a55b72624814f38f01",
+    "run_start_1796669141.json": "e45a3ea61d2ad8f581706171d92346043bf2fd7ee77165335844648d8f602150",
+    "run_start_1796690288.json": "ca7d3996561f96b4c2c3d5aa5f9bf16330cedfbd9c444d731127955f4e5ea472",
+    "run_start_1796846462.json": "67ea4ff896c398def227d5a1181a05902695baf43550cc194b1ce25ffe72aab2",
+    "run_start_1796865751.json": "9b52249645034bdb0749e3f17f9bc619f3d457c789978d0b1617c2c66cb7b239",
+    "schedule.json": "433a44b24a2ef4e28a8bb719db8e97c0b0e2462961c6639f3fcb86dc49df6a08",
+    "steps.jsonl.gz": "06a89d1da94f2fbc62eb28d186183f35fe8c663a9b4c26b7251dce77e131bb70"
+   }
+  },
+  "A-adam-HR-s1": {
+   "rounds": 128,
+   "last_round": 128,
+   "eval_rounds": [
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    112,
+    128
+   ],
+   "done": true,
+   "steps": 512,
+   "sha256": {
+    "DONE.json": "53729c4bfdf92efafeaedb1b5f3a9d0dd0b0aa149feb708e360b62d1c4f6b7e5",
+    "ckpt_log.jsonl": "0b5954633101d776adec99604dae4d7bfe136b09b79b49e691f2d3d8865dcfff",
+    "evals.jsonl": "c4cab38de17390b1560941e3762cd55b2b888bab999c5980ad670a83dfef0993",
+    "groups.jsonl.gz": "f2120524266870e4c65986692863d02590cc823a48021056801bbf4dd80781fd",
+    "rounds.jsonl": "77d74c90684636e00cbe9c05386b4a5d15b8ae9bf42bf3fdc1874ab9e8988a14",
+    "run_start_1796749584.json": "ccfc5de4b5b97491a6f48911fea5d2fdbe2e2580ea52954220ad905610055a4c",
+    "schedule.json": "614b912a6480fe67d6f794358380db03d27dffba57a08e8c9fd8ea0b7863c242",
+    "steps.jsonl.gz": "774ad3514fe36c92cb4d0265cccda0849ecc7cd991a5fc232f7129e8d6e91a7e"
+   }
+  },
+  "A-adam-HRsep-s0": {
+   "rounds": 128,
+   "last_round": 128,
+   "eval_rounds": [
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    112,
+    128
+   ],
+   "done": true,
+   "steps": 512,
+   "sha256": {
+    "DONE.json": "3dbff0e0ddd61bd28e9da17284cb95f608118520a2716862db2f505c23a67a62",
+    "ckpt_log.jsonl": "e7b73b461e2663b4e3fca4a79eac4d159701f2030f8e5f0d22114fed369d7fc7",
+    "evals.jsonl": "c5875e5447846b96bcc87a1456da06ae545360956276b83ddaf2838a553d4727",
+    "groups.jsonl.gz": "06cf27861568a969d1e8ce576f7bdb9e121321c675962b36cfed2b88c0e831f0",
+    "rounds.jsonl": "457bd2421c37b182c40469d5b086ce2b3a6d36303156bff856f6f1ff86180af3",
+    "run_start_1796671797.json": "18be8793888f8f23c663405c361e31c2772951365293e882275f41ff2edbb87d",
+    "run_start_1796693521.json": "54eae351205f8e497e779d79fb1b3e69c1f053a3a53c89df633df706f3ebb4c4",
+    "run_start_1796779787.json": "73048278b8177650007cc063baf668096fadecd2c0b17db4ad18b3fad0d186ba",
+    "schedule.json": "433a44b24a2ef4e28a8bb719db8e97c0b0e2462961c6639f3fcb86dc49df6a08",
+    "steps.jsonl.gz": "7d523b28564e894bcfd5716eb46583f2c3736ffc741eadcdbd5587047aa43bdc"
+   }
+  },
+  "A-adam-HRsep-s1": {
+   "rounds": 80,
+   "last_round": 80,
+   "eval_rounds": [
+    16,
+    32,
+    48,
+    64,
+    80
+   ],
+   "done": false,
+   "steps": 320,
+   "sha256": {
+    "ckpt_log.jsonl": "31be949156adaebe7cba72eb0cd60adf9fc7b83c400f44630e8ab797905b4785",
+    "evals.jsonl": "82b402453904d2f78463123517ac9fa772abc4e7b15a5480aff5d34e8812516a",
+    "groups.jsonl.gz": "df486eb9d5ac644b0e8fe48217854ee6a17de5a9af006b8963f92738b9c0729e",
+    "rounds.jsonl": "d95eb5c6661aba591bdb5d505330b34c4563900cbf7c4fa85e77c0a6978af013",
+    "run_start_1796686254.json": "7bad74cf5e409635a6c76dac68ac0e1bb686d3d9e806faa23c6d2d3a4df29b79",
+    "run_start_1796692284.json": "d8947d71ef7d0b3f91b5c6ba5a323ea92b981143515dc37f5dbc7b70d5467533",
+    "run_start_1796846468.json": "5eb6a779c6c25dbbebc4d446f85f4a41cfef370a728359dc265b7548ebad2b9d",
+    "run_start_1796923508.json": "12fb3d9d41c8b1ffe938b0329fe0c0899ba03190446347af4e6b2b9e358fa3cb",
+    "run_start_1796946384.json": "b681de89b64315bc8f0985a1bb6ec09cd37d423a058fb92f1fe4d6657c5e00f0",
+    "run_start_1796952390.json": "1a2ea63067b4c48874b0d6b60bcc40d9d6e1863dd8d99d49ebdda1de05567343",
+    "schedule.json": "614b912a6480fe67d6f794358380db03d27dffba57a08e8c9fd8ea0b7863c242",
+    "steps.jsonl.gz": "969e49c62b95e3ecf840a792e2d0982546d1869cb3a25e9e7594d7dec87f5c35"
+   }
+  },
+  "A-muon-H-s0": {
+   "rounds": 128,
+   "last_round": 128,
+   "eval_rounds": [
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    112,
+    128
+   ],
+   "done": true,
+   "steps": 512,
+   "sha256": {
+    "DONE.json": "0782e3ec4859abc2d1a9f54b2943ab85dc85392633ea784b617c1879b838e477",
+    "ckpt_log.jsonl": "e5d02ff0e4d49047716beb1c227f803421b09fd38c15aa4b6238f35202d951fb",
+    "evals.jsonl": "7c57f85d6162cab6ccf389afe953e1c65f42e73ad7d8932103c476071f0c4cf2",
+    "groups.jsonl.gz": "8b6a422c385fa3e7e9dac6243986896edd8acef82ad1a46cc1bd8ddcbe8b0297",
+    "rounds.jsonl": "cc5860e864c095e6cf4907b09e2a517af5b7a7d00e1924a555edfb3e8ed42d6f",
+    "run_start_1796753967.json": "ea2738cd2c4adb7f8b619ea3c32c4fd0c9b9a0c4c098e693895c88c189937fe7",
+    "schedule.json": "433a44b24a2ef4e28a8bb719db8e97c0b0e2462961c6639f3fcb86dc49df6a08",
+    "steps.jsonl.gz": "2cf7e3528c39235c55de92e667531e551f2326695f46e4d4799fa5a7b25d9d34"
+   }
+  },
+  "A-muon-H-s1": {
+   "rounds": 128,
+   "last_round": 128,
+   "eval_rounds": [
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    112,
+    128
+   ],
+   "done": true,
+   "steps": 512,
+   "sha256": {
+    "DONE.json": "bda49463256c441ba0ac43a71cc20b5fc63e5c92d5e495b337c87c1984cd4669",
+    "ckpt_log.jsonl": "c723438c5db10258c7a69e581cfbd48e46903d987ef98b67cc742e8ad4b1cb66",
+    "evals.jsonl": "6ee6c5d14fd3f7f1b9b8438754e0580d55414fdc215ed50adeb8b5dd85255278",
+    "groups.jsonl.gz": "86645e0b59ba62414cb9552c13d320638dd4522dd77bcd428829ebdd62ac969b",
+    "rounds.jsonl": "c31f6728c5ace50092fcd0f49ecdaca2bf068eeb420183b7ad2af64ebc0405d9",
+    "run_start_1796642621.json": "e4178380214bf41e50764ffce02140d3740e9e9daee9b6872133a7276f0eee01",
+    "run_start_1796688152.json": "0566cfefdc69d37634f9c0c859dc1f585487b1aa468cf3623be5bb47789d3492",
+    "schedule.json": "614b912a6480fe67d6f794358380db03d27dffba57a08e8c9fd8ea0b7863c242",
+    "steps.jsonl.gz": "d4993b02df51a44989a955c9ac39a37e85933a4570a23b8be49b153b69a21bab"
+   }
+  },
+  "A-muon-HR-s0": {
+   "rounds": 128,
+   "last_round": 128,
+   "eval_rounds": [
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    112,
+    128
+   ],
+   "done": true,
+   "steps": 512,
+   "sha256": {
+    "DONE.json": "08b2add46d038c09283b4fd2500ac6a743857b98a6768461e329533c49a95ffa",
+    "ckpt_log.jsonl": "4ef31fce4ab855906d777ec5375e340203c99fe2e166d1cd76e8a4cbb4eada9b",
+    "evals.jsonl": "0f39eedbaf25ba4b626b1fa5c4ed0afe5ad4b5d60dcd2cdebe8128e1aad5815a",
+    "groups.jsonl.gz": "a0fbaa052fc87f943286cabc6c15fe6b1440680edad2bdc10206dd5b24493cf1",
+    "rounds.jsonl": "fdebd819a8bb01efc49f28370f8c252a82edc6409c6ef5fe27913456073551f8",
+    "run_start_1796753966.json": "ab10a959a54a22823bde052a37a16743d9a657337111770c82188aa85a8041f2",
+    "schedule.json": "433a44b24a2ef4e28a8bb719db8e97c0b0e2462961c6639f3fcb86dc49df6a08",
+    "steps.jsonl.gz": "ec29213d6de06d6bc2d6075593f9561cb70dbdcc362eca5e717879ab69c73919"
+   }
+  },
+  "A-muon-HR-s1": {
+   "rounds": 127,
+   "last_round": 127,
+   "eval_rounds": [
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    112
+   ],
+   "done": false,
+   "steps": 512,
+   "sha256": {
+    "ckpt_log.jsonl": "c6d2f84fe7044181f116684b305960cb9bc787fb4cc75fa086527813c7da3a58",
+    "evals.jsonl": "9f3752a36472efdde9d2157138656b920842d0a37a7f6a1bf04071a8e871a09f",
+    "groups.jsonl.gz": "94b379661c2f614188f3eeec2d99ac56f2cb630042bcfbc65e100ae3a33182fb",
+    "rounds.jsonl": "21c66dab8aadf0f105c07c738e5f10305bafac66b682b256a813864afb3d3c4f",
+    "run_start_1796653481.json": "e7429e9bc76e6c8f97acc5e486e9ba28d946af05120f324a7783ca885b158e43",
+    "run_start_1796690041.json": "8a8452e57ef907e8d33c65b8bf52496d64bbc19f517f473302a45495a889d3ee",
+    "run_start_1796896355.json": "276339f44aa6f51aa6ea9ecd4194c6c0bf50fdfebf3a06a9c6a73b575ff56f12",
+    "schedule.json": "614b912a6480fe67d6f794358380db03d27dffba57a08e8c9fd8ea0b7863c242",
+    "steps.jsonl.gz": "2af938317c628114dae5c03de462d158f7ee67a972615752661f9eb7a526061c"
+   }
+  },
+  "A-muon-HRsep-s0": {
+   "rounds": 47,
+   "last_round": 47,
+   "eval_rounds": [
+    16,
+    32
+   ],
+   "done": false,
+   "steps": 192,
+   "sha256": {
+    "ckpt_log.jsonl": "c86aa8fe88cee28aa206fdb34fa85244bf95fbfb053358867316f05cebbe1152",
+    "evals.jsonl": "d85aca3cb46fbf0bf5b9fc14a4bfe8843554e9616ea10fa0c6854323c0f6d837",
+    "groups.jsonl.gz": "9a9aec25f10585831d2224fd481b88685c5e046fa9be665ba612f784747731e9",
+    "rounds.jsonl": "1faf584a1ba6de9921eebdc3e7ab16bdea2cdb91599d4fa22be32b0c0d2c2f13",
+    "run_start_1796902864.json": "6925ed32e4002d0cfa1a16db9b9e2522ef9165379f693756cfef7066a6c79295",
+    "run_start_1796921981.json": "d1fcb5fc81304a2a620768614bf75e9492cddf3adf05212e1f917ddefbedebe4",
+    "run_start_1796936213.json": "96103004a0e2d183b806ae002c2291bbb5b0f78496e4fec80b64b487d80c28a8",
+    "run_start_1796950485.json": "80166ce2aa3de106f38791bb73be0cb22a960f67a12cbbf619d86086b7a19928",
+    "schedule.json": "433a44b24a2ef4e28a8bb719db8e97c0b0e2462961c6639f3fcb86dc49df6a08",
+    "steps.jsonl.gz": "80852d391f94ac41cc1c283f817d13121d9c9ffbcc417a8c9b5ed6e35d7baed9"
+   }
+  },
+  "A-muon-HRsep-s1": {
+   "rounds": 47,
+   "last_round": 47,
+   "eval_rounds": [
+    16,
+    32
+   ],
+   "done": false,
+   "steps": 192,
+   "sha256": {
+    "ckpt_log.jsonl": "4db927881ed13c519a6d064a44d845065c533632516ab1240a4fbb86ee3b2054",
+    "evals.jsonl": "4988cda18c8a0ef19fcc0505d94de1f5686b6bbb5e484c303bc414c0df393df3",
+    "groups.jsonl.gz": "d401cf4d96cb36f21fdc44a8d55fa919d8fb3d35a395093ffab35696439a910f",
+    "rounds.jsonl": "33c2b6f03e210c7c10725a2bb20c77829c7b54de40128e639d2f1ea4c0dd608e",
+    "run_start_1796911373.json": "c4175a7c50ba376e2a4627a2db82e598d2c60475afaacced52afbb8939a9913e",
+    "run_start_1796950401.json": "14147ed4f4f8fae846f643b62fd141ad641a6fe42f13ae5e6619cf9573ad3b23",
+    "schedule.json": "614b912a6480fe67d6f794358380db03d27dffba57a08e8c9fd8ea0b7863c242",
+    "steps.jsonl.gz": "59ac04b72c042b829a598cf14860ada49e4720fccbdb0d7e45eed5ae2eb930a8"
+   }
+  },
+  "A-sgd-H-s0": {
+   "rounds": 111,
+   "last_round": 111,
+   "eval_rounds": [
+    16,
+    32,
+    48,
+    64,
+    80,
+    96
+   ],
+   "done": false,
+   "steps": 448,
+   "sha256": {
+    "ckpt_log.jsonl": "4e844b995867f78a37988adf5799ab04e9cdd7ac524ae9f4c45052d763eb8f8a",
+    "evals.jsonl": "f444a5719a1c82cfe45d58d49e8f74b71992cc5690a734ba712b545cb60c09c8",
+    "groups.jsonl.gz": "4fbd96fa0d60263049cada8781e2fa6fffccce0733731d950cde1f62ee753ff3",
+    "rounds.jsonl": "5a4974210df944da27b8bcf0186066834c9384008523f7e1389e327d69e7f7d7",
+    "run_start_1796749838.json": "b0290405896e9d2e3a4e7b4f3e00378253998846cfe7d8e64186447bbda27d68",
+    "schedule.json": "433a44b24a2ef4e28a8bb719db8e97c0b0e2462961c6639f3fcb86dc49df6a08",
+    "steps.jsonl.gz": "9b339ddd00d02859f1c3f978f2e07964456568e1fc570c9928d717850a4af363"
+   }
+  },
+  "A-sgd-HR-s0": {
+   "rounds": 128,
+   "last_round": 128,
+   "eval_rounds": [
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    112,
+    128
+   ],
+   "done": true,
+   "steps": 512,
+   "sha256": {
+    "DONE.json": "210d1414bfb73f4f99b93a5edb5ee35ef4a48bcd5f488dfc466f9dda9cc2e95e",
+    "ckpt_log.jsonl": "f6b76ca2d450ec656c8b9e9ccaa456f2c250db9b6281bc5f5da266157b6607e3",
+    "evals.jsonl": "3ed729f61001e74864020118f47a5c12a909d1bab0a980d8a33e945b7f2738c1",
+    "groups.jsonl.gz": "b0237e8ba53004bd19dbab13cd96c87dcb87b9f27d49bf69664d9542582d3321",
+    "rounds.jsonl": "ecdf72b54bd0c67c7b762725f0e8b8d3c120c5e623668cb61d44c901a1174f3a",
+    "run_start_1796751639.json": "6968fcfc2e380dc3e9e1e2c2b7457b3cc5bc1c3e9ea3fd2ce7595ee82718f9b7",
+    "schedule.json": "433a44b24a2ef4e28a8bb719db8e97c0b0e2462961c6639f3fcb86dc49df6a08",
+    "steps.jsonl.gz": "2294b83d0954f4814af8b15a21207f506a050c30f1b1c7fd215713efdfae4b2f"
+   }
+  },
+  "A-sgd-HR-s1": {
+   "rounds": 86,
+   "last_round": 86,
+   "eval_rounds": [
+    16,
+    32,
+    48,
+    64,
+    80
+   ],
+   "done": false,
+   "steps": 348,
+   "sha256": {
+    "ckpt_log.jsonl": "f9913524e33512ffa5b744ae5cb9a388c5ba4a115c97ea709b577aebd400c07e",
+    "evals.jsonl": "a5d3bb4ba4105ad5d4ce7b06ca20f2398368ac5e0f76218b0ee6aec729db3850",
+    "groups.jsonl.gz": "2fc4582549d8d83b6064f7a08e3c1f200ba58eabfa554a4e571f7d9795e7a92b",
+    "rounds.jsonl": "24585f629ee0109176836174dce21e0d4545b9ae20483d76e3274b8bf0390f2e",
+    "run_start_1796657587.json": "54c527eb11f6af78def99b71f6c8a9a7911f584aaa0546a6acd40b8036c5d2c3",
+    "run_start_1796689729.json": "4412783a72b880225de4f1e9e736d5689bc138381743b12ae1b0c2e50683f13d",
+    "schedule.json": "614b912a6480fe67d6f794358380db03d27dffba57a08e8c9fd8ea0b7863c242",
+    "steps.jsonl.gz": "b65f8239ad774eb6aa0bc33b6e5c81d01f2bf540cbdfba5656cde5da644a761a"
+   }
+  },
+  "A-soap-H-s0": {
+   "rounds": 128,
+   "last_round": 128,
+   "eval_rounds": [
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    112,
+    128
+   ],
+   "done": true,
+   "steps": 512,
+   "sha256": {
+    "DONE.json": "ae817c34f62adc5d522434bbd9101df57b715b66b269d7c2711aca4ac13c130a",
+    "ckpt_log.jsonl": "e98de642e25f1999fe06a5c15e20550142ad283b3c5222e305a32997f879d9f1",
+    "evals.jsonl": "0092e7312296ee30af95dcac1a5a65625a0dee6e54b951044678e1342c1b99e0",
+    "groups.jsonl.gz": "4a6033094266d2daaca0d8669b722ac66e5f70cbcfa2b69c3ceed001b2ce9901",
+    "rounds.jsonl": "600b2e0787b95b283046274362a8a217e43c01fd8151e6869d98b59742094a5a",
+    "run_start_1796754402.json": "73202b715113b41b60456bfc09436830b15b4536ca5c18d7906f249b3200df0b",
+    "schedule.json": "433a44b24a2ef4e28a8bb719db8e97c0b0e2462961c6639f3fcb86dc49df6a08",
+    "steps.jsonl.gz": "98438e5a5bee7263f54a9690f939849a898894aa7ad718a8378fe0771b50c5b2"
+   }
+  },
+  "A-soap-H-s1": {
+   "rounds": 128,
+   "last_round": 128,
+   "eval_rounds": [
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    112,
+    128
+   ],
+   "done": true,
+   "steps": 512,
+   "sha256": {
+    "DONE.json": "57507b678b6e5839acf607e205ee80a318292cbac54bd4c2f4d5e7a07416d652",
+    "ckpt_log.jsonl": "b7d29ccf275a7bcc82c0bcec40f85d32dd89f521e690eb121d57a1110fa414a1",
+    "evals.jsonl": "c19be9a6f2f3e282104653bd3e6bdda1776ae208f4daf6b835525cd156fe7cd2",
+    "groups.jsonl.gz": "f7565bdfa9b4647203166d14d96e02c7a0f92970fede06660b4389fa17a7b396",
+    "rounds.jsonl": "6d92a4a6d36174b82a7e19c66884c678babbf30682a1a3e20753fcf315f7b35b",
+    "run_start_1796663512.json": "a0202c9d4ac7742553321d3019131026b07f68a6eb6184dda50f175840d11d49",
+    "run_start_1796690319.json": "59e74f63965e5f7ce26730769f56f6f4f651a330d26c12d830f5a360da738cc1",
+    "run_start_1796863700.json": "fee7ae31c0d93c83ab74505fc66f21a5113e15a68eb52c87c4b6bd570f50a4e2",
+    "schedule.json": "614b912a6480fe67d6f794358380db03d27dffba57a08e8c9fd8ea0b7863c242",
+    "steps.jsonl.gz": "397d50ffb5edf4055d3e009535f70ff6e335b5dea68331b8a9da6fc3e9872253"
+   }
+  },
+  "A-soap-HR-s0": {
+   "rounds": 128,
+   "last_round": 128,
+   "eval_rounds": [
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    112,
+    128
+   ],
+   "done": true,
+   "steps": 512,
+   "sha256": {
+    "DONE.json": "57c96916ef558c8d5f608261d712156b6ed325812c87e2a8932bb7d406ab1ebe",
+    "ckpt_log.jsonl": "d4e260fcf57d861715fec7b8bf81403d444ed6f059bf07ae9b3d3f4031ce1361",
+    "evals.jsonl": "0c7e4d33a455563ca1837aa112a3abda8c9934fda65829bb6ac3cffe15e6556a",
+    "groups.jsonl.gz": "b868b09b65cecf8a168bef2bed25ebf92ded1360ca410a88b2a3afa875addd0a",
+    "rounds.jsonl": "a503e90f3d9ead8cebc1223b556712933672f54d8741ebe0a1e9f8112f7668c0",
+    "run_start_1796754402.json": "3a3fcf5970eea391d74af3b161c37762d495f8810af3bc5aa921a513eb82a9f4",
+    "schedule.json": "433a44b24a2ef4e28a8bb719db8e97c0b0e2462961c6639f3fcb86dc49df6a08",
+    "steps.jsonl.gz": "f6655bac6c4793c7d9062e47cac52bbcd8395114e4b540a27abd42da35383710"
+   }
+  },
+  "A-soap-HR-s1": {
+   "rounds": 58,
+   "last_round": 58,
+   "eval_rounds": [
+    16,
+    32,
+    48
+   ],
+   "done": false,
+   "steps": 232,
+   "sha256": {
+    "ckpt_log.jsonl": "19f8cc26d9bff75641f2433bc54344ee5f4390f2b04bafa52cae74b6ab014cf3",
+    "evals.jsonl": "5f21ddf0284a26b8978227a3b0f030fdeadfb9d8d0177421a166618d45c3de6d",
+    "groups.jsonl.gz": "ebaadefb60f118ee48ac5744f0fb1312843cd966ce653f4317bdef1a77a0124b",
+    "rounds.jsonl": "e2d5da7e3c971ded261342a70e29b18e35d4615894e26159e9c4aa33df1aa3fa",
+    "run_start_1796665596.json": "113bd35997493ad42cb891ca5ec94bafc947674417fa08cf04b8d6f0a0d1f012",
+    "run_start_1796700061.json": "4b18449588237f3bc2c0483e99f5eeaaeadc8758afcac1a56579b839ca95c145",
+    "run_start_1796889992.json": "b7b445c4e33cb85fa43efdedcbff15f7f8d6e1e77a97d3ba0d37acbd92b85e82",
+    "run_start_1796936494.json": "a7809e5e31af547c0a97851d3521b80202a2ae3fdbda181bcc62971fa9803363",
+    "run_start_1796964224.json": "4714246923407e58371bc54154454862e99a5c234da1ae4553d7477404f30ac1",
+    "schedule.json": "614b912a6480fe67d6f794358380db03d27dffba57a08e8c9fd8ea0b7863c242",
+    "steps.jsonl.gz": "8dc14aa75c90413aa0db1cda9e48dfc0ecf49cddf414d386b0332931108423f7"
+   }
+  },
+  "A-soap-HRsep-s0": {
+   "rounds": 128,
+   "last_round": 128,
+   "eval_rounds": [
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    112,
+    128
+   ],
+   "done": true,
+   "steps": 512,
+   "sha256": {
+    "DONE.json": "b472ca466ff25535761e252b45ae6c3a84e7dc07ac083f36617adff2124f0b14",
+    "ckpt_log.jsonl": "38ff3ff0980bf789e30418211ccfbe59e6eefa9bda29340cde05ec3d1e1e925a",
+    "evals.jsonl": "7f0a1eb514a29d9f2a70108198298740f9850fd443b62f51e3562ad455fec12e",
+    "groups.jsonl.gz": "626e75e9cec782ba8b58425a827e4126d84065575b4a027809652edc84c321e6",
+    "rounds.jsonl": "3aea6df83f67a94919b19d5a4dc9ba1ec701c9e50a8cb224c6f8e00d5e9ee3ce",
+    "run_start_1796808225.json": "5757cb53f6f5ea6b7d4c804997f83e1e67e12474ff78314cd031e0e96dc0744e",
+    "schedule.json": "433a44b24a2ef4e28a8bb719db8e97c0b0e2462961c6639f3fcb86dc49df6a08",
+    "steps.jsonl.gz": "67b58b9a6b5b65f9bbdb021abd4716d66e9ddffc60d6bc38bf1dfe11341ee800"
+   }
+  },
+  "A-soap-HRsep-s1": {
+   "rounds": 47,
+   "last_round": 47,
+   "eval_rounds": [
+    16,
+    32
+   ],
+   "done": false,
+   "steps": 192,
+   "sha256": {
+    "ckpt_log.jsonl": "fd0b60c7bfaf2034331e5edc899deac46b4bd204ec4b91f521f74780f8a33293",
+    "evals.jsonl": "6b64665c06ba4908949e83a42497a759d6b160fe0ec20aa27e5d07ae4ffbb301",
+    "groups.jsonl.gz": "f0363a977e295e97d789c02b268aa0102feab6947470d1e48357c8d43a932075",
+    "rounds.jsonl": "5044c5d657279f8e2b7710fb5d89dbbff083f617caa72450ba94e0526a2bbdfd",
+    "run_start_1796820242.json": "ff1bc9c7ab4a46b3461efbadbd112fc9aef558440ab6f3c894b604bd80b4ca79",
+    "run_start_1796912468.json": "e9ef1a03430b250e287061da00799849f9f5186cbb47dfb96bd1fab64d2fd788",
+    "run_start_1796946843.json": "c9b9b01710c2f59834e1167bad02e68540caf65a550a47cd55fcda9d708216d0",
+    "run_start_1796948942.json": "04fc6fb92f3a9621ec25c2955c8f36d00938d192cc9f0119e9e598816e78fd77",
+    "schedule.json": "614b912a6480fe67d6f794358380db03d27dffba57a08e8c9fd8ea0b7863c242",
+    "steps.jsonl.gz": "4bbd622975d0587d65ec95e298e9dc10f74b3ca7f23b67a038d244ba2c416696"
+   }
+  }
+ }
+}
