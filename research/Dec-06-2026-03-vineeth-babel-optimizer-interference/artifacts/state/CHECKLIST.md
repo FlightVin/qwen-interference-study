@@ -231,4 +231,5 @@
 - [ ] Crash exposure until r128: soap-HRsep-s1 (no ckpt), muon-HRsep-s0/s1 (r16). If r64 writes fail again (2–3, no success) → raise node-local checkpoints with owner
 - [ ] Final r128 update: forecast adam-HRsep-s1 ≈18–20Z 11 Dec; SOAP pair ≈01–04Z, Muon HRsep ≈04–08Z 12 Dec
 - [ ] Final update: soap-HR-s1 r49–64 run twice from the same r48 checkpoint (archived attempt vs resumed) → second same-state noise reference (label as re-run segment)
-- [ ] r64/r96 write outcomes (11 Dec): soap-HR-s1 r64 (62 GB, from 10:31Z), adam-HRsep-s1 r96 (43 GB, ≈10:50Z)
+- [x] soap-HR-s1 r64 write COMMITTED 10:47Z (952 s, ≈65 MB/s; nas5 recovered)
+- [ ] adam-HRsep-s1 r96 write (43 GB, from 11:38Z); muon-HRsep-s0 / soap-HRsep-s1 r64 writes after panel evals (≈13–14Z)
