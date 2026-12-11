@@ -243,3 +243,4 @@
 - [x] r96/r80 writes 11 Dec: soap-HR-s1 r96 (20:59Z), muon-HRsep-s1 r80 (20:48Z), soap-HRsep-s1 r96 (19:52Z) all COMMITTED
 - [ ] Missed hourly review 20:40Z (owner interrupted the tool call; owner questions handled instead) — logged
 - [x] adam-HRsep-s1 DONE 22:06Z (harvested); Adam Phase A complete
+- [ ] muon-HRsep-s0 r80 eval (since ≈20:48Z) + first ckpt since r16; py-spy check if still evaluating at ≈01:30Z
