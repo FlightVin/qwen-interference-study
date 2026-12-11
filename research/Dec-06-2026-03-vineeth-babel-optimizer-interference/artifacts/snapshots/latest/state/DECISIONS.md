@@ -484,3 +484,9 @@ rewritten after commit, so continuity had to be proven, not assumed.
 - **Not moved:** muon-HR-s1 (r111, ckpt r96; r112 write imminent, then r128 DONE) and soap-HR-s1 (r63, ckpt r48; moving would lose r49–63 ≈ 3 h). They keep the old crash-on-failure path; their writes stay staggered by hand.
 - **Escalation (owner):** nas5 now fails single checkpoint writes; staggering alone is not sufficient. No owner action is needed to continue; reported as context for Phase B–D storage planning.
 - **Intermediate report:** muon-HRsep-s0 uses the longer of its archives (r32) and the resumed run at the cutoff; soap-HRsep-s1 uses attempt 1 (r96); adam-HRsep-s1 uses the r80 archive (DECISIONS 23:25Z). All flagged.
+
+## 2026-12-11 07:05Z — Intermediate report delivered
+- Cutoff 06:45Z (rule set 05:40Z: muon-HR-s1 DONE or 06:45Z); export6 06:47Z; validity substitutes as pre-registered (13:50Z, 20:15Z, 23:25Z on 10 Dec).
+- Review process per amendment 3: three independent subagent reviews (claims check, comprehension, edit) → rewrite → second read and headline recomputation → fixes → Markdown render check. Records in reports/intermediate/review-round3/ and review-round4/.
+- Reporting rule adopted in the report (Section 2.5): a single-seed effect is "beyond noise" only if larger than the same-seed repeat's gap for the same measure and horizon; round-bootstrap intervals are shown but not used to judge effects (the repeat's own interval excludes zero).
+- Delivered: commit 77ce934, annotated tag study03-intermediate-report-2026-12-11 (pushed). The final r128 update will be a new version; the tag preserves this one.

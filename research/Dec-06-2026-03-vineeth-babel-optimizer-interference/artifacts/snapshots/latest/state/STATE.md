@@ -38,3 +38,5 @@ L40S) and move to general if a general GPU frees first. Read-only export (export
 reports/intermediate/build/. Data cutoff ≈11 Dec 06:00Z, then review and rewrite before 16:00Z.
 
 Owner instruction (2026-12-10 ~19:55Z): the intermediate report is Markdown only. No PDF is created; this supersedes the PDF part of amendment 3. The stale 9 Dec report.pdf draft was removed from reports/intermediate/ (kept in git history).
+
+Intermediate report delivered (2026-12-11 ≈07:05Z, ahead of the 16:00Z deadline): reports/intermediate/report.md, commit 77ce934, tag study03-intermediate-report-2026-12-11. Data cutoff 11 Dec 06:47Z (export6). Three runs from archived attempts (SOAP HRsep s1 r96, SOAP HR s1 r80, Adam HRsep s1 r80); below r96 also Muon HRsep s0/s1 (r47). Key results: Adam interference direction consistent on both seeds, size not resolved against the same-seed repeat (4.62 over r1–96); SOAP seeds disagree; Muon positive vs degraded math-only reference; held-out math not lower with puzzles at r96/r128; puzzles learned (47–52% held-out). Training continues to r128 for the final update (intermediate version preserved by tag).
