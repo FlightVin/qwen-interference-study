@@ -1,0 +1,15 @@
+{"round": 16, "plan": "skip", "free_gb": 118.193389568, "existing_gb": 0.0, "preempt": false, "time": 1796828156.9048233}
+{"round": 32, "plan": "skip", "free_gb": 97.684291584, "existing_gb": 0.0, "preempt": false, "time": 1796840748.3458462}
+{"round": 48, "plan": "skip", "free_gb": 54.727278592, "existing_gb": 0.0, "preempt": false, "time": 1796855799.4207494}
+{"round": 64, "plan": "skip", "free_gb": 92.398419968, "existing_gb": 0.0, "preempt": false, "time": 1796875421.5215158}
+{"round": 80, "plan": "skip", "free_gb": 147.10996992, "existing_gb": 0.0, "preempt": false, "time": 1796891405.0567262}
+{"round": 96, "plan": "write", "free_gb": 188.047425536, "existing_gb": 0.0, "preempt": false, "time": 1796906807.4759595}
+{"round": 16, "plan": "skip", "free_gb": 89.386909696, "existing_gb": 0.0, "preempt": false, "time": 1796921019.1477513}
+{"round": 32, "plan": "write", "free_gb": 224.116342784, "existing_gb": 0.0, "preempt": false, "time": 1796934338.5140898}
+{"round": 16, "plan": "skip", "free_gb": 107.328045056, "existing_gb": 0.0, "preempt": false, "time": 1796956366.3370366}
+{"round": 32, "plan": "skip", "free_gb": 107.318607872, "existing_gb": 0.0, "preempt": false, "time": 1796964144.8813467}
+{"round": 48, "plan": "write", "free_gb": 226.13590016, "existing_gb": 0.0, "preempt": false, "time": 1796973077.720799}
+{"round": 48, "plan": "failed", "error": "RuntimeError: basic_ios::clear: iostream error", "time": 1796979650.3247688}
+{"round": 64, "plan": "write", "free_gb": 302.170243072, "existing_gb": 0.0, "preempt": false, "time": 1796989878.8022196}
+{"round": 80, "plan": "write", "free_gb": 176.073736192, "existing_gb": 126.2186311, "preempt": false, "time": 1797001326.5401998}
+{"round": 96, "plan": "write", "free_gb": 176.0559104, "existing_gb": 126.218631094, "preempt": false, "time": 1797016536.6261644}

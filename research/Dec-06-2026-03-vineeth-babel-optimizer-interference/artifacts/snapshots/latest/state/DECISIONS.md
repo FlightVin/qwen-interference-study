@@ -490,3 +490,9 @@ rewritten after commit, so continuity had to be proven, not assumed.
 - Review process per amendment 3: three independent subagent reviews (claims check, comprehension, edit) → rewrite → second read and headline recomputation → fixes → Markdown render check. Records in reports/intermediate/review-round3/ and review-round4/.
 - Reporting rule adopted in the report (Section 2.5): a single-seed effect is "beyond noise" only if larger than the same-seed repeat's gap for the same measure and horizon; round-bootstrap intervals are shown but not used to judge effects (the repeat's own interval excludes zero).
 - Delivered: commit 77ce934, annotated tag study03-intermediate-report-2026-12-11 (pushed). The final r128 update will be a new version; the tag preserves this one.
+
+## 2026-12-11 19:50Z — intermediate report refreshed in place (owner request)
+- Owner asked (≈19:35Z) to rebuild the report in place with current data within one hour, stating the refresh time, rather than keeping a separate copy.
+- export7 (read-only) → build → report.md updated; data cutoff 19:37Z. validity.json: substitutes removed, because every new attempt now has ≥ the archived attempt's rounds (Adam HRsep s1 127 > 80; SOAP HR s1 95 > 80; SOAP HRsep s1 96 = 96). This follows the same rule (use the attempt with more valid rounds; live attempt on ties, as it will reach r128).
+- The tag study03-intermediate-report-2026-12-11 is not moved (no force-push of tags); it preserves the first version.
+- Noise rule change in the report: puzzle training effects are no longer called "far beyond noise", because the SOAP HRsep s1 restart differs from its first attempt by up to 26.9 points of puzzle training success. To check before the final update: config/code/data identity of the two attempts.
