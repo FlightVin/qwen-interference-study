@@ -227,5 +227,6 @@
 - [x] muon-HRsep-s1 cancelled 20:41Z before its r32 write (stagger vs soap-HRsep-s1 126 GB write); archive5 verified r1–31; resubmitted job 11467804 nice 800, StartTime 21:43Z → moved to 00:00Z (21:42Z) to stagger after tonight's four large writes
 - [ ] Confirm "start round 17" for muon-HRsep-s1 after 00:00Z
 - [ ] Watch soap-HRsep-s1 r32 write (126 GB, since 20:25Z) and adam-HRsep-s1 r80 write (≈21:50Z); on adam failure → archive r1–80, report at r80, resume r64
-- [ ] r48 writes (11 Dec 08:43Z, check27): soap-HRsep-s1 ≈118/126 GB (commit ≈09:05Z); muon-HRsep-s1 slow (0.6 MB/s); hang rule: no growth by ≈11:30Z → cancel, resume r16
+- [x] r48 writes: both FAILED and caught (soap-HRsep-s1 09:00Z, no ckpt; muon-HRsep-s1 09:19Z, on r16); runs continue
+- [ ] Crash exposure until r128: soap-HRsep-s1 (no ckpt), muon-HRsep-s0/s1 (r16). If r64 writes fail again (2–3, no success) → raise node-local checkpoints with owner
 - [ ] Final r128 update: forecast adam-HRsep-s1 ≈18–20Z 11 Dec; SOAP pair ≈01–04Z, Muon HRsep ≈04–08Z 12 Dec
