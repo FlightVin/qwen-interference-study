@@ -107,7 +107,8 @@ def coverage(runs, exp, validity):
         md += ["", "Runs in the export outside the planned Phase A set (not analysed): " + ", ".join(extra)]
     for rid, sub in sorted((exp.get("substitutes") or {}).items()):
         md += ["", f"{rid}: analysed from an archived earlier attempt ({sub['valid_rounds']} valid rounds). That attempt "
-               f"crashed while writing its first checkpoint and the run was restarted from round 1; the restart "
+               f"ended when a checkpoint write failed after its last logged round; the run then resumed from an earlier "
+               f"committed checkpoint (or restarted from round 1 if it had none). The new attempt "
                f"(now at round {sub['live_attempt_rounds']}) is not used in this build."]
     unknown = sorted(set(validity) - set(runs))
     if unknown:
