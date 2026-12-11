@@ -365,22 +365,20 @@ def test_failed_checkpoint_write_keeps_committed_and_trajectory(rule, lr, fail_p
         grads(b, mp, pz)
         b.apply(replay=False)
     real_save, real_replace = torch.save, os.replace
-    if fail_part == "rename":                                 # fail between the two renames (ckpt -> ckpt.old done)
-        calls = []
-        def bad_replace(src, dst):
-            calls.append((src, dst))
-            if str(src).endswith(f"ckpt.tmp{os.getpid()}"):
-                raise OSError(5, "Input/output error")
-            return real_replace(src, dst)
-        monkeypatch.setattr(R.os, "replace", bad_replace)
-    else:
-        def bad_save(obj, f, *x, **k):
-            if str(f).endswith(fail_part):
-                raise RuntimeError("basic_ios::clear: iostream error")
-            return real_save(obj, f, *x, **k)
-        monkeypatch.setattr(torch, "save", bad_save)
-    secs, err = R.try_save_ckpt(tmp_path, b, 4, {})
-    monkeypatch.undo()
+    with monkeypatch.context() as mp_:                        # scoped: must not undo the small_clip patch
+        if fail_part == "rename":                             # fail between the two renames (ckpt -> ckpt.old done)
+            def bad_replace(src, dst):
+                if str(src).endswith(f"ckpt.tmp{os.getpid()}"):
+                    raise OSError(5, "Input/output error")
+                return real_replace(src, dst)
+            mp_.setattr(R.os, "replace", bad_replace)
+        else:
+            def bad_save(obj, f, *x, **k):
+                if str(f).endswith(fail_part):
+                    raise RuntimeError("basic_ios::clear: iostream error")
+                return real_save(obj, f, *x, **k)
+            mp_.setattr(torch, "save", bad_save)
+        secs, err = R.try_save_ckpt(tmp_path, b, 4, {})
     assert secs is None and err and ("iostream" in err or "Input/output" in err)
     assert not list(tmp_path.glob("ckpt.tmp*")) and not (tmp_path / "ckpt.old").exists()
     assert R.json.load(open(tmp_path / "ckpt" / "meta.json"))["round"] == 2
