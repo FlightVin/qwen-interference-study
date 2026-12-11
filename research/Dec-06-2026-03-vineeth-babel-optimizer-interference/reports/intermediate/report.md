@@ -35,7 +35,7 @@ This report is intermediate. All runs continue to 128 rounds, and a final update
    Earlier in training, some pairs were lower with puzzles: Adam seed 1 at round 48 (−4.7 points, a little larger than the noise) and round 64 (−3.3), and both Muon seeds at round 16 (−3.0 and −2.5, within noise).
 5. **The models learn the puzzles.** At round 128, held-out puzzle pass@1 is 46.9–52.0% in the Adam and SOAP shared-state runs, and 2.3–4.4% in the Adam and SOAP math-only runs (1.5% in the repeat). Before training, it is 3.2%. Muon learns the puzzles less well: 15.0% (seed 0) and 20.9% (seed 1) at round 128. On the training puzzles, the three Adam and SOAP shared-state runs that reached round 128 rise from 6–11% in rounds 1–16 to 78–84% in rounds 113–128.
 6. **For Adam, the math part of the shared-state update is smaller than the math-only update, close to the prediction early in training.** In rounds 9–64, it is 0.35–0.48 of the math-only size, two to three times smaller. The pre-registered prediction, √s (s = the math share of Adam's second moment, Section 2.5), is 0.32–0.36. Later, the measured size rises to 0.48–0.70 and moves further above the prediction. Math training success is only a few points lower, although the math update is much smaller.
-7. **Separate optimizer states give no consistent result.** They are above shared-state by a little more than the noise for Adam seed 1 (+5.63, rounds 1–127) and SOAP seed 0 (+5.59, rounds 1–96). They are not above shared-state for Adam seed 0 or SOAP seed 1. For Muon, they are below shared-state by 6.16 points (seed 0, rounds 1–76) and 5.22 points (seed 1, rounds 1–79), a little more than the noise. The Muon separate-state seed-0 run has lost its math learning: its math training success is 2.7% in rounds 49–64 and 0% in rounds 65–76, and 94% of its math answers are truncated. With separate states, puzzle training success is lower than with a shared state in all six pairs. This condition is exploratory.
+7. **Separate optimizer states give no consistent result.** They are above shared-state by a little more than the noise for Adam seed 1 (+5.63, rounds 1–127) and SOAP seed 0 (+5.59, rounds 1–96). They are not above shared-state for Adam seed 0 or SOAP seed 1. For Muon, they are below shared-state by 6.16 points (seed 0, rounds 1–76) and 5.22 points (seed 1, rounds 1–79), a little more than the noise. The Muon separate-state seed-0 run has lost its math learning: its math training success is 2.7% in rounds 49–64 and 0% in rounds 65–76, and 94% of its math answers are truncated. With separate states, puzzle training success is lower than with a shared state in the last blocks of all six pairs (in some earlier blocks it is higher). This condition is exploratory.
 8. **A restart of one run shows that puzzle noise can be large.** The SOAP separate-state seed-1 run was restarted from round 1 after a storage failure, with the same seed, items and settings. Over rounds 81–96, the two attempts differ by 2.6 points in math training success (33.9% against 36.5%), but by 26.9 points in puzzle training success (43.2% against 70.1%). The two attempts have the same configuration and item schedule, and the same results in round 1. Their code differs only in how checkpoints are saved, which does not change training. Thus GPU nondeterminism alone made a 26.9-point puzzle difference. We do not treat single-seed puzzle effects on training success as beyond noise (Section 2.5).
 
 ## 2. Design
@@ -240,7 +240,7 @@ Table 2. Adam paired effects on math training success. For R = 127, we use the 1
 - With a shared state, the math update is 0.51–0.68 of its math-only size in rounds 1–8.
 - In rounds 9–64, it is 0.35–0.48, two to three times smaller. The prediction √s is 0.32–0.36. The measured size is 0.01–0.14 above it.
 - In rounds 65–128, it rises to 0.48–0.70, 1.4–2 times smaller. √s rises to 0.35–0.53. The measured size is now 0.09–0.25 above the prediction.
-- With separate states, the math update is 0.90–1.22 of its math-only size.
+- With separate states, the math update is 0.91–1.22 of its math-only size.
 
 ![Figure 2. Relative math update size per 8-round block (1 = the size in the paired math-only run). Black crosses: the prediction √s for Adam.](build/figures/norm_ratio.png)
 
@@ -328,9 +328,9 @@ Table 6. SOAP paired effects on math training success.
 
 **Mechanism.**
 
-- With a shared state, the relative math update size is 0.51–0.75. With separate states, it is 0.83–1.22 (Figure 2).
-- The cosine between the task gradients after SOAP's transform is about zero (below 0.0001 in size).
-- Clipping binds on 66.8% of shared-state updates, against 11.9% in math-only runs.
+- With a shared state, the relative math update size is 0.51–0.80. With separate states, it is 0.83–1.25 (Figure 2).
+- The cosine between the task gradients after SOAP's transform is about zero (0.0001 or less in size).
+- Clipping binds on 65.4% of shared-state updates, against 11.9% in math-only runs.
 
 ### 5.2 Generalization
 
@@ -359,7 +359,7 @@ Table 7. SOAP held-out pass@1, paired by item: math difference in points (item i
 
 Table 8. SOAP cost, complete runs. GPU-hours count training rounds and held-out evaluation.
 
-A SOAP mixed round takes 1.8–2.3 times the time of a math-only round. This ratio is larger than for Adam. We have not analysed where the extra time goes. SOAP math-only runs generate the fewest tokens per round in the study. The puzzle answers of the shared-state seed-1 run are much longer than those of seed 0 (2,111 against 739 tokens; Appendix A).
+In the complete runs, a SOAP mixed round takes 1.8–2.3 times the time of a math-only round. This ratio is larger than for Adam. We have not analysed where the extra time goes. SOAP math-only runs generate the fewest tokens per round in the study. The puzzle answers of the shared-state seed-1 run are much longer than those of seed 0 (2,111 against 739 tokens; Appendix A).
 
 ## 6. Muon
 
@@ -408,7 +408,7 @@ Table 10. Muon paired effects on math training success. For R = 76 and 79, we us
 
 **Puzzles.** Muon learns the training puzzles less well than Adam and SOAP. Its shared-state puzzle training success peaks at 44.5% (seed 0) and 59.1% (seed 1).
 
-**Mechanism.** For Muon, the cosine between the raw task gradients is about 0.01. Clipping binds on 50.8% of shared-state updates, against 5.3% in math-only runs. We do not show a relative math update size for the shared state, because the split is exact only on 18% of the weights.
+**Mechanism.** For Muon, the cosine between the raw task gradients is about 0.01. Clipping binds on 51.0% of shared-state updates, against 5.3% in math-only runs. We do not show a relative math update size for the shared state, because the split is exact only on 18% of the weights.
 
 ### 6.2 Generalization
 
