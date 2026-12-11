@@ -125,10 +125,12 @@
 - [ ] Stagger adam-HRsep-s1 resumed r80 write (≈05Z+) against soap-HR-s1 r80 write (resume confirmed: start round 65)
 - [x] soap-HRsep-s1 r32 write FAILED 23:24Z; cancelled 23:40Z; archive7 verified (attempt2-r32); fresh restart job 11469259 running 23:50Z
 - [x] try_save_ckpt (failed write → skip, keep committed ckpt) tested (cpu-tests9 91/91) and deployed 00:23Z to adam-HRsep-s1, soap-HRsep-s1, muon-HRsep-s1, muon-HRsep-s0 (sha 79820a5)
-- [ ] Confirm the 4 moved jobs start ("start round 65/17/17", soap fresh r1); muon-HR-s1 r112 and soap-HR-s1 r64 writes (old code) confirmed
+- [ ] Confirm moved jobs start: soap-HRsep-s1 r1 ✓ (00:29Z); muon-HRsep-s1/s0 "start round 17"; adam-HRsep-s1 (relaunch 11469624 after libtorch load failure) "start round 65"
+- [ ] muon-HR-s1 r112 and soap-HR-s1 r64 writes (old code, ≈01:00–01:30Z): confirm or apply archive-and-resume
+- [ ] If a second library-load failure: copy venv to node-local disk at job start
+- [ ] Free space: 116 GB SOAP partial still unreclaimed at 00:42Z (100 GB free) — recheck ≈03Z
 - [ ] Report limitation: nas5 write failures (6) and restarts/attempt archives per run; list in appendix
 - [x] muon-HRsep-s0 r32 write failed again 23:57Z (alone); archive8 verified
-- [ ] Free space: 116 GB SOAP partial deleted 23:42Z but df freed ≈6 GB — recheck ≈00:45Z (soap-HR-s1 r64 write needs ≈102 GB)
 - [ ] muon-HRsep-s0 r32 training round very low (math 1.6%, pz 3.1%) — watch r33–36
 - [ ] SOAP-HRsep checkpoints: soap-HRsep-s0 r64 written ✓ (21:32Z, free 181 GB); soap-HRsep-s1 r48 SKIPPED (22:36Z, 55 GB free; needs 166 GB) — runs without checkpoint until disk frees (≈ 09Z 10 Dec)
 - [x] adam-HR-s1 DONE r128 (19:39Z harvest): held-out math 10.35 / puzzle 51.76, panel 23.93 / 26.61; math truncation 21%
