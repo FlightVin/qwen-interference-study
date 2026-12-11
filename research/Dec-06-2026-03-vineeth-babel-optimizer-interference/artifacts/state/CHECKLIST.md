@@ -239,4 +239,4 @@
 - [x] SOAP r80: soap-HRsep-s1 COMMITTED 15:57Z; soap-HR-s1 FAILED 15:44Z (space race with the concurrent 126 GB write; caught; on r64)
 - [ ] Before B–D code freeze: checkpoint guard must reserve in-flight bytes of other runs' writes (shared reservation file); full volume also risks log-append crashes
 - [x] Report refreshed in place to cutoff 19:37Z (export7), owner request 19:35Z; commit 81924d2
-- [ ] Final update: check why SOAP HRsep s1 attempt 1 vs attempt 3 differ by up to 26.9 pts in puzzle training success (config/code/data identity, sampler seeds) before using restarts as noise references
+- [x] SOAP HRsep s1 attempt 1 vs 3: identical run_start config and schedule.json; round 1 identical; code differs only in checkpoint save (df74617→79820a5) → the 26.9-pt puzzle gap is GPU nondeterminism (19:55Z)
