@@ -1,40 +1,40 @@
-[2026-12-08 01:14:19] (MainProcess pid=1971835) INFO 12-08 01:14:12 [cumem.py:282] CuMemAllocator: sleep freed 26.69 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.26 GiB is discarded directly.
-[2026-12-08 01:14:19] (MainProcess pid=1971835) INFO 12-08 01:14:12 [gpu_worker.py:303] Sleep mode freed 29.52 GiB memory, 8.07 GiB memory is still in use.
-[2026-12-08 01:14:20] (MainProcess pid=1971835) INFO 12-08 01:14:12 [abstract.py:355] It took 0.366968 seconds to fall asleep.
-[2026-12-08 01:19:20] [rank0]:[W1208 01:19:13.706286521 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 4074766336 bytes (free: 855769088, total: 47695921152).
-[2026-12-08 01:23:38] (MainProcess pid=1971835) INFO 12-08 01:23:35 [abstract.py:373] It took 0.586995 seconds to wake up tags ['weights'].
-[2026-12-08 01:23:39] (MainProcess pid=1971835) INFO 12-08 01:23:35 [abstract.py:373] It took 0.636966 seconds to wake up tags ['kv_cache'].
-[2026-12-08 01:23:40] (MainProcess pid=1971835) INFO 12-08 01:23:35 [scheduler.py:2691] setting pause state to UNPAUSED
-[2026-12-08 01:23:41] (MainProcess pid=1971835) INFO 12-08 01:23:35 [block_pool.py:864] Successfully reset prefix cache
-[2026-12-08 01:23:42] [run] r63 math=0.227 pz=0.461 rollout=599s behavior=31s train=387s probe=5s sync=1s
-[2026-12-08 01:33:18] (MainProcess pid=1971835) INFO 12-08 01:33:13 [scheduler.py:2691] setting pause state to PAUSED_NEW
-[2026-12-08 01:33:19] (MainProcess pid=1971835) INFO 12-08 01:33:13 [block_pool.py:864] Successfully reset prefix cache
-[2026-12-08 01:33:20] (MainProcess pid=1971835) INFO 12-08 01:33:13 [cumem.py:282] CuMemAllocator: sleep freed 26.69 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.26 GiB is discarded directly.
-[2026-12-08 01:33:21] (MainProcess pid=1971835) INFO 12-08 01:33:13 [gpu_worker.py:303] Sleep mode freed 29.52 GiB memory, 8.07 GiB memory is still in use.
-[2026-12-08 01:33:22] (MainProcess pid=1971835) INFO 12-08 01:33:13 [abstract.py:355] It took 0.387187 seconds to fall asleep.
-[2026-12-08 01:38:12] [rank0]:[W1208 01:38:07.870034296 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 4391436288 bytes (free: 4378984448, total: 47695921152).
-[2026-12-08 01:39:26] (MainProcess pid=1971835) INFO 12-08 01:39:19 [abstract.py:373] It took 0.533751 seconds to wake up tags ['weights'].
-[2026-12-08 01:39:27] (MainProcess pid=1971835) INFO 12-08 01:39:20 [abstract.py:373] It took 0.565494 seconds to wake up tags ['kv_cache'].
-[2026-12-08 01:39:28] (MainProcess pid=1971835) INFO 12-08 01:39:20 [scheduler.py:2691] setting pause state to UNPAUSED
-[2026-12-08 01:39:29] (MainProcess pid=1971835) INFO 12-08 01:39:20 [block_pool.py:864] Successfully reset prefix cache
-[2026-12-08 02:26:21] Timeout during comparison
-[2026-12-08 02:26:24] Timeout during comparison
-[2026-12-08 02:26:25] Timeout during comparison
-[2026-12-08 02:26:26] Timeout during comparison
-[2026-12-08 02:26:27] Timeout during comparison
-[2026-12-08 02:26:28] Timeout during comparison
-[2026-12-08 02:26:35] Timeout during comparison
-[2026-12-08 03:35:02] Timeout during comparison
-[2026-12-08 03:35:06] Timeout during comparison
-[2026-12-08 03:35:07] Timeout during comparison
-[2026-12-08 03:35:22] Timeout during comparison
-[2026-12-08 03:35:24] Timeout during comparison
-[2026-12-08 04:10:03] [run] r64 math=0.516 pz=0.367 rollout=572s behavior=18s train=218s probe=5s sync=1s eval=9022s
-[2026-12-08 04:10:07] (MainProcess pid=1971835) INFO 12-08 04:09:55 [scheduler.py:2691] setting pause state to PAUSED_NEW
-[2026-12-08 04:10:08] (MainProcess pid=1971835) INFO 12-08 04:09:55 [block_pool.py:864] Successfully reset prefix cache
-[2026-12-08 04:10:09] (MainProcess pid=1971835) INFO 12-08 04:09:55 [cumem.py:282] CuMemAllocator: sleep freed 26.69 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.26 GiB is discarded directly.
-[2026-12-08 04:10:10] (MainProcess pid=1971835) INFO 12-08 04:09:56 [gpu_worker.py:303] Sleep mode freed 29.52 GiB memory, 8.07 GiB memory is still in use.
-[2026-12-08 04:10:11] (MainProcess pid=1971835) INFO 12-08 04:09:56 [abstract.py:355] It took 0.341138 seconds to fall asleep.
-[2026-12-08T13:15:56.903] error: *** JOB 11437246 ON babel-o9-16 CANCELLED AT 2026-12-08T13:15:56 DUE to SIGNAL Terminated ***
-[2026-12-08T13:21:00.000] error: *** JOB 11437246 STEPD TERMINATED ON babel-o9-16 AT 2026-12-08T13:20:59 DUE TO JOB NOT ENDING WITH SIGNALS ***
-[2026-12-08T13:21:18.352] error: Container 1971811 in cgroup plugin has 2 processes, giving up after 319 sec
+[2026-12-10 21:35:11] (MainProcess pid=440560) INFO 12-10 21:35:11 [gpu_worker.py:303] Sleep mode freed 29.81 GiB memory, 7.78 GiB memory is still in use.
+[2026-12-10 21:35:11] (MainProcess pid=440560) INFO 12-10 21:35:11 [abstract.py:355] It took 0.355952 seconds to fall asleep.
+[2026-12-10 22:11:26] [rank0]: Traceback (most recent call last):
+[2026-12-10 22:11:26] [rank0]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[2026-12-10 22:11:26] [rank0]:   File "<frozen runpy>", line 88, in _run_code
+[2026-12-10 22:11:26] [rank0]:   File "/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-A-soap-HR-s1-1be6d60/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/code/boi/run.py", line 535, in <module>
+[2026-12-10 22:11:26] [rank0]:     main()
+[2026-12-10 22:11:26] [rank0]:   File "/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-A-soap-HR-s1-1be6d60/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/code/boi/run.py", line 458, in main
+[2026-12-10 22:11:26] [rank0]:     secs = save_ckpt(run_dir, trainer, r, {"run_id": a.run_id})
+[2026-12-10 22:11:26] [rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-10 22:11:26] [rank0]:   File "/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-A-soap-HR-s1-1be6d60/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/code/boi/run.py", line 175, in save_ckpt
+[2026-12-10 22:11:26] [rank0]:     list(ex.map(lambda kv: torch.save(kv[1], tmp / kv[0]), parts.items()))
+[2026-12-10 22:11:26] [rank0]:   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+[2026-12-10 22:11:26] [rank0]:     yield _result_or_cancel(fs.pop())
+[2026-12-10 22:11:26] [rank0]:           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-10 22:11:26] [rank0]:   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+[2026-12-10 22:11:26] [rank0]:     return fut.result(timeout)
+[2026-12-10 22:11:26] [rank0]:            ^^^^^^^^^^^^^^^^^^^
+[2026-12-10 22:11:26] [rank0]:   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+[2026-12-10 22:11:26] [rank0]:     return self.__get_result()
+[2026-12-10 22:11:26] [rank0]:            ^^^^^^^^^^^^^^^^^^^
+[2026-12-10 22:11:26] [rank0]:   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+[2026-12-10 22:11:26] [rank0]:     raise self._exception
+[2026-12-10 22:11:26] [rank0]:   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+[2026-12-10 22:11:26] [rank0]:     result = self.fn(*self.args, **self.kwargs)
+[2026-12-10 22:11:26] [rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-10 22:11:26] [rank0]:   File "/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-A-soap-HR-s1-1be6d60/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/code/boi/run.py", line 175, in <lambda>
+[2026-12-10 22:11:26] [rank0]:     list(ex.map(lambda kv: torch.save(kv[1], tmp / kv[0]), parts.items()))
+[2026-12-10 22:11:26] [rank0]:                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-10 22:11:26] [rank0]:   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/torch/serialization.py", line 1002, in save
+[2026-12-10 22:11:26] [rank0]:     with _open_zipfile_writer(f) as opened_zipfile:
+[2026-12-10 22:11:26] [rank0]:          ^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-10 22:11:26] [rank0]:   File "/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv/lib/python3.12/site-packages/torch/serialization.py", line 834, in __exit__
+[2026-12-10 22:11:26] [rank0]:     self.file_like.write_end_of_file()
+[2026-12-10 22:11:26] [rank0]: RuntimeError: basic_ios::clear: iostream error
+[2026-12-10 22:11:28] CUDA Error: invalid argument at /workspace/csrc/cumem_allocator.cpp:258
+[2026-12-10 22:30:11] [+25690s] PHASE train -- FAILED (status 1)
+[2026-12-10 22:30:28] [+25690s] ===== AE JOB END  status=1  elapsed=25690s =====
+[2026-12-10 22:30:29] [+25690s] NOT complete. If this was a preemption Slurm has already requeued the
+[2026-12-10 22:30:31] [+25690s] same JobID; a dependent afterany job correctly stays PENDING.

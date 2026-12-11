@@ -311,3 +311,5 @@
 {"expid":"boi-A-adam-HRsep-s1","jobid":"11469624","sha":"4c7461427379ef9f9edc62e5ff1f83c9b025c45f","expsha":"ba0479bf192c","submitted":"2026-12-11T00:39:34Z","deps":""}
 {"expid":"boi-storage-check24","jobid":"11469629","sha":"a0b7e1c42145e0fb63ffa2032b10f37bd8165e8f","expsha":"186b125995b1","submitted":"2026-12-11T00:41:09Z","deps":""}
 {"expid":"boi-storage-check25","jobid":"11469955","sha":"89a724cb319534ff5160c82666ba844768edad45","expsha":"0e04b132d48c","submitted":"2026-12-11T01:39:55Z","deps":""}
+{"expid":"boi-storage-archive9","jobid":"11471348","sha":"ea9d609df61a4ed14efa96da325ee2a7e7a4b6b6","expsha":"85d7e497e52a","submitted":"2026-12-11T04:36:17Z","deps":""}
+{"expid":"boi-A-soap-HR-s1","jobid":"11471373","sha":"ea9d609df61a4ed14efa96da325ee2a7e7a4b6b6","expsha":"34e91558d96e","submitted":"2026-12-11T04:38:43Z","deps":""}
