@@ -510,3 +510,10 @@ rewritten after commit, so continuity had to be proven, not assumed.
 - validity.json: export → boi-A-export8; no substitutes; Muon HRsep rounds after the r96 checkpoint are kept (live runs; flagged in Section 3).
 - Muon collapse check rerun on export8. The earlier "truncation weakly predicts later zero-gradient share" lead disappears for Muon (−0.12 to +0.22); text changed to "neither lead is specific to Muon". The conclusion is unchanged (correlational, needs new runs).
 - One subagent numbers check against build/out; all its findings applied. No full three-reviewer round.
+
+## 2026-12-12 ≈14:05Z — muon-HRsep-s0 cancelled after r112 checkpoint and resubmitted (wall time)
+
+- r112 evaluation took 7873 s (2.2 h); the full r112 checkpoint (fp32 weights and optimizer state) was written at 14:02:32Z (172 s, 449 GB free).
+- Forecast for the old job 11469536: 16 rounds at ≈ 21.7 min (5.8 h) → r128 ≈ 19:50Z; final evaluation 1.8–3 h → end ≈ 21:40–22:50Z (central ≈ 22:00Z) against the limit at ≈ 22:28Z. Above the 21:45Z threshold set at 10:40Z. A timeout during the final evaluation would go back to r112 and lose 16 rounds (≈ 6 h).
+- Action: scancel 11469536 at 14:03:59Z (r113 in progress, not committed); `ae submit boi-A-muon-HRsep-s0` → job 11487156 (sha d448a7d; no change in code/, the recipe or config since 79820a5). It resumes from the r112 checkpoint via load_ckpt; jl_truncate trims logs to r112. No BF16 resume; no optimizer reset.
+- Fairness: same resume path as earlier resumed runs. The partial r113 rollout is discarded and redrawn; this is the same as any resume.
