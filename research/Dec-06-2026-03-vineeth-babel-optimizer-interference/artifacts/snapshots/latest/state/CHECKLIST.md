@@ -245,7 +245,7 @@
 - [x] adam-HRsep-s1 DONE 22:06Z (harvested); Adam Phase A complete
 - [x] muon-HRsep-s0 r80 eval (127 min) + ckpt r80 written 23:00Z (140 s, free 262 GB)
 - [x] soap-HRsep-s1 r112 ckpt written 23:42Z (687 s, free 262 GB)
-- [ ] muon-HRsep-s0 wall-time forecast: 43 rounds + 3 evals ≈ 19–25 h vs 21.8 h left (00:38Z 12 Dec); reassess after r96 eval; if short, resume from last full checkpoint; 01:40Z: 40 rounds + 3 evals vs 20.8 h left, rounds now 19–23 min; 04:40Z: s1 margin ≈ 2 h; s0 ≈ 18 h needed vs 17.8 h → at s0 r112 ckpt (≈ 12–13Z) recompute; if short, cancel right after the write and resubmit (resume from full r112 ckpt); 06:40Z: s0 ckpt r96 written, ≈ 15–16 h needed vs 15.8 h; 10:40Z: end ≈ 22:00–22:40Z vs limit ≈ 22:28Z → resubmit just after r112 write (≈ 14:15Z) if end forecast > 21:45Z; 11:40Z: s0 r111 at 11:28Z, r112 write ≈ 13:35–14:15Z, end ≈ 21:05–22:55Z → decision unchanged; 12:40Z: s0 r112 evaluation since 11:48Z, decision at its write (≈ 13:35–14:20Z)
+- [ ] muon-HRsep-s0 wall-time forecast: 43 rounds + 3 evals ≈ 19–25 h vs 21.8 h left (00:38Z 12 Dec); reassess after r96 eval; if short, resume from last full checkpoint; 01:40Z: 40 rounds + 3 evals vs 20.8 h left, rounds now 19–23 min; 04:40Z: s1 margin ≈ 2 h; s0 ≈ 18 h needed vs 17.8 h → at s0 r112 ckpt (≈ 12–13Z) recompute; if short, cancel right after the write and resubmit (resume from full r112 ckpt); 06:40Z: s0 ckpt r96 written, ≈ 15–16 h needed vs 15.8 h; 10:40Z: end ≈ 22:00–22:40Z vs limit ≈ 22:28Z → resubmit just after r112 write (≈ 14:15Z) if end forecast > 21:45Z; 11:40Z: s0 r111 at 11:28Z, r112 write ≈ 13:35–14:15Z, end ≈ 21:05–22:55Z → decision unchanged; 12:40Z: s0 r112 evaluation since 11:48Z, decision at its write (≈ 13:35–14:20Z); 13:40Z: evaluation 1.8 h so far, GPU 100% (not hung); wait bwq1azal5 armed for the write
 - [x] soap-HR-s1 r112 eval (95 min) + ckpt written 02:34Z
 - [x] soap-HRsep-s1 DONE ≈ 05:00Z, harvested (held-out math 8.9%, puzzles 28.3%)
 - [x] soap-HR-s1 DONE 09:53Z (final eval 3.3 h), harvested; SOAP complete
@@ -253,3 +253,4 @@
 - [x] muon-HRsep-s1 r112 checkpoint written 10:47Z (eval 1.8 h, 449 GB free); end forecast ≈ 17:30–18:40Z vs limit 22:27Z
 - [x] 11:40Z (12 Dec) hourly review
 - [x] 12:40Z (12 Dec) hourly review
+- [x] 13:40Z (12 Dec) hourly review
