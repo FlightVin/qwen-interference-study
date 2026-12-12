@@ -244,4 +244,5 @@
 - [ ] Missed hourly review 20:40Z (owner interrupted the tool call; owner questions handled instead) — logged
 - [x] adam-HRsep-s1 DONE 22:06Z (harvested); Adam Phase A complete
 - [x] muon-HRsep-s0 r80 eval (127 min) + ckpt r80 written 23:00Z (140 s, free 262 GB)
-- [ ] soap-HRsep-s1 r112 ckpt write (eval ended 23:31Z; write 37–55 min on this node)
+- [x] soap-HRsep-s1 r112 ckpt written 23:42Z (687 s, free 262 GB)
+- [ ] muon-HRsep-s0 wall-time forecast: 43 rounds + 3 evals ≈ 19–25 h vs 21.8 h left (00:38Z 12 Dec); reassess after r96 eval; if short, resume from last full checkpoint
