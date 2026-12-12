@@ -504,3 +504,9 @@ rewritten after commit, so continuity had to be proven, not assumed.
   - Muon answers lengthen in rounds 17–32, before the zero-gradient share rises.
   - The zero-gradient share does not predict later truncation. Truncation weakly predicts a later zero-gradient share, but the same holds for Adam and SOAP.
 - Report: Section 6.1 Table 10a and interpretation; Summary item 3; Section 9; Appendix D command. Framed as consistent-with, not causal. Testing the cause needs new runs (lower Muon LR; skip updates without a math gradient), which are not scheduled.
+
+## 2026-12-12 ≈10:05Z — Report second refresh after SOAP complete
+- Trigger: soap-HR-s1 DONE (09:53Z) completed Adam and SOAP. One export (export8) and one rebuild, as decided at 05:01Z.
+- validity.json: export → boi-A-export8; no substitutes; Muon HRsep rounds after the r96 checkpoint are kept (live runs; flagged in Section 3).
+- Muon collapse check rerun on export8. The earlier "truncation weakly predicts later zero-gradient share" lead disappears for Muon (−0.12 to +0.22); text changed to "neither lead is specific to Muon". The conclusion is unchanged (correlational, needs new runs).
+- One subagent numbers check against build/out; all its findings applied. No full three-reviewer round.

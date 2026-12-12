@@ -1,0 +1,7 @@
+{"round": 16, "plan": "skip", "free_gb": 111.338848256, "existing_gb": 0.0, "preempt": false, "time": 1796813767.9977856}
+{"round": 32, "plan": "skip", "free_gb": 118.204923904, "existing_gb": 0.0, "preempt": false, "time": 1796821488.8805223}
+{"round": 48, "plan": "skip", "free_gb": 97.738817536, "existing_gb": 0.0, "preempt": false, "time": 1796832348.401863}
+{"round": 64, "plan": "write", "free_gb": 180.808056832, "existing_gb": 0.0, "preempt": false, "time": 1796851240.8696318}
+{"round": 80, "plan": "skip", "free_gb": 92.424634368, "existing_gb": 126.2186311, "preempt": false, "time": 1796867079.6958268}
+{"round": 96, "plan": "skip", "free_gb": 92.330262528, "existing_gb": 126.2186311, "preempt": false, "time": 1796883756.4015076}
+{"round": 112, "plan": "write", "free_gb": 167.587610624, "existing_gb": 126.2186311, "preempt": false, "time": 1796900690.3417382}
