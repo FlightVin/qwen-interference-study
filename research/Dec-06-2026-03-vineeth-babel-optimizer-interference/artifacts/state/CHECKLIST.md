@@ -265,3 +265,4 @@
 - [x] 19:40Z (12 Dec) hourly review (s0 final evaluation since ≈ 19:15Z)
 - [x] 20:40Z (12 Dec) hourly review (s0 final evaluation 1.4 h; export9 recipe ready)
 - [x] 21:40Z (12 Dec) hourly review (s0 final evaluation 2.4 h)
+- [x] 22:40Z (12 Dec) hourly review (s0 final evaluation 3.4 h)
