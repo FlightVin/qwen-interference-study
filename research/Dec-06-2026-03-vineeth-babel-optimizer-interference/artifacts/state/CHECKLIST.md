@@ -249,4 +249,4 @@
 - [x] soap-HR-s1 r112 eval (95 min) + ckpt written 02:34Z
 - [x] soap-HRsep-s1 DONE ≈ 05:00Z, harvested (held-out math 8.9%, puzzles 28.3%)
 - [x] soap-HR-s1 DONE 09:53Z (final eval 3.3 h), harvested; SOAP complete
-- [ ] export8 → rsync → report rebuild (SOAP complete; Muon sep partial)
+- [x] export8 → rsync → report rebuild (SOAP complete; Muon sep r106/r111); numbers check by subagent, fixes applied

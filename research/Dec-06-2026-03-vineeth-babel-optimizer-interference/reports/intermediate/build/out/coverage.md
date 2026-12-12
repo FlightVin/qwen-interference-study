@@ -1,4 +1,4 @@
-# Coverage (export 2026-12-11T19:37:37Z)
+# Coverage (export 2026-12-12T09:57:06Z)
 
 Valid rounds = last round of the contiguous logged prefix, capped by build/validity.json (rounds after a run's last committed checkpoint are dropped; they will be recomputed). Only valid rounds, steps, groups and evals are used anywhere in this build.
 
@@ -15,17 +15,17 @@ Valid rounds = last round of the contiguous logged prefix, capped by build/valid
 | A-adam-HR-s0 | adam | HR | 0 | DONE | 128 | 128 | 0 | 128 | 512 |
 | A-adam-HR-s1 | adam | HR | 1 | DONE | 128 | 128 | 0 | 128 | 512 |
 | A-adam-HRsep-s0 | adam | HRsep | 0 | DONE | 128 | 128 | 0 | 128 | 512 |
-| A-adam-HRsep-s1 | adam | HRsep | 1 | incomplete | 127 | 127 | 0 | 112 | 508 |
+| A-adam-HRsep-s1 | adam | HRsep | 1 | DONE | 128 | 128 | 0 | 128 | 512 |
 | A-soap-H-s0 | soap | H | 0 | DONE | 128 | 128 | 0 | 128 | 512 |
 | A-soap-H-s1 | soap | H | 1 | DONE | 128 | 128 | 0 | 128 | 512 |
 | A-soap-HR-s0 | soap | HR | 0 | DONE | 128 | 128 | 0 | 128 | 512 |
-| A-soap-HR-s1 | soap | HR | 1 | incomplete | 95 | 95 | 0 | 80 | 380 |
+| A-soap-HR-s1 | soap | HR | 1 | DONE | 128 | 128 | 0 | 128 | 512 |
 | A-soap-HRsep-s0 | soap | HRsep | 0 | DONE | 128 | 128 | 0 | 128 | 512 |
-| A-soap-HRsep-s1 | soap | HRsep | 1 | incomplete | 96 | 96 | 0 | 96 | 384 |
+| A-soap-HRsep-s1 | soap | HRsep | 1 | DONE | 128 | 128 | 0 | 128 | 512 |
 | A-muon-H-s0 | muon | H | 0 | DONE | 128 | 128 | 0 | 128 | 512 |
 | A-muon-H-s1 | muon | H | 1 | DONE | 128 | 128 | 0 | 128 | 512 |
 | A-muon-HR-s0 | muon | HR | 0 | DONE | 128 | 128 | 0 | 128 | 512 |
 | A-muon-HR-s1 | muon | HR | 1 | DONE | 128 | 128 | 0 | 128 | 512 |
-| A-muon-HRsep-s0 | muon | HRsep | 0 | incomplete | 76 | 76 | 0 | 64 | 304 |
-| A-muon-HRsep-s1 | muon | HRsep | 1 | incomplete | 79 | 79 | 0 | 64 | 316 |
+| A-muon-HRsep-s0 | muon | HRsep | 0 | incomplete | 106 | 106 | 0 | 96 | 424 |
+| A-muon-HRsep-s1 | muon | HRsep | 1 | incomplete | 111 | 111 | 0 | 96 | 444 |
 | A-adam-H-s0-rep | adam | H | 0 | DONE | 128 | 128 | 0 | 128 | 512 |

@@ -66,23 +66,23 @@ Effect = mean over rounds 1..R of (condition - reference). Negative = condition 
 | adam | residual (HRsep - H) | 1 | 96 | 0.81 | [-0.46, 1.70] |  |  |
 | adam | residual (HRsep - H) | mean | 96 | -0.50 | [-1.47, 0.46] | -1.80, 0.81 |  |
 | soap | interference (HR - H) | 0 | 96 | -3.46 | [-5.21, -1.63] |  |  |
-| soap | interference (HR - H) | 1 | 96 | n/a |  |  | needs 96 valid rounds; have 95 and 128 |
-| soap | interference (HR - H) | mean | n/a | n/a |  |  | 1 of 2 seeds available; no seed mean |
+| soap | interference (HR - H) | 1 | 96 | 1.18 | [-0.40, 2.63] |  |  |
+| soap | interference (HR - H) | mean | 96 | -1.14 | [-2.30, -0.01] | -3.46, 1.18 |  |
 | soap | intervention (HRsep - HR) | 0 | 96 | 5.59 | [4.07, 7.45] |  |  |
-| soap | intervention (HRsep - HR) | 1 | 96 | n/a |  |  | needs 96 valid rounds; have 96 and 95 |
-| soap | intervention (HRsep - HR) | mean | n/a | n/a |  |  | 1 of 2 seeds available; no seed mean |
+| soap | intervention (HRsep - HR) | 1 | 96 | -1.42 | [-2.60, 0.04] |  |  |
+| soap | intervention (HRsep - HR) | mean | 96 | 2.09 | [1.17, 3.28] | 5.59, -1.42 |  |
 | soap | residual (HRsep - H) | 0 | 96 | 2.13 | [0.92, 4.16] |  |  |
 | soap | residual (HRsep - H) | 1 | 96 | -0.24 | [-1.08, 0.69] |  |  |
 | soap | residual (HRsep - H) | mean | 96 | 0.95 | [0.25, 2.09] | 2.13, -0.24 |  |
 | muon | interference (HR - H) | 0 | 96 | 5.60 | [2.58, 8.63] |  |  |
 | muon | interference (HR - H) | 1 | 96 | 6.81 | [4.83, 9.25] |  |  |
 | muon | interference (HR - H) | mean | 96 | 6.21 | [4.43, 8.15] | 5.60, 6.81 |  |
-| muon | intervention (HRsep - HR) | 0 | 96 | n/a |  |  | needs 96 valid rounds; have 76 and 128 |
-| muon | intervention (HRsep - HR) | 1 | 96 | n/a |  |  | needs 96 valid rounds; have 79 and 128 |
-| muon | intervention (HRsep - HR) | mean | n/a | n/a |  |  | 0 of 2 seeds available; no seed mean |
-| muon | residual (HRsep - H) | 0 | 96 | n/a |  |  | needs 96 valid rounds; have 76 and 128 |
-| muon | residual (HRsep - H) | 1 | 96 | n/a |  |  | needs 96 valid rounds; have 79 and 128 |
-| muon | residual (HRsep - H) | mean | n/a | n/a |  |  | 0 of 2 seeds available; no seed mean |
+| muon | intervention (HRsep - HR) | 0 | 96 | -8.16 | [-12.17, -4.04] |  |  |
+| muon | intervention (HRsep - HR) | 1 | 96 | -7.64 | [-11.89, -3.94] |  |  |
+| muon | intervention (HRsep - HR) | mean | 96 | -7.90 | [-10.94, -5.05] | -8.16, -7.64 |  |
+| muon | residual (HRsep - H) | 0 | 96 | -2.56 | [-5.05, 0.11] |  |  |
+| muon | residual (HRsep - H) | 1 | 96 | -0.83 | [-3.23, 1.54] |  |  |
+| muon | residual (HRsep - H) | mean | 96 | -1.70 | [-3.43, 0.09] | -2.56, -0.83 |  |
 
 ## Rounds common max
 
@@ -101,29 +101,29 @@ Effect = mean over rounds 1..R of (condition - reference). Negative = condition 
 | adam | interference (HR - H) | 1 | 128 | -5.08 | [-7.30, -3.41] |  |  |
 | adam | interference (HR - H) | mean | 128 | -4.06 | [-5.45, -2.86] | -3.03, -5.08 |  |
 | adam | intervention (HRsep - HR) | 0 | 128 | -1.11 | [-2.84, 0.91] |  |  |
-| adam | intervention (HRsep - HR) | 1 | 127 | 5.63 | [4.06, 8.01] |  |  |
-| adam | intervention (HRsep - HR) | mean | 127 | 2.32 | [1.18, 3.86] | -0.98, 5.63 | seeds recomputed at the smaller common horizon R=127 |
+| adam | intervention (HRsep - HR) | 1 | 128 | 5.62 | [3.89, 7.92] |  |  |
+| adam | intervention (HRsep - HR) | mean | 128 | 2.25 | [1.13, 3.85] | -1.11, 5.62 |  |
 | adam | residual (HRsep - H) | 0 | 128 | -4.14 | [-6.20, -1.71] |  |  |
-| adam | residual (HRsep - H) | 1 | 127 | 0.41 | [-0.43, 1.68] |  |  |
-| adam | residual (HRsep - H) | mean | 127 | -1.73 | [-2.83, -0.40] | -3.87, 0.41 | seeds recomputed at the smaller common horizon R=127 |
+| adam | residual (HRsep - H) | 1 | 128 | 0.53 | [-0.43, 1.68] |  |  |
+| adam | residual (HRsep - H) | mean | 128 | -1.81 | [-2.91, -0.40] | -4.14, 0.53 |  |
 | soap | interference (HR - H) | 0 | 128 | -3.25 | [-5.04, -1.92] |  |  |
-| soap | interference (HR - H) | 1 | 95 | 1.22 | [-0.45, 2.57] |  |  |
-| soap | interference (HR - H) | mean | 95 | -1.13 | [-2.31, 0.02] | -3.47, 1.22 | seeds recomputed at the smaller common horizon R=95 |
+| soap | interference (HR - H) | 1 | 128 | 1.12 | [0.09, 2.55] |  |  |
+| soap | interference (HR - H) | mean | 128 | -1.07 | [-2.01, -0.11] | -3.25, 1.12 |  |
 | soap | intervention (HRsep - HR) | 0 | 128 | 4.83 | [3.19, 6.71] |  |  |
-| soap | intervention (HRsep - HR) | 1 | 95 | -1.32 | [-2.58, 0.07] |  |  |
-| soap | intervention (HRsep - HR) | mean | 95 | 2.06 | [1.18, 3.29] | 5.44, -1.32 | seeds recomputed at the smaller common horizon R=95 |
+| soap | intervention (HRsep - HR) | 1 | 128 | -1.03 | [-2.48, 0.16] |  |  |
+| soap | intervention (HRsep - HR) | mean | 128 | 1.90 | [0.81, 2.98] | 4.83, -1.03 |  |
 | soap | residual (HRsep - H) | 0 | 128 | 1.57 | [-0.27, 3.30] |  |  |
-| soap | residual (HRsep - H) | 1 | 96 | -0.24 | [-1.08, 0.69] |  |  |
-| soap | residual (HRsep - H) | mean | 96 | 0.95 | [0.25, 2.09] | 2.13, -0.24 | seeds recomputed at the smaller common horizon R=96 |
+| soap | residual (HRsep - H) | 1 | 128 | 0.09 | [-0.76, 1.09] |  |  |
+| soap | residual (HRsep - H) | mean | 128 | 0.83 | [-0.14, 1.85] | 1.57, 0.09 |  |
 | muon | interference (HR - H) | 0 | 128 | 7.04 | [4.48, 10.10] |  |  |
 | muon | interference (HR - H) | 1 | 128 | 6.79 | [5.16, 8.94] |  |  |
 | muon | interference (HR - H) | mean | 128 | 6.92 | [5.39, 8.88] | 7.04, 6.79 |  |
-| muon | intervention (HRsep - HR) | 0 | 76 | -6.16 | [-10.52, -1.83] |  |  |
-| muon | intervention (HRsep - HR) | 1 | 79 | -5.22 | [-8.39, -2.22] |  |  |
-| muon | intervention (HRsep - HR) | mean | 76 | -5.53 | [-8.00, -2.76] | -6.16, -4.90 | seeds recomputed at the smaller common horizon R=76 |
-| muon | residual (HRsep - H) | 0 | 76 | -1.84 | [-4.92, 1.42] |  |  |
-| muon | residual (HRsep - H) | 1 | 79 | 0.69 | [-0.98, 2.64] |  |  |
-| muon | residual (HRsep - H) | mean | 76 | -0.49 | [-2.24, 1.39] | -1.84, 0.86 | seeds recomputed at the smaller common horizon R=76 |
+| muon | intervention (HRsep - HR) | 0 | 106 | -9.33 | [-13.44, -5.11] |  |  |
+| muon | intervention (HRsep - HR) | 1 | 111 | -8.95 | [-13.01, -5.38] |  |  |
+| muon | intervention (HRsep - HR) | mean | 106 | -9.03 | [-11.91, -6.23] | -9.33, -8.73 | seeds recomputed at the smaller common horizon R=106 |
+| muon | residual (HRsep - H) | 0 | 106 | -2.59 | [-5.14, -0.25] |  |  |
+| muon | residual (HRsep - H) | 1 | 111 | -1.74 | [-4.05, 0.65] |  |  |
+| muon | residual (HRsep - H) | mean | 106 | -1.99 | [-3.68, -0.39] | -2.59, -1.39 | seeds recomputed at the smaller common horizon R=106 |
 
 ## Replicate (same seed, GPU nondeterminism reference)
 

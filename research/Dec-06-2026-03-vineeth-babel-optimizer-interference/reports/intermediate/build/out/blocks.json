@@ -554,11 +554,11 @@
   },
   {
    "block": 8,
-   "rounds": "113-127",
-   "n_rounds": 15,
-   "math": 0.26875,
-   "puzzle": 0.6552083333333333,
-   "math_trunc": 0.2390625
+   "rounds": "113-128",
+   "n_rounds": 16,
+   "math": 0.29345703125,
+   "puzzle": 0.65869140625,
+   "math_trunc": 0.2314453125
   }
  ],
  "A-soap-H-s0": [
@@ -802,11 +802,27 @@
   },
   {
    "block": 6,
-   "rounds": "81-95",
-   "n_rounds": 15,
-   "math": 0.37916666666666665,
-   "puzzle": 0.5838541666666667,
-   "math_trunc": 0.15260416666666668
+   "rounds": "81-96",
+   "n_rounds": 16,
+   "math": 0.38671875,
+   "puzzle": 0.58544921875,
+   "math_trunc": 0.15673828125
+  },
+  {
+   "block": 7,
+   "rounds": "97-112",
+   "n_rounds": 16,
+   "math": 0.4140625,
+   "puzzle": 0.6328125,
+   "math_trunc": 0.2177734375
+  },
+  {
+   "block": 8,
+   "rounds": "113-128",
+   "n_rounds": 16,
+   "math": 0.42431640625,
+   "puzzle": 0.646484375,
+   "math_trunc": 0.25537109375
   }
  ],
  "A-soap-HRsep-s0": [
@@ -923,6 +939,22 @@
    "math": 0.33935546875,
    "puzzle": 0.43212890625,
    "math_trunc": 0.07958984375
+  },
+  {
+   "block": 7,
+   "rounds": "97-112",
+   "n_rounds": 16,
+   "math": 0.40576171875,
+   "puzzle": 0.4560546875,
+   "math_trunc": 0.083984375
+  },
+  {
+   "block": 8,
+   "rounds": "113-128",
+   "n_rounds": 16,
+   "math": 0.435546875,
+   "puzzle": 0.48974609375,
+   "math_trunc": 0.10888671875
   }
  ],
  "A-muon-H-s0": [
@@ -1224,11 +1256,27 @@
   },
   {
    "block": 5,
-   "rounds": "65-76",
-   "n_rounds": 12,
+   "rounds": "65-80",
+   "n_rounds": 16,
    "math": 0.0,
-   "puzzle": 0.318359375,
-   "math_trunc": 0.9375
+   "puzzle": 0.2978515625,
+   "math_trunc": 0.94384765625
+  },
+  {
+   "block": 6,
+   "rounds": "81-96",
+   "n_rounds": 16,
+   "math": 0.0,
+   "puzzle": 0.30029296875,
+   "math_trunc": 0.95263671875
+  },
+  {
+   "block": 7,
+   "rounds": "97-106",
+   "n_rounds": 10,
+   "math": 0.0,
+   "puzzle": 0.23828125,
+   "math_trunc": 0.9046875
   }
  ],
  "A-muon-HRsep-s1": [
@@ -1266,11 +1314,27 @@
   },
   {
    "block": 5,
-   "rounds": "65-79",
+   "rounds": "65-80",
+   "n_rounds": 16,
+   "math": 0.05322265625,
+   "puzzle": 0.27978515625,
+   "math_trunc": 0.42138671875
+  },
+  {
+   "block": 6,
+   "rounds": "81-96",
+   "n_rounds": 16,
+   "math": 0.02099609375,
+   "puzzle": 0.2783203125,
+   "math_trunc": 0.79296875
+  },
+  {
+   "block": 7,
+   "rounds": "97-111",
    "n_rounds": 15,
-   "math": 0.05677083333333333,
-   "puzzle": 0.2713541666666667,
-   "math_trunc": 0.41041666666666665
+   "math": 0.009375,
+   "puzzle": 0.3854166666666667,
+   "math_trunc": 0.7651041666666667
   }
  ],
  "A-adam-H-s0-rep": [

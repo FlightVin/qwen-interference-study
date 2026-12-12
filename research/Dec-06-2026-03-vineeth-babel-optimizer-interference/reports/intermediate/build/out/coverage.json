@@ -1,6 +1,6 @@
 {
- "export": "artifacts/results/boi-A-export7/export",
- "export_time": "2026-12-11T19:37:37Z",
+ "export": "artifacts/results/boi-A-export8/export",
+ "export_time": "2026-12-12T09:57:06Z",
  "runs": [
   {
    "run": "A-sgd-H-s0",
@@ -173,14 +173,14 @@
    "condition": "HRsep",
    "seed": 1,
    "replicate": false,
-   "status": "incomplete",
-   "logged_rounds": 127,
-   "valid_rounds": 127,
+   "status": "DONE",
+   "logged_rounds": 128,
+   "valid_rounds": 128,
    "validity_rule_applied": false,
    "rounds_dropped": 0,
-   "last_heldout_eval_round": 112,
-   "valid_steps": 508,
-   "done": false
+   "last_heldout_eval_round": 128,
+   "valid_steps": 512,
+   "done": true
   },
   {
    "run": "A-soap-H-s0",
@@ -233,14 +233,14 @@
    "condition": "HR",
    "seed": 1,
    "replicate": false,
-   "status": "incomplete",
-   "logged_rounds": 95,
-   "valid_rounds": 95,
+   "status": "DONE",
+   "logged_rounds": 128,
+   "valid_rounds": 128,
    "validity_rule_applied": false,
    "rounds_dropped": 0,
-   "last_heldout_eval_round": 80,
-   "valid_steps": 380,
-   "done": false
+   "last_heldout_eval_round": 128,
+   "valid_steps": 512,
+   "done": true
   },
   {
    "run": "A-soap-HRsep-s0",
@@ -263,14 +263,14 @@
    "condition": "HRsep",
    "seed": 1,
    "replicate": false,
-   "status": "incomplete",
-   "logged_rounds": 96,
-   "valid_rounds": 96,
+   "status": "DONE",
+   "logged_rounds": 128,
+   "valid_rounds": 128,
    "validity_rule_applied": false,
    "rounds_dropped": 0,
-   "last_heldout_eval_round": 96,
-   "valid_steps": 384,
-   "done": false
+   "last_heldout_eval_round": 128,
+   "valid_steps": 512,
+   "done": true
   },
   {
    "run": "A-muon-H-s0",
@@ -339,12 +339,12 @@
    "seed": 0,
    "replicate": false,
    "status": "incomplete",
-   "logged_rounds": 76,
-   "valid_rounds": 76,
+   "logged_rounds": 106,
+   "valid_rounds": 106,
    "validity_rule_applied": false,
    "rounds_dropped": 0,
-   "last_heldout_eval_round": 64,
-   "valid_steps": 304,
+   "last_heldout_eval_round": 96,
+   "valid_steps": 424,
    "done": false
   },
   {
@@ -354,12 +354,12 @@
    "seed": 1,
    "replicate": false,
    "status": "incomplete",
-   "logged_rounds": 79,
-   "valid_rounds": 79,
+   "logged_rounds": 111,
+   "valid_rounds": 111,
    "validity_rule_applied": false,
    "rounds_dropped": 0,
-   "last_heldout_eval_round": 64,
-   "valid_steps": 316,
+   "last_heldout_eval_round": 96,
+   "valid_steps": 444,
    "done": false
   },
   {

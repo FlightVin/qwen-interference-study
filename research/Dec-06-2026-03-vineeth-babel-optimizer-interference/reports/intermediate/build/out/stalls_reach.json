@@ -549,11 +549,11 @@
    "seed": 1,
    "comparison": "HRsep vs H",
    "computable": true,
-   "rounds_used": 127,
+   "rounds_used": 128,
    "rise_pts": 2.0,
    "gap_pts": 5.0,
    "rule": "pre-registered",
-   "n_blocks": 15,
+   "n_blocks": 16,
    "pairs": [],
    "episodes": [],
    "gap_by_block_pts": [
@@ -571,7 +571,8 @@
     -3.7109375,
     -2.9296875,
     1.5625,
-    1.3671875
+    1.3671875,
+    1.171875
    ],
    "onset": null,
    "duration_blocks": null,
@@ -583,11 +584,11 @@
    "seed": 1,
    "comparison": "HRsep vs H",
    "computable": true,
-   "rounds_used": 127,
+   "rounds_used": 128,
    "rise_pts": 1.0,
    "gap_pts": 3.0,
    "rule": "sensitivity",
-   "n_blocks": 15,
+   "n_blocks": 16,
    "pairs": [],
    "episodes": [],
    "gap_by_block_pts": [
@@ -605,7 +606,8 @@
     -3.7109375,
     -2.9296875,
     1.5625,
-    1.3671875
+    1.3671875,
+    1.171875
    ],
    "onset": null,
    "duration_blocks": null,
@@ -617,11 +619,11 @@
    "seed": 1,
    "comparison": "HRsep vs H",
    "computable": true,
-   "rounds_used": 127,
+   "rounds_used": 128,
    "rise_pts": 3.0,
    "gap_pts": 7.0,
    "rule": "sensitivity",
-   "n_blocks": 15,
+   "n_blocks": 16,
    "pairs": [],
    "episodes": [],
    "gap_by_block_pts": [
@@ -639,7 +641,8 @@
     -3.7109375,
     -2.9296875,
     1.5625,
-    1.3671875
+    1.3671875,
+    1.171875
    ],
    "onset": null,
    "duration_blocks": null,
@@ -868,11 +871,11 @@
    "seed": 1,
    "comparison": "HR vs H",
    "computable": true,
-   "rounds_used": 95,
+   "rounds_used": 128,
    "rise_pts": 2.0,
    "gap_pts": 5.0,
    "rule": "pre-registered",
-   "n_blocks": 11,
+   "n_blocks": 16,
    "pairs": [],
    "episodes": [],
    "gap_by_block_pts": [
@@ -886,7 +889,12 @@
     -1.07421875,
     -4.39453125,
     -0.48828125,
-    -2.05078125
+    -2.05078125,
+    -4.19921875,
+    -2.44140625,
+    -1.66015625,
+    -0.5859375,
+    0.9765625
    ],
    "onset": null,
    "duration_blocks": null,
@@ -898,11 +906,11 @@
    "seed": 1,
    "comparison": "HR vs H",
    "computable": true,
-   "rounds_used": 95,
+   "rounds_used": 128,
    "rise_pts": 1.0,
    "gap_pts": 3.0,
    "rule": "sensitivity",
-   "n_blocks": 11,
+   "n_blocks": 16,
    "pairs": [],
    "episodes": [],
    "gap_by_block_pts": [
@@ -916,7 +924,12 @@
     -1.07421875,
     -4.39453125,
     -0.48828125,
-    -2.05078125
+    -2.05078125,
+    -4.19921875,
+    -2.44140625,
+    -1.66015625,
+    -0.5859375,
+    0.9765625
    ],
    "onset": null,
    "duration_blocks": null,
@@ -928,11 +941,11 @@
    "seed": 1,
    "comparison": "HR vs H",
    "computable": true,
-   "rounds_used": 95,
+   "rounds_used": 128,
    "rise_pts": 3.0,
    "gap_pts": 7.0,
    "rule": "sensitivity",
-   "n_blocks": 11,
+   "n_blocks": 16,
    "pairs": [],
    "episodes": [],
    "gap_by_block_pts": [
@@ -946,7 +959,12 @@
     -1.07421875,
     -4.39453125,
     -0.48828125,
-    -2.05078125
+    -2.05078125,
+    -4.19921875,
+    -2.44140625,
+    -1.66015625,
+    -0.5859375,
+    0.9765625
    ],
    "onset": null,
    "duration_blocks": null,
@@ -958,11 +976,11 @@
    "seed": 1,
    "comparison": "HRsep vs H",
    "computable": true,
-   "rounds_used": 96,
+   "rounds_used": 128,
    "rise_pts": 2.0,
    "gap_pts": 5.0,
    "rule": "pre-registered",
-   "n_blocks": 12,
+   "n_blocks": 16,
    "pairs": [],
    "episodes": [],
    "gap_by_block_pts": [
@@ -977,7 +995,11 @@
     -0.9765625,
     1.85546875,
     3.125,
-    0.09765625
+    0.09765625,
+    0.1953125,
+    -2.63671875,
+    -4.1015625,
+    2.24609375
    ],
    "onset": null,
    "duration_blocks": null,
@@ -989,11 +1011,11 @@
    "seed": 1,
    "comparison": "HRsep vs H",
    "computable": true,
-   "rounds_used": 96,
+   "rounds_used": 128,
    "rise_pts": 1.0,
    "gap_pts": 3.0,
    "rule": "sensitivity",
-   "n_blocks": 12,
+   "n_blocks": 16,
    "pairs": [],
    "episodes": [],
    "gap_by_block_pts": [
@@ -1008,7 +1030,11 @@
     -0.9765625,
     1.85546875,
     3.125,
-    0.09765625
+    0.09765625,
+    0.1953125,
+    -2.63671875,
+    -4.1015625,
+    2.24609375
    ],
    "onset": null,
    "duration_blocks": null,
@@ -1020,11 +1046,11 @@
    "seed": 1,
    "comparison": "HRsep vs H",
    "computable": true,
-   "rounds_used": 96,
+   "rounds_used": 128,
    "rise_pts": 3.0,
    "gap_pts": 7.0,
    "rule": "sensitivity",
-   "n_blocks": 12,
+   "n_blocks": 16,
    "pairs": [],
    "episodes": [],
    "gap_by_block_pts": [
@@ -1039,7 +1065,11 @@
     -0.9765625,
     1.85546875,
     3.125,
-    0.09765625
+    0.09765625,
+    0.1953125,
+    -2.63671875,
+    -4.1015625,
+    2.24609375
    ],
    "onset": null,
    "duration_blocks": null,
@@ -1156,18 +1186,22 @@
    "seed": 0,
    "comparison": "HRsep vs H",
    "computable": true,
-   "rounds_used": 76,
+   "rounds_used": 106,
    "rise_pts": 2.0,
    "gap_pts": 5.0,
    "rule": "pre-registered",
-   "n_blocks": 9,
+   "n_blocks": 13,
    "pairs": [
-    8
+    8,
+    9,
+    10
    ],
    "episodes": [
     [
      8,
-     9
+     9,
+     10,
+     11
     ]
    ],
    "gap_by_block_pts": [
@@ -1179,32 +1213,44 @@
     -2.9296875,
     4.8828125,
     8.7890625,
-    6.640625
+    6.640625,
+    5.078125,
+    5.56640625,
+    4.39453125,
+    3.3203125
    ],
    "onset": 8,
-   "duration_blocks": 2,
+   "duration_blocks": 4,
    "depth_pts": 8.7890625,
-   "recovery_block": null
+   "recovery_block": 12
   },
   {
    "optimizer": "muon",
    "seed": 0,
    "comparison": "HRsep vs H",
    "computable": true,
-   "rounds_used": 76,
+   "rounds_used": 106,
    "rise_pts": 1.0,
    "gap_pts": 3.0,
    "rule": "sensitivity",
-   "n_blocks": 9,
+   "n_blocks": 13,
    "pairs": [
     7,
-    8
+    8,
+    9,
+    10,
+    11,
+    12
    ],
    "episodes": [
     [
      7,
      8,
-     9
+     9,
+     10,
+     11,
+     12,
+     13
     ]
    ],
    "gap_by_block_pts": [
@@ -1216,10 +1262,14 @@
     -2.9296875,
     4.8828125,
     8.7890625,
-    6.640625
+    6.640625,
+    5.078125,
+    5.56640625,
+    4.39453125,
+    3.3203125
    ],
    "onset": 7,
-   "duration_blocks": 3,
+   "duration_blocks": 7,
    "depth_pts": 8.7890625,
    "recovery_block": null
   },
@@ -1228,11 +1278,11 @@
    "seed": 0,
    "comparison": "HRsep vs H",
    "computable": true,
-   "rounds_used": 76,
+   "rounds_used": 106,
    "rise_pts": 3.0,
    "gap_pts": 7.0,
    "rule": "sensitivity",
-   "n_blocks": 9,
+   "n_blocks": 13,
    "pairs": [],
    "episodes": [],
    "gap_by_block_pts": [
@@ -1244,7 +1294,11 @@
     -2.9296875,
     4.8828125,
     8.7890625,
-    6.640625
+    6.640625,
+    5.078125,
+    5.56640625,
+    4.39453125,
+    3.3203125
    ],
    "onset": null,
    "duration_blocks": null,
@@ -1361,13 +1415,22 @@
    "seed": 1,
    "comparison": "HRsep vs H",
    "computable": true,
-   "rounds_used": 79,
+   "rounds_used": 111,
    "rise_pts": 2.0,
    "gap_pts": 5.0,
    "rule": "pre-registered",
-   "n_blocks": 9,
-   "pairs": [],
-   "episodes": [],
+   "n_blocks": 13,
+   "pairs": [
+    11,
+    12
+   ],
+   "episodes": [
+    [
+     11,
+     12,
+     13
+    ]
+   ],
    "gap_by_block_pts": [
     -0.87890625,
     0.0,
@@ -1377,11 +1440,15 @@
     -0.390625,
     0.29296875,
     0.68359375,
-    2.5390625
+    2.5390625,
+    4.1015625,
+    8.3984375,
+    6.34765625,
+    6.73828125
    ],
-   "onset": null,
-   "duration_blocks": null,
-   "depth_pts": null,
+   "onset": 11,
+   "duration_blocks": 3,
+   "depth_pts": 8.3984375,
    "recovery_block": null
   },
   {
@@ -1389,13 +1456,24 @@
    "seed": 1,
    "comparison": "HRsep vs H",
    "computable": true,
-   "rounds_used": 79,
+   "rounds_used": 111,
    "rise_pts": 1.0,
    "gap_pts": 3.0,
    "rule": "sensitivity",
-   "n_blocks": 9,
-   "pairs": [],
-   "episodes": [],
+   "n_blocks": 13,
+   "pairs": [
+    10,
+    11,
+    12
+   ],
+   "episodes": [
+    [
+     10,
+     11,
+     12,
+     13
+    ]
+   ],
    "gap_by_block_pts": [
     -0.87890625,
     0.0,
@@ -1405,11 +1483,15 @@
     -0.390625,
     0.29296875,
     0.68359375,
-    2.5390625
+    2.5390625,
+    4.1015625,
+    8.3984375,
+    6.34765625,
+    6.73828125
    ],
-   "onset": null,
-   "duration_blocks": null,
-   "depth_pts": null,
+   "onset": 10,
+   "duration_blocks": 4,
+   "depth_pts": 8.3984375,
    "recovery_block": null
   },
   {
@@ -1417,11 +1499,11 @@
    "seed": 1,
    "comparison": "HRsep vs H",
    "computable": true,
-   "rounds_used": 79,
+   "rounds_used": 111,
    "rise_pts": 3.0,
    "gap_pts": 7.0,
    "rule": "sensitivity",
-   "n_blocks": 9,
+   "n_blocks": 13,
    "pairs": [],
    "episodes": [],
    "gap_by_block_pts": [
@@ -1433,7 +1515,11 @@
     -0.390625,
     0.29296875,
     0.68359375,
-    2.5390625
+    2.5390625,
+    4.1015625,
+    8.3984375,
+    6.34765625,
+    6.73828125
    ],
    "onset": null,
    "duration_blocks": null,
@@ -1770,7 +1856,7 @@
    "run": "A-adam-HRsep-s1",
    "task": "math",
    "threshold": 0.1,
-   "valid_rounds": 127,
+   "valid_rounds": 128,
    "block": 3,
    "censored_at_block": null,
    "computable": true
@@ -1779,7 +1865,7 @@
    "run": "A-adam-HRsep-s1",
    "task": "math",
    "threshold": 0.2,
-   "valid_rounds": 127,
+   "valid_rounds": 128,
    "block": 7,
    "censored_at_block": null,
    "computable": true
@@ -1788,7 +1874,7 @@
    "run": "A-adam-HRsep-s1",
    "task": "puzzle",
    "threshold": 0.1,
-   "valid_rounds": 127,
+   "valid_rounds": 128,
    "block": 2,
    "censored_at_block": null,
    "computable": true
@@ -1797,7 +1883,7 @@
    "run": "A-adam-HRsep-s1",
    "task": "puzzle",
    "threshold": 0.2,
-   "valid_rounds": 127,
+   "valid_rounds": 128,
    "block": 3,
    "censored_at_block": null,
    "computable": true
@@ -1878,7 +1964,7 @@
    "run": "A-soap-HR-s1",
    "task": "math",
    "threshold": 0.1,
-   "valid_rounds": 95,
+   "valid_rounds": 128,
    "block": 4,
    "censored_at_block": null,
    "computable": true
@@ -1887,7 +1973,7 @@
    "run": "A-soap-HR-s1",
    "task": "math",
    "threshold": 0.2,
-   "valid_rounds": 95,
+   "valid_rounds": 128,
    "block": 6,
    "censored_at_block": null,
    "computable": true
@@ -1896,7 +1982,7 @@
    "run": "A-soap-HR-s1",
    "task": "puzzle",
    "threshold": 0.1,
-   "valid_rounds": 95,
+   "valid_rounds": 128,
    "block": 2,
    "censored_at_block": null,
    "computable": true
@@ -1905,7 +1991,7 @@
    "run": "A-soap-HR-s1",
    "task": "puzzle",
    "threshold": 0.2,
-   "valid_rounds": 95,
+   "valid_rounds": 128,
    "block": 3,
    "censored_at_block": null,
    "computable": true
@@ -1950,7 +2036,7 @@
    "run": "A-soap-HRsep-s1",
    "task": "math",
    "threshold": 0.1,
-   "valid_rounds": 96,
+   "valid_rounds": 128,
    "block": 3,
    "censored_at_block": null,
    "computable": true
@@ -1959,7 +2045,7 @@
    "run": "A-soap-HRsep-s1",
    "task": "math",
    "threshold": 0.2,
-   "valid_rounds": 96,
+   "valid_rounds": 128,
    "block": 6,
    "censored_at_block": null,
    "computable": true
@@ -1968,7 +2054,7 @@
    "run": "A-soap-HRsep-s1",
    "task": "puzzle",
    "threshold": 0.1,
-   "valid_rounds": 96,
+   "valid_rounds": 128,
    "block": 3,
    "censored_at_block": null,
    "computable": true
@@ -1977,7 +2063,7 @@
    "run": "A-soap-HRsep-s1",
    "task": "puzzle",
    "threshold": 0.2,
-   "valid_rounds": 96,
+   "valid_rounds": 128,
    "block": 5,
    "censored_at_block": null,
    "computable": true
@@ -2094,7 +2180,7 @@
    "run": "A-muon-HRsep-s0",
    "task": "math",
    "threshold": 0.1,
-   "valid_rounds": 76,
+   "valid_rounds": 106,
    "block": 4,
    "censored_at_block": null,
    "computable": true
@@ -2103,16 +2189,16 @@
    "run": "A-muon-HRsep-s0",
    "task": "math",
    "threshold": 0.2,
-   "valid_rounds": 76,
+   "valid_rounds": 106,
    "block": null,
-   "censored_at_block": 9,
+   "censored_at_block": 13,
    "computable": true
   },
   {
    "run": "A-muon-HRsep-s0",
    "task": "puzzle",
    "threshold": 0.1,
-   "valid_rounds": 76,
+   "valid_rounds": 106,
    "block": 2,
    "censored_at_block": null,
    "computable": true
@@ -2121,7 +2207,7 @@
    "run": "A-muon-HRsep-s0",
    "task": "puzzle",
    "threshold": 0.2,
-   "valid_rounds": 76,
+   "valid_rounds": 106,
    "block": 2,
    "censored_at_block": null,
    "computable": true
@@ -2130,7 +2216,7 @@
    "run": "A-muon-HRsep-s1",
    "task": "math",
    "threshold": 0.1,
-   "valid_rounds": 79,
+   "valid_rounds": 111,
    "block": 3,
    "censored_at_block": null,
    "computable": true
@@ -2139,16 +2225,16 @@
    "run": "A-muon-HRsep-s1",
    "task": "math",
    "threshold": 0.2,
-   "valid_rounds": 79,
+   "valid_rounds": 111,
    "block": null,
-   "censored_at_block": 9,
+   "censored_at_block": 13,
    "computable": true
   },
   {
    "run": "A-muon-HRsep-s1",
    "task": "puzzle",
    "threshold": 0.1,
-   "valid_rounds": 79,
+   "valid_rounds": 111,
    "block": 2,
    "censored_at_block": null,
    "computable": true
@@ -2157,7 +2243,7 @@
    "run": "A-muon-HRsep-s1",
    "task": "puzzle",
    "threshold": 0.2,
-   "valid_rounds": 79,
+   "valid_rounds": 111,
    "block": 2,
    "censored_at_block": null,
    "computable": true

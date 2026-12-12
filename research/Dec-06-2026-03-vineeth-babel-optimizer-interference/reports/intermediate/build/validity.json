@@ -1,6 +1,6 @@
 {
- "note": "Last valid round for runs that are NOT training at export time and logged rounds past their last committed checkpoint (rounds after it are dropped). Runs not listed: every round present in the export is valid. 'substitute': run id -> archived attempt (relative to the export directory) analysed in place of the live run directory; chosen by rule before outcomes were inspected (DECISIONS 2026-12-10 13:50Z, 20:15Z, 23:25Z). Refresh 11 Dec ~19:45Z (owner request): all three new attempts now cover at least as many rounds as their archived attempts (Adam HRsep s1 r127 > 80; SOAP HR s1 r95 > 80; SOAP HRsep s1 r96 = 96), so no substitutes are used; the archived attempts remain in export_archive.",
- "export": "boi-A-export7",
+ "note": "Last valid round for runs that are NOT training at export time and logged rounds past their last committed checkpoint (rounds after it are dropped). Runs not listed: every round present in the export is valid. 'substitute': run id -> archived attempt (relative to the export directory) analysed in place of the live run directory; chosen by rule before outcomes were inspected (DECISIONS 2026-12-10 13:50Z, 20:15Z, 23:25Z). Refresh 11 Dec ~19:45Z (owner request): all three new attempts now cover at least as many rounds as their archived attempts (Adam HRsep s1 r127 > 80; SOAP HR s1 r95 > 80; SOAP HRsep s1 r96 = 96), so no substitutes are used; the archived attempts remain in export_archive. Refresh 12 Dec ~10:00Z (export8, after SOAP complete): Adam and SOAP complete at r128; Muon separate-state runs still training (all exported rounds valid; rounds after the last checkpoint are flagged in the report).",
+ "export": "boi-A-export8",
  "runs": {
   "A-sgd-HR-s1": 80
  },
