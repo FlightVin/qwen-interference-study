@@ -248,4 +248,4 @@
 - [ ] muon-HRsep-s0 wall-time forecast: 43 rounds + 3 evals ≈ 19–25 h vs 21.8 h left (00:38Z 12 Dec); reassess after r96 eval; if short, resume from last full checkpoint; 01:40Z: 40 rounds + 3 evals vs 20.8 h left, rounds now 19–23 min; 04:40Z: s1 margin ≈ 2 h; s0 ≈ 18 h needed vs 17.8 h → at s0 r112 ckpt (≈ 12–13Z) recompute; if short, cancel right after the write and resubmit (resume from full r112 ckpt); 06:40Z: s0 ckpt r96 written, ≈ 15–16 h needed vs 15.8 h
 - [x] soap-HR-s1 r112 eval (95 min) + ckpt written 02:34Z
 - [x] soap-HRsep-s1 DONE ≈ 05:00Z, harvested (held-out math 8.9%, puzzles 28.3%)
-- [ ] soap-HR-s1 DONE (≈ 09–10Z) → harvest, export8, report rebuild with SOAP complete
+- [ ] soap-HR-s1 DONE (final eval since 06:35Z; py-spy check if still evaluating at ≈ 11:00Z) → harvest, export8 (recipe ready), report rebuild with SOAP complete
