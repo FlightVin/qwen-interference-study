@@ -260,3 +260,4 @@
 - [ ] muon-HRsep-s0 DONE (≈ 21:05–22:15Z, updated 16:40Z): harvest, log event; then export9, rebuild, final report update
 - [x] 15:40Z (12 Dec) hourly review
 - [x] 16:40Z (12 Dec) hourly review
+- [x] 17:40Z (12 Dec) hourly review (s1 final evaluation 2.3 h, GPU 100%)
