@@ -246,4 +246,5 @@
 - [x] muon-HRsep-s0 r80 eval (127 min) + ckpt r80 written 23:00Z (140 s, free 262 GB)
 - [x] soap-HRsep-s1 r112 ckpt written 23:42Z (687 s, free 262 GB)
 - [ ] muon-HRsep-s0 wall-time forecast: 43 rounds + 3 evals ≈ 19–25 h vs 21.8 h left (00:38Z 12 Dec); reassess after r96 eval; if short, resume from last full checkpoint; 01:40Z: 40 rounds + 3 evals vs 20.8 h left, rounds now 19–23 min
-- [ ] soap-HR-s1 r112 eval (since 00:39Z) + ckpt write; soap-HRsep-s1 DONE ≈ 03:30–04:30Z → harvest
+- [x] soap-HR-s1 r112 eval (95 min) + ckpt written 02:34Z
+- [ ] soap-HRsep-s1 DONE ≈ 03:30–04:30Z → harvest
