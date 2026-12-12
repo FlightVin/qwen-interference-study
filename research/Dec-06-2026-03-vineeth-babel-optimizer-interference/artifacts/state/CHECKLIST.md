@@ -262,3 +262,4 @@
 - [x] 16:40Z (12 Dec) hourly review
 - [x] 17:40Z (12 Dec) hourly review (s1 final evaluation 2.3 h, GPU 100%)
 - [x] 18:40Z (12 Dec) hourly review (s1 final evaluation 3.3 h, within the panel-round reference 2.5–3.8 h)
+- [x] 19:40Z (12 Dec) hourly review (s0 final evaluation since ≈ 19:15Z)
