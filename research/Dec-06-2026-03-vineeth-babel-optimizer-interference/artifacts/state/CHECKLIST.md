@@ -257,5 +257,6 @@
 - [x] muon-HRsep-s0 job 11487156: started 14:06Z babel-n9-28; "start round 113" (fp32, separate=True); r113 14:30Z (18.5 min); end ≈ 21:50–23:00Z
 - [x] 14:40Z (12 Dec) hourly review
 - [ ] muon-HRsep-s1 DONE (≈ 17:10–18:20Z): harvest, log event
-- [ ] muon-HRsep-s0 DONE (≈ 20:00–21:15Z, updated 15:40Z): harvest, log event; then export9, rebuild, final report update
+- [ ] muon-HRsep-s0 DONE (≈ 21:05–22:15Z, updated 16:40Z): harvest, log event; then export9, rebuild, final report update
 - [x] 15:40Z (12 Dec) hourly review
+- [x] 16:40Z (12 Dec) hourly review
