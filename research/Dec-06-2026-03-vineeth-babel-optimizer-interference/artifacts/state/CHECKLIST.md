@@ -254,4 +254,4 @@
 - [x] 11:40Z (12 Dec) hourly review
 - [x] 12:40Z (12 Dec) hourly review
 - [x] 13:40Z (12 Dec) hourly review
-- [ ] muon-HRsep-s0 job 11487156: confirm start, resume from r112, first round r113; then end forecast
+- [x] muon-HRsep-s0 job 11487156: started 14:06Z babel-n9-28; "start round 113" (fp32, separate=True); r113 14:30Z (18.5 min); end ≈ 21:50–23:00Z
