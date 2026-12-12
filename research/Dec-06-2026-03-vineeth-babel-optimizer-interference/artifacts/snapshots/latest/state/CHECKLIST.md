@@ -245,6 +245,6 @@
 - [x] adam-HRsep-s1 DONE 22:06Z (harvested); Adam Phase A complete
 - [x] muon-HRsep-s0 r80 eval (127 min) + ckpt r80 written 23:00Z (140 s, free 262 GB)
 - [x] soap-HRsep-s1 r112 ckpt written 23:42Z (687 s, free 262 GB)
-- [ ] muon-HRsep-s0 wall-time forecast: 43 rounds + 3 evals ≈ 19–25 h vs 21.8 h left (00:38Z 12 Dec); reassess after r96 eval; if short, resume from last full checkpoint; 01:40Z: 40 rounds + 3 evals vs 20.8 h left, rounds now 19–23 min
+- [ ] muon-HRsep-s0 wall-time forecast: 43 rounds + 3 evals ≈ 19–25 h vs 21.8 h left (00:38Z 12 Dec); reassess after r96 eval; if short, resume from last full checkpoint; 01:40Z: 40 rounds + 3 evals vs 20.8 h left, rounds now 19–23 min; 04:40Z: s1 margin ≈ 2 h; s0 ≈ 18 h needed vs 17.8 h → at s0 r112 ckpt (≈ 12–13Z) recompute; if short, cancel right after the write and resubmit (resume from full r112 ckpt)
 - [x] soap-HR-s1 r112 eval (95 min) + ckpt written 02:34Z
 - [ ] soap-HRsep-s1 DONE ≈ 03:30–04:30Z → harvest
