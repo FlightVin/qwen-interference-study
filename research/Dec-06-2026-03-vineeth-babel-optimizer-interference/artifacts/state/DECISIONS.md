@@ -524,3 +524,11 @@ rewritten after commit, so continuity had to be proven, not assumed.
   pilots (math, math2, puzzle) finished earlier and stay as records; nothing deleted.
 - Effect: remaining work = Phase A final report update, then Phase B (forecast to the owner before primary training).
   Checklist items "B–D" now read "B".
+
+## 2026-12-13 ≈01:10Z — Report final Phase A refresh (export9)
+- export9 (job 11491879, sha f2a2fc4) rsynced to artifacts/results/boi-A-export9/ (untracked). Both Muon separate-state runs have rounds 1–128 once each and evaluations at 16…128 (s0 resume left no duplicate or gap).
+- Rebuild: make_all (data checks 2, both SGD), test_analysis 11/11, muon_collapse. Only Muon separate-state rows and dependent totals changed.
+- Report: cutoff 13 Dec 00:45Z; headline horizon stays rounds 1–96 (comparability across versions), with 1–128 added where it differs. Muon intervention r1–128: −10.17 (about twice the noise) and −9.18 (a little larger); residual −3.12 / −2.39 (within).
+- Muon collapse check: pooled update ratio of the separate-state runs fell to 0.87 / 0.92 (overlaps Adam/SOAP 0.82–0.89) because zero-gradient steps concentrate late; per-block ratios stay 0.97–1.07 (Adam/SOAP 0.71–0.98). Report now states the per-block ratio as the fair comparison and gives both.
+- Appendix B gains a separate-state round-128 panel column (all within panel noise). Scope text: Phases C and D cancelled.
+- Subagent numbers check launched; fixes follow.
