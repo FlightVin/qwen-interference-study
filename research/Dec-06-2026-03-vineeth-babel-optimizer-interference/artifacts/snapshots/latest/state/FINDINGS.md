@@ -238,3 +238,4 @@
 - 2026-12-13  **boi-cpu-tests14**  COMPLETED  sha=45091fb9f9a0fc58234f81972c6145d7829402a5  job=11503799  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-cpu-tests14/
 - 2026-12-13  **boi-ckpttest-handover3**  COMPLETED  sha=df152b725824980c32d92c2512c02acc980f5677  job=11502376  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-ckpttest-handover3/
 - 2026-12-13  **boi-synccheck**  COMPLETED  sha=daa22afb35ba28eda0002d0a34caa8d0b843d99a  job=11503915  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-synccheck/
+- 2026-12-13  **boi-B-screen-count**  COMPLETED  sha=631fe7720800bd8d3d57b0c3776ef35cf91f0f81  job=11503962  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-B-screen-count/

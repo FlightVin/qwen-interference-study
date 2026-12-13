@@ -584,3 +584,33 @@ rewritten after commit, so continuity had to be proven, not assumed.
 - `boi-synccheck` passed on GPU: the full vLLM sync check compared 226 of 226 vLLM tensors, and all 226 are bit-equal. Nothing is unmapped (310 trainer tensors − 84 by q/k/v and gate/up fusion = 226).
 - With cpu-tests14 (113/113) and the storage GPU tests, the code-freeze list is complete.
 - Phase B runs use 45091fb or a later commit that changes only recipes and records. Any change under `code/` needs a new CPU test run and an entry here.
+
+## 2026-12-13 ≈23:55Z — Phase B screening plan and wave size
+- **Rule (unchanged from Phase A).** 64 draws per item, stopping at the 6th success. An item is eligible when it has 64 scored draws and k ≤ 5. The target is 11/11/11/11/10/10 items for k = 0–5, per split and task. Thinking is on and the cap is 30,720.
+- **Candidates** (`boi-B-screen-count`, roles train + heldout):
+
+  | Pool | Train | Held-out | Total |
+  |---|---|---|---|
+  | Omni-MATH | 769 | 1,035 | 1,804 |
+  | AIME/expansion (`math_ext1`) | 463 | 466 | 929 |
+  | Puzzles at the B levels, wave 1 | 597 | 623 | 1,220 |
+  | Puzzles at the B levels, wave 2 | 583 | 572 | 1,155 |
+
+- **Expected yield** (B cap pilots, beta-binomial predictive, Jeffreys prior):
+  - Math: 35.5% of items eligible; the k = 5 bin, the scarcest, holds 2.2%. That gives ≈17 train / 23 held-out items for 10 slots.
+  - Puzzles: 51% eligible; k = 5 holds 3.5%. Wave 1 gives ≈21 / 22 for 10 slots.
+- **Expected cost** (800 tok/s; stop rule simulated on the pilot items):
+  - Math: 36.7 draws and 660k tokens per item, ≈0.23 GPU-h per item.
+  - Puzzles: 47.2 draws and 395k tokens per item, ≈0.14 GPU-h per item.
+- **Plan.**
+  - Wave M: all 1,804 Omni-MATH items in 24 shards on `preempt` (≈75 items, ≈17 h each; limit 36 h).
+  - Wave P1: puzzle wave 1, 1,220 items in 8 shards on `general` (≈150 items, ≈21 h each; limit 40 h).
+  - Total ≈580 GPU-h on 32 GPUs, ≈18–24 h wall time.
+  - The math expansion set and puzzle wave 2 are screened only for a bin that is short, the same rule as Phase A.
+- **Execution changes from Phase A** (no effect on draws or grading):
+  - `--batch-items 8`, so a preemption loses at most one batch;
+  - more shards;
+  - `preempt` for math.
+- Draw seeds are per item and draw, as in Phase A.
+- **Canary.** Math shard 0 and puzzle shard 0 go first. The other 30 follow after both log the effective config and start generating.
+- **After the screen.** Run the grader audit of zero-success items, as in Phase A, then `boi.select --phase B`. Phase B primary recipes are written after that.

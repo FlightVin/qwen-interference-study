@@ -68,10 +68,14 @@
 ## 6. Phases B–D: cap pilots (thinking), mining, calibration, matrices (24 runs per phase incl. HRsep); final report
 - [x] Phase B cap frozen: 30,720 tokens (cap pilots on dev items; DECISIONS)
 - [x] Phase B puzzle levels decided (DECISIONS 16:55Z: caesar L0–2, letter_jumble L1–3, word_sorting L3–4, spell_backward L0–1, historical)
-- [ ] Phase B screening plan and wave size (after the RTX PRO throughput probe)
+- [x] Phase B screening plan and wave size (DECISIONS ≈23:55Z): math all 1,804 Omni-MATH in 24 preempt shards; puzzle wave 1 (1,220) in 8 general shards; ≈580 GPU-h, 18–24 h; batch-items 8
+- [ ] Phase B screen canary: boi-B-mascr-00 + boi-B-puscr-w1-00 → effective config + first batch line → submit the other 30
+- [ ] Phase B screen complete; bins checked per split (ext1 / wave 2 only if short)
+- [ ] Phase B grader audit of zero-success items (as Phase A) → boi.select --phase B
+- [ ] Phase B primary recipes (80 rounds, 45091fb+, local-first storage, Phase A memory per run)
 - [x] RTX PRO 6000 throughput probe: 1,197 tok/s vs ~800 on L40S (≈1.5×); 12.2 h to start on preempt (04:58Z 8 Dec)
 - [x] Phase D cap = 30,720 (owner, 17:05Z; same as B). [x] D math pilot (done 20:45Z 8 Dec: success 65.4 %, truncated 7.8 %, 22/64 items 16/16, 13/64 0/16; D screen must mine harder items) —: report truncation/success at this cap (attempt 1 timed out 18:59Z with no output; batched rerun boi-D-pilot-cappilot-math2 job 11432684 submitted 19:28Z; was running on preempt; one 64-item batch, ~9.7 h in at 16:45Z, limit ~19:05Z; on TIMEOUT resubmit resumable with --batch-items 8)
-- [ ] Lesson for Phase B screens/pilots: use small --batch-items so progress survives time limits and preemption
+- [x] Lesson for Phase B screens/pilots: use small --batch-items so progress survives time limits and preemption (B screens use 8)
 - [x] Before Phase B code freeze: full-tensor vLLM sync assert at r1; SOAP fp64 eigh fallback; load_ckpt falls back to ckpt.old and refuses to truncate logs without a checkpoint; clean stale ckpt.tmp*
   - [x] ckpt.old fallback (recover_old), abort instead of fresh restart, partial cleanup (clean_partials) — in the A5 checkpoint code, tested (cpu-tests12)
   - [x] full vLLM sync check at each job start (abort on mismatch) + SOAP eigh fp64 fallback — 45091fb; cpu-tests14 44/44, 113/113; GPU boi-synccheck 23:36Z: compared 226 of 226 vLLM tensors, equal 226, mismatch [], unmapped [] (310 trainer tensors − 84 fused = 226)

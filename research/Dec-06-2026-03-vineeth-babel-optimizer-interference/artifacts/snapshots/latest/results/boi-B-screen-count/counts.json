@@ -1,0 +1,77 @@
+{
+ "math": {
+  "total": 1804,
+  "by": {
+   "heldout|w1|math|None": 529,
+   "heldout|w2|math|None": 506,
+   "train|w1|math|None": 393,
+   "train|w2|math|None": 376
+  }
+ },
+ "math_ext1": {
+  "total": 929,
+  "by": {
+   "heldout|w1|math|None": 242,
+   "heldout|w2|math|None": 224,
+   "train|w1|math|None": 252,
+   "train|w2|math|None": 211
+  }
+ },
+ "puzzle_B": {
+  "total": 2375,
+  "by": {
+   "heldout|w1|caesar_cipher|0": 10,
+   "heldout|w1|caesar_cipher|1": 16,
+   "heldout|w1|caesar_cipher|2": 15,
+   "heldout|w1|letter_jumble|1": 71,
+   "heldout|w1|letter_jumble|2": 82,
+   "heldout|w1|letter_jumble|3": 73,
+   "heldout|w1|letter_jumble|hist": 7,
+   "heldout|w1|spell_backward|0": 78,
+   "heldout|w1|spell_backward|1": 92,
+   "heldout|w1|spell_backward|hist": 15,
+   "heldout|w1|word_sorting|3": 77,
+   "heldout|w1|word_sorting|4": 77,
+   "heldout|w1|word_sorting|hist": 10,
+   "heldout|w2|caesar_cipher|0": 10,
+   "heldout|w2|caesar_cipher|1": 13,
+   "heldout|w2|caesar_cipher|2": 17,
+   "heldout|w2|letter_jumble|1": 77,
+   "heldout|w2|letter_jumble|2": 62,
+   "heldout|w2|letter_jumble|3": 67,
+   "heldout|w2|letter_jumble|hist": 12,
+   "heldout|w2|spell_backward|0": 82,
+   "heldout|w2|spell_backward|1": 67,
+   "heldout|w2|spell_backward|hist": 12,
+   "heldout|w2|word_sorting|3": 73,
+   "heldout|w2|word_sorting|4": 72,
+   "heldout|w2|word_sorting|hist": 8,
+   "train|w1|caesar_cipher|0": 13,
+   "train|w1|caesar_cipher|1": 11,
+   "train|w1|caesar_cipher|2": 13,
+   "train|w1|letter_jumble|1": 69,
+   "train|w1|letter_jumble|2": 66,
+   "train|w1|letter_jumble|3": 74,
+   "train|w1|letter_jumble|hist": 9,
+   "train|w1|spell_backward|0": 84,
+   "train|w1|spell_backward|1": 80,
+   "train|w1|spell_backward|hist": 15,
+   "train|w1|word_sorting|3": 84,
+   "train|w1|word_sorting|4": 70,
+   "train|w1|word_sorting|hist": 9,
+   "train|w2|caesar_cipher|0": 12,
+   "train|w2|caesar_cipher|1": 14,
+   "train|w2|caesar_cipher|2": 9,
+   "train|w2|letter_jumble|1": 77,
+   "train|w2|letter_jumble|2": 78,
+   "train|w2|letter_jumble|3": 66,
+   "train|w2|letter_jumble|hist": 7,
+   "train|w2|spell_backward|0": 76,
+   "train|w2|spell_backward|1": 78,
+   "train|w2|spell_backward|hist": 17,
+   "train|w2|word_sorting|3": 66,
+   "train|w2|word_sorting|4": 76,
+   "train|w2|word_sorting|hist": 7
+  }
+ }
+}

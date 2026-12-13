@@ -1,0 +1,11 @@
+[2026-12-13 18:41:32] [+0s] ===== AE JOB START =====
+[2026-12-13 18:41:32] [+0s] exp=boi-B-screen-count  sha=631fe7720800bd8d3d57b0c3776ef35cf91f0f81  job=11503962  node=babel-m5-28
+[2026-12-13 18:41:32] [+0s] restart=0  qos=preempt_cpu_qos  part=preempt
+[2026-12-13 18:41:32] [+0s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-B-screen-count-631fe77 git=631fe77
+[2026-12-13 18:41:32] [+0s] PHASE count -- running
+[2026-12-13 18:41:32] [+0s] PHASE count -- ok
+[2026-12-13 18:41:32] [+0s] ===== AE JOB END  status=0  elapsed=0s =====
+[2026-12-13 18:41:32] [+0s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-B-screen-count/631fe77-e395efacd487:
+[2026-12-13 18:41:32] [+0s]   drwxr-xr-x 2 vineethb vineethb    3 Dec 13 18:41 .
+[2026-12-13 18:41:32] [+0s]   drwxr-xr-x 3 vineethb vineethb    3 Dec 13 18:41 ..
+[2026-12-13 18:41:32] [+0s]   -rw-r--r-- 1 vineethb vineethb 2295 Dec 13 18:41 counts.json
