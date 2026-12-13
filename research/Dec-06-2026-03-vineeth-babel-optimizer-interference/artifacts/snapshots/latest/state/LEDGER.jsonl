@@ -329,3 +329,4 @@
 {"expid":"boi-ckpttest-handover","jobid":"11501072","sha":"1622f2b8964ca5298e35a39931ae024a966135d3","expsha":"b33e673ae914","submitted":"2026-12-13T18:33:39Z","deps":""}
 {"expid":"boi-cpu-tests12","jobid":"11502040","sha":"306fd534968975f794efdd0dd3cd7666a0942d6a","expsha":"2c87c879a502","submitted":"2026-12-13T20:13:24Z","deps":""}
 {"expid":"boi-ckpttest-handover2","jobid":"11502041","sha":"306fd534968975f794efdd0dd3cd7666a0942d6a","expsha":"3b1598b081b0","submitted":"2026-12-13T20:13:35Z","deps":""}
+{"expid":"boi-ckpttest-handover3","jobid":"11502376","sha":"df152b725824980c32d92c2512c02acc980f5677","expsha":"9879aebf7fa4","submitted":"2026-12-13T20:53:34Z","deps":""}
