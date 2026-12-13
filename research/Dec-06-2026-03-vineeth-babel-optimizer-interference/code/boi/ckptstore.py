@@ -144,6 +144,25 @@ def _fsync_dir(d: Path):
         pass
 
 
+EINTR_TRIES = 5
+
+
+def _copy_file_eintr(a: Path, b: Path, tries: int = EINTR_TRIES) -> None:
+    """Copy one file and fsync it. An interrupted system call (EINTR) restarts that file's copy, up to `tries` times.
+    Python does not retry close() on EINTR, and a close() on NFS flushes dirty pages, so a signal in another thread
+    (vLLM/torch helpers) can fail a long background copy (seen in the Phase B GPU test, 13 Dec). Other errors raise."""
+    for k in range(tries):
+        try:
+            shutil.copyfile(a, b)
+            with open(b, "rb+") as fh:
+                os.fsync(fh.fileno())
+            return
+        except InterruptedError:
+            if k == tries - 1:
+                raise
+            time.sleep(1.0)
+
+
 def copy_ckpt(src_base: Path, dst_base: Path, separate: bool) -> float:
     """Atomic copy of src_base/ckpt to dst_base/ckpt. The old dst copy is replaced only after the new one is complete.
     Raises on any error (the caller keeps the source and logs the failure). Returns seconds."""
@@ -160,13 +179,11 @@ def copy_ckpt(src_base: Path, dst_base: Path, separate: bool) -> float:
         for f in ckpt_files(separate):              # meta.json last: a folder without meta is never a checkpoint
             if f == "meta.json":
                 continue
-            shutil.copyfile(src / f, tmp / f)
-            with open(tmp / f, "rb+") as fh:
-                os.fsync(fh.fileno())
+            _copy_file_eintr(src / f, tmp / f)
         for f in ckpt_files(separate):
             if f != "meta.json" and (tmp / f).stat().st_size != (src / f).stat().st_size:
                 raise RuntimeError(f"size mismatch after copy: {f}")
-        shutil.copyfile(src / "meta.json", tmp / "meta.json")
+        _copy_file_eintr(src / "meta.json", tmp / "meta.json")
         _fsync_dir(tmp)
         final, old = dst_base / "ckpt", dst_base / "ckpt.old"
         shutil.rmtree(old, ignore_errors=True)

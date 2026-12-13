@@ -1,0 +1,30 @@
+== host babel-m5-16 2026-12-13T19:35:20Z
+== rounds logged
+[1, 2, 3, 4, 5, 6] each once: True
+== run starts (resume source, resumed_from_round, host)
+0 {'local': None, 'nfs': None} babel-m5-20
+3 {'local': None, 'nfs': 3, 'chosen': 'nfs'} babel-m5-16
+== ckpt_log
+{"round": 2, "plan": "write", "free_gb": 5729.028517888, "existing_gb": 0.0, "preempt": false, "planned_stop": false, "where": "local", "host": "babel-m5-20", "time": 1797187687.3890471}
+{"round": 2, "plan": "nfs_every", "need_gb": 41.898401678, "free_gb": 505.352814592, "reserved_others_gb": 0.0, "time": 1797187712.074853}
+{"round": 2, "plan": "nfs_every_failed", "error": "InterruptedError: [Errno 4] Interrupted system call", "time": 1797188290.7899332}
+{"round": 3, "plan": "write", "free_gb": 5685.169999872, "existing_gb": 41.898401678, "preempt": false, "planned_stop": true, "where": "local", "host": "babel-m5-20", "time": 1797188818.7071853}
+{"round": 3, "plan": "nfs_every", "need_gb": 41.898401678, "free_gb": 505.352814592, "reserved_others_gb": 0.0, "time": 1797188845.6345155}
+{"round": 3, "plan": "nfs_every_done", "seconds": 565.4249060153961, "time": 1797189411.0597112}
+{"round": 4, "plan": "write", "free_gb": 6574.96825856, "existing_gb": 0.0, "preempt": false, "planned_stop": false, "where": "local", "host": "babel-m5-16", "time": 1797189974.2085133}
+{"round": 4, "plan": "nfs_every", "need_gb": 41.898401665, "free_gb": 463.621586944, "reserved_others_gb": 0.0, "time": 1797190002.013155}
+{"round": 4, "plan": "nfs_every_done", "seconds": 247.1025905609131, "time": 1797190249.1161683}
+== ckpt_nodes
+{"host": "babel-m5-20", "path": "/scratch/vineethb/boi-tests/T-adam-HR-every", "slurm_job": "11501069", "time": 1797187082.110087}
+{"host": "babel-m5-16", "path": "/scratch/vineethb/boi-tests/T-adam-HR-every", "slurm_job": "11501069", "time": 1797189738.0963092}
+== leftovers
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tests/runs/T-adam-HR-every/ckpt_lineage.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tests/runs/T-adam-HR-every/ckpt_log.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tests/runs/T-adam-HR-every/ckpt_nodes.jsonl
+(end of leftovers)
+== DONE
+{
+ "round": 6,
+ "t": 24,
+ "time": 1797190495.0818536
+}== end 2026-12-13T19:35:20Z

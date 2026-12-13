@@ -1,0 +1,40 @@
+[2026-12-13 14:26:41] [run] checkpoint r4 28s (write, local, free 6575 GB)
+[2026-12-13 14:26:42] (MainProcess pid=1746185) INFO 12-13 14:26:42 [abstract.py:373] It took 0.239787 seconds to wake up tags ['weights'].
+[2026-12-13 14:26:42] (MainProcess pid=1746185) INFO 12-13 14:26:42 [abstract.py:373] It took 0.507189 seconds to wake up tags ['kv_cache'].
+[2026-12-13 14:26:42] (MainProcess pid=1746185) INFO 12-13 14:26:42 [scheduler.py:2691] setting pause state to UNPAUSED
+[2026-12-13 14:26:42] (MainProcess pid=1746185) INFO 12-13 14:26:42 [block_pool.py:864] Successfully reset prefix cache
+[2026-12-13 14:28:08] Timeout during comparison
+[2026-12-13 14:28:09] Timeout during comparison
+[2026-12-13 14:28:09] Timeout during comparison
+[2026-12-13 14:28:13] Timeout during comparison
+[2026-12-13 14:28:13] Timeout during comparison
+[2026-12-13 14:28:13] Timeout during comparison
+[2026-12-13 14:28:25] (MainProcess pid=1746185) INFO 12-13 14:28:25 [scheduler.py:2691] setting pause state to PAUSED_NEW
+[2026-12-13 14:28:25] (MainProcess pid=1746185) INFO 12-13 14:28:25 [block_pool.py:864] Successfully reset prefix cache
+[2026-12-13 14:28:25] (MainProcess pid=1746185) INFO 12-13 14:28:25 [cumem.py:282] CuMemAllocator: sleep freed 26.69 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.26 GiB is discarded directly.
+[2026-12-13 14:28:26] (MainProcess pid=1746185) INFO 12-13 14:28:26 [gpu_worker.py:303] Sleep mode freed 29.79 GiB memory, 7.72 GiB memory is still in use.
+[2026-12-13 14:28:26] (MainProcess pid=1746185) INFO 12-13 14:28:26 [abstract.py:355] It took 0.330106 seconds to fall asleep.
+[2026-12-13 14:30:49] [run] NFS copy r4 (every) 247s
+[2026-12-13 14:31:28] (MainProcess pid=1746185) INFO 12-13 14:31:28 [abstract.py:373] It took 0.588983 seconds to wake up tags ['weights'].
+[2026-12-13 14:31:29] (MainProcess pid=1746185) INFO 12-13 14:31:29 [abstract.py:373] It took 0.572440 seconds to wake up tags ['kv_cache'].
+[2026-12-13 14:31:29] (MainProcess pid=1746185) INFO 12-13 14:31:29 [scheduler.py:2691] setting pause state to UNPAUSED
+[2026-12-13 14:31:29] (MainProcess pid=1746185) INFO 12-13 14:31:29 [block_pool.py:864] Successfully reset prefix cache
+[2026-12-13 14:31:29] [run] r05 math=0.047 pz=0.070 rollout=103s behavior=7s train=168s probe=4s sync=1s
+[2026-12-13 14:33:15] (MainProcess pid=1746185) INFO 12-13 14:33:15 [scheduler.py:2691] setting pause state to PAUSED_NEW
+[2026-12-13 14:33:15] (MainProcess pid=1746185) INFO 12-13 14:33:15 [block_pool.py:864] Successfully reset prefix cache
+[2026-12-13 14:33:16] (MainProcess pid=1746185) INFO 12-13 14:33:16 [cumem.py:282] CuMemAllocator: sleep freed 26.69 GiB memory in total, of which 3.43 GiB is backed up in CPU and the rest 23.26 GiB is discarded directly.
+[2026-12-13 14:33:16] (MainProcess pid=1746185) INFO 12-13 14:33:16 [gpu_worker.py:303] Sleep mode freed 29.79 GiB memory, 7.72 GiB memory is still in use.
+[2026-12-13 14:33:16] (MainProcess pid=1746185) INFO 12-13 14:33:16 [abstract.py:355] It took 1.407798 seconds to fall asleep.
+[2026-12-13 14:34:54] (MainProcess pid=1746185) INFO 12-13 14:34:54 [abstract.py:373] It took 0.751379 seconds to wake up tags ['weights'].
+[2026-12-13 14:34:55] (MainProcess pid=1746185) INFO 12-13 14:34:55 [abstract.py:373] It took 0.513463 seconds to wake up tags ['kv_cache'].
+[2026-12-13 14:34:55] (MainProcess pid=1746185) INFO 12-13 14:34:55 [scheduler.py:2691] setting pause state to UNPAUSED
+[2026-12-13 14:34:55] (MainProcess pid=1746185) INFO 12-13 14:34:55 [block_pool.py:864] Successfully reset prefix cache
+[2026-12-13 14:34:55] [run] r06 math=0.055 pz=0.047 rollout=106s behavior=9s train=84s probe=4s sync=1s
+[2026-12-13 14:35:20] [+927s] PHASE train -- ok
+[2026-12-13 14:35:20] [+927s] PHASE check -- running
+[2026-12-13 14:35:20] [+927s] PHASE check -- ok
+[2026-12-13 14:35:20] [+927s] ===== AE JOB END  status=0  elapsed=927s =====
+[2026-12-13 14:35:20] [+927s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-ckpttest-every/1622f2b-adbd2f2587bc:
+[2026-12-13 14:35:20] [+927s]   drwxr-xr-x 2 vineethb vineethb    3 Dec 13 14:35 .
+[2026-12-13 14:35:20] [+927s]   drwxr-xr-x 3 vineethb vineethb    3 Dec 13 13:36 ..
+[2026-12-13 14:35:20] [+927s]   -rw-r--r-- 1 vineethb vineethb 2363 Dec 13 14:35 ckpttest.txt

@@ -230,3 +230,4 @@
 - 2026-12-13  **boi-cpu-tests10**  FAILED  sha=552682d521fe0065ea7998d54f8082f5f9d92b4d  job=11499545  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-cpu-tests10/
 - 2026-12-13  **boi-B-nodedisk-rtx**  COMPLETED  sha=7db1d67e8ed1bde7389f9634aae55c5488843a4f  job=11499042  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-B-nodedisk-rtx/
 - 2026-12-13  **boi-cpu-tests11**  COMPLETED  sha=68b9707e4dec607ed575e9fd2bb2a57b3c95aba5  job=11500748  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-cpu-tests11/
+- 2026-12-13  **boi-ckpttest-every**  COMPLETED  sha=1622f2b8964ca5298e35a39931ae024a966135d3  job=11501069  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-ckpttest-every/

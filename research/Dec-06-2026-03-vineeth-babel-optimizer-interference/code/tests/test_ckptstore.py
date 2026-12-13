@@ -125,6 +125,33 @@ def test_copy_is_atomic_and_keeps_old_on_failure(tmp_path, monkeypatch):
     assert CS.ckpt_round(dst, False) == 32
 
 
+def test_copy_retries_interrupted_system_call(tmp_path, monkeypatch):
+    src, dst = tmp_path / "src", tmp_path / "dst"
+    _fake_ckpt(src, 8)
+    real = shutil.copyfile
+    calls = {"n": 0}
+
+    def eintr_once(a, b, *k, **kw):
+        calls["n"] += 1
+        if calls["n"] == 2:
+            raise InterruptedError(4, "Interrupted system call")
+        return real(a, b, *k, **kw)
+    monkeypatch.setattr(CS.shutil, "copyfile", eintr_once)
+    monkeypatch.setattr(CS.time, "sleep", lambda s: None)
+    CS.copy_ckpt(src, dst, separate=False)                                # one EINTR is absorbed
+    assert CS.ckpt_round(dst, False) == 8
+    assert (dst / "ckpt" / "opt.pt").read_bytes() == (src / "ckpt" / "opt.pt").read_bytes()
+
+    def eintr_always(a, b, *k, **kw):
+        raise InterruptedError(4, "Interrupted system call")
+    _fake_ckpt(src, 16)
+    monkeypatch.setattr(CS.shutil, "copyfile", eintr_always)
+    with pytest.raises(InterruptedError):                                 # persistent EINTR still fails loudly
+        CS.copy_ckpt(src, dst, separate=False)
+    assert CS.ckpt_round(dst, False) == 8                                 # old copy intact
+    assert not list(dst.glob("ckpt.copy*")) and not (dst / "ckpt.old").exists()
+
+
 def test_reservations(tmp_path):
     res = tmp_path / "res"
     ok, others = CS.reserve_nfs(res, "A", need_gb=126, free_gb=200, existing_gb=0, reserve_gb=40)
