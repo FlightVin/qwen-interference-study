@@ -257,7 +257,8 @@
 - [x] muon-HRsep-s0 job 11487156: started 14:06Z babel-n9-28; "start round 113" (fp32, separate=True); r113 14:30Z (18.5 min); end ≈ 21:50–23:00Z
 - [x] 14:40Z (12 Dec) hourly review
 - [x] muon-HRsep-s1 DONE 19:01Z (final eval 3.7 h); harvested; held-out r128 math 0.7 / puzzles 14.9
-- [ ] muon-HRsep-s0 DONE (≈ 21:45–23:05Z, updated 18:40Z; r128 eval with panel 2.5–3.8 h): harvest, log event; then export9, rebuild, final report update
+- [x] muon-HRsep-s0 DONE 00:40Z 13 Dec (final eval 5.4 h; truncation 99%); harvested; export9 submitted (11491879)
+- [ ] export9 DONE → rsync export, rebuild (make_all, test_analysis, muon_collapse), final report update, subagent numbers check
 - [x] 15:40Z (12 Dec) hourly review
 - [x] 16:40Z (12 Dec) hourly review
 - [x] 17:40Z (12 Dec) hourly review (s1 final evaluation 2.3 h, GPU 100%)
