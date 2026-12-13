@@ -275,6 +275,12 @@ def main():
     ap.add_argument("--opt-json", default="{}", help="extra OptConfig fields as JSON")
     ap.add_argument("--max-steps", type=int, default=0, help="debug: stop after this many optimizer steps")
     ap.add_argument("--eval-rounds", default=",".join(map(str, EVAL_ROUNDS)))
+    # local-first checkpoints (owner A5, 13 Dec 2026; boi.ckptstore). Defaults reproduce Phase A exactly.
+    ap.add_argument("--local-root", default="", help="node-local checkpoint root, e.g. /scratch/$USER/boi")
+    ap.add_argument("--nfs-copy", default="direct", choices=["direct", "every", "handover"])
+    ap.add_argument("--stop-margin-min", type=float, default=0.0, help="planned stop before the job end (0 = off)")
+    ap.add_argument("--stop-eval-default-min", type=float, default=360.0, help="eval time assumed before one is seen")
+    ap.add_argument("--nfs-gbps", type=float, default=0.1, help="assumed NFS copy rate for the planned stop (GB/s)")
     a = ap.parse_args()
 
     signal.signal(signal.SIGUSR1, _on_usr1)
@@ -323,11 +329,68 @@ def main():
     model = AutoModelForCausalLM.from_pretrained(phase.model, revision=eng.revision, dtype=torch.float32)
     trainer = Trainer(model, cfg, mixed=mixed, device="cuda", resident=bool(a.resident), separate=separate)
     record["trainer_audit"] = trainer.audit()
-    meta = load_ckpt(run_dir, trainer)
+    from boi import ckptstore as CS
+    if a.nfs_copy != "direct" and not a.local_root:
+        raise SystemExit("--nfs-copy every/handover needs --local-root")
+    local_base = Path(a.local_root) / a.run_id if a.local_root else None
+    save_base = local_base if local_base is not None else run_dir
+    res_dir = run_dir.parent / "_nfs_reservations"
+    res_base, _, record["resume_source"] = CS.choose_resume(local_base, run_dir, separate)
+    meta = load_ckpt(res_base, trainer) if res_base is not None else None
+    if local_base is not None:
+        local_base.mkdir(parents=True, exist_ok=True)
+        jl_append(run_dir / "ckpt_nodes.jsonl", {"host": os.uname().nodename, "path": str(local_base),
+                                                 "slurm_job": os.environ.get("SLURM_JOB_ID"), "time": time.time()})
+    copier = {"thread": None, "err": None}
+
+    def join_copier():
+        th = copier["thread"]
+        if th is not None:
+            th.join()
+            copier["thread"] = None
+
+    def nfs_copy(rnd: int, why: str, background: bool) -> bool:
+        """Copy the local checkpoint of round rnd to NFS under the shared reservation guard."""
+        join_copier()
+        copier["err"] = None
+        need = CS.dir_gb(local_base / "ckpt")
+        free = shutil.disk_usage(run_dir).free / 1e9
+        ok, others = CS.reserve_nfs(res_dir, a.run_id, need, free, CS.dir_gb(run_dir / "ckpt"), CKPT_RESERVE_GB)
+        jl_append(run_dir / "ckpt_log.jsonl", {"round": rnd, "plan": f"nfs_{why}" if ok else f"nfs_{why}_skip",
+                                               "need_gb": need, "free_gb": free, "reserved_others_gb": others,
+                                               "time": time.time()})
+        if not ok:
+            print(f"[run] NFS copy r{rnd} ({why}) SKIPPED: free {free:.0f} GB, reserved by others {others:.0f} GB", flush=True)
+            return False
+
+        def work():
+            try:
+                secs = CS.copy_ckpt(local_base, run_dir, separate)
+                jl_append(run_dir / "ckpt_log.jsonl", {"round": rnd, "plan": f"nfs_{why}_done", "seconds": secs,
+                                                       "time": time.time()})
+                print(f"[run] NFS copy r{rnd} ({why}) {secs:.0f}s", flush=True)
+            except Exception as e:
+                copier["err"] = f"{type(e).__name__}: {e}"
+                jl_append(run_dir / "ckpt_log.jsonl", {"round": rnd, "plan": f"nfs_{why}_failed",
+                                                       "error": copier["err"][:500], "time": time.time()})
+                print(f"[run] NFS copy r{rnd} ({why}) FAILED: {copier['err']}", flush=True)
+            finally:
+                CS.release_nfs(res_dir, a.run_id)
+        if background:
+            import threading
+            copier["thread"] = threading.Thread(target=work, daemon=False)
+            copier["thread"].start()
+        else:
+            work()
+        return copier["err"] is None
     start = meta["round"] if meta else 0
     for f in ("rounds.jsonl", "groups.jsonl", "steps.jsonl", "evals.jsonl"):
         jl_truncate(run_dir / f, start)
     record["resumed_from_round"] = start
+    job_end = CS.job_end_epoch(os.environ.get("SLURM_JOB_ID")) if a.stop_margin_min > 0 else None
+    record["job_end_epoch"] = job_end
+    max_round_s, max_eval_s = 0.0, 0.0
+    eval_set = {int(x) for x in a.eval_rounds.split(",") if x}
     print(f"[run] {a.run_id} start round {start + 1}; audit {record['trainer_audit']}", flush=True)
     sync = refresh_vllm(eng, trainer)
     print(f"[run] vLLM weight sync exact: {sync}", flush=True)
@@ -455,24 +518,51 @@ def main():
             jl_append(run_dir / "evals.jsonl", {"round": r, "t": trainer.t, "sets": ev, "seconds": time.time() - t0})
             tm["eval"] = time.time() - t0
         jl_append(run_dir / "rounds.jsonl", rr)
+        max_round_s = max(max_round_s, time.time() - t_round - tm.get("eval", 0.0))
+        max_eval_s = max(max_eval_s, tm.get("eval", 0.0))
         print(f"[run] r{r:02d} math={rr['math']['success']:.3f} "
               + (f"pz={rr['puzzle']['success']:.3f} " if mixed else "")
               + " ".join(f"{k}={v:.0f}s" for k, v in tm.items()), flush=True)
         torch.cuda.reset_peak_memory_stats()
+        # ---------------- planned stop before the job end (A5): checkpoint now, hand over, requeue
+        planned_stop = False
+        if job_end is not None and r < a.rounds:
+            if r % 10 == 0:
+                job_end = CS.job_end_epoch(os.environ.get("SLURM_JOB_ID")) or job_end
+            nxt_eval = (max_eval_s or a.stop_eval_default_min * 60) if (r + 1) in eval_set else 0.0
+            copy_s = (CS.dir_gb(save_base / "ckpt") or store_gb(trainer)) / max(a.nfs_gbps, 1e-3)
+            planned_stop = CS.stop_needed(time.time(), job_end, max_round_s, nxt_eval, copy_s, a.stop_margin_min * 60)
+            if planned_stop:
+                print(f"[run] planned stop after r{r}: job ends in {(job_end - time.time()) / 60:.0f} min", flush=True)
         # ---------------- checkpoint
-        if r % a.ckpt_every == 0 or PREEMPT["flag"]:
+        if r % a.ckpt_every == 0 or PREEMPT["flag"] or planned_stop:
             if r < a.rounds:   # no checkpoint at the final round (Phase B runs --rounds 80, A5)
+                join_copier()   # the next local save replaces the files a background NFS copy may still read
                 eng.llm.sleep(level=1)
                 torch.cuda.empty_cache()
-                ex_gb, free_gb = dir_gb(run_dir / "ckpt"), shutil.disk_usage(run_dir).free / 1e9
+                ex_gb, free_gb = dir_gb(save_base / "ckpt"), shutil.disk_usage(save_base).free / 1e9
                 est_gb = store_gb(trainer)   # first write: sized from the live state (every optimizer, not only HRsep)
                 plan = ckpt_plan(free_gb, ex_gb, default_gb=est_gb)
                 jl_append(run_dir / "ckpt_log.jsonl", {"round": r, "plan": plan, "free_gb": free_gb, "existing_gb": ex_gb,
-                                                       "preempt": PREEMPT["flag"], "time": time.time()})
+                                                       "preempt": PREEMPT["flag"], "planned_stop": planned_stop,
+                                                       "where": "local" if local_base is not None else "nfs",
+                                                       "host": os.uname().nodename, "time": time.time()})
                 if plan != "skip":
-                    secs, err = try_save_ckpt(run_dir, trainer, r, {"run_id": a.run_id})
+                    secs, err = try_save_ckpt(save_base, trainer, r, {"run_id": a.run_id, "host": os.uname().nodename})
                     if err is None:
-                        print(f"[run] checkpoint r{r} {secs:.0f}s ({plan}, free {free_gb:.0f} GB)", flush=True)
+                        print(f"[run] checkpoint r{r} {secs:.0f}s ({plan}, {'local' if local_base is not None else 'nfs'}, "
+                              f"free {free_gb:.0f} GB)", flush=True)
+                        if a.nfs_copy == "every" and not PREEMPT["flag"]:
+                            nfs_copy(r, "every", background=not planned_stop)
+                        elif a.nfs_copy == "handover":
+                            if planned_stop:
+                                nfs_copy(r, "handover", background=False)
+                            else:   # a newer local checkpoint exists: an older NFS handover copy is no longer needed
+                                nr = CS.ckpt_round(run_dir, separate)
+                                if nr is not None and nr < r:
+                                    shutil.rmtree(run_dir / "ckpt", ignore_errors=True)
+                                    jl_append(run_dir / "ckpt_log.jsonl", {"round": r, "plan": "nfs_handover_deleted",
+                                                                           "nfs_round": nr, "time": time.time()})
                     else:
                         jl_append(run_dir / "ckpt_log.jsonl", {"round": r, "plan": "failed", "error": err[:500],
                                                                "time": time.time()})
@@ -480,15 +570,21 @@ def main():
                 else:
                     print(f"[run] checkpoint r{r} SKIPPED: free {free_gb:.0f} GB", flush=True)
                 refresh_vllm(eng, trainer, check=False)
-            if PREEMPT["flag"]:
-                print("[run] preemption warning: exiting for requeue", flush=True)
+            if PREEMPT["flag"] or planned_stop:
+                join_copier()
+                print("[run] " + ("preemption warning" if PREEMPT["flag"] else "planned stop") + ": exiting for requeue",
+                      flush=True)
                 sys.exit(143)
         if a.max_steps and steps_done >= a.max_steps:
             break
     if not a.max_steps:
         # owner amendment 2: no final model weights or optimizer states are kept; the rolling checkpoint is removed
+        join_copier()
         save_json(run_dir / "DONE.json", {"round": a.rounds, "t": trainer.t, "time": time.time()})
         shutil.rmtree(run_dir / "ckpt", ignore_errors=True)
+        if local_base is not None:
+            shutil.rmtree(local_base, ignore_errors=True)
+        CS.release_nfs(res_dir, a.run_id)
     pool.shutdown()
 
 
