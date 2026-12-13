@@ -14,7 +14,7 @@ Pooled over all valid steps of the listed runs (both seeds where available). Cos
 | soap | HRsep | A-soap-HRsep-s0 (128), A-soap-HRsep-s1 (128) | 1024 | 0.0002 (n=539) | 0.0000 (n=538) | -0.0004 | n/a | n/a | 10.5 | 54.4 | 62.6 | 0.3429 | 0.3435 | n/a |
 | muon | H | A-muon-H-s0 (128), A-muon-H-s1 (128) | 1024 | n/a | n/a | n/a | 5.3 | 0.9825 | n/a | n/a | n/a | n/a | n/a | n/a |
 | muon | HR | A-muon-HR-s0 (128), A-muon-HR-s1 (128) | 1024 | 0.0112 (n=470) | 0.0000 (n=469) | -0.0074 | 51.0 | 0.8141 | n/a | n/a | n/a | 0.2719 | 0.2082 | 0.3151 |
-| muon | HRsep | A-muon-HRsep-s0 (106), A-muon-HRsep-s1 (111) | 868 | 0.0128 (n=246) | 0.0001 (n=245) | -0.0017 | n/a | n/a | 3.0 | 38.1 | 43.5 | 0.3702 | 0.2600 | 0.2064 |
+| muon | HRsep | A-muon-HRsep-s0 (128), A-muon-HRsep-s1 (128) | 1024 | 0.0132 (n=251) | 0.0001 (n=250) | -0.0018 | n/a | n/a | 2.6 | 35.3 | 40.0 | 0.3604 | 0.2500 | 0.1831 |
 
 ## Math update size relative to the paired math-only run (per 8-round block)
 
@@ -32,5 +32,5 @@ Pooled over all valid steps of the listed runs (both seeds where available). Cos
 - soap|HRsep|s1 (rounds 1-128): b1: 0.965; b2: 0.984; b3: 1.030; b4: 1.246; b5: 1.161; b6: 1.005; b7: 1.004; b8: 1.195; b9: 1.032; b10: 0.949; b11: 1.046; b12: 0.915; b13: 0.908; b14: 0.921; b15: 1.035; b16: 0.857
 - muon|HR|s0: not computed (u_H attributed on a fraction 0.181 of weights only (Muon: AdamW fallback tensors); not comparable with ||u|| of the H run)
 - muon|HR|s1: not computed (u_H attributed on a fraction 0.181 of weights only (Muon: AdamW fallback tensors); not comparable with ||u|| of the H run)
-- muon|HRsep|s0 (rounds 1-106): b1: 0.966; b2: 0.975; b3: 0.974; b4: 0.989; b5: 0.966; b6: 0.966; b7: 0.984; b8: 0.962; b9: 0.981; b10: 1.029; b11: 1.030; b12: 1.058; b13: 1.053
-- muon|HRsep|s1 (rounds 1-111): b1: 1.014; b2: 1.008; b3: 1.016; b4: 0.998; b5: 0.993; b6: 0.985; b7: 0.975; b8: 0.979; b9: 1.013; b10: 0.989; b11: 0.949; b12: 0.895; b13: 0.864
+- muon|HRsep|s0 (rounds 1-128): b1: 0.966; b2: 0.975; b3: 0.974; b4: 0.989; b5: 0.966; b6: 0.966; b7: 0.984; b8: 0.962; b9: 0.981; b10: 1.029; b11: 1.030; b12: 1.058; b13: 1.053; b14: 0.857; b15: 0.463; b16: 0.311
+- muon|HRsep|s1 (rounds 1-128): b1: 1.014; b2: 1.008; b3: 1.016; b4: 0.998; b5: 0.993; b6: 0.985; b7: 0.975; b8: 0.979; b9: 1.013; b10: 0.989; b11: 0.949; b12: 0.895; b13: 0.864; b14: 0.857; b15: 0.829; b16: 0.847

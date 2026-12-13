@@ -8,8 +8,8 @@ Math update = u_norm (math-only runs) or the exact math part uH_norm_attr (separ
 |---|---|---|---|---|
 | A-muon-H-s0 | 297 / 215 | 0.0742 | 0.0762 | 0.97 |
 | A-muon-H-s1 | 222 / 290 | 0.0768 | 0.0768 | 1.00 |
-| A-muon-HRsep-s0 | 304 / 120 | 0.0756 | 0.0770 | 0.98 |
-| A-muon-HRsep-s1 | 237 / 207 | 0.0726 | 0.0772 | 0.94 |
+| A-muon-HRsep-s0 | 391 / 121 | 0.0663 | 0.0766 | 0.87 |
+| A-muon-HRsep-s1 | 300 / 212 | 0.0705 | 0.0768 | 0.92 |
 | A-muon-HR-s0 | 212 / 300 | n/a | n/a | n/a |
 | A-muon-HR-s1 | 208 / 304 | n/a | n/a | n/a |
 | A-adam-H-s0 | 100 / 412 | 0.0163 | 0.0182 | 0.89 |
@@ -43,14 +43,16 @@ Math update = u_norm (math-only runs) or the exact math part uH_norm_attr (separ
 | A-muon-HRsep-s0 | 49-64 | 81 | 1.01 | 58 | 6347 | 2.7 |
 | A-muon-HRsep-s0 | 65-80 | 100 | n/a | 94 | 7877 | 0.0 |
 | A-muon-HRsep-s0 | 81-96 | 100 | n/a | 95 | 7938 | 0.0 |
-| A-muon-HRsep-s0 | 97-106 | 100 | n/a | 90 | 7631 | 0.0 |
+| A-muon-HRsep-s0 | 97-112 | 100 | n/a | 90 | 7581 | 0.0 |
+| A-muon-HRsep-s0 | 113-128 | 98 | 0.97 | 85 | 7324 | 0.0 |
 | A-muon-HRsep-s1 | 1-16 | 23 | 1.02 | 2 | 2522 | 7.2 |
 | A-muon-HRsep-s1 | 17-32 | 28 | 1.01 | 5 | 3224 | 14.4 |
 | A-muon-HRsep-s1 | 33-48 | 39 | 1.01 | 10 | 3473 | 15.8 |
 | A-muon-HRsep-s1 | 49-64 | 45 | 1.01 | 13 | 3741 | 9.9 |
 | A-muon-HRsep-s1 | 65-80 | 62 | 1.01 | 42 | 5826 | 5.3 |
 | A-muon-HRsep-s1 | 81-96 | 83 | 1.03 | 79 | 7437 | 2.1 |
-| A-muon-HRsep-s1 | 97-111 | 95 | 1.04 | 77 | 7553 | 0.9 |
+| A-muon-HRsep-s1 | 97-112 | 95 | 1.04 | 75 | 7523 | 0.9 |
+| A-muon-HRsep-s1 | 113-128 | 92 | 1.05 | 55 | 6902 | 2.3 |
 | A-muon-HR-s0 | 1-16 | 28 | n/a | 1 | 2063 | 6.1 |
 | A-muon-HR-s0 | 17-32 | 39 | n/a | 4 | 2516 | 10.1 |
 | A-muon-HR-s0 | 33-48 | 31 | n/a | 6 | 2816 | 15.0 |
@@ -106,8 +108,8 @@ Math update = u_norm (math-only runs) or the exact math part uH_norm_attr (separ
 |---|---|---|---|---|
 | A-muon-H-s0 | 16 | 0.83 | -0.19 | 0.12 |
 | A-muon-H-s1 | 16 | 0.37 | -0.64 | 0.22 |
-| A-muon-HRsep-s0 | 14 | 0.85 | -0.51 | -0.12 |
-| A-muon-HRsep-s1 | 14 | 0.95 | 0.05 | 0.10 |
+| A-muon-HRsep-s0 | 16 | 0.90 | -0.55 | -0.19 |
+| A-muon-HRsep-s1 | 16 | 0.92 | -0.31 | 0.14 |
 | A-muon-HR-s0 | 16 | 0.46 | -0.49 | 0.02 |
 | A-muon-HR-s1 | 16 | 0.39 | -0.23 | 0.29 |
 | A-adam-H-s0 | 16 | -0.75 | 0.09 | 0.25 |

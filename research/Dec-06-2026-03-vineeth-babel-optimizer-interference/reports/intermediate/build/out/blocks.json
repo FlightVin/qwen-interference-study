@@ -1272,11 +1272,19 @@
   },
   {
    "block": 7,
-   "rounds": "97-106",
-   "n_rounds": 10,
+   "rounds": "97-112",
+   "n_rounds": 16,
    "math": 0.0,
-   "puzzle": 0.23828125,
-   "math_trunc": 0.9046875
+   "puzzle": 0.228515625,
+   "math_trunc": 0.896484375
+  },
+  {
+   "block": 8,
+   "rounds": "113-128",
+   "n_rounds": 16,
+   "math": 0.00048828125,
+   "puzzle": 0.19970703125,
+   "math_trunc": 0.8486328125
   }
  ],
  "A-muon-HRsep-s1": [
@@ -1330,11 +1338,19 @@
   },
   {
    "block": 7,
-   "rounds": "97-111",
-   "n_rounds": 15,
-   "math": 0.009375,
-   "puzzle": 0.3854166666666667,
-   "math_trunc": 0.7651041666666667
+   "rounds": "97-112",
+   "n_rounds": 16,
+   "math": 0.0087890625,
+   "puzzle": 0.369140625,
+   "math_trunc": 0.7548828125
+  },
+  {
+   "block": 8,
+   "rounds": "113-128",
+   "n_rounds": 16,
+   "math": 0.02294921875,
+   "puzzle": 0.38818359375,
+   "math_trunc": 0.54931640625
   }
  ],
  "A-adam-H-s0-rep": [

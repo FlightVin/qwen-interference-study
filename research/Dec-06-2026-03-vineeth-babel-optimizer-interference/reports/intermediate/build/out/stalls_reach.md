@@ -37,15 +37,15 @@ Stall rule (pre-registered): 8-round blocks; blocks b, b+1 flagged when the mixe
 | muon | 0 | HR vs H | 2/5 | 128 | none | n/a | n/a | n/a | n/a |
 | muon | 0 | HR vs H | 1/3 | 128 | none | n/a | n/a | n/a | n/a |
 | muon | 0 | HR vs H | 3/7 | 128 | none | n/a | n/a | n/a | n/a |
-| muon | 0 | HRsep vs H | 2/5 | 106 | [8, 9, 10] | 8 | 4 | 8.8 | 12 |
-| muon | 0 | HRsep vs H | 1/3 | 106 | [7, 8, 9, 10, 11, 12] | 7 | 7 | 8.8 | not observed |
-| muon | 0 | HRsep vs H | 3/7 | 106 | none | n/a | n/a | n/a | n/a |
+| muon | 0 | HRsep vs H | 2/5 | 128 | [8, 9, 10, 15] | 8 | 4 | 8.8 | 12 |
+| muon | 0 | HRsep vs H | 1/3 | 128 | [7, 8, 9, 10, 11, 12, 15] | 7 | 7 | 8.8 | 14 |
+| muon | 0 | HRsep vs H | 3/7 | 128 | none | n/a | n/a | n/a | n/a |
 | muon | 1 | HR vs H | 2/5 | 128 | none | n/a | n/a | n/a | n/a |
 | muon | 1 | HR vs H | 1/3 | 128 | none | n/a | n/a | n/a | n/a |
 | muon | 1 | HR vs H | 3/7 | 128 | none | n/a | n/a | n/a | n/a |
-| muon | 1 | HRsep vs H | 2/5 | 111 | [11, 12] | 11 | 3 | 8.4 | not observed |
-| muon | 1 | HRsep vs H | 1/3 | 111 | [10, 11, 12] | 10 | 4 | 8.4 | not observed |
-| muon | 1 | HRsep vs H | 3/7 | 111 | none | n/a | n/a | n/a | n/a |
+| muon | 1 | HRsep vs H | 2/5 | 128 | [11, 12, 13, 14, 15] | 11 | 6 | 8.4 | not observed |
+| muon | 1 | HRsep vs H | 1/3 | 128 | [10, 11, 12, 13, 14, 15] | 10 | 7 | 8.4 | not observed |
+| muon | 1 | HRsep vs H | 3/7 | 128 | [14] | 14 | 2 | 7.6 | 16 |
 
 ## Threshold reach (first two consecutive 8-round blocks at or above the threshold)
 
@@ -123,13 +123,13 @@ Stall rule (pre-registered): 8-round blocks; blocks b, b+1 flagged when the mixe
 | A-muon-HR-s1 | math | 20% | 128 | n/a | 16 |
 | A-muon-HR-s1 | puzzle | 10% | 128 | 2 | n/a |
 | A-muon-HR-s1 | puzzle | 20% | 128 | 2 | n/a |
-| A-muon-HRsep-s0 | math | 10% | 106 | 4 | n/a |
-| A-muon-HRsep-s0 | math | 20% | 106 | n/a | 13 |
-| A-muon-HRsep-s0 | puzzle | 10% | 106 | 2 | n/a |
-| A-muon-HRsep-s0 | puzzle | 20% | 106 | 2 | n/a |
-| A-muon-HRsep-s1 | math | 10% | 111 | 3 | n/a |
-| A-muon-HRsep-s1 | math | 20% | 111 | n/a | 13 |
-| A-muon-HRsep-s1 | puzzle | 10% | 111 | 2 | n/a |
-| A-muon-HRsep-s1 | puzzle | 20% | 111 | 2 | n/a |
+| A-muon-HRsep-s0 | math | 10% | 128 | 4 | n/a |
+| A-muon-HRsep-s0 | math | 20% | 128 | n/a | 16 |
+| A-muon-HRsep-s0 | puzzle | 10% | 128 | 2 | n/a |
+| A-muon-HRsep-s0 | puzzle | 20% | 128 | 2 | n/a |
+| A-muon-HRsep-s1 | math | 10% | 128 | 3 | n/a |
+| A-muon-HRsep-s1 | math | 20% | 128 | n/a | 16 |
+| A-muon-HRsep-s1 | puzzle | 10% | 128 | 2 | n/a |
+| A-muon-HRsep-s1 | puzzle | 20% | 128 | 2 | n/a |
 | A-adam-H-s0-rep | math | 10% | 128 | 3 | n/a |
 | A-adam-H-s0-rep | math | 20% | 128 | 6 | n/a |

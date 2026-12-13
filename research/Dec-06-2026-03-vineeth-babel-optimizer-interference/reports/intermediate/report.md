@@ -1,8 +1,8 @@
 # Do hard puzzles slow GRPO math learning?
 
-**Intermediate report, Phase A: Qwen3-1.7B with thinking off.** Data cutoff: 12 December 2026, 09:57 UTC (second refresh).
+**Intermediate report, Phase A: Qwen3-1.7B with thinking off.** Data cutoff: 13 December 2026, 00:45 UTC (final Phase A data).
 
-**Refresh note.** The first version of this report used data to 11 December, 06:47 UTC. A first refresh used data to 19:37 UTC. This version uses all data to 12 December, 09:57 UTC. Adam and SOAP are now complete: every Adam and SOAP run has 128 rounds. Only the two Muon separate-state runs continue (now at rounds 106 and 111). A storage failure stopped three runs, and the first version used their archived attempts. This version uses their new attempts, which now have all 128 rounds (Section 3). The changes from the first refresh are in the seed-1 SOAP runs, the seed-1 Adam separate-state run and the Muon separate-state runs. We checked the numbers of this version against the build tables, but it did not have the full three-reviewer round of the first version. The first version stays in the repository history under the tag `study03-intermediate-report-2026-12-11`.
+**Refresh note.** The first version of this report used data to 11 December, 06:47 UTC. Two refreshes used data to 11 December, 19:37 UTC, and 12 December, 09:57 UTC. This version uses all data to 13 December, 00:45 UTC. All 19 Phase A runs are now complete at 128 rounds. A storage failure stopped three runs, and the first version used their archived attempts. This version uses their new attempts, which have all 128 rounds (Section 3). The changes from the second refresh are only in the two Muon separate-state runs, which now have rounds 107–128. We checked the numbers of this version against the build tables, but it did not have the full three-reviewer round of the first version. The first version stays in the repository history under the tag `study03-intermediate-report-2026-12-11`.
 
 ## 1. Summary
 
@@ -14,7 +14,7 @@ We train a small language model on hard math problems with GRPO, a reinforcement
 
 In this report, "with puzzles" means the shared-state run, and "mixed runs" means both shared-state and separate-state runs. "Points" means percentage points.
 
-This report is intermediate. All runs go to 128 rounds, and a final update will follow. The headline numbers use rounds 1–96, the common horizon of this report. All runs have passed round 96; only the two Muon separate-state runs have not reached round 128 (Section 3). We have two seeds per condition.
+All Phase A runs are complete at 128 rounds. The headline numbers use rounds 1–96, the common horizon that the intermediate report set before all runs were complete. We keep this horizon so that the numbers stay comparable across versions, and we give rounds 1–128 where they differ. We have two seeds per condition.
 
 **How we judge noise.** We trained one math-only Adam run twice with the same seed, data and code. We call the second run "the repeat". It differs from the original only by GPU nondeterminism. Over rounds 1–96, the repeat is 4.62 points above the original on math training success. On held-out math, the two differ by up to 4.3 points. We call a single-seed effect "beyond noise" only if it is larger than this gap for the same measure and horizon (Section 2.5).
 
@@ -36,7 +36,7 @@ This report is intermediate. All runs go to 128 rounds, and a final update will 
    Earlier in training, some pairs were lower with puzzles: Adam seed 1 at round 48 (−4.7 points, a little larger than the noise) and round 64 (−3.3), and both Muon seeds at round 16 (−3.0 and −2.5, within noise).
 5. **The models learn the puzzles.** At round 128, held-out puzzle pass@1 is 39.6–52.0% in the Adam and SOAP shared-state runs, and 2.3–4.4% in the Adam and SOAP math-only runs (1.5% in the repeat). Before training, it is 3.2%. Muon learns the puzzles less well: 15.0% (seed 0) and 20.9% (seed 1) at round 128. On the training puzzles, the four Adam and SOAP shared-state runs rise from 6–11% in rounds 1–16 to 65–84% in rounds 113–128.
 6. **For Adam, the math part of the shared-state update is smaller than the math-only update, close to the prediction early in training.** In rounds 9–64, it is 0.35–0.48 of the math-only size, two to three times smaller. The pre-registered prediction, √s (s = the math share of Adam's running mean of squared gradients, Section 2.5), is 0.32–0.36. Later, the measured size rises to 0.48–0.70 and moves further above the prediction. Math training success is only a few points lower, although the math update is much smaller.
-7. **Separate optimizer states give no consistent result.** They are above shared-state by a little more than the noise for Adam seed 1 (+5.62, rounds 1–128) and SOAP seed 0 (+5.59, rounds 1–96; +4.83 over rounds 1–128, within noise). They are not above shared-state for Adam seed 0 or SOAP seed 1. For Muon, they are below shared-state by 8.16 points (seed 0) and 7.64 points (seed 1) over rounds 1–96, a little more than the noise. Both Muon separate-state runs have lost their math learning. Seed 0 has 0% math training success from round 65 to round 106, with 90–95% of its math answers truncated. Seed 1 falls to 0.9% in rounds 97–111, with 77% truncated. With separate states, puzzle training success is lower than with a shared state in the last blocks of all six pairs (in some earlier blocks it is higher). This puzzle result is not robust: the first attempt of the SOAP separate-state seed-1 run was above shared-state (70.1% against 58.5% in rounds 81–96; item 8). This condition is exploratory.
+7. **Separate optimizer states give no consistent result.** They are above shared-state by a little more than the noise for Adam seed 1 (+5.62, rounds 1–128) and SOAP seed 0 (+5.59, rounds 1–96; +4.83 over rounds 1–128, within noise). They are not above shared-state for Adam seed 0 or SOAP seed 1. For Muon, they are below shared-state by 8.16 points (seed 0) and 7.64 points (seed 1) over rounds 1–96, a little more than the noise. Over rounds 1–128, the gaps are 10.17 points (about twice the noise) and 9.18 points (a little more). Both Muon separate-state runs have lost their math learning. Seed 0 has 0% math training success from round 65 to round 128, with 85–95% of its math answers truncated. Seed 1 falls to 0.9% in rounds 97–112 and 2.3% in rounds 113–128, with 55–79% truncated from round 81. With separate states, puzzle training success is lower than with a shared state in the last blocks of all six pairs (in some earlier blocks it is higher). This puzzle result is not robust: the first attempt of the SOAP separate-state seed-1 run was above shared-state (70.1% against 58.5% in rounds 81–96; item 8). This condition is exploratory.
 8. **A restart of one run shows that puzzle noise can be large.** The SOAP separate-state seed-1 run was restarted from round 1 after a storage failure, with the same seed, items and settings. Over rounds 81–96, the two attempts differ by 2.6 points in math training success (33.9% against 36.5%), but by 26.9 points in puzzle training success (43.2% against 70.1%). The two attempts have the same configuration and item schedule, and the same results in round 1. Their code differs only in how checkpoints are saved, which does not change training. Thus GPU nondeterminism alone made a 26.9-point puzzle difference. The math gap (2.6) is within the math noise. Thus differences in puzzle training success between conditions, such as those in item 7, can come from noise alone. We do not treat single-seed puzzle effects on training success as beyond noise (Section 2.5).
 
 ## 2. Design
@@ -51,7 +51,7 @@ The pre-registered main hypothesis is about Adam. It states that shared-state tr
 
 A slowdown can have several causes: conflict between the math and puzzle gradients, a shared gradient clip, a shared optimizer state, or a lack of learning signal. For Adam, we predicted that a shared second moment makes the math update smaller by the factor √s (Section 2.5).
 
-This report covers Phase A of the study: the 1.7-billion-parameter model with thinking off. "Thinking off" means that the model answers without a separate reasoning trace. Later phases use thinking mode and a larger model.
+This report covers Phase A of the study: the 1.7-billion-parameter model with thinking off. "Thinking off" means that the model answers without a separate reasoning trace. A later phase (Phase B) uses the same model with thinking mode on. Two further phases with a larger model (Qwen3-4B) were cancelled on 13 December.
 
 ### 2.2 Conditions and contrasts
 
@@ -160,7 +160,7 @@ The **depth** is the largest gap in any stall. **Recovery** is the first 8-round
 
 ## 3. Data status
 
-Seventeen of the 19 Adam, SOAP and Muon runs (including the Adam repeat) are complete. The two Muon separate-state runs continue; the table gives their last round.
+All 19 Adam, SOAP and Muon runs (including the Adam repeat) are complete.
 
 | Optimizer | Condition | Seed 0: rounds (last held-out evaluation) | Seed 1: rounds (last held-out evaluation) |
 |---|---|---|---|
@@ -172,11 +172,9 @@ Seventeen of the 19 Adam, SOAP and Muon runs (including the Adam repeat) are com
 | SOAP | separate-state | **128** | **128** |
 | Muon | math-only | **128** | **128** |
 | Muon | shared-state | **128** | **128** |
-| Muon | separate-state | 106 (96) | 111 (96) |
+| Muon | separate-state | **128** | **128** |
 
 Bold = complete. The Adam repeat is complete (128 rounds). Appendix C lists the SGD runs.
-
-**Incomplete runs.** The Muon separate-state runs end at rounds 106 and 111 in this version. For their pairs, we report effects over rounds 1–96 and over all the rounds that both runs have, and we give R.
 
 **No archived attempts in this version.** A storage failure on the cluster stopped three runs during a checkpoint write. Each run then went on from an earlier checkpoint, or from round 1. The first version of this report used the archived attempts of these runs. Their new attempts are now complete, so this version uses the new attempts:
 
@@ -188,16 +186,7 @@ Bold = complete. The Adam repeat is complete (128 rounds). Appendix C lists the 
 
 For the SOAP separate-state run, both attempts start from round 1 and cover rounds 1–96 together. Section 1 (item 8) compares them. These details come from the run records, not from the build tables.
 
-**Status at 10:00 UTC on 12 December (at the data cutoff).** The two unfinished runs continue to round 128:
-
-| Run | Progress | Last saved checkpoint |
-|---|---|---|
-| Muon separate-state, seed 0 | round 107 (math training success still 0%) | round 96 |
-| Muon separate-state, seed 1 | round 112; round-112 evaluation running | round 96 |
-
-Muon rounds now take about 20 minutes, and each held-out evaluation takes 2–3 hours, because most answers reach the length limit. We expect seed 1 to finish on 12 December at about 20:00–22:00 UTC. Seed 0 may not finish within its 2-day job limit. If it does not, we will resubmit it from its round-112 checkpoint with its full optimizer state, and it will finish on 13 December. The final update follows about 4–6 hours after the last run.
-
-**Rounds after the last checkpoint.** The two incomplete runs have logged rounds after their last saved checkpoint. If a run stops before its next checkpoint, it runs these rounds again, and the final update will use the second run of them.
+**Muon separate-state, seed 0, ran in two jobs.** Its first job would have reached its time limit during the final evaluation. Thus we stopped it just after it saved its round-112 checkpoint, before any later round was saved. A new job loaded this checkpoint (fp32 weights and the full optimizer state) and ran rounds 113–128. Each round is in the logs once. Its held-out evaluations take up to 5.4 hours, because almost all its math answers reach the length limit.
 
 **Resumed runs.** Some runs resumed from full fp32 checkpoints with their optimizer state. We never resume from bf16 weights, and we never reset an optimizer state. A resumed run runs again the rounds after its last checkpoint. We use only the second run of these rounds. Because of GPU nondeterminism, the second run follows the same distribution as the first, not the same path.
 
@@ -389,10 +378,10 @@ A SOAP mixed round takes 1.6–2.3 times the time of the paired math-only round.
 | Math-only, seed 1 | 6.7 | 11.7 | 12.8 | 10.4 | 8.6 | 9.5 | 8.0 | 9.3 |
 | Shared-state, seed 0 | 6.1 / 11.7 | 10.1 / 34.7 | 15.0 / 44.5 | 14.7 / 43.0 | 16.7 / 41.8 | 16.2 / 38.1 | 18.4 / 41.1 | 14.1 / 34.2 |
 | Shared-state, seed 1 | 9.0 / 17.1 | 16.2 / 48.6 | 17.2 / 52.3 | 17.9 / 48.5 | 20.7 / 58.3 | 19.6 / 59.1 | 17.5 / 56.2 | 13.3 / 51.3 |
-| Separate-state, seed 0 | 5.1 / 14.9 | 10.8 / 25.1 | 11.3 / 28.9 | 2.7 / 32.0 | 0.0 / 29.8 | 0.0 / 30.0 | 0.0 / 23.8\* | — |
-| Separate-state, seed 1 | 7.2 / 13.3 | 14.4 / 31.2 | 15.8 / 36.6 | 9.9 / 27.4 | 5.3 / 28.0 | 2.1 / 27.8 | 0.9 / 38.5\* | — |
+| Separate-state, seed 0 | 5.1 / 14.9 | 10.8 / 25.1 | 11.3 / 28.9 | 2.7 / 32.0 | 0.0 / 29.8 | 0.0 / 30.0 | 0.0 / 22.9 | 0.0 / 20.0 |
+| Separate-state, seed 1 | 7.2 / 13.3 | 14.4 / 31.2 | 15.8 / 36.6 | 9.9 / 27.4 | 5.3 / 28.0 | 2.1 / 27.8 | 0.9 / 36.9 | 2.3 / 38.8 |
 
-Table 9. Muon training success per 16-round block, % (math / puzzle). \*Incomplete block (rounds 97–106, or 97–111). — = no data yet.
+Table 9. Muon training success per 16-round block, % (math / puzzle).
 
 | Contrast | Seed | R | Effect (points) | Round interval | Noise gap | Against noise |
 |---|---|---|---|---|---|---|
@@ -404,14 +393,14 @@ Table 9. Muon training success per 16-round block, % (math / puzzle). \*Incomple
 | interference | 1 | 128 | +6.79 | 5.16 to 8.94 | 4.85 | a little larger |
 | intervention | 0 | 96 | −8.16 | −12.17 to −4.04 | 4.62 | a little larger |
 | intervention | 1 | 96 | −7.64 | −11.89 to −3.94 | 4.62 | a little larger |
-| intervention | 0 | 106 | −9.33 | −13.44 to −5.11 | 4.85 | a little larger |
-| intervention | 1 | 111 | −8.95 | −13.01 to −5.38 | 4.85 | a little larger |
+| intervention | 0 | 128 | −10.17 | −13.78 to −6.56 | 4.85 | about twice |
+| intervention | 1 | 128 | −9.18 | −12.81 to −6.16 | 4.85 | a little larger |
 | residual | 0 | 96 | −2.56 | −5.05 to 0.11 | 4.62 | within |
 | residual | 1 | 96 | −0.83 | −3.23 to 1.54 | 4.62 | within |
-| residual | 0 | 106 | −2.59 | −5.14 to −0.25 | 4.85 | within |
-| residual | 1 | 111 | −1.74 | −4.05 to 0.65 | 4.85 | within |
+| residual | 0 | 128 | −3.12 | −5.02 to −0.89 | 4.85 | within |
+| residual | 1 | 128 | −2.39 | −4.66 to −0.31 | 4.85 | within |
 
-Table 10. Muon paired effects on math training success. For R = 106 and 111, we use the 1–128 noise gap.
+Table 10. Muon paired effects on math training success.
 
 **With puzzles, Muon math training success is higher on both seeds, a little beyond noise.** This result needs care, because Muon math-only training stops improving after 32–48 rounds. Two changes occur at the same time:
 
@@ -424,24 +413,24 @@ Table 10. Muon paired effects on math training success. For R = 106 and 111, we 
 
 **Muon shared-state runs also decline late.** In rounds 113–128, their math training success drops to 13–14% and their puzzle training success to 34–51%.
 
-**Muon separate-state runs lose their math learning earlier.** Separate-state seed 0 falls to 2.7% math training success in rounds 49–64 and to 0% from round 65 to round 106. Its share of truncated math answers rises from 16% (rounds 33–48) to 58% and then 90–95%. Separate-state seed 1 falls to 9.9%, 5.3%, 2.1% and 0.9% (rounds 97–111), with 77–79% truncated from round 81. Thus separate states are 8.16 and 7.64 points below shared-state over rounds 1–96, a little more than the noise. They are close to math-only (−2.56 and −0.83), which also declines. This pattern looks like the math-only collapse, but it starts earlier. Thus the negative Muon intervention may show this collapse rather than a cost of separate states as such. Their puzzle training success also stays lower: 24–39% in rounds 49–111, against 38–59% with a shared state in rounds 49–112.
+**Muon separate-state runs lose their math learning earlier.** Separate-state seed 0 falls to 2.7% math training success in rounds 49–64 and to 0% from round 65 to round 128. Its share of truncated math answers rises from 16% (rounds 33–48) to 58% and then 85–95%. Separate-state seed 1 falls to 9.9%, 5.3%, 2.1% and 0.9% (rounds 49–112), then 2.3% in rounds 113–128, with 55–79% truncated from round 81. Thus separate states are 8.16 and 7.64 points below shared-state over rounds 1–96, a little more than the noise, and 10.17 and 9.18 points below over rounds 1–128. They are close to math-only (−2.56 and −0.83 over rounds 1–96; −3.12 and −2.39 over rounds 1–128, within noise), which also declines. This pattern looks like the math-only collapse, but it starts earlier. Thus the negative Muon intervention may show this collapse rather than a cost of separate states as such. Their puzzle training success also stays lower: 20–39% in rounds 49–128, against 34–59% with a shared state.
 
 **Why does Muon lose its math learning? A check on the training logs.** We did this check after the first version of this report, on the existing logs, without new runs. It is post hoc and exploratory. We asked two questions. First, is the math update smaller on updates with no math gradient? Second, do answers get longer after the math gradient fades, or before?
 
 | Runs | Math update size, updates without a math gradient ÷ with one | Updates with no math gradient, rounds 1–16 → peak block | Math answer length (tokens), rounds 1–16 → 17–32 |
 |---|---|---|---|
 | Muon math-only, seeds 0 and 1 | 0.97 and 1.00 | 31% → 88%; 31% → 58% | 2,604 → 4,095; 2,463 → 4,144 |
-| Muon separate-state, seeds 0 and 1 | 0.98 and 0.94 | 41% → 100%; 23% → 95% | 1,911 → 2,946; 2,522 → 3,224 |
+| Muon separate-state, seeds 0 and 1 | 0.87 and 0.92 | 41% → 100%; 23% → 95% | 1,911 → 2,946; 2,522 → 3,224 |
 | Adam math-only, seeds 0 and 1 | 0.89 and 0.86 | 27% and 25%; falls to 12% and 19% | 1,838 → 1,863; 2,140 → 2,685 |
 | SOAP math-only, seeds 0 and 1 | 0.82 and 0.83 | 31% and 23%; falls to 16% and 17% | 1,747 → 1,985; 2,232 → 2,481 |
 
 Table 10a. Muon collapse check. For separate-state runs, the math update is the exact math part. We cannot split the Muon shared-state update exactly, so these runs are not shown. Build table: `muon_collapse.md`.
 
-- **Muon's math update keeps its full size when there is no math signal.** On updates with no math gradient, the Muon update is 0.94–1.00 of its size on updates with a gradient, pooled over the run (1.00–1.07 in single 16-round blocks). For Adam and SOAP, it is 0.82–0.89. Muon scales each update to a fixed size, so momentum from earlier updates moves the weights as far as a new gradient does. The difference from Adam is small while updates with no gradient are rare. It becomes important when most updates have no gradient, as in late Muon training (up to 88–100%).
-- **Answers get longer before the math signal fades.** In the Muon math-only runs, math answers grow by about 1,500 tokens from rounds 1–16 to rounds 17–32. Over the same rounds, the share of updates with no math gradient changes by only +7 and −8 points. Over 8-round blocks, this share does not predict a later rise in truncation (rank correlation −0.64 to +0.05 in the four Muon runs). Truncation does not clearly predict a later rise in this share either (−0.12 to +0.22). Adam and SOAP show a similar weak lead (+0.19 to +0.40). Thus neither lead is specific to Muon.
-- **In Muon runs, the share of updates with no math gradient and truncation rise together** (rank correlation 0.37–0.95). In Adam and SOAP math-only runs, they move in opposite directions (−0.75 to −0.18). Adam answers also get longer, but Adam math success rises, so its share of updates with no gradient falls.
+- **Muon's math update keeps its full size when there is no math signal.** Within each 16-round block, the Muon update on updates with no math gradient is 0.97–1.07 of its size on updates with a gradient. For Adam and SOAP, it is 0.71–0.98. Pooled over the run, the Muon ratio is 0.97 and 1.00 for math-only, and 0.87 and 0.92 for separate-state, against 0.82–0.89 for Adam and SOAP. The pooled ratio mixes early and late rounds. In the separate-state runs, most updates with no math gradient come late, when the Muon math update is smaller overall. Thus the per-block ratio is the fair comparison. Muon scales each update to a fixed size, so momentum from earlier updates moves the weights as far as a new gradient does. The difference from Adam is small while updates with no gradient are rare. It becomes important when most updates have no gradient, as in late Muon training (up to 88–100%).
+- **Answers get longer before the math signal fades.** In the Muon math-only runs, math answers grow by about 1,500 tokens from rounds 1–16 to rounds 17–32. Over the same rounds, the share of updates with no math gradient changes by only +7 and −8 points. Over 8-round blocks, this share does not predict a later rise in truncation (rank correlation −0.64 to −0.19 in the four Muon runs). Truncation does not clearly predict a later rise in this share either (−0.19 to +0.22). Adam and SOAP show a similar weak lead (+0.19 to +0.40). Thus neither lead is specific to Muon.
+- **In Muon runs, the share of updates with no math gradient and truncation rise together** (rank correlation 0.37–0.92). In Adam and SOAP math-only runs, they move in opposite directions (−0.75 to −0.18). Adam answers also get longer, but Adam math success rises, so its share of updates with no gradient falls.
 
-**What this means.** The data fit this order: Muon answers get longer early; truncated answers score zero; more math groups are all wrong; fewer updates have a math gradient. When the signal is gone, Muon still moves the weights at full size, and no math gradient corrects the direction. The data do not show why Muon answers get longer early. The update size alone cannot be the cause, because Muon steps are full size from the start, also when the math signal is strong. These are correlations over 14–16 blocks per run, so they do not prove the cause. A test needs new runs, for example Muon at a lower learning rate, or with no update when the math gradient is zero.
+**What this means.** The data fit this order: Muon answers get longer early; truncated answers score zero; more math groups are all wrong; fewer updates have a math gradient. When the signal is gone, Muon still moves the weights at full size, and no math gradient corrects the direction. The data do not show why Muon answers get longer early. The update size alone cannot be the cause, because Muon steps are full size from the start, also when the math signal is strong. These are correlations over 16 blocks per run, so they do not prove the cause. A test needs new runs, for example Muon at a lower learning rate, or with no update when the math gradient is zero.
 
 **Puzzles.** Muon learns the training puzzles less well than Adam and SOAP. Its shared-state puzzle training success peaks at 44.5% (seed 0) and 59.1% (seed 1).
 
@@ -452,9 +441,9 @@ Table 10a. Muon collapse check. For separate-state runs, the math update is the 
 | Seed | Contrast | Round 16 | Round 64 | Round 96 | Round 128 |
 |---|---|---|---|---|---|
 | 0 | shared-state − math-only | −3.0 (−6.2 to 0.4) / +10.0 | +2.2 (0.1 to 4.7) / +19.5 | +3.5 (1.1 to 6.4) / +21.4 | +2.2 (0.5 to 4.4) / +12.2 |
-| 0 | separate-state − math-only | −4.4 (−7.0 to −2.1) / +8.1 | −1.5 (−3.2 to 0.2) / +7.5 | −1.4 (−2.7 to −0.4) / +6.9 | — |
+| 0 | separate-state − math-only | −4.4 (−7.0 to −2.1) / +8.1 | −1.5 (−3.2 to 0.2) / +7.5 | −1.4 (−2.7 to −0.4) / +6.9 | −1.6 (−3.2 to −0.4) / +4.6 |
 | 1 | shared-state − math-only | −2.5 (−5.1 to −0.1) / +23.8 | +0.0 (−2.4 to 2.3) / +21.1 | +1.0 (−1.0 to 2.9) / +21.9 | +0.7 (−0.6 to 2.1) / +16.2 |
-| 1 | separate-state − math-only | +0.5 (−2.7 to 3.8) / +16.3 | −2.1 (−4.0 to −0.1) / +18.5 | −1.4 (−2.6 to −0.2) / +22.0 | — |
+| 1 | separate-state − math-only | +0.5 (−2.7 to 3.8) / +16.3 | −2.1 (−4.0 to −0.1) / +18.5 | −1.4 (−2.6 to −0.2) / +22.0 | −0.6 (−1.7 to 0.6) / +10.3 |
 
 Table 11. Muon held-out pass@1, paired by item: math difference in points (item interval) / puzzle difference in points. All puzzle item intervals exclude zero.
 
@@ -462,12 +451,12 @@ Table 11. Muon held-out pass@1, paired by item: math difference in points (item 
 
 - Both math-only seeds peak at round 16: 8.0% and 7.6%.
 - Both fall below the 4.1% level before training, from round 48 (seed 0) and round 64 (seed 1). At round 128, they score 1.6% and 1.3%.
-- The shared-state runs also fall: to 3.8% (seed 0) and 2.0% (seed 1) at round 128. The separate-state runs score 1.1% (seed 0) and 2.0% (seed 1) at round 64, and 0.0% (seed 0, 96% of answers truncated) and 0.8% (seed 1, 87% truncated) at round 96.
+- The shared-state runs also fall: to 3.8% (seed 0) and 2.0% (seed 1) at round 128. The separate-state runs score 1.1% (seed 0) and 2.0% (seed 1) at round 64, 0.0% (seed 0, 96% of answers truncated) and 0.8% (seed 1, 87% truncated) at round 96, and 0.0% (99% truncated) and 0.7% (42% truncated) at round 128.
 - At round 16, the mixed runs are mostly lower than the math-only runs. From round 48 on, shared-state seed 0 is 2–3.5 points higher, and seed 1 is within about 2 points. All these differences are within noise, except separate-state seed 0 at round 16 (−4.4), which is a little larger than the noise.
 
 **Truncation alone does not explain Muon's low held-out math.** Truncation of held-out math answers peaks at 44–47% in the math-only runs. For math-only seed 0, it falls from 44% at round 112 to 3% at round 128, but held-out math does not recover.
 
-**Puzzles.** With puzzles, Muon reaches a held-out puzzle pass@1 of 26.2% (seed 0) and 38.5% (seed 1) at its best evaluation. At round 128, they fall to 15.0% (seed 0) and 20.9% (seed 1).
+**Puzzles.** With puzzles, Muon reaches a held-out puzzle pass@1 of 26.2% (seed 0) and 38.5% (seed 1) at its best evaluation. At round 128, they fall to 15.0% (seed 0) and 20.9% (seed 1). With separate states, they reach 7.4% and 14.9% at round 128.
 
 ### 6.3 Cost
 
@@ -475,10 +464,11 @@ Table 11. Muon held-out pass@1, paired by item: math difference in points (item 
 |---|---|---|---|---|
 | Math-only | 406–583 | 514,742–636,286 | 4,021–4,971 / — | 23.1–31.5 (128 rounds) |
 | Shared-state | 564–689 | 703,801–817,757 | 3,063–4,171 / 2,217–2,436 | 30.5–37.7 (128 rounds) |
+| Separate-state | 788–848 | 957,644–1,009,238 | 5,081–5,785 / 2,100–2,401 | 42.0–48.2 (128 rounds) |
 
-Table 12. Muon cost, complete runs. The incomplete separate-state runs take 752–778 seconds per round (Appendix A).
+Table 12. Muon cost.
 
-Muon math-only rounds are the slowest math-only rounds, because their math answers are the longest (4,000–5,000 tokens). Muon shared-state puzzle answers average about 2,200–2,400 tokens, 1.6–2 times as long as Adam's. A shared-state round costs 1.2–1.4 times a math-only round, because the math-only answers are already long.
+Muon math-only rounds are the slowest math-only rounds, because their math answers are the longest (4,000–5,000 tokens). Muon shared-state puzzle answers average about 2,200–2,400 tokens, 1.6–2 times as long as Adam's. A shared-state round costs 1.2–1.4 times a math-only round, because the math-only answers are already long. The separate-state rounds are the slowest in the study, because most of their math answers reach the length limit.
 
 ## 7. Comparison across optimizers
 
@@ -506,7 +496,7 @@ One possible reason is that puzzle training changes general answer habits, such 
 **How large are the effects against noise?**
 
 - *Math training success, interference:* over rounds 1–96, only Adam seed 1 (−6.01) and the two Muon seeds (+5.60, +6.81) are beyond noise, and only a little. Over rounds 1–64 and 1–128, the same runs are beyond noise, except Muon seed 0 over rounds 1–64.
-- *Math training success, separate states:* Adam seed 1 (+5.62 over shared-state, rounds 1–128) and SOAP seed 0 (+5.59, rounds 1–96) are a little beyond noise in favour of separate states. Over rounds 1–128, SOAP seed 0 (+4.83) is within noise. The two Muon seeds (−8.16 and −7.64, rounds 1–96) are a little beyond noise against them.
+- *Math training success, separate states:* Adam seed 1 (+5.62 over shared-state, rounds 1–128) and SOAP seed 0 (+5.59, rounds 1–96) are a little beyond noise in favour of separate states. Over rounds 1–128, SOAP seed 0 (+4.83) is within noise. The two Muon seeds (−8.16 and −7.64, rounds 1–96) are a little beyond noise against them. Over rounds 1–128, Muon seed 0 (−10.17) is about twice the noise, and seed 1 (−9.18) is a little beyond it.
 - *Held-out math, at the rounds in Tables 3, 7 and 11 (16, 64, 96 and 128):* Adam seed 0 with puzzles is about twice the noise at rounds 96 and 128, and a little larger at round 64 (+4.8). SOAP seed 0 (round 128), SOAP seed 1 (rounds 96 and 128) and SOAP separate-state seed 0 (round 96, +6.1) are a little larger than the noise. One negative effect is also a little larger than the noise: Muon separate-state seed 0 at round 16 (−4.4).
 - *Held-out math, at the other evaluation rounds:* further positive effects of 4.5–8.0 points are a little larger than the noise: Adam seed 0 (rounds 80 and 112), SOAP seed 0 with a shared state (round 112) and with separate states (rounds 48, 80 and 112), and SOAP seed 1 with a shared state (rounds 80 and 112) and with separate states (round 112). One negative effect is a little larger than the noise: Adam seed 1 at round 48 (−4.7).
 - *Single blocks and panel:* SOAP seed 0 trails by 8.1 points in rounds 81–96, a little more than the largest block gap (7.7). Adam seed 0 and SOAP seed 1 panel math at round 128 (+8.8 each) are a little larger than the panel gap (6.4).
@@ -520,12 +510,11 @@ Adam and SOAP improve held-out math, to 6.2–16.0% at round 128 from 4.1% befor
 
 - **The learning rates match policy drift, not reward.** Muon runs one grid point below a rate that was unstable. Its math-only collapse (longer answers, fading signal) looks like that instability. The Muon separate-state runs collapse in the same way, but earlier (Section 6.1). Thus the Muon rate may be near the edge of stability. We did not test other rates, schedules or Muon variants.
 - **SOAP runs below matched drift.** It still reaches a held-out math level as high as Adam's (up to 15.4% at round 128).
-- **The length limit acts unequally over time.** At round 64, 20–41% of held-out math answers are truncated in the Muon math-only and shared-state runs (17% and 84% in the separate-state runs), against 2–21% for Adam and SOAP. At round 128, 5–29% of Adam and SOAP answers are truncated, against 3% and 14% for the Muon math-only runs.
+- **The length limit acts unequally over time.** At round 64, 20–41% of held-out math answers are truncated in the Muon math-only and shared-state runs (17% and 84% in the separate-state runs), against 2–21% for Adam and SOAP. At round 128, 5–29% of Adam and SOAP answers are truncated, against 3% and 14% for the Muon math-only runs and 99% and 42% for the Muon separate-state runs.
 - **Few seeds and one learning rate per optimizer.**
 
 ## 8. Limitations
 
-- **Incomplete data.** The two Muon separate-state runs have not reached round 128 (106 and 111 rounds). Their effects over all rounds use shorter horizons, which are not directly comparable with 128-round effects.
 - **Few seeds.** We have two seeds per condition. Neither the round intervals nor the item intervals include seed-to-seed variation or GPU nondeterminism.
 - **GPU noise.** The repeat and its original differ by about 4–5 points on math training success, by up to 7.7 points in a single 16-round block, by up to 4.3 points on held-out math, and by 6.4 points on panel math. They also differ in answer length: at rounds 112 and 128, the repeat truncates 5% of held-out math answers, against 20–22% for its original. Most single-seed math effects in this report are within this noise. The noise reference is one Adam math-only pair. We do not know whether the noise is the same for other optimizers or for the mixed runs. The mean of two seeds has less noise than one seed, but one repeat cannot measure how much less.
 - **Restarted and resumed runs.** Storage failures stopped several runs (Section 3). Resumed runs always restarted from full fp32 checkpoints with their optimizer state. One restart from round 1 shows that puzzle training success can differ by up to 26.9 points between two runs with the same seed.
@@ -533,14 +522,14 @@ Adam and SOAP improve held-out math, to 6.2–16.0% at round 128 from 4.1% befor
 - **Learning rates.** SOAP runs below matched drift. Muon runs one grid point below an unstable rate.
 - **State and clip.** The separate-state condition changes both the optimizer state and the clip. The current data cannot separate their effects.
 - **No puzzle-only runs.** We cannot say whether math slows puzzle learning.
-- **Scope.** All results are for Qwen3-1.7B with thinking off.
+- **Scope.** All results are for Qwen3-1.7B with thinking off. Phase B (thinking on) is not in this report. The phases with Qwen3-4B were cancelled.
 - **No tuning on held-out data.** Learning rates, decoding limits and puzzle difficulty came from training and development items only.
 
-## 9. What the final update will add
+## 9. Analyses not yet done
 
-- Complete 128-round pairs for the Muon separate-state runs. Adam and SOAP are already complete in this version.
+This version has all Phase A training data. These analyses are not yet done:
+
 - More noise references from the storage failures, including the two attempts of the SOAP separate-state seed-1 run, which overlap in rounds 1–96. A failed attempt and its resumed or restarted run cover some of the same rounds from the same state. Together with the Adam repeat, they give a better estimate of GPU noise.
-- The common panel at round 128 for every run (Appendix B).
 - A test of the Muon collapse order (Section 6.1) on all complete runs, with per-run block counts and the length of each answer, not only the block mean.
 - Shadow optimizer states. These are extra optimizer states that replay each run's gradients under the other state and clip choices, without changing training. They separate the effect of the shared state from the effect of the shared clip.
 
@@ -565,10 +554,10 @@ Adam and SOAP improve held-out math, to 6.2–16.0% at round 128 from 4.1% befor
 | Muon | math-only, 1 | 128 | 636,286 | 583 | 4,971 / — | 31.5 |
 | Muon | shared-state, 0 | 128 | 703,801 | 564 | 3,063 / 2,436 | 30.5 |
 | Muon | shared-state, 1 | 128 | 817,757 | 689 | 4,171 / 2,217 | 37.7 |
-| Muon | separate-state, 0 | 106 | 925,202 | 778 | 5,456 / 1,772 | 33.4 |
-| Muon | separate-state, 1 | 111 | 902,338 | 752 | 4,800 / 2,249 | 31.7 |
+| Muon | separate-state, 0 | 128 | 1,009,238 | 848 | 5,785 / 2,100 | 48.2 |
+| Muon | separate-state, 1 | 128 | 957,644 | 788 | 5,081 / 2,401 | 42.0 |
 
-Table A1. Cost per run. GPU-hours cover training rounds and held-out evaluation over the rounds used in this report. They do not include start-up, checkpoint time, or rounds that were run again after a resume. Phase A has used 561.1 such GPU-hours so far, including the SGD runs.
+Table A1. Cost per run. GPU-hours cover training rounds and held-out evaluation over the rounds used in this report. They do not include start-up, checkpoint time, or rounds that were run again after a resume. Phase A used 586.2 such GPU-hours, including the SGD runs.
 
 Checkpoints hold fp32 weights, the optimizer state and diagnostic buffers. From the run records, they take about 20–126 GB per run. The SOAP separate-state checkpoint is the largest (about 126 GB), because it keeps two full SOAP states.
 
@@ -576,18 +565,18 @@ Checkpoints hold fp32 weights, the optimizer state and diagnostic buffers. From 
 
 The common panel is a fixed set of items that we did not screen for difficulty: 64 math items and 62 puzzle items. We evaluate it before training, at round 64 and at round 128. It shows performance on a typical, easier mix of items. Before training, the model scores 13.3% on panel math and 3.7% on panel puzzles.
 
-| Optimizer, seed | Math-only, round 64 | Shared-state, round 64 | Math-only, round 128 | Shared-state, round 128 |
-|---|---|---|---|---|
-| Adam, 0 | 19.0 / 3.7 | 24.4 / 24.6 | 14.5 / 5.3 | 23.2 / 26.0 |
-| Adam, 1 | 20.8 / 4.5 | 20.3 / 21.0 | 19.8 / 3.6 | 23.9 / 26.6 |
-| SOAP, 0 | 18.6 / 1.6 | 20.1 / 19.6 | 21.1 / 0.4 | 23.1 / 27.0 |
-| SOAP, 1 | 17.9 / 4.2 | 23.2 / 21.8 | 15.5 / 3.5 | 24.3 / 25.3 |
-| Muon, 0 | 6.3 / 5.0 | 11.1 / 9.5 | 5.3 / 4.1 | 3.5 / 3.0 |
-| Muon, 1 | 10.5 / 5.3 | 15.2 / 11.3 | 7.2 / 3.5 | 7.7 / 6.5 |
+| Optimizer, seed | Math-only, round 64 | Shared-state, round 64 | Math-only, round 128 | Shared-state, round 128 | Separate-state, round 128 |
+|---|---|---|---|---|---|
+| Adam, 0 | 19.0 / 3.7 | 24.4 / 24.6 | 14.5 / 5.3 | 23.2 / 26.0 | 16.7 / 24.9 |
+| Adam, 1 | 20.8 / 4.5 | 20.3 / 21.0 | 19.8 / 3.6 | 23.9 / 26.6 | 20.1 / 21.9 |
+| SOAP, 0 | 18.6 / 1.6 | 20.1 / 19.6 | 21.1 / 0.4 | 23.1 / 27.0 | 22.2 / 24.2 |
+| SOAP, 1 | 17.9 / 4.2 | 23.2 / 21.8 | 15.5 / 3.5 | 24.3 / 25.3 | 20.1 / 17.3 |
+| Muon, 0 | 6.3 / 5.0 | 11.1 / 9.5 | 5.3 / 4.1 | 3.5 / 3.0 | 0.0 / 0.3 |
+| Muon, 1 | 10.5 / 5.3 | 15.2 / 11.3 | 7.2 / 3.5 | 7.7 / 6.5 | 1.0 / 10.9 |
 
 Table B1. Panel pass@1, % (math / puzzle). The Adam repeat scores 18.9 / 4.2 at round 64 and 20.9 / 1.7 at round 128.
 
-**Panel math differences are mostly within noise.** The Adam repeat differs from its original by 6.4 points of panel math at round 128. At round 128, panel math with puzzles is 2.1–8.8 points higher for Adam and SOAP. Only Adam seed 0 and SOAP seed 1 (+8.8 each) are a little larger than this noise. Differences are computed from unrounded values. With puzzles, panel puzzle success rises to 20–27% for Adam and SOAP. The Muon seed-0 shared-state run falls to 3.5% panel math and 3.0% panel puzzles at round 128.
+**Panel math differences are mostly within noise.** The Adam repeat differs from its original by 6.4 points of panel math at round 128. At round 128, panel math with puzzles is 2.1–8.8 points higher for Adam and SOAP. Only Adam seed 0 and SOAP seed 1 (+8.8 each) are a little larger than this noise. Differences are computed from unrounded values. With puzzles, panel puzzle success rises to 20–27% for Adam and SOAP. The Muon seed-0 shared-state run falls to 3.5% panel math and 3.0% panel puzzles at round 128. With separate states, panel math at round 128 is 0.3–4.6 points above math-only for Adam and SOAP, and 5.3 and 6.2 points below it for Muon. All these are within the panel noise (6.4).
 
 ## Appendix C. SGD (exploratory)
 
@@ -604,9 +593,9 @@ SGD with momentum (learning rate 2.5e-3) was in the original plan. We removed it
 One build script makes all numbers, tables and figures in this report. It reads the exported training logs, drops rounds that a resumed run ran again, applies `build/validity.json`, and writes the tables and figures. It makes no network calls. From the study folder:
 
 ```bash
-PYTHONPATH=code ~/.venvs/qis-analysis/bin/python reports/intermediate/build/make_all.py --export artifacts/results/boi-A-export8/export
+PYTHONPATH=code ~/.venvs/qis-analysis/bin/python reports/intermediate/build/make_all.py --export artifacts/results/boi-A-export9/export
 PYTHONPATH=code ~/.venvs/qis-analysis/bin/python reports/intermediate/build/test_analysis.py   # 11 tests
-PYTHONPATH=code ~/.venvs/qis-analysis/bin/python reports/intermediate/build/muon_collapse.py --export artifacts/results/boi-A-export8/export   # Table 10a
+PYTHONPATH=code ~/.venvs/qis-analysis/bin/python reports/intermediate/build/muon_collapse.py --export artifacts/results/boi-A-export9/export   # Table 10a
 ```
 
 The archived attempts are exported to `export_archive/`, next to the export; this version does not use them. `reports/intermediate/build/README.md` describes the environment and the export. The build tables are in `reports/intermediate/build/out/`.

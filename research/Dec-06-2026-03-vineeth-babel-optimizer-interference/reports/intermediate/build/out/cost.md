@@ -23,9 +23,9 @@ GPU-hours = (round seconds + held-out eval seconds) / 3600, one GPU per run; sta
 | A-muon-H-s1 | DONE | 128 | 636286 | 583 | 4971 | n/a | 31.54 | 31.54 | 2 |
 | A-muon-HR-s0 | DONE | 128 | 703801 | 564 | 3063 | 2436 | 30.51 | 30.51 | 1 |
 | A-muon-HR-s1 | DONE | 128 | 817757 | 689 | 4171 | 2217 | 37.71 | 37.71 | 3 |
-| A-muon-HRsep-s0 | incomplete | 106 | 925202 | 778 | 5456 | 1772 | 33.40 | 33.40 | 4 |
-| A-muon-HRsep-s1 | incomplete | 111 | 902338 | 752 | 4800 | 2249 | 31.74 | 31.74 | 2 |
+| A-muon-HRsep-s0 | DONE | 128 | 1009238 | 848 | 5785 | 2100 | 48.23 | 48.23 | 5 |
+| A-muon-HRsep-s1 | DONE | 128 | 957644 | 788 | 5081 | 2401 | 42.04 | 42.04 | 2 |
 | A-adam-H-s0-rep | DONE | 128 | 337638 | 265 | 2638 | n/a | 13.70 | 13.70 | 1 |
 
-Total GPU-hours (valid): 561.1; logged incl. dropped: 563.5.
+Total GPU-hours (valid): 586.2; logged incl. dropped: 588.7.
 Representative optimizer for the tokens figure: adam.

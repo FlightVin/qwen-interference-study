@@ -158,14 +158,16 @@ Mean over the block's valid rounds of per-round success on the round's training 
 | A-muon-HRsep-s0 | 49-64 | 2.7 | 32.0 | 57.5 |  |
 | A-muon-HRsep-s0 | 65-80 | 0.0 | 29.8 | 94.4 |  |
 | A-muon-HRsep-s0 | 81-96 | 0.0 | 30.0 | 95.3 |  |
-| A-muon-HRsep-s0 | 97-106 | 0.0 | 23.8 | 90.5 | partial |
+| A-muon-HRsep-s0 | 97-112 | 0.0 | 22.9 | 89.6 |  |
+| A-muon-HRsep-s0 | 113-128 | 0.0 | 20.0 | 84.9 |  |
 | A-muon-HRsep-s1 | 1-16 | 7.2 | 13.3 | 2.4 |  |
 | A-muon-HRsep-s1 | 17-32 | 14.4 | 31.2 | 5.1 |  |
 | A-muon-HRsep-s1 | 33-48 | 15.8 | 36.6 | 10.3 |  |
 | A-muon-HRsep-s1 | 49-64 | 9.9 | 27.4 | 12.8 |  |
 | A-muon-HRsep-s1 | 65-80 | 5.3 | 28.0 | 42.1 |  |
 | A-muon-HRsep-s1 | 81-96 | 2.1 | 27.8 | 79.3 |  |
-| A-muon-HRsep-s1 | 97-111 | 0.9 | 38.5 | 76.5 | partial |
+| A-muon-HRsep-s1 | 97-112 | 0.9 | 36.9 | 75.5 |  |
+| A-muon-HRsep-s1 | 113-128 | 2.3 | 38.8 | 54.9 |  |
 | A-adam-H-s0-rep | 1-16 | 6.3 | n/a | 0.9 |  |
 | A-adam-H-s0-rep | 17-32 | 12.1 | n/a | 1.4 |  |
 | A-adam-H-s0-rep | 33-48 | 19.8 | n/a | 2.4 |  |

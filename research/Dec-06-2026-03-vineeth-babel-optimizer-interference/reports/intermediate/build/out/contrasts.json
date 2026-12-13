@@ -1421,7 +1421,7 @@
    "horizon": 64,
    "seed": 0,
    "R": 64,
-   "n_valid_x": 106,
+   "n_valid_x": 128,
    "n_valid_ref": 128,
    "effect": -4.00390625,
    "ci95": [
@@ -1438,7 +1438,7 @@
    "horizon": 64,
    "seed": 1,
    "R": 64,
-   "n_valid_x": 111,
+   "n_valid_x": 128,
    "n_valid_ref": 128,
    "effect": -3.23486328125,
    "ci95": [
@@ -1473,7 +1473,7 @@
    "horizon": 96,
    "seed": 0,
    "R": 96,
-   "n_valid_x": 106,
+   "n_valid_x": 128,
    "n_valid_ref": 128,
    "effect": -8.162434895833334,
    "ci95": [
@@ -1490,7 +1490,7 @@
    "horizon": 96,
    "seed": 1,
    "R": 96,
-   "n_valid_x": 111,
+   "n_valid_x": 128,
    "n_valid_ref": 128,
    "effect": -7.6416015625,
    "ci95": [
@@ -1524,15 +1524,15 @@
    "contrast": "intervention",
    "horizon": "common_max",
    "seed": 0,
-   "R": 106,
-   "n_valid_x": 106,
+   "R": 128,
+   "n_valid_x": 128,
    "n_valid_ref": 128,
-   "effect": -9.330778301886792,
+   "effect": -10.16845703125,
    "ci95": [
-    -13.437499999999996,
-    -5.113686615566045
+    -13.775787353515625,
+    -6.561279296875
    ],
-   "boot_sd": 2.149665654338557,
+   "boot_sd": 1.886689614161733,
    "reason": null,
    "pairing_mismatch_rounds": []
   },
@@ -1541,15 +1541,15 @@
    "contrast": "intervention",
    "horizon": "common_max",
    "seed": 1,
-   "R": 111,
-   "n_valid_x": 111,
+   "R": 128,
+   "n_valid_x": 128,
    "n_valid_ref": 128,
-   "effect": -8.952702702702704,
+   "effect": -9.1796875,
    "ci95": [
-    -13.013971002252251,
-    -5.3839386261261275
+    -12.811279296875,
+    -6.158447265625
    ],
-   "boot_sd": 1.969396649297698,
+   "boot_sd": 1.695750663838597,
    "reason": null,
    "pairing_mismatch_rounds": []
   },
@@ -1559,17 +1559,17 @@
    "horizon": "common_max",
    "seed": "mean",
    "n_seeds": 2,
-   "R": 106,
-   "effect": -9.028596698113208,
+   "R": 128,
+   "effect": -9.674072265625,
    "ci95": [
-    -11.914523142688678,
-    -6.23157429245283
+    -12.396316528320312,
+    -7.4248504638671875
    ],
+   "reason": null,
    "seed_effects": [
-    -9.330778301886792,
-    -8.726415094339623
-   ],
-   "reason": "seeds recomputed at the smaller common horizon R=106"
+    -10.16845703125,
+    -9.1796875
+   ]
   },
   {
    "optimizer": "muon",
@@ -1577,7 +1577,7 @@
    "horizon": 64,
    "seed": 0,
    "R": 64,
-   "n_valid_x": 106,
+   "n_valid_x": 128,
    "n_valid_ref": 128,
    "effect": -1.13525390625,
    "ci95": [
@@ -1594,7 +1594,7 @@
    "horizon": 64,
    "seed": 1,
    "R": 64,
-   "n_valid_x": 111,
+   "n_valid_x": 128,
    "n_valid_ref": 128,
    "effect": 1.42822265625,
    "ci95": [
@@ -1629,7 +1629,7 @@
    "horizon": 96,
    "seed": 0,
    "R": 96,
-   "n_valid_x": 106,
+   "n_valid_x": 128,
    "n_valid_ref": 128,
    "effect": -2.5634765625,
    "ci95": [
@@ -1646,7 +1646,7 @@
    "horizon": 96,
    "seed": 1,
    "R": 96,
-   "n_valid_x": 111,
+   "n_valid_x": 128,
    "n_valid_ref": 128,
    "effect": -0.830078125,
    "ci95": [
@@ -1680,15 +1680,15 @@
    "contrast": "residual",
    "horizon": "common_max",
    "seed": 0,
-   "R": 106,
-   "n_valid_x": 106,
+   "R": 128,
+   "n_valid_x": 128,
    "n_valid_ref": 128,
-   "effect": -2.5943396226415096,
+   "effect": -3.125,
    "ci95": [
-    -5.144641804245283,
-    -0.25022110849056806
+    -5.017395019531249,
+    -0.8909606933593759
    ],
-   "boot_sd": 1.2572707233016576,
+   "boot_sd": 1.052691177683398,
    "reason": null,
    "pairing_mismatch_rounds": []
   },
@@ -1697,15 +1697,15 @@
    "contrast": "residual",
    "horizon": "common_max",
    "seed": 1,
-   "R": 111,
-   "n_valid_x": 111,
+   "R": 128,
+   "n_valid_x": 128,
    "n_valid_ref": 128,
-   "effect": -1.7384572072072073,
+   "effect": -2.386474609375,
    "ci95": [
-    -4.047191722972973,
-    0.6545608108108109
+    -4.657440185546874,
+    -0.3108215332031275
    ],
-   "boot_sd": 1.2072672215162434,
+   "boot_sd": 1.119583703054865,
    "reason": null,
    "pairing_mismatch_rounds": []
   },
@@ -1715,17 +1715,17 @@
    "horizon": "common_max",
    "seed": "mean",
    "n_seeds": 2,
-   "R": 106,
-   "effect": -1.9899764150943398,
+   "R": 128,
+   "effect": -2.7557373046875,
    "ci95": [
-    -3.67786335495283,
-    -0.3868477299528308
+    -4.269790649414062,
+    -1.2297058105468759
    ],
+   "reason": null,
    "seed_effects": [
-    -2.5943396226415096,
-    -1.3856132075471699
-   ],
-   "reason": "seeds recomputed at the smaller common horizon R=106"
+    -3.125,
+    -2.386474609375
+   ]
   }
  ],
  "replicate": [

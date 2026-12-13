@@ -118,12 +118,12 @@ Effect = mean over rounds 1..R of (condition - reference). Negative = condition 
 | muon | interference (HR - H) | 0 | 128 | 7.04 | [4.48, 10.10] |  |  |
 | muon | interference (HR - H) | 1 | 128 | 6.79 | [5.16, 8.94] |  |  |
 | muon | interference (HR - H) | mean | 128 | 6.92 | [5.39, 8.88] | 7.04, 6.79 |  |
-| muon | intervention (HRsep - HR) | 0 | 106 | -9.33 | [-13.44, -5.11] |  |  |
-| muon | intervention (HRsep - HR) | 1 | 111 | -8.95 | [-13.01, -5.38] |  |  |
-| muon | intervention (HRsep - HR) | mean | 106 | -9.03 | [-11.91, -6.23] | -9.33, -8.73 | seeds recomputed at the smaller common horizon R=106 |
-| muon | residual (HRsep - H) | 0 | 106 | -2.59 | [-5.14, -0.25] |  |  |
-| muon | residual (HRsep - H) | 1 | 111 | -1.74 | [-4.05, 0.65] |  |  |
-| muon | residual (HRsep - H) | mean | 106 | -1.99 | [-3.68, -0.39] | -2.59, -1.39 | seeds recomputed at the smaller common horizon R=106 |
+| muon | intervention (HRsep - HR) | 0 | 128 | -10.17 | [-13.78, -6.56] |  |  |
+| muon | intervention (HRsep - HR) | 1 | 128 | -9.18 | [-12.81, -6.16] |  |  |
+| muon | intervention (HRsep - HR) | mean | 128 | -9.67 | [-12.40, -7.42] | -10.17, -9.18 |  |
+| muon | residual (HRsep - H) | 0 | 128 | -3.12 | [-5.02, -0.89] |  |  |
+| muon | residual (HRsep - H) | 1 | 128 | -2.39 | [-4.66, -0.31] |  |  |
+| muon | residual (HRsep - H) | mean | 128 | -2.76 | [-4.27, -1.23] | -3.12, -2.39 |  |
 
 ## Replicate (same seed, GPU nondeterminism reference)
 

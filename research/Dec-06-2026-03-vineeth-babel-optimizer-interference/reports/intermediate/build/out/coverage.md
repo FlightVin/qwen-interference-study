@@ -1,4 +1,4 @@
-# Coverage (export 2026-12-12T09:57:06Z)
+# Coverage (export 2026-12-13T00:45:14Z)
 
 Valid rounds = last round of the contiguous logged prefix, capped by build/validity.json (rounds after a run's last committed checkpoint are dropped; they will be recomputed). Only valid rounds, steps, groups and evals are used anywhere in this build.
 
@@ -26,6 +26,6 @@ Valid rounds = last round of the contiguous logged prefix, capped by build/valid
 | A-muon-H-s1 | muon | H | 1 | DONE | 128 | 128 | 0 | 128 | 512 |
 | A-muon-HR-s0 | muon | HR | 0 | DONE | 128 | 128 | 0 | 128 | 512 |
 | A-muon-HR-s1 | muon | HR | 1 | DONE | 128 | 128 | 0 | 128 | 512 |
-| A-muon-HRsep-s0 | muon | HRsep | 0 | incomplete | 106 | 106 | 0 | 96 | 424 |
-| A-muon-HRsep-s1 | muon | HRsep | 1 | incomplete | 111 | 111 | 0 | 96 | 444 |
+| A-muon-HRsep-s0 | muon | HRsep | 0 | DONE | 128 | 128 | 0 | 128 | 512 |
+| A-muon-HRsep-s1 | muon | HRsep | 1 | DONE | 128 | 128 | 0 | 128 | 512 |
 | A-adam-H-s0-rep | adam | H | 0 | DONE | 128 | 128 | 0 | 128 | 512 |

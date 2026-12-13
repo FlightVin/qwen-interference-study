@@ -1,6 +1,6 @@
 {
- "export": "artifacts/results/boi-A-export8/export",
- "export_time": "2026-12-12T09:57:06Z",
+ "export": "artifacts/results/boi-A-export9/export",
+ "export_time": "2026-12-13T00:45:14Z",
  "runs": [
   {
    "run": "A-sgd-H-s0",
@@ -338,14 +338,14 @@
    "condition": "HRsep",
    "seed": 0,
    "replicate": false,
-   "status": "incomplete",
-   "logged_rounds": 106,
-   "valid_rounds": 106,
+   "status": "DONE",
+   "logged_rounds": 128,
+   "valid_rounds": 128,
    "validity_rule_applied": false,
    "rounds_dropped": 0,
-   "last_heldout_eval_round": 96,
-   "valid_steps": 424,
-   "done": false
+   "last_heldout_eval_round": 128,
+   "valid_steps": 512,
+   "done": true
   },
   {
    "run": "A-muon-HRsep-s1",
@@ -353,14 +353,14 @@
    "condition": "HRsep",
    "seed": 1,
    "replicate": false,
-   "status": "incomplete",
-   "logged_rounds": 111,
-   "valid_rounds": 111,
+   "status": "DONE",
+   "logged_rounds": 128,
+   "valid_rounds": 128,
    "validity_rule_applied": false,
    "rounds_dropped": 0,
-   "last_heldout_eval_round": 96,
-   "valid_steps": 444,
-   "done": false
+   "last_heldout_eval_round": 128,
+   "valid_steps": 512,
+   "done": true
   },
   {
    "run": "A-adam-H-s0-rep",
