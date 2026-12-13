@@ -267,3 +267,4 @@
 - [x] 21:40Z (12 Dec) hourly review (s0 final evaluation 2.4 h)
 - [x] 22:40Z (12 Dec) hourly review (s0 final evaluation 3.4 h)
 - [x] 23:40Z (12 Dec) hourly review (s0 final evaluation 4.4 h; own reference 3.8–6.9 h → end by ≈ 02:10Z; stall check at ≈ 03:00Z)
+- [x] 00:40Z (13 Dec) hourly review (s0 final evaluation 5.4 h; GPU busy)
