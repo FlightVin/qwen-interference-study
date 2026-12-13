@@ -281,6 +281,8 @@ def main():
     ap.add_argument("--stop-margin-min", type=float, default=0.0, help="planned stop before the job end (0 = off)")
     ap.add_argument("--stop-eval-default-min", type=float, default=360.0, help="eval time assumed before one is seen")
     ap.add_argument("--nfs-gbps", type=float, default=0.1, help="assumed NFS copy rate for the planned stop (GB/s)")
+    ap.add_argument("--allow-fresh-restart", type=int, default=0,
+                    help="start from round 0 although the run has logged rounds or a checkpoint lineage (owner decision)")
     a = ap.parse_args()
 
     signal.signal(signal.SIGUSR1, _on_usr1)
@@ -335,8 +337,44 @@ def main():
     local_base = Path(a.local_root) / a.run_id if a.local_root else None
     save_base = local_base if local_base is not None else run_dir
     res_dir = run_dir.parent / "_nfs_reservations"
-    res_base, _, record["resume_source"] = CS.choose_resume(local_base, run_dir, separate)
+    import uuid as _uuid
+    record["startup_cleanup"] = {}
+    for nm, b in (("local", local_base), ("nfs", run_dir)):
+        if b is not None:
+            record["startup_cleanup"][nm] = {"partials_removed": CS.clean_partials(b),
+                                             "ckpt_old_restored": CS.recover_old(b, separate)}
+    CS.release_nfs(res_dir, a.run_id)           # a claim left by this run's previous (killed) process
+    chain = CS.lineage_chain(run_dir)
+    res_base, res_round, record["resume_source"] = CS.choose_resume(local_base, run_dir, separate, chain)
+    logged = 0
+    if (run_dir / "rounds.jsonl").exists():
+        for l in (run_dir / "rounds.jsonl").read_text().splitlines():
+            try:
+                logged = max(logged, int(json.loads(l).get("round", 0)))
+            except Exception:
+                pass
+    if res_base is None and (chain or logged > 0) and not a.allow_fresh_restart:
+        print(f"[run] ABORT: no usable checkpoint on this node ({os.uname().nodename}) or NFS, but the run has "
+              f"{logged} logged rounds and a lineage of {len(chain)} saves (see ckpt_lineage.jsonl, ckpt_nodes.jsonl). "
+              f"Not restarting from round 0 without an owner decision (--allow-fresh-restart 1).", flush=True)
+        sys.exit(75)
     meta = load_ckpt(res_base, trainer) if res_base is not None else None
+    if meta is not None:
+        cur_uuid = meta.get("uuid")
+        if cur_uuid is None:                     # checkpoint written before lineage existed: anchor it
+            cur_uuid = "legacy-" + _uuid.uuid4().hex
+        CS.lineage_append(run_dir, {"uuid": cur_uuid, "parent": meta.get("parent"), "round": meta["round"],
+                                    "event": "resume", "source": record["resume_source"].get("chosen"),
+                                    "host": os.uname().nodename, "slurm_job": os.environ.get("SLURM_JOB_ID"),
+                                    "time": time.time()})
+    else:
+        cur_uuid = "fresh-" + _uuid.uuid4().hex   # a fresh start orphans every older checkpoint of this run
+        CS.lineage_append(run_dir, {"uuid": cur_uuid, "parent": None, "round": 0, "event": "fresh",
+                                    "host": os.uname().nodename, "slurm_job": os.environ.get("SLURM_JOB_ID"),
+                                    "time": time.time()})
+    if local_base is not None and res_base is not local_base and (local_base / "ckpt").exists():
+        shutil.rmtree(local_base / "ckpt", ignore_errors=True)   # older or off-lineage local copy: never used again
+        record["resume_source"]["local_removed"] = True
     if local_base is not None:
         local_base.mkdir(parents=True, exist_ok=True)
         jl_append(run_dir / "ckpt_nodes.jsonl", {"host": os.uname().nodename, "path": str(local_base),
@@ -389,8 +427,29 @@ def main():
     record["resumed_from_round"] = start
     job_end = CS.job_end_epoch(os.environ.get("SLURM_JOB_ID")) if a.stop_margin_min > 0 else None
     record["job_end_epoch"] = job_end
-    max_round_s, max_eval_s = 0.0, 0.0
+    if a.stop_margin_min > 0 and job_end is None:
+        print("[run] WARNING: job end time unknown; planned stops are off for this job", flush=True)
+    max_round_s, max_eval_s = 0.0, 0.0           # seeded from this run's earlier jobs (logs truncated to `start`)
+    for fn, key in (("rounds.jsonl", "round"), ("evals.jsonl", "eval")):
+        if (run_dir / fn).exists():
+            for l in (run_dir / fn).read_text().splitlines():
+                try:
+                    v = float(json.loads(l).get("seconds", 0.0))
+                except Exception:
+                    continue
+                if key == "round":
+                    max_round_s = max(max_round_s, v)
+                else:
+                    max_eval_s = max(max_eval_s, v)
     eval_set = {int(x) for x in a.eval_rounds.split(",") if x}
+
+    def copy_with_retry(rnd: int, why: str, copy_s: float) -> bool:
+        """Synchronous NFS copy at a planned stop; while space is reserved by others, wait and retry if time allows."""
+        while not nfs_copy(rnd, why, background=False):
+            if copier["err"] is not None or job_end is None or job_end - time.time() < copy_s + 900:
+                return False
+            time.sleep(300)
+        return True
     print(f"[run] {a.run_id} start round {start + 1}; audit {record['trainer_audit']}", flush=True)
     sync = refresh_vllm(eng, trainer)
     print(f"[run] vLLM weight sync exact: {sync}", flush=True)
@@ -548,16 +607,25 @@ def main():
                                                        "where": "local" if local_base is not None else "nfs",
                                                        "host": os.uname().nodename, "time": time.time()})
                 if plan != "skip":
-                    secs, err = try_save_ckpt(save_base, trainer, r, {"run_id": a.run_id, "host": os.uname().nodename})
+                    new_uuid = _uuid.uuid4().hex
+                    secs, err = try_save_ckpt(save_base, trainer, r, {"run_id": a.run_id, "host": os.uname().nodename,
+                                                                      "uuid": new_uuid, "parent": cur_uuid})
                     if err is None:
+                        CS.lineage_append(run_dir, {"uuid": new_uuid, "parent": cur_uuid, "round": r, "event": "save",
+                                                    "where": "local" if local_base is not None else "nfs",
+                                                    "host": os.uname().nodename, "time": time.time()})
+                        cur_uuid = new_uuid
                         print(f"[run] checkpoint r{r} {secs:.0f}s ({plan}, {'local' if local_base is not None else 'nfs'}, "
                               f"free {free_gb:.0f} GB)", flush=True)
                         if a.nfs_copy == "every" and not PREEMPT["flag"]:
-                            nfs_copy(r, "every", background=not planned_stop)
-                        elif a.nfs_copy == "handover":
                             if planned_stop:
-                                nfs_copy(r, "handover", background=False)
-                            else:   # a newer local checkpoint exists: an older NFS handover copy is no longer needed
+                                copy_with_retry(r, "every", copy_s)
+                            else:
+                                nfs_copy(r, "every", background=True)
+                        elif a.nfs_copy == "handover":
+                            if planned_stop:   # no room yet: wait for other runs' copies while the job has time
+                                copy_with_retry(r, "handover", copy_s)
+                            elif not PREEMPT["flag"]:   # newer local checkpoint: the older NFS handover copy goes
                                 nr = CS.ckpt_round(run_dir, separate)
                                 if nr is not None and nr < r:
                                     shutil.rmtree(run_dir / "ckpt", ignore_errors=True)
@@ -572,6 +640,12 @@ def main():
                 refresh_vllm(eng, trainer, check=False)
             if PREEMPT["flag"] or planned_stop:
                 join_copier()
+                if planned_stop and a.nfs_copy == "handover" and CS.ckpt_round(run_dir, separate) != r:
+                    # the newest checkpoint exists only on this node: a requeue to another node could not resume.
+                    # Stop without requeue; the orchestrator resubmits on this node or decides otherwise.
+                    print(f"[run] planned stop: handover copy of r{r} NOT on NFS; checkpoint only on "
+                          f"{os.uname().nodename}:{local_base}. Exiting WITHOUT requeue.", flush=True)
+                    sys.exit(75)
                 print("[run] " + ("preemption warning" if PREEMPT["flag"] else "planned stop") + ": exiting for requeue",
                       flush=True)
                 sys.exit(143)

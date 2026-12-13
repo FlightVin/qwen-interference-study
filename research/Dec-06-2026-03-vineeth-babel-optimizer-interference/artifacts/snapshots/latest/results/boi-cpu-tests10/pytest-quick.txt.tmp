@@ -1,0 +1,11 @@
+..........F......................                                        [100%]
+=================================== FAILURES ===================================
+_______________________________ test_stop_needed _______________________________
+tests/test_ckptstore.py:148: in test_stop_needed
+    assert CS.stop_needed(now, now + 3000, round_s=1800, eval_s=0, copy_s=0, margin_s=0)
+E   assert False
+E    +  where False = <function stop_needed at 0x14d12abf58a0>(1000000.0, (1000000.0 + 3000), round_s=1800, eval_s=0, copy_s=0, margin_s=0)
+E    +    where <function stop_needed at 0x14d12abf58a0> = CS.stop_needed
+=========================== short test summary info ============================
+FAILED tests/test_ckptstore.py::test_stop_needed - assert False
+1 failed, 32 passed, 69 deselected in 520.99s (0:08:40)

@@ -293,3 +293,6 @@
 - [x] Code fix before freeze: run.py checkpoint block `r < S.ROUNDS` → `r < a.rounds` (Phase B runs `--rounds 80`) — done 13 Dec; identical for Phase A (rounds = 128)
 - [ ] Phase B storage design (artifacts/inv/phaseB-checkpoint-storage-2026-12-13.md): local-first checkpoints; NFS copy every save for Adam/Muon, handover-only for SOAP; planned stop before walltime — implement + test after check28 (free space) and the RTX probe
 - [x] Hourly review 15:40Z (13 Dec): only the RTX probe pending; 471 GB free; next: implement local-first checkpoints
+- [x] Missed hourly reviews 16:40Z and 17:40Z (13 Dec; session blocked ≈15:47–18:12Z) — logged
+- [x] Hourly review 18:15Z (13 Dec): checkpoint code reviewed and fixed; cpu-tests11 submitted
+- [ ] cpu-tests11 green → submit GPU tests boi-ckpttest-every and boi-ckpttest-handover; pass criteria in the recipes

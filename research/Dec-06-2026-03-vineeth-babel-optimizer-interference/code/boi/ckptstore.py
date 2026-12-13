@@ -32,7 +32,10 @@ def ckpt_files(separate: bool) -> tuple[str, ...]:
 
 def ckpt_round(base: Path, separate: bool) -> int | None:
     """Round of the committed checkpoint base/ckpt, or None if it is absent or incomplete."""
-    d = base / "ckpt"
+    return _dir_round(base / "ckpt", separate)
+
+
+def _dir_round(d: Path, separate: bool) -> int | None:
     if not all((d / f).is_file() and (d / f).stat().st_size > 0 for f in ckpt_files(separate)):
         return None
     try:
@@ -41,16 +44,84 @@ def ckpt_round(base: Path, separate: bool) -> int | None:
         return None
 
 
-def choose_resume(local_base: Path | None, nfs_base: Path, separate: bool) -> tuple[Path | None, int, dict]:
-    """Pick the base folder to resume from. Returns (base or None, round, record of all candidates)."""
+def ckpt_uuid(base: Path) -> str | None:
+    try:
+        return json.loads((base / "ckpt" / "meta.json").read_text()).get("uuid")
+    except Exception:
+        return None
+
+
+def recover_old(base: Path, separate: bool) -> bool:
+    """A kill between the two renames of an atomic replace can leave only ckpt.old: restore it."""
+    old = base / "ckpt.old"
+    if ckpt_round(base, separate) is not None or _dir_round(old, separate) is None:
+        return False
+    shutil.rmtree(base / "ckpt", ignore_errors=True)
+    os.replace(old, base / "ckpt")
+    return True
+
+
+def clean_partials(base: Path) -> list[str]:
+    """Remove partial checkpoint folders left by a killed process (ckpt.tmp<pid>, ckpt.copy<pid>). Call only at start-up,
+    when no other process of this run is alive (Slurm runs one job per run)."""
+    gone = []
+    if base.exists():
+        for d in list(base.glob("ckpt.tmp*")) + list(base.glob("ckpt.copy*")):
+            shutil.rmtree(d, ignore_errors=True)
+            gone.append(d.name)
+    return gone
+
+
+# ---------------------------------------------------------------- lineage (which checkpoints belong to the live trajectory)
+# Every committed save appends {uuid, parent, round, host} to <run_dir>/ckpt_lineage.jsonl on NFS. The live trajectory is
+# the parent chain of the LAST record (the newest process). A checkpoint whose uuid is not on that chain belongs to an
+# abandoned branch (e.g. a local copy left on a node before the run moved and resumed from an older NFS copy).
+
+def lineage_append(run_dir: Path, rec: dict):
+    with open(run_dir / "ckpt_lineage.jsonl", "a") as f:
+        f.write(json.dumps(rec) + "\n")
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def lineage_chain(run_dir: Path) -> list[str]:
+    """uuids of the live trajectory, newest first ([] if no lineage yet)."""
+    f = run_dir / "ckpt_lineage.jsonl"
+    if not f.exists():
+        return []
+    recs = []
+    for l in f.read_text().splitlines():
+        try:
+            recs.append(json.loads(l))
+        except Exception:
+            continue
+    if not recs:
+        return []
+    by = {r["uuid"]: r for r in recs if "uuid" in r}
+    chain, u = [], recs[-1].get("uuid")
+    while u and u in by and u not in chain:
+        chain.append(u)
+        u = by[u].get("parent")
+    return chain
+
+
+def choose_resume(local_base: Path | None, nfs_base: Path, separate: bool,
+                  chain: list[str] | None = None) -> tuple[Path | None, int, dict]:
+    """Pick the base folder to resume from: the complete checkpoint with the highest round, among those on the live
+    lineage chain (if a chain exists). Tie: local. Returns (base or None, round, record of all candidates)."""
     cands = {}
     if local_base is not None:
-        cands["local"] = (local_base, ckpt_round(local_base, separate))
-    cands["nfs"] = (nfs_base, ckpt_round(nfs_base, separate))
+        cands["local"] = (local_base, ckpt_round(local_base, separate), ckpt_uuid(local_base))
+    cands["nfs"] = (nfs_base, ckpt_round(nfs_base, separate), ckpt_uuid(nfs_base))
     rec = {k: v[1] for k, v in cands.items()}
     best = None
     for k in ("local", "nfs"):                       # order = tie-break: local first
-        if k in cands and cands[k][1] is not None and (best is None or cands[k][1] > best[1]):
+        if k not in cands or cands[k][1] is None:
+            continue
+        if chain and cands[k][2] not in chain:
+            rec[k + "_off_lineage"] = True
+            continue
+        if best is None or cands[k][1] > best[1]:
             best = (cands[k][0], cands[k][1], k)
     if best is None:
         return None, 0, rec
@@ -132,18 +203,56 @@ def _reservations(res_dir: Path, exclude: str, max_age_s: float = 6 * 3600) -> f
     return tot
 
 
+class _Lock:
+    """Exclusive lock file on NFS (O_CREAT|O_EXCL); a lock older than stale_s is broken (its holder died)."""
+
+    def __init__(self, path: Path, wait_s: float = 120, stale_s: float = 600):
+        self.path, self.wait_s, self.stale_s = path, wait_s, stale_s
+
+    def __enter__(self):
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        t0 = time.time()
+        while True:
+            try:
+                fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                os.write(fd, f"{os.uname().nodename} {os.getpid()} {time.time()}".encode())
+                os.close(fd)
+                return self
+            except FileExistsError:
+                try:
+                    if time.time() - self.path.stat().st_mtime > self.stale_s:
+                        self.path.unlink()
+                        continue
+                except FileNotFoundError:
+                    continue
+                if time.time() - t0 > self.wait_s:
+                    raise TimeoutError(f"lock busy: {self.path}")
+                time.sleep(2)
+
+    def __exit__(self, *exc):
+        try:
+            self.path.unlink()
+        except FileNotFoundError:
+            pass
+
+
 def reserve_nfs(res_dir: Path, run_id: str, need_gb: float, free_gb: float, existing_gb: float,
                 reserve_gb: float) -> tuple[bool, float]:
     """Claim need_gb on NFS for an atomic copy. The new copy sits beside the run's existing copy until the rename,
-    so the claim is the full size; other runs' live claims are subtracted from free space. Returns (granted, others)."""
-    others = _reservations(res_dir, run_id)
-    if free_gb - others < need_gb + reserve_gb:
-        return False, others
-    res_dir.mkdir(parents=True, exist_ok=True)
-    tmp = res_dir / f".{run_id}.{os.getpid()}"
-    tmp.write_text(json.dumps({"run_id": run_id, "gb": need_gb, "time": time.time(), "host": os.uname().nodename}))
-    os.replace(tmp, res_dir / f"{run_id}.json")
-    return True, others
+    so the claim is the full size; other runs' live claims are subtracted from free space. Check and claim happen
+    under one lock, so two runs cannot both be granted the same space. Returns (granted, others)."""
+    try:
+        with _Lock(res_dir / ".lock"):
+            others = _reservations(res_dir, run_id)
+            if free_gb - others < need_gb + reserve_gb:
+                return False, others
+            tmp = res_dir / f".{run_id}.{os.getpid()}"
+            tmp.write_text(json.dumps({"run_id": run_id, "gb": need_gb, "time": time.time(),
+                                       "host": os.uname().nodename}))
+            os.replace(tmp, res_dir / f"{run_id}.json")
+            return True, others
+    except TimeoutError:
+        return False, float("nan")
 
 
 def release_nfs(res_dir: Path, run_id: str):
@@ -163,12 +272,16 @@ def job_end_epoch(job_id: str | None) -> float | None:
         out = subprocess.run(["scontrol", "show", "job", job_id], capture_output=True, text=True, timeout=60).stdout
     except Exception:
         return None
-    for tok in out.split():
+    return parse_end_time(out)
+
+
+def parse_end_time(scontrol_out: str) -> float | None:
+    for tok in scontrol_out.split():
         if tok.startswith("EndTime="):
             v = tok.split("=", 1)[1]
             try:
                 return datetime.strptime(v, "%Y-%m-%dT%H:%M:%S").timestamp()
-            except ValueError:
+            except ValueError:          # "Unknown", "None" or a bad value: no planned stop
                 return None
     return None
 

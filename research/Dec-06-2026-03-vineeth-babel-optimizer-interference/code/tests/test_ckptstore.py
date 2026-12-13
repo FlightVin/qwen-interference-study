@@ -3,9 +3,11 @@ the copy on another node gives the same trajectory as an uninterrupted run; the 
 NFS reservations and the planned-stop rule behave as specified."""
 
 import json
+import os
 import random
 import shutil
 import time
+from datetime import datetime
 
 import pytest
 import torch
@@ -145,4 +147,78 @@ def test_stop_needed():
     end = now + 4 * 3600
     assert not CS.stop_needed(now, end, round_s=1800, eval_s=0, copy_s=1260, margin_s=1800)    # 2700+1260+1800 < 14400
     assert CS.stop_needed(now, end, round_s=1800, eval_s=6000, copy_s=1260, margin_s=1800)     # + 9000 eval > 14400
-    assert CS.stop_needed(now, now + 3000, round_s=1800, eval_s=0, copy_s=0, margin_s=0)
+    assert CS.stop_needed(now, now + 2000, round_s=1800, eval_s=0, copy_s=0, margin_s=0)     # 2000 < 1.5 * 1800
+    assert not CS.stop_needed(now, now + 3000, round_s=1800, eval_s=0, copy_s=0, margin_s=0)
+
+
+def _fake_ckpt_u(base, rnd, uuid, separate=False):
+    _fake_ckpt(base, rnd, separate)
+    (base / "ckpt" / "meta.json").write_text(json.dumps({"round": rnd, "uuid": uuid}))
+
+
+def test_lineage_rejects_abandoned_branch(tmp_path):
+    """Review scenario: node A saves r48 locally (NFS has r32), is preempted; node B resumes from NFS r32, saves r40 to
+    NFS, crashes; the requeue lands on A. A's local r48 is off the live lineage and must not be used."""
+    run = tmp_path / "nfs" / "run"
+    run.mkdir(parents=True)
+    for u, p, r in (("a16", "fresh", 16), ("a32", "a16", 32), ("a48", "a32", 48)):
+        CS.lineage_append(run, {"uuid": u, "parent": p, "round": r, "event": "save"})
+    CS.lineage_append(run, {"uuid": "a32", "parent": "a16", "round": 32, "event": "resume"})   # B resumes from r32
+    CS.lineage_append(run, {"uuid": "b40", "parent": "a32", "round": 40, "event": "save"})
+    chain = CS.lineage_chain(run)
+    assert chain[:2] == ["b40", "a32"] and "a48" not in chain
+    nodeA = tmp_path / "nodeA" / "run"
+    _fake_ckpt_u(nodeA, 48, "a48")
+    _fake_ckpt_u(run, 40, "b40")
+    base, rnd, rec = CS.choose_resume(nodeA, run, False, chain)
+    assert base == run and rnd == 40 and rec.get("local_off_lineage")
+    shutil.rmtree(run / "ckpt")                     # B's checkpoint unavailable: A's r48 is still not acceptable
+    assert CS.choose_resume(nodeA, run, False, chain)[0] is None
+
+
+def test_lineage_fresh_start_orphans_old(tmp_path):
+    run = tmp_path / "run"
+    run.mkdir()
+    CS.lineage_append(run, {"uuid": "x16", "parent": None, "round": 16, "event": "save"})
+    CS.lineage_append(run, {"uuid": "fresh-1", "parent": None, "round": 0, "event": "fresh"})
+    _fake_ckpt_u(run, 16, "x16")
+    assert CS.lineage_chain(run) == ["fresh-1"]
+    assert CS.choose_resume(None, run, False, CS.lineage_chain(run))[0] is None
+    assert CS.lineage_chain(tmp_path / "none") == []
+
+
+def test_recover_old_and_clean_partials(tmp_path):
+    b = tmp_path / "run"
+    _fake_ckpt(b, 16)
+    os.replace(b / "ckpt", b / "ckpt.old")         # killed between the two renames of an atomic replace
+    (b / "ckpt.tmp123").mkdir()
+    (b / "ckpt.copy456").mkdir()
+    assert CS.ckpt_round(b, False) is None
+    assert CS.recover_old(b, False) and CS.ckpt_round(b, False) == 16 and not (b / "ckpt.old").exists()
+    assert sorted(CS.clean_partials(b)) == ["ckpt.copy456", "ckpt.tmp123"]
+    assert not CS.recover_old(b, False)            # nothing to do when ckpt is complete
+    (b / "ckpt.old").mkdir()                       # incomplete ckpt.old is never restored
+    shutil.rmtree(b / "ckpt")
+    assert not CS.recover_old(b, False)
+
+
+def test_parse_end_time():
+    assert CS.parse_end_time("JobId=1 EndTime=Unknown Deadline=N/A") is None
+    assert CS.parse_end_time("JobId=1 EndTime=garbage") is None
+    assert CS.parse_end_time("no end here") is None
+    t = CS.parse_end_time("RunTime=00:01:00 EndTime=2026-12-15T10:00:00 Deadline=N/A")
+    assert t is not None and abs(t - datetime(2026, 12, 15, 10, 0, 0).timestamp()) < 1
+
+
+def test_reservation_lock_blocks_concurrent_claims(tmp_path):
+    res = tmp_path / "res"
+    res.mkdir()
+    (res / ".lock").write_text("other holder")    # another run holds the lock
+    t0 = time.time()
+    with pytest.raises(TimeoutError):
+        with CS._Lock(res / ".lock", wait_s=3, stale_s=600):
+            pass
+    assert time.time() - t0 >= 3
+    os.utime(res / ".lock", (time.time() - 700, time.time() - 700))   # holder died: stale lock is broken
+    assert CS.reserve_nfs(res, "A", 10, 100, 0, 10)[0]
+    assert not (res / ".lock").exists()

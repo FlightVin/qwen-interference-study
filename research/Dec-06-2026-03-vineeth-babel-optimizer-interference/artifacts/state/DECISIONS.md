@@ -549,3 +549,19 @@ rewritten after commit, so continuity had to be proven, not assumed.
 - Rewrite by a subagent (report.md only; 27+/23−); committed by the harness autocommit at the check28 submit (b550900, `--allow-dirty`), before the numbers check finished — the check then found no errors.
 - Independent numbers check (second subagent): all numbers, signs, seed order and noise labels match contrasts.md (common max = R 128), heldout_paired.md and blocks.md; no 1–96 claim is false at 1–128. Applied its optional fixes: round-interval example now uses the 1–128 repeat gap (4.85, interval 3.74 to 6.24); "data cutoff" → "data cutoff of the first version"; removed a build file name from the Table 10a caption; the 1–96 comparison in item 7 and Section 7 now names Adam seed 1 (+6.82) as well as SOAP seed 0 (+5.59).
 - Substantive changes vs the 1–96 headline: SOAP seed 0 separate − shared is within the noise at 1–128 (+4.83 vs gap 4.85; was +5.59, a little larger, at 1–96); Muon seed 0 separate − shared is about twice the noise (−10.17); held-out math at round 128 is beyond noise for Adam s0 (+8.7), SOAP s0 (+7.0), SOAP s1 (+5.0). Interference labels unchanged.
+
+## 2026-12-13 ≈16:00–18:20Z — Local-first checkpoint code (A5 storage) and its review
+- Code: boi/ckptstore.py (new) + run.py flags --local-root, --nfs-copy {direct,every,handover}, --stop-margin-min,
+  --allow-fresh-restart. Defaults (direct, no local root, no planned stop) keep the Phase A path; differences on that
+  path: a lineage log (ckpt_lineage.jsonl), start-up removal of partial ckpt.tmp*/ckpt.copy* folders, ckpt.old recovery,
+  and an ABORT (exit 75) instead of a silent restart from round 0 when a run has logged rounds but no usable checkpoint.
+- Independent code review (subagent) found 5 must-fix bugs, all fixed: (1) a preemption in handover mode deleted the
+  only NFS copy → no deletion on preemption or planned-stop rounds; (2) a failed handover still requeued to any node →
+  exit 75 without requeue (orchestrator resubmits on that node); (3) silent restart from 0 → abort unless the owner
+  allows it; ckpt.old restored; (4) a stale higher-round local copy from an abandoned branch could win → lineage chain
+  (uuid/parent per save; resume records re-anchor); off-lineage copies rejected and deleted; (5) NFS overfill → start-up
+  cleanup of partial copies, reservations claimed under an O_EXCL lock. Also: timing maxima seeded from earlier jobs,
+  retry of the copy at a planned stop in both modes, warning when the job end time is unknown.
+- cpu-tests10 (pre-fix code): 32 passed, 1 failed (a wrong expectation in my own test_stop_needed: 3,000 s > 1.5 × 1,800 s).
+  Resume from an NFS copy on "another node" equals an uninterrupted run for SGD/Adam/SOAP/Muon and for separate state.
+  cpu-tests11 runs the fixed code and new tests (lineage, recovery, cleanup, lock, end-time parsing).
