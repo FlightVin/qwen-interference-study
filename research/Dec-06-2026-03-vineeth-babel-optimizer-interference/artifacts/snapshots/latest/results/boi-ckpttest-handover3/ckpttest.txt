@@ -1,0 +1,30 @@
+== host babel-q5-16 2026-12-13T23:32:37Z
+== rounds logged
+[1, 2, 3, 4, 5, 6] each once: True
+== run starts (resume source, resumed_from_round, host)
+0 {'local': None, 'nfs': None} babel-u5-28
+3 {'local': None, 'nfs': 3, 'chosen': 'nfs'} babel-v9-28
+4 {'local': None, 'nfs': 4, 'chosen': 'nfs'} babel-q5-16
+== ckpt_log
+{"round": 2, "plan": "write", "free_gb": 6282.3730176, "existing_gb": 0.0, "preempt": false, "planned_stop": false, "where": "local", "host": "babel-u5-28", "time": 1797196967.3259168}
+{"round": 3, "plan": "write", "free_gb": 6156.154372096, "existing_gb": 126.218631272, "preempt": false, "planned_stop": true, "where": "local", "host": "babel-u5-28", "time": 1797197283.5356102}
+{"round": 3, "plan": "nfs_handover", "need_gb": 126.218631282, "free_gb": 505.35071744, "reserved_others_gb": 0.0, "time": 1797197352.1197054}
+{"round": 3, "plan": "nfs_handover_done", "seconds": 1381.6951696872711, "time": 1797198733.8152988}
+{"round": 4, "plan": "write", "free_gb": 5567.202742272, "existing_gb": 0.0, "preempt": false, "planned_stop": true, "where": "local", "host": "babel-v9-28", "time": 1797201771.2729769}
+{"round": 4, "plan": "nfs_handover", "need_gb": 126.218631272, "free_gb": 379.403108352, "reserved_others_gb": 0.0, "time": 1797201827.0342698}
+{"round": 4, "plan": "nfs_handover_done", "seconds": 1494.4858696460724, "time": 1797203321.520466}
+== ckpt_nodes
+{"host": "babel-u5-28", "path": "/scratch/vineethb/boi-tests/T-soap-HRsep-handover3", "slurm_job": "11502376", "time": 1797196085.4112897}
+{"host": "babel-v9-28", "path": "/scratch/vineethb/boi-tests/T-soap-HRsep-handover3", "slurm_job": "11502376", "time": 1797201443.3078415}
+{"host": "babel-q5-16", "path": "/scratch/vineethb/boi-tests/T-soap-HRsep-handover3", "slurm_job": "11502376", "time": 1797204193.0531871}
+== leftovers
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tests/runs/T-soap-HRsep-handover3/ckpt_lineage.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tests/runs/T-soap-HRsep-handover3/ckpt_log.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tests/runs/T-soap-HRsep-handover3/ckpt_nodes.jsonl
+(end of leftovers)
+== DONE
+{
+ "round": 6,
+ "t": 24,
+ "time": 1797204716.086879
+}== end 2026-12-13T23:32:37Z

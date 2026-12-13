@@ -46,3 +46,25 @@
 - CPU/GPU test: save local → copy NFS → resume from NFS on another node gives identical state (CRC and next-round
   metrics), as in the Phase A resume test.
 - Planned-stop test with a short time limit (2–4 rounds).
+
+## Verification (13 Dec, 19:35–23:33Z)
+All tests ran on the Phase A setup in a separate test folder (`$PROJ_DATA/tests/runs`).
+
+| Test | Policy, run | Result |
+|---|---|---|
+| CPU suite (cpu-tests14, 45091fb) | all | quick 44/44, full 113/113 (includes resume-from-NFS-copy equals uninterrupted, for every rule and for separate state) |
+| `boi-ckpttest-every` | every, Adam HR (42 GB) | planned stop r3 → requeue → new node resumed r3 from NFS; rounds 1–6 once; DONE; no NFS checkpoint left |
+| `boi-ckpttest-handover3` | handover, SOAP HRsep (126 GB) | 3 jobs on 3 nodes; stops after r3 and r4; handover copies 1382 s and 1494 s; resumes r3 and r4 from NFS; rounds 1–6 once; DONE; no NFS checkpoint or reservation left |
+
+Defects found and fixed during the tests:
+- An EINTR in a background NFS copy failed the copy. The per-file retry is in `_copy_file_eintr`.
+- A requeue after a kill in round 1 aborted, because the abort rule counted the fresh-start record as a save. The rule now uses `lineage_saved_round`.
+- My first handover recipe asked 180G of memory. SOAP HRsep needs 360G, the same as Phase A: its peak is 360 GiB in both phases.
+
+Measured rates (for recipes and the forecast):
+- **Local write.** 56–97 s per 126 GB checkpoint.
+- **NFS write.** 0.074–0.17 GB/s. The handover copies ran at 0.084–0.091 GB/s. Recipes use `--nfs-gbps 0.05` (conservative).
+- **NFS load at resume.** 126 GB took 38 min on v9-28 and ≈11 min on q5-16, so the rate depends on the node.
+- **Handover cost.** One SOAP HRsep handover costs ≈0.6–1 GPU-h: copy ≈24 min plus load 11–38 min. This is ≈1–2% of a 48-h general job. Small runs cost 3–4× less.
+
+Orphan local copies to remove at the final cleanup: m5-20, u5-28, v9-28 (from `ckpt_nodes.jsonl` of the test runs), and q9-24 if any remain.

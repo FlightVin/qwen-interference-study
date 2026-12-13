@@ -565,3 +565,17 @@ rewritten after commit, so continuity had to be proven, not assumed.
 - cpu-tests10 (pre-fix code): 32 passed, 1 failed (a wrong expectation in my own test_stop_needed: 3,000 s > 1.5 × 1,800 s).
   Resume from an NFS copy on "another node" equals an uninterrupted run for SGD/Adam/SOAP/Muon and for separate state.
   cpu-tests11 runs the fixed code and new tests (lineage, recovery, cleanup, lock, end-time parsing).
+
+## 2026-12-13 ≈23:35Z — Phase B checkpoint storage method adopted (owner A5 answer 3)
+- **Decision.** Phase B uses local-first checkpoints (`--local-root /scratch/$USER/boi`). Each run has an NFS copy policy:
+  - `every` for the 7 small runs: Adam H, H repeat, HR; Muon H, HR. About 225 GB stand on NFS.
+  - `handover` for the 12 others: every SOAP run, plus Adam/Muon HRsep. One copy at a time goes to NFS at a planned stop.
+  - Every run gets a planned stop before walltime (`--stop-margin-min 14 --nfs-gbps 0.05`).
+- Phase A memory requests per run are kept (SOAP HRsep 360G).
+- **Why.** The owner cannot supply more than 500 GB of NFS. The 19 runs need ≈850 GB of checkpoints. Node-local NVMe has 2.9–6.5 TB free.
+- **Evidence.** CPU suite 113/113. GPU tests `boi-ckpttest-every` and `boi-ckpttest-handover3` pass every criterion (see `inv/phaseB-checkpoint-storage-2026-12-13.md`, section Verification).
+- **Numerics.** Training numerics are unchanged. Checkpoint content and resume are the same as Phase A; only the storage place and timing differ.
+- **Code freeze.** Two more items close the freeze; neither changes training numerics. Proof of the full sync check on GPU (`boi-synccheck`) is pending.
+  - A full vLLM sync check at each job start, which aborts on mismatch.
+  - A SOAP eigh fp64 fallback, used only when fp32 fails, and logged.
+- **Residual risk.** A run interrupted without notice after it moved node finds no checkpoint. It aborts with exit 75 rather than restart silently. I then resubmit it on its last node or decide.

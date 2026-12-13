@@ -74,7 +74,7 @@
 - [ ] Lesson for Phase B screens/pilots: use small --batch-items so progress survives time limits and preemption
 - [ ] Before Phase B code freeze: full-tensor vLLM sync assert at r1; SOAP fp64 eigh fallback; load_ckpt falls back to ckpt.old and refuses to truncate logs without a checkpoint; clean stale ckpt.tmp*
   - [x] ckpt.old fallback (recover_old), abort instead of fresh restart, partial cleanup (clean_partials) — in the A5 checkpoint code, tested (cpu-tests12)
-  - [~] full vLLM sync check at each job start (abort on mismatch) + SOAP eigh fp64 fallback — code d4f208e; cpu-tests13 FAILED on my test (expected 7 fused tensors, right count 6; 42 others passed) → test fixed, cpu-tests14 (job 11503799, 45091fb) running; GPU proof needed: first GPU job on d4f208e must log "vLLM full sync check: compared N ... equal N, mismatch []"
+  - [~] full vLLM sync check at each job start (abort on mismatch) + SOAP eigh fp64 fallback — code d4f208e; cpu-tests13 FAILED on my test (expected 7 fused tensors, right count 6; 42 others passed) → test fixed, cpu-tests14 (45091fb) GREEN 23:29Z: quick 44/44, full 113/113; GPU proof: boi-synccheck (1 round Adam H on 45091fb) must log "vLLM full sync check: compared N ... equal N, mismatch []"
 ## 7. Close-out: reconcile 64 trajectories with ledger; clean-checkout reproduction; stop reviews
 - [ ] Standing (owner, 18:55Z): every review/update reports puzzle success (H+R training by block; held-out H vs H+R) next to math
 - [x] SOAP HRsep s0/s1 HELD 21:50Z (free 201 GB); release when free ≥ ~250 GB — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
@@ -298,12 +298,13 @@
 - [x] Missed hourly reviews 16:40Z and 17:40Z (13 Dec; session blocked ≈15:47–18:12Z) — logged
 - [x] Hourly review 18:15Z (13 Dec): checkpoint code reviewed and fixed; cpu-tests11 submitted
 - [x] cpu-tests11 green (38/38 checkpoint tests; full suite 107/107) → GPU tests submitted 18:35Z (jobs 11501069 every, 11501072 handover)
-- [ ] GPU tests boi-ckpttest-every / -handover: rounds 1–6 once each, planned stops + requeues seen, resume source correct, no checkpoint left; then code freeze items
+- [x] GPU tests boi-ckpttest-every / -handover: rounds 1–6 once each, planned stops + requeues seen, resume source correct, no checkpoint left; then code freeze items
   - [x] every (19:35Z): rounds 1–6 once each; planned stop r3 → requeue → new node resumed r3 from NFS copy; DONE; no NFS checkpoint left. One background NFS copy (r2) failed with EINTR → copy_ckpt now retries EINTR per file (4bc0efb, pure tests 5/5). Sync NFS copy at stop ran 0.074 GB/s (42 GB in 565 s) vs the 0.1 GB/s estimate → use --nfs-gbps 0.05 in Phase B. Old local copy remains on babel-m5-20 /scratch (expected; final orphan cleanup via ckpt_nodes.jsonl)
   - [x] handover (job 11501072) FAILED 20:05Z: round 1 killed OUT_OF_MEMORY (MaxRSS 189 GB > 180G; my recipe error, Phase A SOAP HRsep used 360G). Requeue then aborted (exit 75): the abort rule counted the fresh-start lineage record as a save. Fixed: abort only if lineage_saved_round > 0 or logged rounds > 0 (306fd53; pure tests 12/12)
   - [x] handover2 (job 11502041) 20:49Z: rounds 1–6 once each, DONE, no checkpoint left, MaxRSS 360 GiB (= Phase A SOAP HRsep peak, likely page cache). But no planned stop: rounds 2–6 ≈5 min, so the handover path was NOT exercised
-  - [ ] handover3 (job 11502376): job 1 (u5-28) stop r3 → handover 126 GB 1382 s → requeue ✔; job 2 (v9-28) resumed r4 from NFS ✔ (startup 38 min: NFS load), stop after r4, handover in progress; jobs 3–4 expected (r5, r6). Check: each round once, no NFS checkpoint after DONE
-  - [ ] forecast record: add handover cost (SOAP HRsep ≈1 GPU-h per NFS handover: copy 23 min + load 38 min)
+  - [x] handover3 PASSED 23:33Z: 3 jobs on 3 nodes, stops after r3 and r4, handovers 1382 s / 1494 s, resumes r3/r4 from NFS, rounds 1–6 once, DONE, no NFS checkpoint or reservation left
+  - [x] handover cost recorded in inv/phaseB-checkpoint-storage (≈0.6–1 GPU-h per SOAP HRsep handover; ≈1–2% of a 48-h job)
+  - [x] DECISIONS: storage method adopted (23:35Z)
   - [x] cpu-tests12 (job 11502040) with the EINTR and abort-rule fixes: quick 40/40, full 109/109
   - [ ] Phase B recipes: copy Phase A memory per run (SOAP HRsep 360G); --nfs-gbps 0.05
   - [ ] remove test leftovers after the tests: NFS tests/runs/T-* (logs only), local /scratch/$USER/boi-tests on m5-20, m5-16, s5-28
