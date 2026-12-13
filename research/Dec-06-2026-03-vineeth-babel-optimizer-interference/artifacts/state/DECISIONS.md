@@ -579,3 +579,8 @@ rewritten after commit, so continuity had to be proven, not assumed.
   - A full vLLM sync check at each job start, which aborts on mismatch.
   - A SOAP eigh fp64 fallback, used only when fp32 fails, and logged.
 - **Residual risk.** A run interrupted without notice after it moved node finds no checkpoint. It aborts with exit 75 rather than restart silently. I then resubmit it on its last node or decide.
+
+## 2026-12-13 23:38Z — Phase B code freeze at 45091fb
+- `boi-synccheck` passed on GPU: the full vLLM sync check compared 226 of 226 vLLM tensors, and all 226 are bit-equal. Nothing is unmapped (310 trainer tensors − 84 by q/k/v and gate/up fusion = 226).
+- With cpu-tests14 (113/113) and the storage GPU tests, the code-freeze list is complete.
+- Phase B runs use 45091fb or a later commit that changes only recipes and records. Any change under `code/` needs a new CPU test run and an entry here.
