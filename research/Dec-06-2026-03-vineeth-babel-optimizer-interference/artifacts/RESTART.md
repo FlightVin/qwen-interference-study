@@ -8,6 +8,7 @@
 3. Read `OWNER-INSTRUCTIONS.md`, `CONTEXT-MEMO.md`, `state/STATE.md`, `state/CHECKLIST.md`, `cluster/CARD.md`, `PROJECT.md`.
 4. Run `./ae-run ae status`. Slurm is the truth for job state.
 5. Re-arm the watcher as a background task: `./ae-run ae-watch --suppress-done ae-smoke`.
+   Then re-create the hourly review: cron jobs are session-only and vanish after laptop sleep or a session restart. Check with `CronList`; if empty, `CronCreate` `38 * * * *` with the HOURLY REVIEW prompt (text: any review record or the 13 Dec 21:08Z event entry in `artifacts/reviews/2026-12-11.md`).
 6. Recreate the hourly review (session-bound scheduler): CronCreate `13 * * * *` with the review prompt in
    `reviews/README.md`. Log any missed reviews in `reviews/`.
 7. If `ae status` or `squeue` hangs while `ssh -O check babel` says the master is running, test a fresh
