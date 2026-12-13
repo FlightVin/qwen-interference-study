@@ -88,7 +88,8 @@
 - [x] Cancel + resume after next checkpoint (handoff script): DONE Adam H+R s0, Muon H+R s1 (r48, 00:10Z), Adam HRsep s1 (r16, 01:08Z), Adam HRsep s0 (r48, 01:29Z), SOAP H+R s1 (r48, 03:15Z) — all done
 - [x] Release the held fresh restarts: 15 released 03:16Z after SOAP H+R s1 started (replicate last); SOAP HRsep s0/s1 remain held for storage (separate item)
 - [ ] Update PROJECT completion criteria, resource forecast (Phase A and B at 128 rounds; C and D cancelled), analysis/report plans
-- [ ] Phase B feasibility at 128 rounds: GPU-hour forecast to the owner (C and D cancelled 13 Dec); ask whether the SGD descope applies to B
+- [x] Phase B forecast drafted 02:50Z 13 Dec: artifacts/inv/phaseB-forecast-2026-12-13.md (≈4,600–8,200 L40S GPU-h without SGD; mixed run 9–18 d; ≈1 TB checkpoints vs 500 GB)
+- [ ] Owner answers on Phase B: budget/wall-clock, SGD in B, storage (more space / node-local / staggered) — no Phase B submission before
 - [ ] Analysis: resume-continuity check for extended runs (r49–64 vs discarded attempt-1 rounds; no step change at r49)
 
 ## Babel NFS incident (8 Dec)
@@ -272,3 +273,4 @@
 - [x] 00:40Z (13 Dec) hourly review (s0 final evaluation 5.4 h; GPU busy)
 - [x] Owner 00:47Z 13 Dec: Phases C and D cancelled (PROJECT A4, DECISIONS, OWNER-INSTRUCTIONS)
 - [x] 01:40Z (13 Dec) hourly review (no jobs; Phase A complete; report refreshed)
+- [x] Hourly review 02:40Z (13 Dec): no jobs; Phase B forecast drafted
