@@ -74,7 +74,7 @@
 - [ ] Lesson for Phase B screens/pilots: use small --batch-items so progress survives time limits and preemption
 - [ ] Before Phase B code freeze: full-tensor vLLM sync assert at r1; SOAP fp64 eigh fallback; load_ckpt falls back to ckpt.old and refuses to truncate logs without a checkpoint; clean stale ckpt.tmp*
   - [x] ckpt.old fallback (recover_old), abort instead of fresh restart, partial cleanup (clean_partials) — in the A5 checkpoint code, tested (cpu-tests12)
-  - [~] full vLLM sync check at each job start (abort on mismatch) + SOAP eigh fp64 fallback — code d4f208e; cpu-tests13 (job 11503764) running; GPU proof needed: first GPU job on d4f208e must log "vLLM full sync check: compared N ... equal N, mismatch []"
+  - [~] full vLLM sync check at each job start (abort on mismatch) + SOAP eigh fp64 fallback — code d4f208e; cpu-tests13 FAILED on my test (expected 7 fused tensors, right count 6; 42 others passed) → test fixed, cpu-tests14 (job 11503799, 45091fb) running; GPU proof needed: first GPU job on d4f208e must log "vLLM full sync check: compared N ... equal N, mismatch []"
 ## 7. Close-out: reconcile 64 trajectories with ledger; clean-checkout reproduction; stop reviews
 - [ ] Standing (owner, 18:55Z): every review/update reports puzzle success (H+R training by block; held-out H vs H+R) next to math
 - [x] SOAP HRsep s0/s1 HELD 21:50Z (free 201 GB); release when free ≥ ~250 GB — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
