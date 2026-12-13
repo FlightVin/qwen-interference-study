@@ -1,0 +1,43 @@
+== host babel-m5-28 2026-12-13T15:02:57Z
+nas5:/srv/nfs/data/user_data/vineethb  500G   30G  471G   6% /data/user_data/vineethb
+== top level of /data/user_data/vineethb
+497M	/data/user_data/vineethb/envs
+== study tree
+2.0K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/historical
+33K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv-freeze.txt
+35K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/models
+71K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/selftest
+293K	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/dev_split
+2.9M	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/candidates.v0-superseded
+3.2M	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/candidates
+4.2M	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/canary
+22M	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseD
+25M	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseB
+175M	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tools
+444M	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA
+748M	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/venv
+19G	/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/cache
+== leftover checkpoints
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HR-s0/ckpt_log.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HR-s1/ckpt_log.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HRsep-s0/ckpt_log.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-HRsep-s1/ckpt_log.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-H-s0/ckpt_log.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-H-s0-rep/ckpt_log.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-adam-H-s1/ckpt_log.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-muon-HR-s0/ckpt_log.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-muon-HR-s1/ckpt_log.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-muon-HRsep-s0/ckpt_log.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-muon-HRsep-s1/ckpt_log.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-muon-H-s0/ckpt_log.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-muon-H-s1/ckpt_log.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-sgd-HR-s0/ckpt_log.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-sgd-HR-s1/ckpt_log.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-sgd-H-s0/ckpt_log.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-soap-HR-s0/ckpt_log.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-soap-HR-s1/ckpt_log.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-soap-HRsep-s0/ckpt_log.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-soap-HRsep-s1/ckpt_log.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-soap-H-s0/ckpt_log.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/phaseA/runs/A-soap-H-s1/ckpt_log.jsonl
+== end 2026-12-13T15:08:55Z
