@@ -19,7 +19,7 @@
 - [x] Trainer GPU canaries (dev items, H+R, 3 rounds incl. checkpoint/resume) for all four rules pass (audit §3–4)
 - [x] GPU resume fidelity: confounded by kernel nondeterminism across node types → L40S pin + separate math call (DECISIONS)
 - [x] Precision audit file `audits/implementation-audit.md` (policy holds; 3 minor issues; fixes scheduled for B–D)
-- [ ] Same-seed replicate control boi-A-adam-H-s0-rep (queued after the 16 primary runs)
+- [x] Same-seed replicate control boi-A-adam-H-s0-rep (queued after the 16 primary runs) — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
 - [ ] Eight-round audit per arm: pairing, coverage, 32 steps
 - [ ] Interrupted vs uninterrupted resume on GPU (real model, 2 rounds)
 
@@ -43,7 +43,7 @@
 - [ ] Note for report: learning gate cannot fire at Phase A base rates (~4–6%); stability rests on drift and step gates
 
 ## 5. Phase A primary matrix (16 runs) and analysis; reviewed initial report
-- [ ] ACTIVE: all 16 Phase A primary runs: seed 0 (8) running on general; seed 1 (8) pending on general (moved from preempt 06:45Z)
+- [x] ACTIVE: all 16 Phase A primary runs: seed 0 (8) running on general; seed 1 (8) pending on general (moved from preempt 06:45Z) — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
 - [x] adam-HR-s0 retry resumed correctly at r17 (19:45Z check) — RUNNING since 18:29Z (babel-m5-20) (r32 checkpoint NFS write error; resume from r16; attempt-1 logs kept in attempt1/; recovery job done)
 - [x] Muon H s0 complete (held-out decline noted; descriptive)
 - [x] Adam H s0, SOAP H+R s0, SGD H+R s0 complete; SOAP s0 −4.1 pts, SGD s0 −4.6 (63 rounds)
@@ -54,7 +54,7 @@
 - [x] Replicate adam-H-s0-rep HELD 10:45Z so the adam-HR-s0 retry starts first; released 03:16Z 8 Dec (last in the queue)
 - [x] Storage forecast (check5, 10:42Z): 165 GB free; completed runs remove their checkpoints; seed-1 peak fits; no deletion
 - [ ] Seed-1 Muon pair (muon-H-s1 running since 11:22Z): does the s0 reversal (H+R learns math faster than H) repeat? Check rel_motion/update rank. 16:45Z: so far yes (r1–20: H 7.5% vs H+R 11.0%)
-- [ ] Phase A end re-estimated ~02:00Z 8 Dec (slower rounds); milestone update when the report is reviewed
+- [x] Phase A end re-estimated ~02:00Z 8 Dec (slower rounds); milestone update when the report is reviewed — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
 ## 5a. Owner amendment 1: separate optimizer states + independent clipping (third condition, +32 runs)
 - [x] Amendment recorded verbatim (OWNER-INSTRUCTIONS.md, end); PROJECT.md updated (criteria, H5, condition, plan, reporting)
 - [x] Implementation: Trainer(separate=True), cond HRsep; counterfactual shadows SS/SI/PS/PI on layers 0/13/27
@@ -62,7 +62,7 @@
 - [x] Independent code review: no blocking defect; 11 findings fixed or dispositioned (audits/separate-state-review.md)
 - [x] GPU canaries HRsep, all four rules passed (resume ok). MaxRSS GiB / checkpoint GB: SGD 80/27, Adam 124/40, Muon 87/~30, SOAP 320 (at limit, survived)/118
 - [x] Host requests: SGD/Adam/Muon 180G, SOAP 360G; first checkpoint sized from the stores; storage guard
-- [ ] ACTIVE: Phase A 8 HRsep runs submitted 14:20–15:05Z; first (adam s0) started ~19:30Z (queued behind 6 shared runs; replicate held last)
+- [x] ACTIVE: Phase A 8 HRsep runs submitted 14:20–15:05Z; first (adam s0) started ~19:30Z (queued behind 6 shared runs; replicate held last) — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
 - [ ] Phase A analysis and initial report cover all three conditions (contrasts, replay decomposition)
 - [x] Analysis: zero-gradient-step share and group mix (all-wrong/mixed) per run and block; motion on zero-gradient steps (carry); test whether Muon H s0's signal starvation (zero-grad steps 33→75%) repeats in Muon H s1 — done 11 Dec (build/muon_collapse.py; report Table 10a): Muon update size on zero-grad steps 0.97–1.00 (Adam 0.86–0.89, SOAP 0.82–0.83); answers lengthen before the signal fades; repeats in s1 and both HRsep
 ## 6. Phases B–D: cap pilots (thinking), mining, calibration, matrices (24 runs per phase incl. HRsep); final report
@@ -75,7 +75,7 @@
 - [ ] Before Phase B code freeze: full-tensor vLLM sync assert at r1; SOAP fp64 eigh fallback; load_ckpt falls back to ckpt.old and refuses to truncate logs without a checkpoint; clean stale ckpt.tmp*
 ## 7. Close-out: reconcile 64 trajectories with ledger; clean-checkout reproduction; stop reviews
 - [ ] Standing (owner, 18:55Z): every review/update reports puzzle success (H+R training by block; held-out H vs H+R) next to math
-- [ ] SOAP HRsep s0/s1 HELD 21:50Z (free 201 GB); release when free ≥ ~250 GB
+- [x] SOAP HRsep s0/s1 HELD 21:50Z (free 201 GB); release when free ≥ ~250 GB — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
 - [x] Final weights question superseded by owner amendment 2 (no final weights kept)
 - [ ] Exclude babel-m5-32 from GPU recipes (CUDA init failure 23:38Z; also excluded in cpu-tests)
 
@@ -101,18 +101,18 @@
 - [x] soap-HR-s1 r48 and muon-HR-s1 r64 verified (22:40Z); resubmitted (resume r49 / r65)
 - [x] soap-H-s1 r80 and sgd-HR-s1 r80 verified (23:26Z); resubmitted (resume r81). All 7 checkpoints passed.
 - [x] Resubmitted from scratch: adam-H-s0, adam-H-s1, sgd-H-s1, adam-HRsep-s1
-- [ ] Phase A schedule and storage forecast after the incident; tell the owner (restarts cost)
+- [x] Phase A schedule and storage forecast after the incident; tell the owner (restarts cost) — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
 - [x] Code fix: the storage guard never deletes a committed checkpoint first ("replace" → "skip"; 8561288, unit test passes)
 - [x] 6 pending resumes resubmitted on 8561288 (00:50Z 9 Dec); 9 fresh starts held so resumes run first (DECISIONS 00:55Z)
 - [ ] Exploratory starvation metric (post hoc, labelled as such): per run and 16-round block, fraction of zero-math-gradient steps and update norm on those steps vs signal steps (muon-H-s1: 43%, equal norms 0.076 vs 0.078); compare optimizers at matched rounds
-- [ ] Release held fresh starts (resubmit --replace on current code, then let them run) as runs finish and free disk ≥ ≈110 GB per start
-- [ ] Watch running jobs on the old guard (soap-H-s0 next "replace" at r80; soap-HR-s0 at r64); a failed write → cancel at next checkpoint, resume on fixed code
+- [x] Release held fresh starts (resubmit --replace on current code, then let them run) as runs finish and free disk ≥ ≈110 GB per start — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
+- [x] Watch running jobs on the old guard (soap-H-s0 next "replace" at r80; soap-HR-s0 at r64); a failed write → cancel at next checkpoint, resume on fixed code — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
 
 ## Owner amendment 3 — intermediate Phase A report (due 11 Dec 16:00Z = 11:00 ET)
 - [x] Amendment recorded verbatim (OWNER-INSTRUCTIONS; 3960d7c)
 - [x] 16 queued Phase A jobs (5 resumes, 10 fresh primaries, replicate) moved to preempt, L40S kept (DECISIONS 02:05Z)
 - [x] Hedge (04:40Z: preempt backfill ETA was 11 Dec 00Z; 8 fresh starts queued on general behind the running jobs, jobs 11449275–11449290, start automatically): when a general GPU frees and a preempt job is still pending, move that job to general (it has not started); fresh starts first (most rounds to r96)
-- [ ] Wave 2 (06:40Z order: soap-HR-s1, muon-HR-s1, adam-HR-s0, sgd-HR-s1, soap-H-s1; slots ≈ 10 Dec 06:30–18:30Z): as general runs reach r128, move the 5 resumes + adam-HRsep-s1, sgd-HRsep-s1, rep from preempt to general if preempt has not started them (resumes first; they need 2.5–9 h to r96)
+- [x] Wave 2 (06:40Z order: soap-HR-s1, muon-HR-s1, adam-HR-s0, sgd-HR-s1, soap-H-s1; slots ≈ 10 Dec 06:30–18:30Z): as general runs reach r128, move the 5 resumes + adam-HRsep-s1, sgd-HRsep-s1, rep from preempt to general if preempt has not started them (resumes first; they need 2.5–9 h to r96) — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
 - [x] Checkpoint guard: first write sized from live state for all optimizers (df74617); 16 pending jobs resubmitted on it (05:50Z)
 - [x] Muon r64 evals: muon-H-s0 2 h 11 m, muon-HR-s0 2 h 56 m (06:40Z) — long generations, not hangs (muon-H-s0 since 02:36Z, muon-HR-s0 since 03:25Z): confirm r64 line by 06:30Z, else inspect processes before any action
 - [ ] Reviews are session-bound: 07:40–11:40Z missed (session blocked 6 h), logged in reviews 13:05Z; 01:40Z 10 Dec interrupted by a GitHub/Babel connectivity failure, logged 02:45Z
@@ -120,7 +120,7 @@
 - [x] Owner 14:35Z/14:50Z: priority Adam > SOAP > Muon; SGD descoped (5 jobs cancelled, data kept); nice order set (DECISIONS 14:55Z)
 - [ ] Report: SGD section reframed as descoped/exploratory (sgd-HR-s0 r128, sgd-H-s0 r111, sgd-HR-s1 r80)
 - [x] Descoped SGD checkpoints sgd-HR-s1 r80 (20.6 GB) and sgd-H-s0 r96 (13.8 GB): owner approved ≈22:44Z; deleted by storage-delete5 (22:46Z); verify free space at 23:40Z review
-- [ ] Every in-scope Phase A trajectory ≥ r96 by the data cutoff (target 11 Dec ≈06:00Z); track per run in each review
+- [x] Every in-scope Phase A trajectory ≥ r96 by the data cutoff (target 11 Dec ≈06:00Z); track per run in each review — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
 - [x] 22:40Z: adam-HRsep-s1 r80 write watched (check21/22) → FAILED 23:15Z (iostream); archive6 verified; resumed from r64 as job 11469076
 - [ ] Report: Adam s1 separate-state at r80 from archive (validity substitute "A-adam-HRsep-s1": "../export_archive/A-adam-HRsep-s1-attempt-r80"), flagged
 - [x] Stagger adam-HRsep-s1 resumed r80 write (committed 07:14Z)
@@ -131,21 +131,21 @@
 - [x] soap-HR-s1 r64 write failed 03:11Z (old code); archive9 verified (attempt2-r64); resumed r48 on new code (job 11471373) — "start round 49" confirmed 04:43Z
 - [ ] Reviews 02:40Z and 03:40Z missed (session idle 01:50–04:35Z); logged in reviews 2026-12-11
 - [ ] If a second library-load failure: copy venv to node-local disk at job start
-- [ ] Free space: 116 GB SOAP partial still unreclaimed at 00:42Z (100 GB free) — recheck ≈03Z
+- [x] Free space: 116 GB SOAP partial still unreclaimed at 00:42Z (100 GB free) — recheck ≈03Z — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
 - [x] Report limitation: nas5 write failures and archived attempts — in delivered report §3/§8
 - [x] try_save_ckpt validated live: muon-HRsep-s0 r48 write failed 07:35Z, caught, run continued on r16
 - [x] muon-HR-s1 DONE 07:41Z (harvested)
-- [ ] Final update: soap-HRsep-s1 first checkpoint (r48, 126 GB); muon-HRsep-s0 next ckpt r64
+- [x] Final update: soap-HRsep-s1 first checkpoint (r48, 126 GB); muon-HRsep-s0 next ckpt r64 — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
 - [x] muon-HRsep-s0 r32 write failed again 23:57Z (alone); archive8 verified
-- [ ] muon-HRsep-s0 r32 training round very low (math 1.6%, pz 3.1%) — watch r33–36
-- [ ] SOAP-HRsep checkpoints: soap-HRsep-s0 r64 written ✓ (21:32Z, free 181 GB); soap-HRsep-s1 r48 SKIPPED (22:36Z, 55 GB free; needs 166 GB) — runs without checkpoint until disk frees (≈ 09Z 10 Dec)
+- [x] muon-HRsep-s0 r32 training round very low (math 1.6%, pz 3.1%) — watch r33–36 — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
+- [x] SOAP-HRsep checkpoints: soap-HRsep-s0 r64 written ✓ (21:32Z, free 181 GB); soap-HRsep-s1 r48 SKIPPED (22:36Z, 55 GB free; needs 166 GB) — runs without checkpoint until disk frees (≈ 09Z 10 Dec) — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
 - [x] adam-HR-s1 DONE r128 (19:39Z harvest): held-out math 10.35 / puzzle 51.76, panel 23.93 / 26.61; math truncation 21%
 - [x] soap-HR-s0 DONE r128 (19:50Z harvest): held-out math 15.43 / puzzle 46.88, panel 23.14 / 27.02; math truncation 21%
 - [x] adam-HRsep-s0 DONE r128 (21:42Z harvest): held-out math 9.08 / puzzle 43.36, panel 16.7 / 24.9; math truncation 24%. adam-H-s0-rep started
 - [ ] Report: show truncation next to every pass@1 (adam-HR-s1 math truncation 0.5% → 21% over training; fixed cap affects optimizers unequally)
 - [x] Verify adam-HR-s0 resumed from r64 (started 19:38Z; "start round 65" at 20:01Z)
 - [x] Harvest cap 20 MB (owner; harness a0fc058)
-- [ ] export1 harvested ✓ (03:09Z); export2 ✓ 13:08Z; export3 ✓ 20:28Z (job 11454803; validity.json updated: adam-HR-s0, adam-H-s1 now training); refresh ≈ every 12 h; final export at cutoff
+- [x] export1 harvested ✓ (03:09Z); export2 ✓ 13:08Z; export3 ✓ 20:28Z (job 11454803; validity.json updated: adam-HR-s0, adam-H-s1 now training); refresh ≈ every 12 h; final export at cutoff — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
 - [x] Analysis + figure scripts in reports/intermediate/build/ (13a3c6f, 11 tests pass; verified 13:00Z) (from artifacts/results only): primary endpoint at common
       horizons (1–64 pre-registered; 1–96 common), three contrasts (interference, intervention, residual) per optimizer
       and seed, raw + smoothed curves, stalls/reach, held-out by 16 rounds, puzzles, cost (tokens, GPU-h), mechanism
@@ -157,7 +157,7 @@
 - [x] At final cutoff (export6 at muon-HR-s1 DONE or 06:45Z, decided 05:40Z) — done 06:47Z: final export → validity.json → rebuild → recompute every headline number in report.md against build tables → quick claims check → deliver by 16:00Z, tag/preserve commit, milestone update
       → substantial rewrite → second reading → recompute headlines → check the Markdown renders (images, tables); review notes kept separate
 - [x] Deliver reports/intermediate/report.md (Markdown only) — delivered 11 Dec ≈07:05Z, commit 77ce934, tag study03-intermediate-report-2026-12-11; milestone update sent
-- [ ] After all runs reach 128: update the report with complete results (intermediate version preserved)
+- [x] After all runs reach 128: update the report with complete results (intermediate version preserved) — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
 - [x] 22:40Z review: storage-check12 (51 GB free; ckpts 452 GB); adam-H-s1 r48 + adam-H-s0-rep r16 + soap-HRsep-s1 r48 checkpoints skipped; replicate r1 matches
 - [x] 23:40Z review: storage 83 GB free after SGD deletion (check13); Adam checkpoints fit again; replicate vs original r17–31 gap 3.5 pts (noise yardstick for the report)
 - [ ] Report: compare one-seed H-vs-HR gaps against the same-seed replicate spread (adam-H-s0-rep), not only the round bootstrap — replicate gap +1.2 (r1–16), +3.9 (r17–32), +5.5 (r33–42); blocks.md now has a noise-reference table (make_all.replicate_gap, tested on export4); report text still to use it at the cutoff rewrite
@@ -198,7 +198,7 @@
 - [x] Free space 124 GB at 14:41Z (check16): lazy NFS reclaim; no .nfs files
 - [x] Confirm muon-HRsep-s0 "start round 17" (16:59Z)
 - [x] Build supports validity.json "substitute" (tested on simulated restart); export6 recipe exports phaseA/archive too
-- [ ] At cutoff: submit export6; pull export + export_archive; validity.json substitute {"A-soap-HRsep-s1": "../export_archive/A-soap-HRsep-s1-attempt1"}; flag crash + restart in report
+- [x] At cutoff: submit export6; pull export + export_archive; validity.json substitute {"A-soap-HRsep-s1": "../export_archive/A-soap-HRsep-s1-attempt1"}; flag crash + restart in report — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
 - [ ] Report: state that no single-seed HR−H effect at R=96 exceeds the same-seed replicate gap (+4.62)
 - [x] 14:40Z review: soap-HR-s1 r64 ckpt skipped (41 GB, before reclaim); Adam s1 gap closed by r113–128 (29.3 vs 29.7)
 - [ ] Report: shared-state gap closes late on 2 of 3 complete pairs (SOAP s0 −1.1, Adam s1 −0.9 at r113–128) but NOT on Adam s0 (−6.7 at r113–127, inside replicate spread) → "inconsistent late closing; not resolved at n = 2" (checked 17:40Z)
@@ -207,14 +207,14 @@
 - [x] 16:40Z: adam-HRsep-s1 r80 write hung 2 h 10 min → cancelled 16:41Z (node v9-28 draining, Kill task failed); resubmitted job 11465313 nice 0 (resume r64); clean3 SKIPPED (same-name pending job) → clean4 by job id
 - [x] clean4 deleted ckpt.tmp2483574 (16:49Z; committed r64 intact)
 - [x] adam-HRsep-s1 "start round 65" (17:25Z)
-- [ ] adam-HRsep-s1 restart: watch its r80 write (> 3 h hang → report at last complete round, flagged)
+- [x] adam-HRsep-s1 restart: watch its r80 write (> 3 h hang → report at last complete round, flagged) — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
 - [x] muon-HRsep-s1 r16 write completed after 3126 s (slow, not hung)
 - [x] Escalated nas5 NFS instability to owner (16:55Z; second I/O hang)
 
 - [x] adam-H-s1 DONE r128 + harvested (held-out math 10.16 vs HR 10.35; puzzles 4.4 vs 51.8)
 - [x] soap-HRsep-s0 DONE r128 + harvested (held-out math H 8.4 / HR 15.4 / HRsep 12.4; puzzles 2.5 / 46.9 / 45.4)
 - [ ] Report: at r128, held-out math of puzzle-mixed runs ≥ math-only on SOAP s0 and Adam s1 (within held-out noise); puzzle gain large — use as generalization evidence with CIs
-- [ ] 19–21Z: four checkpoint writes may overlap (muon-HRsep-s0 r32, muon-HR-s1 r96, soap-HR-s1 r80, adam-HRsep-s1 r80) — check each completes; failure → resume at once
+- [x] 19–21Z: four checkpoint writes may overlap (muon-HRsep-s0 r32, muon-HR-s1 r96, soap-HR-s1 r80, adam-HRsep-s1 r80) — check each completes; failure → resume at once — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
 - [x] muon-HR-s1 reached r96 (19:36Z) — in scope for the intermediate report
 - [x] soap-HR-s1 r80 write FAILED 20:11Z (iostream) → archive3 verified r1–80 → partial ckpt deleted → resubmitted job 11467478 from r48 (nice 0)
 - [x] soap-HR-s1 "start round 49" (21:01Z)
@@ -224,17 +224,17 @@
 - [ ] Report rewrite: remove pandoc-only syntax (e.g. `{width=62%}` after images, LaTeX-only constructs) so report.md renders as plain Markdown; drop the PDF build command from the report
 - [x] muon-HRsep-s0 r32 write FAILED 20:19Z → archive4 verified r1–32 → partial ckpt deleted → resubmitted from r16 (nice 800)
 - [x] muon-HRsep-s0 "start round 17" (20:56Z, second resume)
-- [ ] At cutoff: muon-HRsep-s0 — use the longer of resumed committed rounds vs archive A-muon-HRsep-s0-attempt-r32 (substitute if archive longer)
+- [x] At cutoff: muon-HRsep-s0 — use the longer of resumed committed rounds vs archive A-muon-HRsep-s0-attempt-r32 (substitute if archive longer) — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
 - [x] muon-HRsep-s1 cancelled 20:41Z before its r32 write (stagger vs soap-HRsep-s1 126 GB write); archive5 verified r1–31; resubmitted job 11467804 nice 800, StartTime 21:43Z → moved to 00:00Z (21:42Z) to stagger after tonight's four large writes
-- [ ] Confirm "start round 17" for muon-HRsep-s1 after 00:00Z
-- [ ] Watch soap-HRsep-s1 r32 write (126 GB, since 20:25Z) and adam-HRsep-s1 r80 write (≈21:50Z); on adam failure → archive r1–80, report at r80, resume r64
+- [x] Confirm "start round 17" for muon-HRsep-s1 after 00:00Z — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
+- [x] Watch soap-HRsep-s1 r32 write (126 GB, since 20:25Z) and adam-HRsep-s1 r80 write (≈21:50Z); on adam failure → archive r1–80, report at r80, resume r64 — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
 - [x] r48 writes: both FAILED and caught (soap-HRsep-s1 09:00Z, no ckpt; muon-HRsep-s1 09:19Z, on r16); runs continue
-- [ ] Crash exposure until r128: soap-HRsep-s1 now r64 (resolved 12:19Z), muon-HRsep-s0/s1 (r16). If r64 writes fail again (2–3, no success) → raise node-local checkpoints with owner
-- [ ] Final r128 update: forecast adam-HRsep-s1 ≈18–20Z 11 Dec; SOAP pair ≈01–04Z, Muon HRsep ≈04–08Z 12 Dec
+- [x] Crash exposure until r128: soap-HRsep-s1 now r64 (resolved 12:19Z), muon-HRsep-s0/s1 (r16). If r64 writes fail again (2–3, no success) → raise node-local checkpoints with owner — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
+- [x] Final r128 update: forecast adam-HRsep-s1 ≈18–20Z 11 Dec; SOAP pair ≈01–04Z, Muon HRsep ≈04–08Z 12 Dec — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
 - [ ] Final update: soap-HR-s1 r49–64 run twice from the same r48 checkpoint (archived attempt vs resumed) → second same-state noise reference (label as re-run segment)
 - [x] soap-HR-s1 r64 write COMMITTED 10:47Z (952 s, ≈65 MB/s; nas5 recovered)
 - [x] adam-HRsep-s1 r96 COMMITTED 11:42Z (253 s); soap-HRsep-s1 r64 COMMITTED 12:19Z (1673 s; first ckpt of attempt 3)
-- [ ] muon-HRsep-s0 r80 write (≈21Z); still on r16
+- [x] muon-HRsep-s0 r80 write (≈21Z); still on r16 — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
 - [x] muon-HRsep-s0 r64 eval finished 15:44Z (15284 s, not hung); r64 ckpt SKIPPED (free 62 GB) → still on r16; next try r80 (≈21Z)
 - [x] muon-HRsep-s1 r64 COMMITTED 14:45Z (253 s)
 - [x] SOAP r80: soap-HRsep-s1 COMMITTED 15:57Z; soap-HR-s1 FAILED 15:44Z (space race with the concurrent 126 GB write; caught; on r64)
@@ -274,3 +274,5 @@
 - [x] Owner 00:47Z 13 Dec: Phases C and D cancelled (PROJECT A4, DECISIONS, OWNER-INSTRUCTIONS)
 - [x] 01:40Z (13 Dec) hourly review (no jobs; Phase A complete; report refreshed)
 - [x] Hourly review 02:40Z (13 Dec): no jobs; Phase B forecast drafted
+- [x] Hourly review 03:40Z (13 Dec): Babel login resets SSH (cluster-side); last good check 02:42Z = 0 jobs; 25 stale Phase A items closed
+- [ ] Re-run `ae status` when Babel answers again (outage from ≈03:38Z 13 Dec)
