@@ -73,6 +73,8 @@
 - [x] Phase D cap = 30,720 (owner, 17:05Z; same as B). [x] D math pilot (done 20:45Z 8 Dec: success 65.4 %, truncated 7.8 %, 22/64 items 16/16, 13/64 0/16; D screen must mine harder items) —: report truncation/success at this cap (attempt 1 timed out 18:59Z with no output; batched rerun boi-D-pilot-cappilot-math2 job 11432684 submitted 19:28Z; was running on preempt; one 64-item batch, ~9.7 h in at 16:45Z, limit ~19:05Z; on TIMEOUT resubmit resumable with --batch-items 8)
 - [ ] Lesson for Phase B screens/pilots: use small --batch-items so progress survives time limits and preemption
 - [ ] Before Phase B code freeze: full-tensor vLLM sync assert at r1; SOAP fp64 eigh fallback; load_ckpt falls back to ckpt.old and refuses to truncate logs without a checkpoint; clean stale ckpt.tmp*
+  - [x] ckpt.old fallback (recover_old), abort instead of fresh restart, partial cleanup (clean_partials) — in the A5 checkpoint code, tested (cpu-tests12)
+  - [~] full vLLM sync check at each job start (abort on mismatch) + SOAP eigh fp64 fallback — code d4f208e; cpu-tests13 (job 11503764) running; GPU proof needed: first GPU job on d4f208e must log "vLLM full sync check: compared N ... equal N, mismatch []"
 ## 7. Close-out: reconcile 64 trajectories with ledger; clean-checkout reproduction; stop reviews
 - [ ] Standing (owner, 18:55Z): every review/update reports puzzle success (H+R training by block; held-out H vs H+R) next to math
 - [x] SOAP HRsep s0/s1 HELD 21:50Z (free 201 GB); release when free ≥ ~250 GB — closed 13 Dec 03:45Z: Phase A complete (all 19 runs r128, export9, report refreshed)
@@ -238,7 +240,7 @@
 - [x] muon-HRsep-s0 r64 eval finished 15:44Z (15284 s, not hung); r64 ckpt SKIPPED (free 62 GB) → still on r16; next try r80 (≈21Z)
 - [x] muon-HRsep-s1 r64 COMMITTED 14:45Z (253 s)
 - [x] SOAP r80: soap-HRsep-s1 COMMITTED 15:57Z; soap-HR-s1 FAILED 15:44Z (space race with the concurrent 126 GB write; caught; on r64)
-- [ ] Before Phase B code freeze: checkpoint guard must reserve in-flight bytes of other runs' writes (shared reservation file); full volume also risks log-append crashes
+- [x] Before Phase B code freeze: checkpoint guard must reserve in-flight bytes of other runs' writes (shared reservation file); full volume also risks log-append crashes — done: ckptstore.reserve_nfs (locked claims), tested
 - [x] Report refreshed in place to cutoff 19:37Z (export7), owner request 19:35Z; commit 81924d2
 - [x] SOAP HRsep s1 attempt 1 vs 3: identical run_start config and schedule.json; round 1 identical; code differs only in checkpoint save (df74617→79820a5) → the 26.9-pt puzzle gap is GPU nondeterminism (19:55Z)
 - [x] r96/r80 writes 11 Dec: soap-HR-s1 r96 (20:59Z), muon-HRsep-s1 r80 (20:48Z), soap-HRsep-s1 r96 (19:52Z) all COMMITTED
