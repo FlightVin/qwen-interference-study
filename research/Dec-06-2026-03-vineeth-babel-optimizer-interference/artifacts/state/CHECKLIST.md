@@ -275,5 +275,5 @@
 - [x] 01:40Z (13 Dec) hourly review (no jobs; Phase A complete; report refreshed)
 - [x] Hourly review 02:40Z (13 Dec): no jobs; Phase B forecast drafted
 - [x] Hourly review 03:40Z (13 Dec): Babel login resets SSH (cluster-side); last good check 02:42Z = 0 jobs; 25 stale Phase A items closed
-- [ ] Re-run `ae status` when Babel answers again (outage from ≈03:38Z 13 Dec)
+- [x] Re-run `ae status` when Babel answers again (outage ≈03:38–04:42Z 13 Dec): 04:55Z 0 jobs, all Phase A COMPLETED + harvested
 - [x] Hourly review 04:40Z (13 Dec): Babel still resets SSH (≈1 h); stuck SSH master closed; watcher alive
