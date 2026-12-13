@@ -71,8 +71,8 @@
 - [ ] Phase B screening plan and wave size (after the RTX PRO throughput probe)
 - [x] RTX PRO 6000 throughput probe: 1,197 tok/s vs ~800 on L40S (≈1.5×); 12.2 h to start on preempt (04:58Z 8 Dec)
 - [x] Phase D cap = 30,720 (owner, 17:05Z; same as B). [x] D math pilot (done 20:45Z 8 Dec: success 65.4 %, truncated 7.8 %, 22/64 items 16/16, 13/64 0/16; D screen must mine harder items) —: report truncation/success at this cap (attempt 1 timed out 18:59Z with no output; batched rerun boi-D-pilot-cappilot-math2 job 11432684 submitted 19:28Z; was running on preempt; one 64-item batch, ~9.7 h in at 16:45Z, limit ~19:05Z; on TIMEOUT resubmit resumable with --batch-items 8)
-- [ ] Lesson for B–D screens/pilots: use small --batch-items so progress survives time limits and preemption
-- [ ] Before B–D code freeze: full-tensor vLLM sync assert at r1; SOAP fp64 eigh fallback; load_ckpt falls back to ckpt.old and refuses to truncate logs without a checkpoint; clean stale ckpt.tmp*
+- [ ] Lesson for Phase B screens/pilots: use small --batch-items so progress survives time limits and preemption
+- [ ] Before Phase B code freeze: full-tensor vLLM sync assert at r1; SOAP fp64 eigh fallback; load_ckpt falls back to ckpt.old and refuses to truncate logs without a checkpoint; clean stale ckpt.tmp*
 ## 7. Close-out: reconcile 64 trajectories with ledger; clean-checkout reproduction; stop reviews
 - [ ] Standing (owner, 18:55Z): every review/update reports puzzle success (H+R training by block; held-out H vs H+R) next to math
 - [ ] SOAP HRsep s0/s1 HELD 21:50Z (free 201 GB); release when free ≥ ~250 GB
@@ -87,8 +87,8 @@
 - [x] Extensions resumed from r48: Muon H s1, SGD H+R s1, SOAP H s1 (cancelled 23:46Z before r64 completion)
 - [x] Cancel + resume after next checkpoint (handoff script): DONE Adam H+R s0, Muon H+R s1 (r48, 00:10Z), Adam HRsep s1 (r16, 01:08Z), Adam HRsep s0 (r48, 01:29Z), SOAP H+R s1 (r48, 03:15Z) — all done
 - [x] Release the held fresh restarts: 15 released 03:16Z after SOAP H+R s1 started (replicate last); SOAP HRsep s0/s1 remain held for storage (separate item)
-- [ ] Update PROJECT completion criteria, resource forecast (Phase A and B–D at 128 rounds), analysis/report plans
-- [ ] Phase B–D feasibility at 128 rounds: GPU-hour forecast to the owner
+- [ ] Update PROJECT completion criteria, resource forecast (Phase A and B at 128 rounds; C and D cancelled), analysis/report plans
+- [ ] Phase B feasibility at 128 rounds: GPU-hour forecast to the owner (C and D cancelled 13 Dec); ask whether the SGD descope applies to B
 - [ ] Analysis: resume-continuity check for extended runs (r49–64 vs discarded attempt-1 rounds; no step change at r49)
 
 ## Babel NFS incident (8 Dec)
@@ -237,7 +237,7 @@
 - [x] muon-HRsep-s0 r64 eval finished 15:44Z (15284 s, not hung); r64 ckpt SKIPPED (free 62 GB) → still on r16; next try r80 (≈21Z)
 - [x] muon-HRsep-s1 r64 COMMITTED 14:45Z (253 s)
 - [x] SOAP r80: soap-HRsep-s1 COMMITTED 15:57Z; soap-HR-s1 FAILED 15:44Z (space race with the concurrent 126 GB write; caught; on r64)
-- [ ] Before B–D code freeze: checkpoint guard must reserve in-flight bytes of other runs' writes (shared reservation file); full volume also risks log-append crashes
+- [ ] Before Phase B code freeze: checkpoint guard must reserve in-flight bytes of other runs' writes (shared reservation file); full volume also risks log-append crashes
 - [x] Report refreshed in place to cutoff 19:37Z (export7), owner request 19:35Z; commit 81924d2
 - [x] SOAP HRsep s1 attempt 1 vs 3: identical run_start config and schedule.json; round 1 identical; code differs only in checkpoint save (df74617→79820a5) → the 26.9-pt puzzle gap is GPU nondeterminism (19:55Z)
 - [x] r96/r80 writes 11 Dec: soap-HR-s1 r96 (20:59Z), muon-HRsep-s1 r80 (20:48Z), soap-HRsep-s1 r96 (19:52Z) all COMMITTED
@@ -269,3 +269,4 @@
 - [x] 22:40Z (12 Dec) hourly review (s0 final evaluation 3.4 h)
 - [x] 23:40Z (12 Dec) hourly review (s0 final evaluation 4.4 h; own reference 3.8–6.9 h → end by ≈ 02:10Z; stall check at ≈ 03:00Z)
 - [x] 00:40Z (13 Dec) hourly review (s0 final evaluation 5.4 h; GPU busy)
+- [x] Owner 00:47Z 13 Dec: Phases C and D cancelled (PROJECT A4, DECISIONS, OWNER-INSTRUCTIONS)

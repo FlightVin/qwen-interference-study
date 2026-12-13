@@ -3,6 +3,10 @@
 Objective: does adding hard puzzles slow GRPO math learning, and which mechanism (direction, clipping,
 optimizer state, sparse reward) explains it, across SGD/Adam/SOAP/Muon and four model/thinking phases.
 
+Scope (owner, 2026-12-13 ~00:47Z, PROJECT A4): Phases C and D cancelled. Phase A complete (19 runs to r128; SGD
+descoped 9 Dec). Remaining: Phase A final report update (export9), then Phase B (Qwen3-1.7B, thinking on); its
+GPU-hour forecast goes to the owner before primary training.
+
 Established:
 - Harness works on Babel. Phase A data final (selection v2 after the grader audit). Precision policy verified by an
   independent code audit (audits/implementation-audit.md; 3 minor issues deferred to B–D).

@@ -231,3 +231,12 @@ trajectory by the deadline. Paired comparisons use a common training horizon (ro
 the pre-registered 1–64 window is also reported); incomplete runs are identified; later rounds are shown where
 available. Training continues to 128 and the report is then updated with complete results; the intermediate version
 is preserved. Scheduling: the queued Phase A jobs run on the preempt pool (L40S), DECISIONS 2026-12-09 02:05Z.
+
+## Amendment A4 — Phases C and D cancelled (owner, 2026-12-13 ~00:47Z)
+- Owner instruction (verbatim in OWNER-INSTRUCTIONS): "Cancel phases C and D." Phases C (Qwen3-4B, thinking off) and
+  D (Qwen3-4B, thinking on) are out of scope. The study now covers Phase A (complete) and Phase B (Qwen3-1.7B,
+  thinking on). Success criterion 1 shrinks from 4 phases to 2; criterion 2 and the final report cover A and B only.
+- Nothing from C or D was running or queued. The finished Phase D cap pilots (boi-D-pilot-cappilot-*) and the D cap
+  decision (DECISIONS 2026-12-07 17:05Z) are kept as records and are not analysed. No data is deleted.
+- Phase B scope (optimizers, rounds, conditions) is unchanged by this amendment. The SGD descope of 9 Dec (A3) was
+  issued during Phase A; whether it also applies to Phase B is an open owner question, asked with the B forecast.

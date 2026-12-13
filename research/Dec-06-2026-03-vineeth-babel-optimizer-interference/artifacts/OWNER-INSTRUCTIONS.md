@@ -398,3 +398,7 @@ I'm cancelling remaining and running SGD runs from scope. Please use the freed u
 > Deliver the Markdown and PDF report,
 
 We only need a markdown report. You are not to create a PDF report.
+
+# Owner instruction — received 2026-12-13 ~00:47Z (chat), recorded verbatim
+
+Cancel phases C and D.

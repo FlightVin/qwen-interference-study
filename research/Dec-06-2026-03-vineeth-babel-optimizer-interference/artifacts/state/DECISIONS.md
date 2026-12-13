@@ -517,3 +517,10 @@ rewritten after commit, so continuity had to be proven, not assumed.
 - Forecast for the old job 11469536: 16 rounds at ≈ 21.7 min (5.8 h) → r128 ≈ 19:50Z; final evaluation 1.8–3 h → end ≈ 21:40–22:50Z (central ≈ 22:00Z) against the limit at ≈ 22:28Z. Above the 21:45Z threshold set at 10:40Z. A timeout during the final evaluation would go back to r112 and lose 16 rounds (≈ 6 h).
 - Action: scancel 11469536 at 14:03:59Z (r113 in progress, not committed); `ae submit boi-A-muon-HRsep-s0` → job 11487156 (sha d448a7d; no change in code/, the recipe or config since 79820a5). It resumes from the r112 checkpoint via load_ckpt; jl_truncate trims logs to r112. No BF16 resume; no optimizer reset.
 - Fairness: same resume path as earlier resumed runs. The partial r113 rollout is discarded and redrawn; this is the same as any resume.
+
+## 2026-12-13 ≈00:47Z — Phases C and D cancelled (owner)
+- Owner, in chat: "Cancel phases C and D." Recorded verbatim in OWNER-INSTRUCTIONS and as PROJECT amendment A4.
+- State at the time: all 19 Phase A runs complete; export9 finished; no C or D job running or pending. Phase D cap
+  pilots (math, math2, puzzle) finished earlier and stay as records; nothing deleted.
+- Effect: remaining work = Phase A final report update, then Phase B (forecast to the owner before primary training).
+  Checklist items "B–D" now read "B".
