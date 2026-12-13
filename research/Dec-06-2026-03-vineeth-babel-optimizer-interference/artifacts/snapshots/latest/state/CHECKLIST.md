@@ -290,4 +290,4 @@
 - [x] Hourly review 14:40Z (13 Dec): 0 jobs; no change; waiting for owner on Phase B
 - [ ] Report: lead with rounds 1–128 (owner A5); keep 1–96 as comparison with the intermediate version; subagent numbers check
 - [ ] Phase B storage method within 500 GB: probe GPU-node local disk (size, persistence across jobs, L40S and RTX PRO); then choose node-local / start order / size; record in DECISIONS
-- [ ] Code fix before freeze: run.py checkpoint block `r < S.ROUNDS` → `r < a.rounds` (Phase B runs `--rounds 80`)
+- [x] Code fix before freeze: run.py checkpoint block `r < S.ROUNDS` → `r < a.rounds` (Phase B runs `--rounds 80`) — done 13 Dec; identical for Phase A (rounds = 128)

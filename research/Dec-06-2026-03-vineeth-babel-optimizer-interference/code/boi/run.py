@@ -461,7 +461,7 @@ def main():
         torch.cuda.reset_peak_memory_stats()
         # ---------------- checkpoint
         if r % a.ckpt_every == 0 or PREEMPT["flag"]:
-            if r < S.ROUNDS:
+            if r < a.rounds:   # no checkpoint at the final round (Phase B runs --rounds 80, A5)
                 eng.llm.sleep(level=1)
                 torch.cuda.empty_cache()
                 ex_gb, free_gb = dir_gb(run_dir / "ckpt"), shutil.disk_usage(run_dir).free / 1e9

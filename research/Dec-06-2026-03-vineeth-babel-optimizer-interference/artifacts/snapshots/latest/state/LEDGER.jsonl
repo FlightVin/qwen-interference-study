@@ -320,3 +320,5 @@
 {"expid":"boi-A-export8","jobid":"11486042","sha":"543ebb482d76a641c645f200105e72ff529a5c27","expsha":"de1fb66ded20","submitted":"2026-12-12T09:55:49Z","deps":""}
 {"expid":"boi-A-muon-HRsep-s0","jobid":"11487156","sha":"d448a7d9e965dfbfd6808fb26a5896e8b5157172","expsha":"071ab091b3f9","submitted":"2026-12-12T14:04:47Z","deps":""}
 {"expid":"boi-A-export9","jobid":"11491879","sha":"f2a2fc4251fedc25cffcd162785f77776f1fe2d2","expsha":"1906dc81641d","submitted":"2026-12-13T00:44:11Z","deps":""}
+{"expid":"boi-B-nodedisk-l40s","jobid":"11499041","sha":"7db1d67e8ed1bde7389f9634aae55c5488843a4f","expsha":"bd097b65045a","submitted":"2026-12-13T14:58:40Z","deps":""}
+{"expid":"boi-B-nodedisk-rtx","jobid":"11499042","sha":"7db1d67e8ed1bde7389f9634aae55c5488843a4f","expsha":"0f90f5b4a050","submitted":"2026-12-13T14:58:50Z","deps":""}
