@@ -71,15 +71,15 @@ def test_vllm_expected_fuses_in_order():
                        torch.cat([d["model.layers.0.self_attn.q_proj.weight"], d["model.layers.0.self_attn.k_proj.weight"],
                                   d["model.layers.0.self_attn.v_proj.weight"]], 0))
     assert e["model.layers.0.mlp.gate_up_proj.weight"].shape == (32, 8)
-    assert len(e) == 7
+    assert len(e) == 6        # embed, qkv (fused), q_norm, gate_up (fused), down, norm
 
 
 def test_full_sync_check_detects_one_changed_element():
     named = _hf_named()
     m = _Fused(named)
     res = full_sync_check(m, named)
-    assert res["compared"] == 7 and res["equal"] == 7 and not res["mismatch"] and not res["unmapped"]
+    assert res["compared"] == 6 and res["equal"] == 6 and not res["mismatch"] and not res["unmapped"]
     with torch.no_grad():
         dict(m.named_parameters())["model.layers.0.self_attn.qkv_proj.weight"][9, 0] += 1   # inside k_proj
     res = full_sync_check(m, named)
-    assert res["mismatch"] == ["model.layers.0.self_attn.qkv_proj.weight"] and res["equal"] == 6
+    assert res["mismatch"] == ["model.layers.0.self_attn.qkv_proj.weight"] and res["equal"] == 5

@@ -234,3 +234,4 @@
 - 2026-12-13  **boi-ckpttest-handover**  FAILED  sha=1622f2b8964ca5298e35a39931ae024a966135d3  job=11501072  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-ckpttest-handover/
 - 2026-12-13  **boi-cpu-tests12**  COMPLETED  sha=306fd534968975f794efdd0dd3cd7666a0942d6a  job=11502040  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-cpu-tests12/
 - 2026-12-13  **boi-ckpttest-handover2**  COMPLETED  sha=306fd534968975f794efdd0dd3cd7666a0942d6a  job=11502041  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-ckpttest-handover2/
+- 2026-12-13  **boi-cpu-tests13**  FAILED  sha=d4f208ebdf5724551c87b7ecaf9030c5c714aca1  job=11503764  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-cpu-tests13/

@@ -1,0 +1,15 @@
+....................FF......................                             [100%]
+=================================== FAILURES ===================================
+______________________ test_vllm_expected_fuses_in_order _______________________
+tests/test_freeze.py:74: in test_vllm_expected_fuses_in_order
+    assert len(e) == 7
+E   AssertionError: assert 6 == 7
+E    +  where 6 = len({'model.embed_tokens.weight': tensor([[-0.0767,  0.3594, -0.7812,  0.0713,  0.6641, -0.2871,  1.6172, -1.5938],\n      ...t': tensor([ 1.0625, -0.0173,  1.0391, -0.6016, -0.5234, -0.4004,  0.0737,  0.5508],\n       dtype=torch.bfloat16), ...})
+_______________ test_full_sync_check_detects_one_changed_element _______________
+tests/test_freeze.py:81: in test_full_sync_check_detects_one_changed_element
+    assert res["compared"] == 7 and res["equal"] == 7 and not res["mismatch"] and not res["unmapped"]
+E   assert (6 == 7)
+=========================== short test summary info ============================
+FAILED tests/test_freeze.py::test_vllm_expected_fuses_in_order - AssertionErr...
+FAILED tests/test_freeze.py::test_full_sync_check_detects_one_changed_element
+2 failed, 42 passed, 69 deselected in 285.11s (0:04:45)
