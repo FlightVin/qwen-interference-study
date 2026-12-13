@@ -295,4 +295,5 @@
 - [x] Hourly review 15:40Z (13 Dec): only the RTX probe pending; 471 GB free; next: implement local-first checkpoints
 - [x] Missed hourly reviews 16:40Z and 17:40Z (13 Dec; session blocked ≈15:47–18:12Z) — logged
 - [x] Hourly review 18:15Z (13 Dec): checkpoint code reviewed and fixed; cpu-tests11 submitted
-- [ ] cpu-tests11 green → submit GPU tests boi-ckpttest-every and boi-ckpttest-handover; pass criteria in the recipes
+- [x] cpu-tests11 green (38/38 checkpoint tests; full suite 107/107) → GPU tests submitted 18:35Z (jobs 11501069 every, 11501072 handover)
+- [ ] GPU tests boi-ckpttest-every / -handover: rounds 1–6 once each, planned stops + requeues seen, resume source correct, no checkpoint left; then code freeze items
