@@ -214,6 +214,20 @@ def test_lineage_fresh_start_orphans_old(tmp_path):
     assert CS.lineage_chain(tmp_path / "none") == []
 
 
+def test_lineage_saved_round_ignores_fresh_record(tmp_path):
+    """GPU test 13 Dec: the first job was killed in round 1, before any save; its only lineage record was 'fresh'.
+    The requeue must start fresh, not abort."""
+    run = tmp_path / "run"
+    run.mkdir()
+    assert CS.lineage_saved_round(run, CS.lineage_chain(run)) == 0
+    CS.lineage_append(run, {"uuid": "fresh-1", "parent": None, "round": 0, "event": "fresh"})
+    assert CS.lineage_saved_round(run, CS.lineage_chain(run)) == 0       # killed before the first save
+    CS.lineage_append(run, {"uuid": "s2", "parent": "fresh-1", "round": 2, "event": "save"})
+    assert CS.lineage_saved_round(run, CS.lineage_chain(run)) == 2       # a real save: losing it must abort
+    CS.lineage_append(run, {"uuid": "fresh-2", "parent": None, "round": 0, "event": "fresh"})
+    assert CS.lineage_saved_round(run, CS.lineage_chain(run)) == 0       # an explicit fresh restart orphans r2
+
+
 def test_recover_old_and_clean_partials(tmp_path):
     b = tmp_path / "run"
     _fake_ckpt(b, 16)

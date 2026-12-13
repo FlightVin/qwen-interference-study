@@ -105,6 +105,23 @@ def lineage_chain(run_dir: Path) -> list[str]:
     return chain
 
 
+def lineage_saved_round(run_dir: Path, chain: list[str]) -> int:
+    """Highest checkpoint round on the live chain (0 if the chain holds only a fresh start, or is empty).
+    A 'fresh' record (round 0) is not a save: losing it loses no work."""
+    f = run_dir / "ckpt_lineage.jsonl"
+    if not chain or not f.exists():
+        return 0
+    live, best = set(chain), 0
+    for l in f.read_text().splitlines():
+        try:
+            r = json.loads(l)
+        except Exception:
+            continue
+        if r.get("uuid") in live:
+            best = max(best, int(r.get("round", 0) or 0))
+    return best
+
+
 def choose_resume(local_base: Path | None, nfs_base: Path, separate: bool,
                   chain: list[str] | None = None) -> tuple[Path | None, int, dict]:
     """Pick the base folder to resume from: the complete checkpoint with the highest round, among those on the live

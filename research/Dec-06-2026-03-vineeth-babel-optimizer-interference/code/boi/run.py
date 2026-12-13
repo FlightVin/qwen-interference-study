@@ -353,9 +353,11 @@ def main():
                 logged = max(logged, int(json.loads(l).get("round", 0)))
             except Exception:
                 pass
-    if res_base is None and (chain or logged > 0) and not a.allow_fresh_restart:
+    saved = CS.lineage_saved_round(run_dir, chain)
+    if res_base is None and (saved > 0 or logged > 0) and not a.allow_fresh_restart:
         print(f"[run] ABORT: no usable checkpoint on this node ({os.uname().nodename}) or NFS, but the run has "
-              f"{logged} logged rounds and a lineage of {len(chain)} saves (see ckpt_lineage.jsonl, ckpt_nodes.jsonl). "
+              f"{logged} logged rounds and a saved checkpoint at round {saved} on its lineage "
+              f"(see ckpt_lineage.jsonl, ckpt_nodes.jsonl). "
               f"Not restarting from round 0 without an owner decision (--allow-fresh-restart 1).", flush=True)
         sys.exit(75)
     meta = load_ckpt(res_base, trainer) if res_base is not None else None
