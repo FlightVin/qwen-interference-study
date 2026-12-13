@@ -292,3 +292,4 @@
 - [ ] Phase B storage method within 500 GB: probe GPU-node local disk (size, persistence across jobs, L40S and RTX PRO); then choose node-local / start order / size; record in DECISIONS
 - [x] Code fix before freeze: run.py checkpoint block `r < S.ROUNDS` → `r < a.rounds` (Phase B runs `--rounds 80`) — done 13 Dec; identical for Phase A (rounds = 128)
 - [ ] Phase B storage design (artifacts/inv/phaseB-checkpoint-storage-2026-12-13.md): local-first checkpoints; NFS copy every save for Adam/Muon, handover-only for SOAP; planned stop before walltime — implement + test after check28 (free space) and the RTX probe
+- [x] Hourly review 15:40Z (13 Dec): only the RTX probe pending; 471 GB free; next: implement local-first checkpoints
