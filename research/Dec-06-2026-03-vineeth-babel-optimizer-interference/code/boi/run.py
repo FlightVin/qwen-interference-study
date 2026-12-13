@@ -69,7 +69,46 @@ def vllm_model(llm):
     return w.model_runner.model
 
 
-def refresh_vllm(eng, trainer, check: bool = True) -> dict:
+def _vllm_expected(named: list) -> dict:
+    """Map trainer (HF) tensors to the vLLM parameter names they load into. vLLM fuses q/k/v into qkv_proj and
+    gate/up into gate_up_proj (concatenated on dim 0 in that order); other names lose the 'model.' prefix or not."""
+    import torch
+    parts, out = {}, {}
+    for n, t in named:
+        for a, b, i in ((".q_proj.", ".qkv_proj.", 0), (".k_proj.", ".qkv_proj.", 1), (".v_proj.", ".qkv_proj.", 2),
+                        (".gate_proj.", ".gate_up_proj.", 0), (".up_proj.", ".gate_up_proj.", 1)):
+            if a in n:
+                parts.setdefault(n.replace(a, b), {})[i] = t
+                break
+        else:
+            out[n] = t
+    for n, d in parts.items():
+        out[n] = torch.cat([d[i] for i in sorted(d)], 0)
+    return out
+
+
+def full_sync_check(m, named: list) -> dict:
+    """Compare EVERY vLLM parameter that a trainer tensor loads into, bit for bit (bf16). Returns counts and the
+    names of mismatches and of trainer tensors that found no vLLM parameter (a tied lm_head is expected there)."""
+    import torch
+    vp = dict(m.named_parameters())
+    exp = _vllm_expected(named)
+    res = {"vllm_params": len(vp), "compared": 0, "equal": 0, "mismatch": [], "unmapped": []}
+    for n, t in exp.items():
+        for k in (n, n.replace("model.", "", 1), "model." + n):
+            if k in vp and vp[k].shape == t.shape:
+                res["compared"] += 1
+                if torch.equal(vp[k].to(t.device), t):
+                    res["equal"] += 1
+                else:
+                    res["mismatch"].append(n)
+                break
+        else:
+            res["unmapped"].append(n)
+    return res
+
+
+def refresh_vllm(eng, trainer, check: bool = True, full: bool = False) -> dict:
     import torch
     eng.llm.wake_up(tags=["weights"])
     named = [(n, p.detach().to(torch.bfloat16)) for n, p in trainer.model.named_parameters()]
@@ -81,6 +120,8 @@ def refresh_vllm(eng, trainer, check: bool = True) -> dict:
         m = None
     torch.cuda.synchronize()
     info = {}
+    if full and m is not None:    # every tensor, once per job start (Phase B code freeze)
+        info["full"] = full_sync_check(m, named)
     if check and m is not None:   # exactness of the sync on two tensors
         vp = dict(m.named_parameters())
         for n, t in named[:1] + named[-1:]:
@@ -453,8 +494,16 @@ def main():
             time.sleep(300)
         return True
     print(f"[run] {a.run_id} start round {start + 1}; audit {record['trainer_audit']}", flush=True)
-    sync = refresh_vllm(eng, trainer)
+    sync = refresh_vllm(eng, trainer, full=True)
+    full = sync.pop("full", None)
     print(f"[run] vLLM weight sync exact: {sync}", flush=True)
+    if full is not None:
+        print(f"[run] vLLM full sync check: compared {full['compared']} of {full['vllm_params']} vLLM tensors, "
+              f"equal {full['equal']}, mismatch {full['mismatch'][:5]}, unmapped {full['unmapped'][:5]}", flush=True)
+        record["vllm_full_sync"] = full
+        if full["mismatch"] or full["compared"] == 0:
+            print("[run] ABORT: vLLM weights differ from the trainer after sync", flush=True)
+            sys.exit(75)
     # fp32 drift probe (DECISIONS 2026-12-07): fixed sequences, log-probs at round boundaries, no autocast, no TF32
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
@@ -578,6 +627,11 @@ def main():
                 ev.update(evaluate(eng, pool, a.phase, panel, phase.thinking))
             jl_append(run_dir / "evals.jsonl", {"round": r, "t": trainer.t, "sets": ev, "seconds": time.time() - t0})
             tm["eval"] = time.time() - t0
+        from boi import optim as _optim
+        if _optim.EIGH_FALLBACKS:                 # SOAP fp64 eigh fallback used (never in Phase A): record it
+            rr["eigh_fp64_fallbacks"] = list(_optim.EIGH_FALLBACKS)
+            print(f"[run] SOAP eigh fp64 fallback: {_optim.EIGH_FALLBACKS}", flush=True)
+            _optim.EIGH_FALLBACKS.clear()
         jl_append(run_dir / "rounds.jsonl", rr)
         max_round_s = max(max_round_s, time.time() - t_round - tm.get("eval", 0.0))
         max_eval_s = max(max_eval_s, tm.get("eval", 0.0))

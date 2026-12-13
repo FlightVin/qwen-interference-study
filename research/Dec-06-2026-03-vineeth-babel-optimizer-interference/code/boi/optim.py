@@ -148,8 +148,19 @@ def _soap_update_gg(st, g, beta):
         st["GGR"].lerp_(g.T @ g, 1 - beta)
 
 
+EIGH_FALLBACKS = []    # (shape, error) of each fp64 fallback; run.py logs it. Empty in every Phase A run.
+
+
 def _eigh_basis(M):
-    _, Q = torch.linalg.eigh(M + 1e-30 * torch.eye(M.shape[0], device=M.device, dtype=M.dtype))
+    A = M + 1e-30 * torch.eye(M.shape[0], device=M.device, dtype=M.dtype)
+    try:
+        _, Q = torch.linalg.eigh(A)
+    except RuntimeError as e:          # torch.linalg.LinAlgError (no convergence) subclasses RuntimeError
+        # Fallback only where fp32 would crash the run: the same decomposition in fp64, cast back. When fp32
+        # succeeds (every Phase A run) the result is bit-identical to before.
+        EIGH_FALLBACKS.append((tuple(M.shape), f"{type(e).__name__}: {str(e)[:200]}"))
+        _, Q = torch.linalg.eigh(A.double())
+        Q = Q.to(M.dtype)
     return torch.flip(Q, [1])
 
 
