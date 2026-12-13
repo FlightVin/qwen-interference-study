@@ -544,3 +544,8 @@ rewritten after commit, so continuity had to be proven, not assumed.
 - Storage facts: Phase A checkpoint sizes from logged store sizes + 6.9 GB fp32 weights — Adam H 21, HR 42, HRsep 43;
   Muon H 15, HR 24, HRsep 28; SOAP H 55, HR 62, HRsep 126 GB. 19 Phase B runs ≈ 850 GB (SOAP ≈ 490), plus one
   in-flight copy for an atomic write. Next: measure node-local disk on GPU nodes (size, persistence across jobs).
+
+## 2026-12-13 ≈15:30Z — Report headline moved to rounds 1–128 (owner A5)
+- Rewrite by a subagent (report.md only; 27+/23−); committed by the harness autocommit at the check28 submit (b550900, `--allow-dirty`), before the numbers check finished — the check then found no errors.
+- Independent numbers check (second subagent): all numbers, signs, seed order and noise labels match contrasts.md (common max = R 128), heldout_paired.md and blocks.md; no 1–96 claim is false at 1–128. Applied its optional fixes: round-interval example now uses the 1–128 repeat gap (4.85, interval 3.74 to 6.24); "data cutoff" → "data cutoff of the first version"; removed a build file name from the Table 10a caption; the 1–96 comparison in item 7 and Section 7 now names Adam seed 1 (+6.82) as well as SOAP seed 0 (+5.59).
+- Substantive changes vs the 1–96 headline: SOAP seed 0 separate − shared is within the noise at 1–128 (+4.83 vs gap 4.85; was +5.59, a little larger, at 1–96); Muon seed 0 separate − shared is about twice the noise (−10.17); held-out math at round 128 is beyond noise for Adam s0 (+8.7), SOAP s0 (+7.0), SOAP s1 (+5.0). Interference labels unchanged.

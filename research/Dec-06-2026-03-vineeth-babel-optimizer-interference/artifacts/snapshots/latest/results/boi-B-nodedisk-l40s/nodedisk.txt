@@ -1,0 +1,37 @@
+== host babel-u5-24 2026-12-13T14:58:54Z job 11499041
+NVIDIA L40S
+== df -hT (non-NFS)
+Filesystem     Type      Size  Used Avail Use% Mounted on
+efivarfs       efivarfs  128K   85K   39K  69% /sys/firmware/efi/efivars
+/dev/nvme0n1p2 ext4      221G   72G  138G  35% /
+/dev/nvme0n1p1 vfat     1022M  7.7M 1015M   1% /boot/efi
+/dev/nvme1n1p1 xfs       500G  3.6G  497G   1% /slurm_job_tmp
+/dev/nvme0n1p4 xfs       3.3T  2.8T  580G  83% /var/cache/fscache
+/dev/nvme1n1p2 xfs       6.5T  808G  5.8T  13% /scratch
+== df /tmp
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/nvme1n1p2 xfs   6.5T  808G  5.8T  13% /tmp
+== mounts of /tmp /scratch /local /ssd /mnt /data/local
+/tmp   /dev/nvme1n1p2[/tmp] xfs     6.5T  5.7T
+/scratch /dev/nvme1n1p2 xfs     6.5T  5.7T
+/      /dev/nvme0n1p2 ext4   220.4G 137.3G
+== lsblk
+NAME         SIZE TYPE MOUNTPOINT         ROTA
+nvme0n1      3.5T disk                       0
+├─nvme0n1p1    1G part /boot/efi             0
+├─nvme0n1p2  225G part /                     0
+├─nvme0n1p3    4G part [SWAP]                0
+└─nvme0n1p4  3.3T part /var/cache/fscache    0
+nvme1n1        7T disk                       0
+├─nvme1n1p1  500G part /slurm_job_tmp        0
+└─nvme1n1p2  6.5T part /scratch              0
+== /tmp entries not owned by me (count; oldest 5 dates; no names)
+2045
+2026-08-24
+2026-08-24
+2026-08-24
+2026-08-24
+2026-09-01
+== write test 2 GB to /tmp
+2147483648 bytes (2.1 GB, 2.0 GiB) copied, 1.14705 s, 1.9 GB/s
+== end 2026-12-13T14:58:55Z

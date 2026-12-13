@@ -288,6 +288,7 @@
 - [x] Hourly review 12:40Z (13 Dec): 0 jobs; no change; waiting for owner on Phase B
 - [x] Hourly review 13:40Z (13 Dec): 0 jobs; no change; waiting for owner on Phase B
 - [x] Hourly review 14:40Z (13 Dec): 0 jobs; no change; waiting for owner on Phase B
-- [ ] Report: lead with rounds 1–128 (owner A5); keep 1–96 as comparison with the intermediate version; subagent numbers check
+- [x] Report: lead with rounds 1–128 (owner A5); 1–96 kept as comparison; subagent numbers check passed (no errors), optional fixes applied (13 Dec ≈15:30Z)
 - [ ] Phase B storage method within 500 GB: probe GPU-node local disk (size, persistence across jobs, L40S and RTX PRO); then choose node-local / start order / size; record in DECISIONS
 - [x] Code fix before freeze: run.py checkpoint block `r < S.ROUNDS` → `r < a.rounds` (Phase B runs `--rounds 80`) — done 13 Dec; identical for Phase A (rounds = 128)
+- [ ] Phase B storage design (artifacts/inv/phaseB-checkpoint-storage-2026-12-13.md): local-first checkpoints; NFS copy every save for Adam/Muon, handover-only for SOAP; planned stop before walltime — implement + test after check28 (free space) and the RTX probe
