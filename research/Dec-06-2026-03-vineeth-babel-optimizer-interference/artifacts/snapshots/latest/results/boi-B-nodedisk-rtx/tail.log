@@ -1,0 +1,11 @@
+[2026-12-13 13:00:00] [+0s] ===== AE JOB START =====
+[2026-12-13 13:00:00] [+0s] exp=boi-B-nodedisk-rtx  sha=7db1d67e8ed1bde7389f9634aae55c5488843a4f  job=11499042  node=babel-l5-28
+[2026-12-13 13:00:00] [+0s] restart=0  qos=preempt_qos  part=preempt
+[2026-12-13 13:00:09] [+9s] cwd=/home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/code/boi-B-nodedisk-rtx-7db1d67 git=7db1d67
+[2026-12-13 13:00:09] [+9s] PHASE probe -- running
+[2026-12-13 13:00:11] [+11s] PHASE probe -- ok
+[2026-12-13 13:00:11] [+11s] ===== AE JOB END  status=0  elapsed=11s =====
+[2026-12-13 13:00:11] [+11s] all phases complete; distillates in /home/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/results/boi-B-nodedisk-rtx/7db1d67-0f90f5b4a050:
+[2026-12-13 13:00:11] [+11s]   drwxr-xr-x 2 vineethb vineethb    3 Dec 13 13:00 .
+[2026-12-13 13:00:11] [+11s]   drwxr-xr-x 3 vineethb vineethb    3 Dec 13 13:00 ..
+[2026-12-13 13:00:11] [+11s]   -rw-r--r-- 1 vineethb vineethb 1551 Dec 13 13:00 nodedisk.txt

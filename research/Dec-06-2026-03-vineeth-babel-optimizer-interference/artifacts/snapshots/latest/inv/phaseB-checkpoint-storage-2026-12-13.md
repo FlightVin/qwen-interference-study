@@ -9,6 +9,8 @@
 - L40S GPU node (probe, babel-u5-24, 13 Dec): local NVMe `/scratch` 6.5 TB (5.8 TB free); `/tmp` is on the same disk;
   2,045 entries from other users dating back to August → node-local files survive job end. Write 1.9 GB/s (126 GB ≈ 70 s).
   `/slurm_job_tmp` (500 GB) is a separate partition, probably per job.
+- RTX PRO 6000 node (probe, babel-l5-28, 13 Dec 18:00Z): same layout — `/scratch` 6.5 TB (5.5 TB free), `/tmp` on it,
+  947 entries from other users. Phase B stays on L40S (as Phase A); RTX nodes would work the same way.
 - Jobs can move: a requeue (walltime chain, preemption, crash) starts on any node. Preemption gives ≈ 2 min notice
   (child killed ≈ 1 s after TERM), too short to copy a large checkpoint to NFS.
 - The harness cannot pin a job to one node (no nodelist key).
