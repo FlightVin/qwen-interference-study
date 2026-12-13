@@ -279,3 +279,4 @@
 - [x] Hourly review 04:40Z (13 Dec): Babel still resets SSH (≈1 h); stuck SSH master closed; watcher alive
 - [x] Hourly review 05:40Z (13 Dec): 0 jobs; Phase A complete; waiting for owner on Phase B
 - [x] Hourly review 06:40Z (13 Dec): Babel slow again (status/squeue unanswered); last good 05:46Z = 0 jobs; stale status process stopped
+- [x] Hourly review 07:40Z (13 Dec): 0 jobs; stuck SSH master was the cause of slow status (reset; RESTART step 7 added)

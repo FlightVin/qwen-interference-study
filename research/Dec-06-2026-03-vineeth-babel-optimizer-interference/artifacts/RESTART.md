@@ -10,3 +10,6 @@
 5. Re-arm the watcher as a background task: `./ae-run ae-watch --suppress-done ae-smoke`.
 6. Recreate the hourly review (session-bound scheduler): CronCreate `13 * * * *` with the review prompt in
    `reviews/README.md`. Log any missed reviews in `reviews/`.
+7. If `ae status` or `squeue` hangs while `ssh -O check babel` says the master is running, test a fresh
+   connection (`ssh -o ControlPath=none babel true`). If that is fast, the shared master is stuck on a bad login
+   node: run `ssh -O exit babel` and retry (seen 13 Dec 2026, 03:38–07:44Z).
