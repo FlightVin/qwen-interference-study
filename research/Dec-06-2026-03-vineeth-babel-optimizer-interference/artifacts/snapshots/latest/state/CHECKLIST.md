@@ -259,7 +259,7 @@
 - [x] muon-HRsep-s1 DONE 19:01Z (final eval 3.7 h); harvested; held-out r128 math 0.7 / puzzles 14.9
 - [x] muon-HRsep-s0 DONE 00:40Z 13 Dec (final eval 5.4 h; truncation 99%); harvested; export9 submitted (11491879)
 - [x] export9 DONE → rsync, rebuild (11/11 tests), report final Phase A refresh (f8ed939)
-- [ ] Subagent numbers check of the final refresh → apply fixes
+- [x] Subagent numbers check of the final refresh: 0 wrong numbers, 0 wrong labels; 8 wording/stale points fixed
 - [x] 15:40Z (12 Dec) hourly review
 - [x] 16:40Z (12 Dec) hourly review
 - [x] 17:40Z (12 Dec) hourly review (s1 final evaluation 2.3 h, GPU 100%)

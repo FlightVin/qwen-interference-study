@@ -532,3 +532,4 @@ rewritten after commit, so continuity had to be proven, not assumed.
 - Muon collapse check: pooled update ratio of the separate-state runs fell to 0.87 / 0.92 (overlaps Adam/SOAP 0.82–0.89) because zero-gradient steps concentrate late; per-block ratios stay 0.97–1.07 (Adam/SOAP 0.71–0.98). Report now states the per-block ratio as the fair comparison and gives both.
 - Appendix B gains a separate-state round-128 panel column (all within panel noise). Scope text: Phases C and D cancelled.
 - Subagent numbers check launched; fixes follow.
+- ≈01:20Z: subagent numbers check found no wrong numbers or noise labels; 8 wording/stale points fixed (seed-0 r113–128 has one correct math answer, 0.05%; refresh note gives both seeds' new rounds; "ran in two jobs" → last part ran in a new job (the run had 5 run starts in total); stale table header and Section 9 bullet; noise summary scoped, Muon block gaps up to 18.4 points named as collapse; seed order; 1,500–1,700 tokens).
