@@ -1,0 +1,21 @@
+== host babel-q9-24 2026-12-13T20:49:47Z
+== rounds logged
+[1, 2, 3, 4, 5, 6] each once: True
+== run starts (resume source, resumed_from_round, host)
+0 {'local': None, 'nfs': None} babel-q9-24
+== ckpt_log
+{"round": 2, "plan": "write", "free_gb": 2928.468385792, "existing_gb": 0.0, "preempt": false, "planned_stop": false, "where": "local", "host": "babel-q9-24", "time": 1797193764.8965042}
+{"round": 4, "plan": "write", "free_gb": 2802.182303744, "existing_gb": 126.218631283, "preempt": false, "planned_stop": false, "where": "local", "host": "babel-q9-24", "time": 1797194373.021172}
+== ckpt_nodes
+{"host": "babel-q9-24", "path": "/scratch/vineethb/boi-tests/T-soap-HRsep-handover2", "slurm_job": "11502041", "time": 1797192859.1116374}
+== leftovers
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tests/runs/T-soap-HRsep-handover2/ckpt_lineage.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tests/runs/T-soap-HRsep-handover2/ckpt_log.jsonl
+/data/user_data/vineethb/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/tests/runs/T-soap-HRsep-handover2/ckpt_nodes.jsonl
+(end of leftovers)
+== DONE
+{
+ "round": 6,
+ "t": 24,
+ "time": 1797194930.7492862
+}== end 2026-12-13T20:49:47Z

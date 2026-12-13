@@ -299,7 +299,8 @@
 - [ ] GPU tests boi-ckpttest-every / -handover: rounds 1–6 once each, planned stops + requeues seen, resume source correct, no checkpoint left; then code freeze items
   - [x] every (19:35Z): rounds 1–6 once each; planned stop r3 → requeue → new node resumed r3 from NFS copy; DONE; no NFS checkpoint left. One background NFS copy (r2) failed with EINTR → copy_ckpt now retries EINTR per file (4bc0efb, pure tests 5/5). Sync NFS copy at stop ran 0.074 GB/s (42 GB in 565 s) vs the 0.1 GB/s estimate → use --nfs-gbps 0.05 in Phase B. Old local copy remains on babel-m5-20 /scratch (expected; final orphan cleanup via ckpt_nodes.jsonl)
   - [x] handover (job 11501072) FAILED 20:05Z: round 1 killed OUT_OF_MEMORY (MaxRSS 189 GB > 180G; my recipe error, Phase A SOAP HRsep used 360G). Requeue then aborted (exit 75): the abort rule counted the fresh-start lineage record as a save. Fixed: abort only if lineage_saved_round > 0 or logged rounds > 0 (306fd53; pure tests 12/12)
-  - [ ] handover2 (job 11502041; 360G, 2 h, --nfs-gbps 0.05, new run id T-soap-HRsep-handover2) — r1–r3 done by 20:35Z on q9-24; local ckpt r2 86 s; planned stop expected ≈21:00Z
+  - [x] handover2 (job 11502041) 20:49Z: rounds 1–6 once each, DONE, no checkpoint left, MaxRSS 360 GiB (= Phase A SOAP HRsep peak, likely page cache). But no planned stop: rounds 2–6 ≈5 min, so the handover path was NOT exercised
+  - [ ] handover3 (100-min limit → planned stop after r4/r5, handover copy, requeue, finish)
   - [x] cpu-tests12 (job 11502040) with the EINTR and abort-rule fixes: quick 40/40, full 109/109
   - [ ] Phase B recipes: copy Phase A memory per run (SOAP HRsep 360G); --nfs-gbps 0.05
   - [ ] remove test leftovers after the tests: NFS tests/runs/T-* (logs only), local /scratch/$USER/boi-tests on m5-20, m5-16, s5-28
