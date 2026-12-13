@@ -402,3 +402,12 @@ We only need a markdown report. You are not to create a PDF report.
 # Owner instruction — received 2026-12-13 ~00:47Z (chat), recorded verbatim
 
 Cancel phases C and D.
+
+# Owner instruction — received 2026-12-13 ~14:50Z (chat), recorded verbatim
+
+(Answers to the four Phase B / report questions: 1 budget and time, 2 SGD stays out of Phase B, 3 storage, 4 report headline on rounds 1–128.)
+
+1 — Use 80 rounds; do not make any other modifications. 
+2 — Yes. 
+3 — I cannot supply more space. Please try any other methods. 
+4 — Yes.

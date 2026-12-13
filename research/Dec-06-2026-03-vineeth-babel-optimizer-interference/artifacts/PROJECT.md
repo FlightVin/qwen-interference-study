@@ -240,3 +240,16 @@ is preserved. Scheduling: the queued Phase A jobs run on the preempt pool (L40S)
   decision (DECISIONS 2026-12-07 17:05Z) are kept as records and are not analysed. No data is deleted.
 - Phase B scope (optimizers, rounds, conditions) is unchanged by this amendment. The SGD descope of 9 Dec (A3) was
   issued during Phase A; whether it also applies to Phase B is an open owner question, asked with the B forecast.
+
+## Amendment A5 — Phase B at 80 rounds; SGD out; storage; report headline (owner, 2026-12-13 ~14:50Z)
+- Phase B runs 80 rounds (not 128). Nothing else changes: same 19-run matrix (Adam, SOAP, Muon × H, HR, HRsep × seeds
+  0–1, plus the Adam H same-seed repeat), same screening rule, cap 30,720, learning rates, evaluation every 16 rounds,
+  common panel at r64 (as specified; no r128). The LR is constant and rounds 1–80 are an exact prefix of the 128-round
+  schedule (passes 0–9), so the cut changes no other setting. A run is launched with `--rounds 80`.
+- SGD stays out of Phase B (descope of 9 Dec extends to B).
+- No more storage. Other methods are tried within the 500 GB volume (node-local checkpoints, start order, size);
+  the method is recorded in DECISIONS before Phase B primary training.
+- The Phase A report leads with rounds 1–128 (all runs complete); rounds 1–96 stay as the comparison with the
+  intermediate version.
+- Forecast at 80 rounds (artifacts/inv/phaseB-forecast-2026-12-13.md, scaled ×0.625 for runs): ≈ 3,300–5,500 L40S
+  GPU-h or ≈ 2,200–3,700 RTX PRO GPU-h including screening.

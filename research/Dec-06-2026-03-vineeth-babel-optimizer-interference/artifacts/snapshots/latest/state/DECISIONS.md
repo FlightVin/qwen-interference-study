@@ -533,3 +533,14 @@ rewritten after commit, so continuity had to be proven, not assumed.
 - Appendix B gains a separate-state round-128 panel column (all within panel noise). Scope text: Phases C and D cancelled.
 - Subagent numbers check launched; fixes follow.
 - ≈01:20Z: subagent numbers check found no wrong numbers or noise labels; 8 wording/stale points fixed (seed-0 r113–128 has one correct math answer, 0.05%; refresh note gives both seeds' new rounds; "ran in two jobs" → last part ran in a new job (the run had 5 run starts in total); stale table header and Section 9 bullet; noise summary scoped, Muon block gaps up to 18.4 points named as collapse; seed order; 1,500–1,700 tokens).
+
+## 2026-12-13 ≈14:50Z — Owner answers on Phase B and the report (PROJECT A5)
+- Phase B: 80 rounds, no other modification; SGD out; no more storage ("try any other methods"); report headline → rounds 1–128.
+- Checked: LR is constant (optim.py "The scheduler is a constant learning rate"); schedule.py builds 16 passes of 8 rounds,
+  so rounds 1–80 are passes 0–9 unchanged; `--rounds 80` stops the loop at 80 and evaluations fall at 16…80.
+  Panel stays at r64 (PANEL_ROUNDS = (64, 128); r128 is not reached).
+- Bug to fix before freeze: run.py checkpoint block uses `if r < S.ROUNDS` (global 128); with `--rounds 80` it would
+  write a pointless checkpoint at r80 just before completion. Change to `r < a.rounds`.
+- Storage facts: Phase A checkpoint sizes from logged store sizes + 6.9 GB fp32 weights — Adam H 21, HR 42, HRsep 43;
+  Muon H 15, HR 24, HRsep 28; SOAP H 55, HR 62, HRsep 126 GB. 19 Phase B runs ≈ 850 GB (SOAP ≈ 490), plus one
+  in-flight copy for an atomic write. Next: measure node-local disk on GPU nodes (size, persistence across jobs).

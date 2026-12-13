@@ -4,10 +4,9 @@ Objective: does adding hard puzzles slow GRPO math learning, and which mechanism
 optimizer state, sparse reward) explains it, across SGD/Adam/SOAP/Muon and four model/thinking phases.
 
 Scope (owner, 2026-12-13 ~00:47Z, PROJECT A4): Phases C and D cancelled. Phase A complete (19 runs to r128; SGD
-descoped 9 Dec). Phase A report refreshed with all data (export9, 13 Dec ~01:10Z). Numbers check of the refresh done (01:20Z). Phase B (Qwen3-1.7B, thinking on) forecast
-drafted and sent to the owner 13 Dec ≈02:55Z (artifacts/inv/phaseB-forecast-2026-12-13.md: ≈4,600–8,200 L40S GPU-h
-without SGD, mixed run 9–18 days on one L40S, ≈1 TB checkpoints vs 500 GB). Waiting for owner answers on budget, SGD
-and storage; no Phase B submission before. Code-freeze items (CHECKLIST) come first.
+descoped 9 Dec). Phase A report refreshed with all data (export9, 13 Dec ~01:10Z). Owner answers 13 Dec ≈14:50Z (PROJECT A5): Phase B at 80 rounds, nothing else changed;
+SGD out; no more storage — find another method within 500 GB; Phase A report to lead with rounds 1–128. Next: report
+headline switch; storage method (node-local probe); code-freeze fixes (incl. r < a.rounds); Phase B screening plan.
 
 Established:
 - Harness works on Babel. Phase A data final (selection v2 after the grader audit). Precision policy verified by an

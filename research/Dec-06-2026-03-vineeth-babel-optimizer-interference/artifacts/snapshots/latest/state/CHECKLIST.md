@@ -89,7 +89,7 @@
 - [x] Release the held fresh restarts: 15 released 03:16Z after SOAP H+R s1 started (replicate last); SOAP HRsep s0/s1 remain held for storage (separate item)
 - [ ] Update PROJECT completion criteria, resource forecast (Phase A and B at 128 rounds; C and D cancelled), analysis/report plans
 - [x] Phase B forecast drafted 02:50Z 13 Dec: artifacts/inv/phaseB-forecast-2026-12-13.md (≈4,600–8,200 L40S GPU-h without SGD; mixed run 9–18 d; ≈1 TB checkpoints vs 500 GB)
-- [ ] Owner answers on Phase B: budget/wall-clock, SGD in B, storage (more space / node-local / staggered) — no Phase B submission before
+- [x] Owner answers on Phase B (13 Dec ≈14:50Z, PROJECT A5): 80 rounds, nothing else changed; SGD out; no more storage; report headline 1–128
 - [ ] Analysis: resume-continuity check for extended runs (r49–64 vs discarded attempt-1 rounds; no step change at r49)
 
 ## Babel NFS incident (8 Dec)
@@ -288,3 +288,6 @@
 - [x] Hourly review 12:40Z (13 Dec): 0 jobs; no change; waiting for owner on Phase B
 - [x] Hourly review 13:40Z (13 Dec): 0 jobs; no change; waiting for owner on Phase B
 - [x] Hourly review 14:40Z (13 Dec): 0 jobs; no change; waiting for owner on Phase B
+- [ ] Report: lead with rounds 1–128 (owner A5); keep 1–96 as comparison with the intermediate version; subagent numbers check
+- [ ] Phase B storage method within 500 GB: probe GPU-node local disk (size, persistence across jobs, L40S and RTX PRO); then choose node-local / start order / size; record in DECISIONS
+- [ ] Code fix before freeze: run.py checkpoint block `r < S.ROUNDS` → `r < a.rounds` (Phase B runs `--rounds 80`)
