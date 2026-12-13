@@ -298,5 +298,5 @@
 - [x] cpu-tests11 green (38/38 checkpoint tests; full suite 107/107) → GPU tests submitted 18:35Z (jobs 11501069 every, 11501072 handover)
 - [ ] GPU tests boi-ckpttest-every / -handover: rounds 1–6 once each, planned stops + requeues seen, resume source correct, no checkpoint left; then code freeze items
   - [x] every (19:35Z): rounds 1–6 once each; planned stop r3 → requeue → new node resumed r3 from NFS copy; DONE; no NFS checkpoint left. One background NFS copy (r2) failed with EINTR → copy_ckpt now retries EINTR per file (4bc0efb, pure tests 5/5). Sync NFS copy at stop ran 0.074 GB/s (42 GB in 565 s) vs the 0.1 GB/s estimate → use --nfs-gbps 0.05 in Phase B. Old local copy remains on babel-m5-20 /scratch (expected; final orphan cleanup via ckpt_nodes.jsonl)
-  - [ ] handover (job 11501072, running on babel-s5-28)
+  - [ ] handover (job 11501072, running on babel-s5-28; 23 min left at 19:40Z review)
   - [ ] rerun cpu-tests on the cluster with the EINTR change (with the next cluster test)
