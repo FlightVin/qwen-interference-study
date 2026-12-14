@@ -623,3 +623,19 @@ rewritten after commit, so continuity had to be proven, not assumed.
   - Move only a shard that never started: Slurm state PENDING and no `batch*` files in its output. One writer per shard.
   - Move from shard 23 downward. `preempt` serves shard 00 first, so the shards most likely to start there stay.
   - The copies differ only in `part=general`: same command, same output directory, same draw seeds. A move does not change draws or grading.
+
+## 2026-12-14 ≈11:05Z — Phase B puzzle wave 1 complete; held-out k = 5 short; screen wave 2, held-out role only
+
+- **Result of wave 1** (8 shards, 1,220 items, 79.5 GPU-h by `sacct` Elapsed; 0.065 GPU-h per item). Unparsed answers 1.1–1.4% per shard; truncation 0.16–0.45%.
+
+  | Split | k=0 | k=1 | k=2 | k=3 | k=4 | k=5 | Eligible |
+  |---|---|---|---|---|---|---|---|
+  | train | 189 | 59 | 34 | 32 | 20 | 12 | 346 |
+  | held-out | 214 | 42 | 23 | 16 | 16 | **8** | 319 |
+  | target | 11 | 11 | 11 | 11 | 10 | 10 | 64 |
+
+  Every train bin is full. Held-out k = 5 has 8 of 10. (k = 0 counts are before the grader audit; it can only lower them, and they have ≥ 189 spare.)
+- **Decision.** Follow the pre-registered scarce-bin rule (`boi.select` docstring; DECISIONS 2026-12-07): first expand the candidate pool, and move slots to a neighbour bin only if the bin is still short. Screen puzzle wave 2 for the **held-out role only** (572 items). Train is full, so screening train wave 2 cannot be justified by the rule.
+- **Effect on selection.** `boi.select` reads every `shard*.jsonl` under the puzzle screen directory, so wave-2 held-out items join all held-out bins, not only k = 5. Selection stays outcome-blind (it uses only k and a seeded family round-robin), so this is allowed. I record it because it changes which held-out items fill the other bins.
+- **Execution.** 4 shards (`boi-B-puscr-w2h-00` … `03`), ≈143 items each, on `general`, batch-items 8, limit 24 h. Same levels, draws, stop rule and seeds scheme as wave 1. The jobs pend until a general slot frees (all 8 run math shards now). While they pend, the move of math shards from `preempt` pauses: freed slots go to these 4 first.
+- **Forecast.** 572 × 0.065 ≈ 37 GPU-h (best ≈30, worst 4 × 24 = 96). Expected held-out k = 5 yield: 8 / 623 ≈ 1.3%, so ≈7 items; the 2 missing are likely to fill. If not, the neighbour-bin move applies and is recorded by `boi.select`.
