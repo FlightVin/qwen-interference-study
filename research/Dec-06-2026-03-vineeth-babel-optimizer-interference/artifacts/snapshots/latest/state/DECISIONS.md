@@ -645,3 +645,10 @@ rewritten after commit, so continuity had to be proven, not assumed.
 - Evidence: preempt started 14 math shards (02–15) between 13:24Z and 14:55Z, on B300, A100, L40/L40S and A6000 GPUs. The 4 wave-2 jobs (11509146, 11509229–31) are PENDING on general with QOSMaxGRESPerUser; general stays full with 8 math shards for ≈15–22 h more.
 - Decision: cancel the 4 never-started general jobs (PENDING, no node, Start Unknown) and submit preempt copies `boi-B-puscr-w2h-p00..p03` (only `part=` differs). One writer per shard: cancel first.
 - Fairness: same command, seeds and output directory; GPU type and preemption change wall time only. A preempted shard resumes from finished items with `--rerun`.
+
+## 2026-12-14 ≈17:15Z — math screen re-forecast (L40-class shards +30%)
+
+- Evidence (general L40/L40S shards, minutes per 8-item batch): g16 121, 208; g18 223, open > 235; g19 62, 106, open > 240; g20 123, 140, open > 206; g21 195, 186; g22 161, 242. Mean ≈ 180–200 min → ≈28–31 h per 75-item shard (was ≈22 h). All GPUs at 100% and 280–300 W: slow, not hung.
+- Preempt L40/A6000 shards 03, 07, 09, 10, 11, 14, 15 started 14:10–14:55Z and have no batch line after 2.2–3 h, consistent with the same rate.
+- Forecast: math screen ends ≈15 Dec 18Z–16 Dec 00Z (was ≈15 Dec 13Z) if no preemption. B300 shards end ≈3 h after start; A100 ≈15–20 h.
+- No change of plan. A shard that hits the 36-h limit is resumed with `--rerun` (finished items are kept; g18 is the most likely). No split or duplicate of a running shard: one writer per shard.
