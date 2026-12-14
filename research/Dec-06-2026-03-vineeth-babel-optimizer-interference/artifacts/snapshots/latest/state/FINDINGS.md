@@ -240,3 +240,4 @@
 - 2026-12-13  **boi-synccheck**  COMPLETED  sha=daa22afb35ba28eda0002d0a34caa8d0b843d99a  job=11503915  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-synccheck/
 - 2026-12-13  **boi-B-screen-count**  COMPLETED  sha=631fe7720800bd8d3d57b0c3776ef35cf91f0f81  job=11503962  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-B-screen-count/
 - 2026-12-14  **boi-B-puscr-w1-06**  COMPLETED  sha=ccb18a26f94363e3928e2315678df56da6114dd7  job=11504244  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-B-puscr-w1-06/
+- 2026-12-14  **boi-B-mascr-23**  CANCELLED by 6010497  sha=ccb18a26f94363e3928e2315678df56da6114dd7  job=11504303  results=research/Dec-06-2026-03-vineeth-babel-optimizer-interference/artifacts/results/boi-B-mascr-23/
