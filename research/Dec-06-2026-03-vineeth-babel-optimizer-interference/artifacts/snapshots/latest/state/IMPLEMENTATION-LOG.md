@@ -30,3 +30,10 @@
 - **Change.** `ae prune --yes` (removes worktrees of runs that are not live in Slurm and are harvested). It removed 191; 29 remain (all live or unharvested: 16 pending preempt math shards, 8 running general math shards, w2h-00, 4 Phase A export runs). `/home` after: 53G used, 48G free.
 - **Verification.** 8 jobs still RUNNING; no "quota exceeded"/"No space left" in the 12 newest job logs; `w2h-00` worktree clean at 28fb9b0. `w2h-01..03` then submitted (11509229–31).
 - **Rule.** Before a batch of submissions, check `df -h $HOME` on Babel. Run `ae prune --yes` when free space is below 10 GB. Same incident on 2026-12-07 (reviews file).
+
+## 2026-12-14 ≈21:10Z — Slurm requeued a preempt job after it completed
+
+- Symptom: `boi-B-mascr-00` (job 11504000, preempt) logged `AE JOB END status=0` and `all phases complete` at 20:15Z (summary.json written, 12,868 B). At 21:07Z `sacct` shows it PENDING (Priority), Start Unknown.
+- Probable cause: a preemption arrived during job teardown; Slurm requeued the job although the script had ended with 0. The log holds no new preemption line, because the requeue came after the last write.
+- Effect: none on data. On restart, the screen phase skips (done marker `shard000.done`) and the summary phase rebuilds the same summary. `ae harvest` waits until the job ends again.
+- Rule: when a preempt job shows PENDING after a logged `AE JOB END status=0`, read its summary from the run directory for the tally, and let the requeue run. Do not cancel it: the ledger would then record CANCELLED for a completed run.

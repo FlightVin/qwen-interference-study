@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #EXP gpus=1 cpus=10 time=36:00:00 part=general mem=96G exclude=babel-m5-32
-# HYPOTHESIS: none -- (general-partition copy of boi-B-mascr-07; same command, same output dir; submit only after the preempt job is cancelled unstarted) phase B math screening shard 7/24 (Qwen3-1.7B thinking on, cap 30,720; 64 draws, stop at 6th success;
+# HYPOTHESIS: none -- phase B math screening shard 7/24 (Qwen3-1.7B thinking on, cap 30,720; 64 draws, stop at 6th success; (general-partition copy of boi-B-mascr-07; same command, same output dir; submit only after the preempt job is cancelled)
 # same rule as phase A). All Omni-MATH candidates (train+heldout). Batches of 8 items so progress survives preemption.
 . research/Dec-06-2026-03-vineeth-babel-optimizer-interference/bin/boi-env.sh
 phase screen "test -f \$PROJ_DATA/phaseB/screen/math/shard007.done" "
