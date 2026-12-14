@@ -22,3 +22,11 @@
   `ae-smoke-gen` on `general`/`normal`, L40S visible with 0 MiB used, `/data/user_data` mounted.
 - Babel quirk: `srun` is refused on `preempt` ("Only sbatch jobs are allowed"). Inspect compute storage with a job.
 - Trap: a `cd ../..` from the study folder leaves the repo; run git with absolute paths.
+
+## 2026-12-14 ≈11:00Z — Babel /home full again (pinned worktrees); `ae prune --yes`
+
+- **Symptom.** `ae submit boi-B-puscr-w2h-01` failed while creating its pinned worktree: "Disk quota exceeded". `df -h $HOME`: 100G used, 235M free. Only `w2h-00` got a job (11509146); 01–03 got no ledger row.
+- **Cause.** `ae submit` creates one worktree per (expid, sha) under `ae/code/`, ≈450 MB each (the repository includes the study snapshots). There were 220 of them. Today's moves of math shards to general added 9 new ones at 8 different SHAs, because each move followed a records commit.
+- **Change.** `ae prune --yes` (removes worktrees of runs that are not live in Slurm and are harvested). It removed 191; 29 remain (all live or unharvested: 16 pending preempt math shards, 8 running general math shards, w2h-00, 4 Phase A export runs). `/home` after: 53G used, 48G free.
+- **Verification.** 8 jobs still RUNNING; no "quota exceeded"/"No space left" in the 12 newest job logs; `w2h-00` worktree clean at 28fb9b0. `w2h-01..03` then submitted (11509229–31).
+- **Rule.** Before a batch of submissions, check `df -h $HOME` on Babel. Run `ae prune --yes` when free space is below 10 GB. Same incident on 2026-12-07 (reviews file).
