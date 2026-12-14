@@ -614,3 +614,12 @@ rewritten after commit, so continuity had to be proven, not assumed.
 - Draw seeds are per item and draw, as in Phase A.
 - **Canary.** Math shard 0 and puzzle shard 0 go first. The other 30 follow after both log the effective config and start generating.
 - **After the screen.** Run the grader audit of zero-success items, as in Phase A, then `boi.select --phase B`. Phase B primary recipes are written after that.
+
+## 2026-12-14 ≈06:10Z — Phase B screen: puzzle forecast update; math shards move to general as puzzle shards end
+
+- **Forecast update (puzzle wave 1).** At 520 of 1,220 items (43%), the sum of projected shard times is ≈112 GPU-h, against 167 forecast (−33%). Projected shard times are 8.5–18 h, against ≈21 h planned. The rate rose after slow early batches (5–7 items/h at 2 batches, 8–18 items/h now). The projection can still move either way.
+- **Math shards move to general.** All 24 math shards are still PENDING on `preempt` (≈780 jobs pending there; Slurm gives no start estimate). The general quota (8 GPUs) frees as puzzle shards end.
+  - At each puzzle-shard DONE: harvest it and check its bins and unparsed rate. Then cancel one math shard on `preempt` and submit its copy `boi-B-mascr-gNN` on `general`.
+  - Move only a shard that never started: Slurm state PENDING and no `batch*` files in its output. One writer per shard.
+  - Move from shard 23 downward. `preempt` serves shard 00 first, so the shards most likely to start there stay.
+  - The copies differ only in `part=general`: same command, same output directory, same draw seeds. A move does not change draws or grading.
