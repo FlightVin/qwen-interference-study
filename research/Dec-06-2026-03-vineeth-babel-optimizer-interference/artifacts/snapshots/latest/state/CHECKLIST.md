@@ -70,8 +70,8 @@
 - [x] Phase B puzzle levels decided (DECISIONS 16:55Z: caesar L0–2, letter_jumble L1–3, word_sorting L3–4, spell_backward L0–1, historical)
 - [x] Phase B screening plan and wave size (DECISIONS ≈23:55Z): math all 1,804 Omni-MATH in 24 preempt shards; puzzle wave 1 (1,220) in 8 general shards; ≈580 GPU-h, 18–24 h; batch-items 8
 - [x] Phase B screen canary: puzzle shard 0 config OK + first batch 8 items 3.0 min, 2,065 tok/s (23:49Z); math shard 0 still PENDING → all 30 other shards submitted 00:08–00:13Z
-- [ ] Phase B screen queue: 24 math shards PENDING on preempt (Slurm estimate at 04:08Z 14 Dec: first start 16 Dec 11:30Z; estimates move by 7–24 h per check). Rule (01:08Z review): at each puzzle-shard DONE, cancel one UNSTARTED math shard on preempt and resubmit it on general (one writer per shard)
-- [ ] Phase B puzzle screen progress (04:08Z 14 Dec): 16–32 items per shard, 5.0–8.7 items/h; projected 17–31 h per shard (first DONE ≈14 Dec 17:30Z, last ≈15 Dec 06Z); ≈193 GPU-h vs 167 forecast (+16%, under the 30% re-forecast threshold)
+- [ ] Phase B screen queue: 24 math shards PENDING on preempt (Slurm estimate at 05:08Z 14 Dec: N/A; earlier estimates 15–16 Dec moved by 7–24 h per check). Rule (01:08Z review): at each puzzle-shard DONE, cancel one UNSTARTED math shard on preempt and resubmit it on general (one writer per shard)
+- [ ] Phase B puzzle screen progress (05:08Z 14 Dec): 352/1,220 items (29%), 6.7–11.8 items/h per shard; projected 13–23 h per shard (first DONE ≈14 Dec 13Z, last ≈23Z); ≈135 GPU-h vs 167 forecast (−19%)
 - [x] Puzzle shards 0–7 RUNNING on general; GPUs 100% (checked 01:10Z); first batches 1.5–4.6 min
 - [ ] Phase B screen complete; bins checked per split (ext1 / wave 2 only if short)
 - [ ] Phase B grader audit of zero-success items (as Phase A) → boi.select --phase B
