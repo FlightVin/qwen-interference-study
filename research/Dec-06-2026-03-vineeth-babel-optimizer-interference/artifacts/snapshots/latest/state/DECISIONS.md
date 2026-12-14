@@ -639,3 +639,9 @@ rewritten after commit, so continuity had to be proven, not assumed.
 - **Effect on selection.** `boi.select` reads every `shard*.jsonl` under the puzzle screen directory, so wave-2 held-out items join all held-out bins, not only k = 5. Selection stays outcome-blind (it uses only k and a seeded family round-robin), so this is allowed. I record it because it changes which held-out items fill the other bins.
 - **Execution.** 4 shards (`boi-B-puscr-w2h-00` … `03`), ≈143 items each, on `general`, batch-items 8, limit 24 h. Same levels, draws, stop rule and seeds scheme as wave 1. The jobs pend until a general slot frees (all 8 run math shards now). While they pend, the move of math shards from `preempt` pauses: freed slots go to these 4 first.
 - **Forecast.** 572 × 0.065 ≈ 37 GPU-h (best ≈30, worst 4 × 24 = 96). Expected held-out k = 5 yield: 8 / 623 ≈ 1.3%, so ≈7 items; the 2 missing are likely to fill. If not, the neighbour-bin move applies and is recorded by `boi.select`.
+
+## 2026-12-14 ≈15:15Z — move wave-2 held-out puzzle shards from general to preempt
+
+- Evidence: preempt started 14 math shards (02–15) between 13:24Z and 14:55Z, on B300, A100, L40/L40S and A6000 GPUs. The 4 wave-2 jobs (11509146, 11509229–31) are PENDING on general with QOSMaxGRESPerUser; general stays full with 8 math shards for ≈15–22 h more.
+- Decision: cancel the 4 never-started general jobs (PENDING, no node, Start Unknown) and submit preempt copies `boi-B-puscr-w2h-p00..p03` (only `part=` differs). One writer per shard: cancel first.
+- Fairness: same command, seeds and output directory; GPU type and preemption change wall time only. A preempted shard resumes from finished items with `--rerun`.
