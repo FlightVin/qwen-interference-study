@@ -70,7 +70,8 @@
 - [x] Phase B puzzle levels decided (DECISIONS 16:55Z: caesar L0–2, letter_jumble L1–3, word_sorting L3–4, spell_backward L0–1, historical)
 - [x] Phase B screening plan and wave size (DECISIONS ≈23:55Z): math all 1,804 Omni-MATH in 24 preempt shards; puzzle wave 1 (1,220) in 8 general shards; ≈580 GPU-h, 18–24 h; batch-items 8
 - [x] Phase B screen canary: puzzle shard 0 config OK + first batch 8 items 3.0 min, 2,065 tok/s (23:49Z); math shard 0 still PENDING → all 30 other shards submitted 00:08–00:13Z
-- [ ] Phase B screen queue: 24 math shards PENDING on preempt (Priority; 740 pending ahead, fairshare low) — decide at 01:08Z review whether to move some to general
+- [ ] Phase B screen queue: 24 math shards PENDING on preempt (Slurm estimate: start 15 Dec 19:05Z+). Rule (01:08Z review): at each puzzle-shard DONE, cancel one UNSTARTED math shard on preempt and resubmit it on general (one writer per shard)
+- [x] Puzzle shards 0–7 RUNNING on general; GPUs 100% (checked 01:10Z); first batches 1.5–4.6 min
 - [ ] Phase B screen complete; bins checked per split (ext1 / wave 2 only if short)
 - [ ] Phase B grader audit of zero-success items (as Phase A) → boi.select --phase B
 - [ ] Phase B primary recipes (80 rounds, 45091fb+, local-first storage, Phase A memory per run)
