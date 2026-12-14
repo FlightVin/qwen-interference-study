@@ -75,7 +75,7 @@
   - Before each submission batch: `df -h $HOME` on Babel; `ae prune --yes` if < 10 GB free (IMPLEMENTATION-LOG 2026-12-14)
   - Moves: 23 → g23 job 11508104 (08:41Z; RUNNING 08:43Z, done=0 todo=75, config OK; after puzzle shard 6 DONE: unparsed 1.1%, eligible 59%). 22 → g22 job 11508535 (09:35Z, after puzzle shard 1 DONE: unparsed 1.1%, eligible 50%). 21 → g21 job 11508804, 20 → g20 job 11508806 (10:14Z, after puzzle shards 0, 5 DONE: unparsed 1.25%, 1.27%). 19 → g19 job 11508867 (10:18Z, after puzzle shard 4 DONE: unparsed 1.23%). 18 → g18 job 11508906 (10:28Z, after puzzle shard 2 DONE: unparsed 1.36%). 17 → g17 job 11509076 (10:48Z, after puzzle shard 7 DONE: unparsed 1.26%). 16 → g16 job 11509109 (10:55Z, after puzzle shard 3 DONE: unparsed 1.11%). General now full with 8 math shards
 - [x] Phase B puzzle wave 1 complete (10:55Z 14 Dec): 8/8 harvested, 79.5 GPU-h; train bins full; held-out k=5 = 8/10 (DECISIONS ≈11:05Z)
-- [ ] Phase B puzzle wave 2, held-out only (572 items, 4 shards boi-B-puscr-w2h-00..03 on general, ≈37 GPU-h) — submitted ≈11:20Z (jobs 11509146, 11509229–31), PENDING for a general slot: fills held-out k=5. Math moves from preempt pause while these pend
+- [ ] Phase B puzzle wave 2, held-out only (572 items, 4 shards boi-B-puscr-w2h-00..03 on general, ≈37 GPU-h) — submitted 10:58–11:11Z (jobs 11509146, 11509229–31), PENDING for a general slot: fills held-out k=5. Math moves from preempt pause while these pend
 - [x] Puzzle shards 0–7 RUNNING on general; GPUs 100% (checked 01:10Z); first batches 1.5–4.6 min
 - [ ] Phase B screen complete; bins checked per split (ext1 / wave 2 only if short)
 - [ ] Phase B grader audit of zero-success items (as Phase A) → boi.select --phase B
