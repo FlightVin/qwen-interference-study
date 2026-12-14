@@ -71,7 +71,7 @@
 - [x] Phase B screening plan and wave size (DECISIONS ≈23:55Z): math all 1,804 Omni-MATH in 24 preempt shards; puzzle wave 1 (1,220) in 8 general shards; ≈580 GPU-h, 18–24 h; batch-items 8
 - [x] Phase B screen canary: puzzle shard 0 config OK + first batch 8 items 3.0 min, 2,065 tok/s (23:49Z); math shard 0 still PENDING → all 30 other shards submitted 00:08–00:13Z
 - [ ] Phase B screen queue: 24 math shards PENDING on preempt (Slurm estimate at 08:08Z 14 Dec: 16 Dec 23:40Z). General-partition copies boi-B-mascr-g00..g23 written (06:10Z; only part=general differs); move order 23 → 00 (DECISIONS ≈06:10Z). Rule (01:08Z review): at each puzzle-shard DONE, cancel one UNSTARTED math shard on preempt and resubmit it on general (one writer per shard)
-  - Moves: 23 → g23 job 11508104 (08:41Z; RUNNING 08:43Z, done=0 todo=75, config OK; after puzzle shard 6 DONE: unparsed 1.1%, eligible 59%). Watch: puzzle k=5 bin thin (shard 6: train 2, held-out 0)
+  - Moves: 23 → g23 job 11508104 (08:41Z; RUNNING 08:43Z, done=0 todo=75, config OK; after puzzle shard 6 DONE: unparsed 1.1%, eligible 59%). 22 → g22 job 11508535 (09:35Z, after puzzle shard 1 DONE: unparsed 1.1%, eligible 50%). Watch: puzzle k=5 bin thin (shards 6+1: train 4, held-out 1)
 - [ ] Phase B puzzle screen progress (09:08Z 14 Dec): 1,112/1,220 items (91%); shard 6 DONE+harvested; 7 shards at 136–144 items (last batches hard)
 - [x] Puzzle shards 0–7 RUNNING on general; GPUs 100% (checked 01:10Z); first batches 1.5–4.6 min
 - [ ] Phase B screen complete; bins checked per split (ext1 / wave 2 only if short)
