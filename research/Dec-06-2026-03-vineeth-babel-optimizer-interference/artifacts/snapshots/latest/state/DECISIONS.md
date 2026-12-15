@@ -683,3 +683,19 @@ rewritten after commit, so continuity had to be proven, not assumed.
 - **Trigger and plan.** If the final tally leaves any bin below target, screen `math_ext1` for the short split only (train: 463 items). Expected train k = 5 yield ≈1.25% (4 of ≈320 train items so far) → ≈6 items. Cost at L40S speed ≈0.34 GPU-h per item → ≈155 GPU-h for all 463, ≈8 h on 20 GPUs. Earlier start: once no math shard is waiting and a general GPU frees, re-run this check; if train k = 5 is then projected < 10, start the train-only expansion on the idle GPUs.
 - **Validity.** Pool size decisions use only bin counts, never item identities or training outcomes. Selection within bins stays seeded and outcome-blind.
 - **Addendum ≈12:45Z.** Prepared, not submitted: `boi-B-mascr-x1t-00` … `-15` (train role only, 16 shards of ≈29 items over the 463 train items of `math_ext1`; general; 24 h limit; batch-items 8). Output goes to `phaseB/screen/math/math_ext1/`; `boi.select` reads it through its recursive search, the same as Phase A. `boi.summarize` reads only its own directory, so the main shard summaries stay separate. Candidate file verified on Babel: train 463, held-out 466.
+
+## 2026-12-15 ≈14:00Z — bin re-check triggered: submit the train-only math expansion
+
+- **Trigger (pre-registered ≈10:50Z).** No math shard waits, and a general GPU is free (g16 DONE 13:56Z).
+- **Evidence.** 14 of 24 shards done; 436 train items screened of 769. Eligible items (n = 64, k ≤ 5), k = 0–5:
+
+  | Split | Count | Projection by shards (×24/14) | Projection by items (×769/436) | Target |
+  |---|---|---|---|---|
+  | held-out | 156/32/19/16/15/10 | 267/55/33/27/26/17 | — | 11/11/11/11/10/10 |
+  | train | 125/24/6/13/10/5 | 214/41/10.3/22/17/8.6 | k=2 10.6, k=5 8.8 | 11/11/11/11/10/10 |
+
+- **Decision.** Train k = 5 and train k = 2 are projected short. Submit `boi-B-mascr-x1t-00` … `-15` now (train role of `math_ext1`, 463 items). Held-out is not screened: every held-out bin is projected full (held-out k = 5 already has 10).
+- **Why now.** The rule screens the expansion set for a bin that is short. Waiting for the final tally would leave the free GPUs idle and add ≈1 day at the end. The jobs queue under the 8-GPU cap and start only as GPUs free, so they never delay a main shard (none waits).
+- **Stop rule.** If the final tally (main + expansion) fills every train bin, cancel the expansion shards that have not started; items already finished stay in the pool, as with puzzle wave 2. Shards are position-based, so which items exist does not depend on their outcomes.
+- **Forecast.** ≈0.34 GPU-h per item on L40S → ≈155 GPU-h. Expected yield: train k = 5 ≈1.15% of 463 ≈ 5 items; train k = 2 ≈1.4% ≈ 6 items. Expected totals after both pools: k = 5 ≈14, k = 2 ≈16.
+- **Storage.** 16 worktrees ≈7 GB on Babel /home (41 GB free).
