@@ -24,9 +24,9 @@ is eligible with 64 draws and k ≤ 5; targets per split 11/11/11/11/10/10 for k
 - Puzzle screen complete. Wave 1 (both roles) filled every train bin; held-out k = 5 was short (8/10), so wave 2
   screened held-out items; it stopped after shard 3 when k = 5 reached 12 (DECISIONS 2026-12-15 ≈02:35Z).
   Held-out pool 256/54/27/23/22/12. Unparsed 1.1–1.5%, truncation ≤ 0.45%.
-- Math screen: 16 of 24 shards done (see CHECKLIST for live progress). Truncation 2.4–6.3% per shard, concentrated in
-  a few items. Tally after 16 shards: held-out 172/35/21/18/18/11, train 146/24/11/16/11/6 (projection: train k = 5
-  ≈9.1, k = 2 ≈16.5). At 14 shards train k = 5 (≈8.7) and train k = 2 (≈10.5) were projected short → train-only expansion `boi-B-mascr-x1t-00..15` (463 items) submitted 15 Dec
+- Math screen: 17 of 24 shards done (see CHECKLIST for live progress). Truncation 2.4–6.3% per shard, concentrated in
+  a few items. Tally after 17 shards: held-out 184/37/22/19/18/11, train 155/26/12/17/12/6 (projection: train k = 5
+  ≈8.6, every other bin filled). Expansion x1t-00 done: +3/0/0/2/0/0 train (all AIME). At 14 shards train k = 5 (≈8.7) and train k = 2 (≈10.5) were projected short → train-only expansion `boi-B-mascr-x1t-00..15` (463 items) submitted 15 Dec
   ≈14:00Z (DECISIONS); cancel unstarted shards if the final tally fills every train bin.
 
 Uncertain / risks:
