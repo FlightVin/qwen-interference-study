@@ -668,3 +668,17 @@ rewritten after commit, so continuity had to be proven, not assumed.
 - **Decision.** Move order for the next free general GPUs becomes math 09, 14, 01, 15. The recipe `boi-B-mascr-g15` (same command, same output directory) already exists.
 - **Why this order.** 09, 14 and 01 each have 8/75 saved; 15 has 32/75. Starting the shards with the most work left first shortens the time to finish all shards.
 - **Validity.** Unchanged: the partition and GPU type do not change the command, seeds or item set; saved items carry over.
+
+## 2026-12-15 ≈11:00Z — math bin check at 10 shards: no pool expansion yet
+
+- **Evidence.** 10 of 24 math shards done (00, 02, 04, 05, 06, 12, 13, g17, g22, g23). Eligible items (n = 64, k ≤ 5), k = 0–5:
+
+  | Split | Count | Linear projection to 24 shards | Target |
+  |---|---|---|---|
+  | held-out | 108/24/12/12/13/6 | 259/58/29/29/31/14 | 11/11/11/11/10/10 |
+  | train | 90/19/5/10/10/4 | 216/46/12/24/24/9.6 | 11/11/11/11/10/10 |
+
+- **Decision.** No bin is short yet. Do not screen the math expansion set now. Train k = 5 is projected at 9.6 of 10, so it is the one bin at risk.
+- **Why.** The pre-registered rule (DECISIONS 2026-12-13 ≈23:55Z) screens the expansion set only for a bin that is short. A projection of 9.6 from 4 items is within noise of the target. Starting expansion now would also compete for GPUs with the 4 math shards that still wait (01, 14, 15 on preempt; 09 just moved).
+- **Trigger and plan.** If the final tally leaves any bin below target, screen `math_ext1` for the short split only (train: 463 items). Expected train k = 5 yield ≈1.25% (4 of ≈320 train items so far) → ≈6 items. Cost at L40S speed ≈0.34 GPU-h per item → ≈155 GPU-h for all 463, ≈8 h on 20 GPUs. Earlier start: once no math shard is waiting and a general GPU frees, re-run this check; if train k = 5 is then projected < 10, start the train-only expansion on the idle GPUs.
+- **Validity.** Pool size decisions use only bin counts, never item identities or training outcomes. Selection within bins stays seeded and outcome-blind.

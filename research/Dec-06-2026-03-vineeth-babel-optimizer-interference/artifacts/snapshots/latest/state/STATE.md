@@ -38,7 +38,7 @@ Uncertain / risks:
 
 Decisions in force:
 - Move rule: a preempt job that has not started moves to general when a general GPU frees (cancel first; one writer
-  per shard; saved items carry over). Order: math 09, 14, 01, 15 (most work left first).
+  per shard; saved items carry over). Order: math 14, 01, 15 (09 moved 15 Dec ≈10:50Z).
 - Never resume from BF16 checkpoints; never reset optimizer state midway; never replace weak seeds; never stop a run
   for low reward; held-out results never drive decisions.
 
