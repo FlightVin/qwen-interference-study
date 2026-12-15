@@ -37,3 +37,11 @@
 - Probable cause: a preemption arrived during job teardown; Slurm requeued the job although the script had ended with 0. The log holds no new preemption line, because the requeue came after the last write.
 - Effect: none on data. On restart, the screen phase skips (done marker `shard000.done`) and the summary phase rebuilds the same summary. `ae harvest` waits until the job ends again.
 - Rule: when a preempt job shows PENDING after a logged `AE JOB END status=0`, read its summary from the run directory for the tally, and let the requeue run. Do not cancel it: the ledger would then record CANCELLED for a completed run.
+
+## 2026-12-15 ≈10:20Z — progress check misread resumed shards and EST times
+
+- **Symptom.** Reviews at 07:07Z–09:07Z (15 Dec) reported g08 "no save for 5.6–7.6 h" and wrong ages for math 10, g19, g07, g20.
+- **Cause.** (1) The ad hoc grep matched only `N/75|N/76 items`; a resumed shard prints `N/<todo>` (g08: `N/59`). (2) Babel logs print EST; I converted to UTC by hand.
+- **Change.** `bin/screen-progress`: per RUNNING screen job, total = saved-before-resume + done-this-attempt, last save in UTC, hours since, all computed with `date` on Babel.
+- **Verification.** g08 shows 32/75, last 09:22Z; matches its log lines `8/59` (01:37 EST) and `16/59` (04:22 EST) plus `done=16`.
+- **Rule.** Use `bin/screen-progress` for every progress and stall figure. Do not convert log times by hand.

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Print, for each RUNNING screen job of this user on Babel: items done in total (saved before a resume
+# + done in this attempt), the UTC time of the last saved batch, and hours since then.
+# Babel logs use local time (EST); this script converts with `date`, so no hand conversion is needed.
+set -euo pipefail
+ssh babel 'cd ~/research/Dec-06-2026-03-vineeth-babel-optimizer-interference/ae/out; now=$(date +%s)
+for j in $(squeue -u $USER -h -t R -o "%i"); do
+  f=$(ls ${j}_*.out 2>/dev/null | head -1); [ -z "$f" ] && continue
+  grep -q "\[screen\]" "$f" || continue
+  d=$(grep -oE "done=[0-9]+" "$f" | tail -1 | cut -d= -f2)
+  tot=$(grep -oE "todo=[0-9]+" "$f" | tail -1 | cut -d= -f2)
+  l=$(grep -E "\[screen\] [0-9]+/[0-9]+ items" "$f" | tail -1 || true)
+  n=$(echo "$l" | grep -oE "[0-9]+/[0-9]+ items" | cut -d/ -f1 || true)
+  ts=$(echo "$l" | grep -oE "^\[[0-9: -]+\]" | tr -d "[]" || true)
+  [ -z "$ts" ] && ts=$(grep -E "done=[0-9]+ todo" "$f" | tail -1 | grep -oE "^\[[0-9: -]+\]" | tr -d "[]")
+  age=$(echo "scale=1; ($now - $(date -d "$ts EST" +%s))/3600" | bc)
+  printf "%-34s %3d/%-3d last=%s age_h=%s\n" "${f#*_ae-}" $(( ${d:-0} + ${n:-0} )) $(( ${d:-0} + ${tot:-0} )) "$(date -u -d "$ts EST" +%H:%MZ)" "$age"
+done' 2>&1 | grep -v 'Could not resolve'
