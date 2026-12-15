@@ -24,9 +24,9 @@ is eligible with 64 draws and k ≤ 5; targets per split 11/11/11/11/10/10 for k
 - Puzzle screen complete. Wave 1 (both roles) filled every train bin; held-out k = 5 was short (8/10), so wave 2
   screened held-out items; it stopped after shard 3 when k = 5 reached 12 (DECISIONS 2026-12-15 ≈02:35Z).
   Held-out pool 256/54/27/23/22/12. Unparsed 1.1–1.5%, truncation ≤ 0.45%.
-- Math screen: 11 of 24 shards done (see CHECKLIST for live progress). Truncation 2.4–6.1% per shard, concentrated in
-  a few items. Tally after 11 shards: held-out 121/27/13/13/13/6, train 97/21/5/11/10/4. Projection to 24 shards:
-  train k = 5 ≈8.7 of 10, train k = 2 ≈10.9 of 11; all held-out bins full. No expansion yet (DECISIONS 15 Dec ≈10:50Z): screen `math_ext1`
+- Math screen: 12 of 24 shards done (see CHECKLIST for live progress). Truncation 2.4–6.1% per shard, concentrated in
+  a few items. Tally after 12 shards: held-out 133/29/14/15/13/7, train 106/21/6/11/10/4. Projection to 24 shards:
+  train k = 5 ≈8 of 10; all other bins full. No expansion yet (DECISIONS 15 Dec ≈10:50Z): screen `math_ext1`
   (train only) if the final tally, or the check when no math shard waits, shows a bin short.
 
 Uncertain / risks:
@@ -38,7 +38,7 @@ Uncertain / risks:
 
 Decisions in force:
 - Move rule: a preempt job that has not started moves to general when a general GPU frees (cancel first; one writer
-  per shard; saved items carry over). Order: math 01, 15 (09 moved ≈10:50Z, 14 ≈12:17Z, 15 Dec).
+  per shard; saved items carry over). Order: math 15 (09 moved ≈10:50Z, 14 ≈12:17Z, 01 ≈12:31Z, 15 Dec).
 - Never resume from BF16 checkpoints; never reset optimizer state midway; never replace weak seeds; never stop a run
   for low reward; held-out results never drive decisions.
 
