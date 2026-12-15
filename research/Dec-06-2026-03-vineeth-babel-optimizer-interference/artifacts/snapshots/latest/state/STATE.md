@@ -27,8 +27,7 @@ is eligible with 64 draws and k ≤ 5; targets per split 11/11/11/11/10/10 for k
 - Math screen: 14 of 24 shards done (see CHECKLIST for live progress). Truncation 2.4–6.1% per shard, concentrated in
   a few items. Tally after 14 shards: held-out 156/32/19/16/15/10, train 125/24/6/13/10/5. Train k = 5 (≈8.7) and
   train k = 2 (≈10.5) projected short → train-only expansion `boi-B-mascr-x1t-00..15` (463 items) submitted 15 Dec
-  ≈14:00Z (DECISIONS); cancel unstarted shards if the final tally fills every train bin. No expansion yet (DECISIONS 15 Dec ≈10:50Z): screen `math_ext1`
-  (train only) if the final tally, or the check when no math shard waits, shows a bin short.
+  ≈14:00Z (DECISIONS); cancel unstarted shards if the final tally fills every train bin.
 
 Uncertain / risks:
 - Math screen end: ≈16 Dec 12Z–17 Dec 00Z. Preempt has started none of my jobs since 14 Dec ≈19Z; L40-class GPUs
