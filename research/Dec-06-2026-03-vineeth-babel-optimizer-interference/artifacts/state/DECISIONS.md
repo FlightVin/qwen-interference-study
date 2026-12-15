@@ -661,3 +661,10 @@ rewritten after commit, so continuity had to be proven, not assumed.
 - **Why.** The math screen is the critical path (5 math shards wait on a closed preempt partition). Finishing wave 2 would hold 2 general GPUs for ≈8–9 h more and need a third slot for p02, with no change to any bin's ability to meet its target.
 - **Validity.** Items enter shards by position (`i % nshards` over the wave-2 list), not by outcome. Completed items in the partial shards stay in the pool (each has its full 64 draws); an item's presence depends on its position, not on its k. Selection within a bin stays seeded and outcome-blind. The stop is triggered by bin counts, which is the stated end condition of the pool-expansion rule, not by any training or held-out evaluation outcome.
 - **Risk.** Held-out k = 5 has a margin of 2. If the grader audit or quality rules remove > 2 of its items, the neighbour rule fills the gap from k = 4 (22 eligible) and records the move.
+
+## 2026-12-15 ≈06:15Z — math 15 preempted; add it to the move order (last)
+
+- **Evidence.** Slurm preempted `boi-B-mascr-15` (job 11504281) at 05:57Z on babel-u9-28 ("CANCELLED … DUE TO PREEMPTION"; runner logged "USR1 … this is PREEMPTION"). Slurm requeued it: PENDING, no node, expected start 17 Dec 07:45Z. 32/75 items are saved; the partial fourth batch (≈1.8 h of GPU time) is lost.
+- **Decision.** Move order for the next free general GPUs becomes math 09, 14, 01, 15. The recipe `boi-B-mascr-g15` (same command, same output directory) already exists.
+- **Why this order.** 09, 14 and 01 each have 8/75 saved; 15 has 32/75. Starting the shards with the most work left first shortens the time to finish all shards.
+- **Validity.** Unchanged: the partition and GPU type do not change the command, seeds or item set; saved items carry over.
