@@ -322,3 +322,11 @@
   - [x] cpu-tests12 (job 11502040) with the EINTR and abort-rule fixes: quick 40/40, full 109/109
   - [ ] Phase B recipes: copy Phase A memory per run (SOAP HRsep 360G); --nfs-gbps 0.05
   - [ ] remove test leftovers after the tests: NFS tests/runs/T-* (logs only), local /scratch/$USER/boi-tests on m5-20, m5-16, s5-28
+
+## Halt (owner, 2026-12-15 ≈22:00Z)
+- [x] Cancel all study jobs (22 at ≈22:00Z; math 10 at ≈23:45Z after the copy); squeue empty 23:46Z
+- [x] Copy study data and harness logs to `artifacts/babel-export/`; verify by file list and size (EXPORT.md)
+- [x] Stop hourly reviews and the watcher
+- [ ] Final report `reports/final/report.md` (draft → 3 independent reviews → rewrite → second reading)
+- [-] Phase B grader audit, selection, training: not done (cluster offline)
+- [-] Cleanup of /scratch and NFS test leftovers on the cluster: not done (cluster offline)
