@@ -669,7 +669,7 @@ rewritten after commit, so continuity had to be proven, not assumed.
 - **Why this order.** 09, 14 and 01 each have 8/75 saved; 15 has 32/75. Starting the shards with the most work left first shortens the time to finish all shards.
 - **Validity.** Unchanged: the partition and GPU type do not change the command, seeds or item set; saved items carry over.
 
-## 2026-12-15 ≈11:00Z — math bin check at 10 shards: no pool expansion yet
+## 2026-12-15 ≈10:50Z — math bin check at 10 shards: no pool expansion yet
 
 - **Evidence.** 10 of 24 math shards done (00, 02, 04, 05, 06, 12, 13, g17, g22, g23). Eligible items (n = 64, k ≤ 5), k = 0–5:
 

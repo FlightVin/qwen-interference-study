@@ -24,10 +24,10 @@ is eligible with 64 draws and k ≤ 5; targets per split 11/11/11/11/10/10 for k
 - Puzzle screen complete. Wave 1 (both roles) filled every train bin; held-out k = 5 was short (8/10), so wave 2
   screened held-out items; it stopped after shard 3 when k = 5 reached 12 (DECISIONS 2026-12-15 ≈02:35Z).
   Held-out pool 256/54/27/23/22/12. Unparsed 1.1–1.5%, truncation ≤ 0.45%.
-- Math screen: 8 of 24 shards done (see CHECKLIST for live progress). Truncation 2.4–4.99% per shard, concentrated in
-  a few items. Tally after 8 shards: held-out 86/17/9/8/11/3, train 78/11/4/7/10/3. Projection to 24 shards: both
-  k = 5 bins ≈9 of 10, train k = 2 ≈12 of 11. Decide on pool expansion at ≥ 10 shards (pre-registered rule: expand
-  the pool first, then move slots to neighbour bins).
+- Math screen: 10 of 24 shards done (see CHECKLIST for live progress). Truncation 2.4–6.1% per shard, concentrated in
+  a few items. Tally after 10 shards: held-out 108/24/12/12/13/6, train 90/19/5/10/10/4. Projection to 24 shards:
+  train k = 5 ≈9.6 of 10, all other bins full. No expansion yet (DECISIONS 15 Dec ≈10:50Z): screen `math_ext1`
+  (train only) if the final tally, or the check when no math shard waits, shows a bin short.
 
 Uncertain / risks:
 - Math screen end: ≈16 Dec 12Z–17 Dec 00Z. Preempt has started none of my jobs since 14 Dec ≈19Z; L40-class GPUs
