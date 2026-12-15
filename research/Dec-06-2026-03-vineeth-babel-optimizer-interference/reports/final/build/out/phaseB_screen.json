@@ -1,0 +1,146 @@
+{
+ "math_main": {
+  "items": {
+   "heldout": 919,
+   "train": 671
+  },
+  "draws": 61632,
+  "status": {
+   "wrong": 47064,
+   "ok": 11761,
+   "truncated": 2806,
+   "no_final": 1
+  },
+  "truncated_frac": 0.04552829698857736,
+  "eligible": {
+   "heldout": [
+    239,
+    43,
+    26,
+    20,
+    19,
+    14
+   ],
+   "train": [
+    194,
+    30,
+    19,
+    19,
+    15,
+    7
+   ]
+  },
+  "eligible_family": {
+   "heldout|math:Algebra": 57,
+   "heldout|math:Applied Mathematics": 94,
+   "heldout|math:Calculus": 3,
+   "heldout|math:Discrete Mathematics": 93,
+   "heldout|math:Geometry": 79,
+   "heldout|math:Number Theory": 33,
+   "heldout|math:Precalculus": 2,
+   "train|math:Algebra": 44,
+   "train|math:Applied Mathematics": 72,
+   "train|math:Calculus": 1,
+   "train|math:Discrete Mathematics": 73,
+   "train|math:Geometry": 59,
+   "train|math:Number Theory": 33,
+   "train|math:Precalculus": 1,
+   "train|math:[]": 1
+  }
+ },
+ "math_expansion": {
+  "items": {
+   "train": 53
+  },
+  "draws": 1360,
+  "status": {
+   "ok": 604,
+   "wrong": 703,
+   "truncated": 53
+  },
+  "truncated_frac": 0.03897058823529412,
+  "eligible": {
+   "train": [
+    5,
+    0,
+    0,
+    2,
+    0,
+    1
+   ]
+  },
+  "eligible_family": {
+   "train|math:AIME": 8
+  }
+ },
+ "puzzle": {
+  "items": {
+   "heldout": 846,
+   "train": 597
+  },
+  "draws": 68176,
+  "status": {
+   "wrong": 60440,
+   "ok": 6681,
+   "truncated": 247,
+   "no_box": 806,
+   "no_final": 2
+  },
+  "truncated_frac": 0.0036229758272705937,
+  "eligible": {
+   "heldout": [
+    280,
+    66,
+    29,
+    24,
+    22,
+    12
+   ],
+   "train": [
+    189,
+    59,
+    34,
+    32,
+    20,
+    12
+   ]
+  },
+  "eligible_family": {
+   "heldout|puzzle:caesar_cipher": 72,
+   "heldout|puzzle:letter_jumble": 241,
+   "heldout|puzzle:spell_backward": 27,
+   "heldout|puzzle:word_sorting": 93,
+   "train|puzzle:caesar_cipher": 34,
+   "train|puzzle:letter_jumble": 184,
+   "train|puzzle:spell_backward": 28,
+   "train|puzzle:word_sorting": 100
+  }
+ },
+ "math_main_shards_done": 17,
+ "math_main_shards": 24,
+ "math_expansion_shards_done": 1,
+ "candidates_math": {
+  "heldout": 1035,
+  "train": 769,
+  "dev": 64,
+  "panel": 64
+ },
+ "candidates_math_ext1": {
+  "heldout": 466,
+  "train": 463
+ },
+ "candidates_puzzle": {
+  "train": 1950,
+  "heldout": 1971,
+  "dev": 175,
+  "panel": 62
+ },
+ "target_per_split": [
+  11,
+  11,
+  11,
+  11,
+  10,
+  10
+ ]
+}
