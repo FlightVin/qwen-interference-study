@@ -652,3 +652,12 @@ rewritten after commit, so continuity had to be proven, not assumed.
 - Preempt L40/A6000 shards 03, 07, 09, 10, 11, 14, 15 started 14:10–14:55Z and have no batch line after 2.2–3 h, consistent with the same rate.
 - Forecast: math screen ends ≈15 Dec 18Z–16 Dec 00Z (was ≈15 Dec 13Z) if no preemption. B300 shards end ≈3 h after start; A100 ≈15–20 h.
 - No change of plan. A shard that hits the 36-h limit is resumed with `--rerun` (finished items are kept; g18 is the most likely). No split or duplicate of a running shard: one writer per shard.
+
+## 2026-12-15 ≈02:35Z — stop puzzle wave 2 (held-out k = 5 filled); give its general GPUs to the math screen
+
+- **Evidence.** Wave-2 shard 3 (`boi-B-puscr-w2h-p03`, 143 held-out items) COMPLETED: unparsed 1.52%, truncated 0.36%. Its eligible held-out k = 0–5: 42/12/4/7/6/4. Held-out pool with wave 1: 256/54/27/23/22/**12**. Every held-out bin now meets its target (11/11/11/11/10/10); k = 5 has 12 of 10. Train bins were already full (wave 1).
+- **Why wave 2 ran.** Only to fill held-out k = 5 (DECISIONS ≈11:05Z, pre-registered scarce-bin rule: expand the pool first). That purpose is met.
+- **Decision.** Cancel the remaining wave-2 jobs: `boi-B-puscr-w2h-00` (general, 16/143), `boi-B-puscr-w2h-01` (general, 32/143), `boi-B-puscr-w2h-p02` (preempt, PENDING, 16/143 saved). Move math 07 and 08 from preempt to the two freed general GPUs (cancel first; `boi-B-mascr-g07`, `g08`).
+- **Why.** The math screen is the critical path (5 math shards wait on a closed preempt partition). Finishing wave 2 would hold 2 general GPUs for ≈8–9 h more and need a third slot for p02, with no change to any bin's ability to meet its target.
+- **Validity.** Items enter shards by position (`i % nshards` over the wave-2 list), not by outcome. Completed items in the partial shards stay in the pool (each has its full 64 draws); an item's presence depends on its position, not on its k. Selection within a bin stays seeded and outcome-blind. The stop is triggered by bin counts, which is the stated end condition of the pool-expansion rule, not by any training or held-out evaluation outcome.
+- **Risk.** Held-out k = 5 has a margin of 2. If the grader audit or quality rules remove > 2 of its items, the neighbour rule fills the gap from k = 4 (22 eligible) and records the move.
