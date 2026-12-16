@@ -445,7 +445,7 @@ python3 reports/final/build/phaseB_screen.py
 ~/.venvs/qis-analysis/bin/python reports/final/build/noise_figure.py --export artifacts/results/boi-A-export9/export
 ```
 
-The Muon analysis uses a corrected script: an earlier version ranked tied values in arbitrary order when it computed rank correlations; the corrected version gives ties their average rank. On the final rerun, the Phase A tables reproduced byte for byte and all 11 tests passed.
+The Muon analysis uses a corrected script: an earlier version ranked tied values in arbitrary order when it computed rank correlations; the corrected version gives ties their average rank. On the final rerun, the Phase A tables reproduced byte for byte and all 11 tests passed, also from a clean checkout of the repository. In a clean checkout, the exported logs are in `artifacts/snapshots/latest/results/`; link each folder there into `artifacts/results/` before running the commands. The Phase B tally and the per-layer data need the offline copy described below, which git does not hold.
 
 The full logs are kept offline in `artifacts/babel-export/` (about 1.9 GB, not tracked by git): per-update logs with gradient sums for 30 layer groups (28 decoder layers, the shared embedding and output layer, the final normalisation layer); rewards, held-out evaluations, item schedules and run-start records; every Phase B screening answer with its text; and the candidate item pools. The build reads a smaller export without the per-layer sums. Checkpoints were not kept, so training cannot be resumed, but every logged analysis can be rerun.
 

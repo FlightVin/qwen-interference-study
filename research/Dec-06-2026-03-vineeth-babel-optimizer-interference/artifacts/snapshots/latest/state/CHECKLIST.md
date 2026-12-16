@@ -327,6 +327,7 @@
 - [x] Cancel all study jobs (22 at ≈22:00Z; math 10 at ≈23:45Z after the copy); squeue empty 23:46Z
 - [x] Copy study data and harness logs to `artifacts/babel-export/`; verify by file list and size (EXPORT.md)
 - [x] Stop hourly reviews and the watcher
-- [ ] Final report `reports/final/report.md` (draft → 3 independent reviews → rewrite → second reading)
+- [x] Final report `reports/final/report.md` (draft → 3 independent reviews → rewrite → second reading: cold reader + number recheck → fixes); reviews in `reports/final/review-round1/`, `review-round2/`
+- [x] Build verified from a clean checkout (Phase A tables byte-identical; 11/11 tests)
 - [-] Phase B grader audit, selection, training: not done (cluster offline)
 - [-] Cleanup of /scratch and NFS test leftovers on the cluster: not done (cluster offline)

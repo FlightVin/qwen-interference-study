@@ -29,7 +29,10 @@ Phase B final screening state (eligible = 64 draws and k ≤ 5; target 11/11/11/
   expansion 199/30/19/21/15/8 (k = 5 short by 2). Truncation 4.5% of draws, concentrated in a few items.
 - Grader audit of Phase B items not done.
 
-Next actions:
-1. Write `reports/final/report.md` (owner section 9 and writing instructions): Phase A synthesis; Phase B as
-   incomplete work with its screening results; three independent subagent reviews; rewrite; second reading.
-2. Optional offline analyses: per-layer cosines and shares from the full step logs.
+Final report delivered: `reports/final/report.md` (16 Dec; reviews in `reports/final/review-round1/`, `review-round2/`).
+Review corrections now part of the record: the stall rule flags the noise-only pair (stall noise 8.2 points); Muon's
+AdamW part ran at 1.2e-5; separate states also enlarge the total update ≈1.3–1.45×; against the repeat, Adam seed 0's
+effect of puzzles is −7.88 (1.62× the gap); Muon rank correlations corrected (IMPLEMENTATION-LOG 2026-12-16).
+
+Next actions (offline, optional): per-layer cosines and shares from the full step logs; state-vs-clip replays; Muon
+task split from replays.
