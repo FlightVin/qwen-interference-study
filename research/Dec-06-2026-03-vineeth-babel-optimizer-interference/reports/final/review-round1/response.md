@@ -96,3 +96,8 @@ lead author recomputed it independently on 15–16 December 2026.
 - **Drop the Phase B table (cold reader 5).** It is the only Phase B result; keep it compact.
 - **Remove the build commands (cold reader 5).** The mandate requires a tested build command; keep them in the
   appendix.
+
+## Correction after the rewrite
+
+Item 6 miscounted. From the run-start records: 11 of 19 runs started more than once; 9 resumed from a checkpoint and
+3 have earlier attempts that restarted from round 1 (one run is in both groups). The report uses this count.
