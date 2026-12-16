@@ -45,3 +45,13 @@
 - **Change.** `bin/screen-progress`: per RUNNING screen job, total = saved-before-resume + done-this-attempt, last save in UTC, hours since, all computed with `date` on Babel.
 - **Verification.** g08 shows 32/75, last 09:22Z; matches its log lines `8/59` (01:37 EST) and `16/59` (04:22 EST) plus `done=16`.
 - **Rule.** Use `bin/screen-progress` for every progress and stall figure. Do not convert log times by hand.
+
+## 2026-12-16 — Rank correlation in the Muon collapse script broke ties arbitrarily
+- Symptom: an independent recheck of the final report could not reproduce the rank correlations of Section 6.3.
+- Cause: `reports/intermediate/build/muon_collapse.py` ranked with `argsort().argsort()`. Per-block shares take values
+  k/32 and tie often, so tied values got arbitrary ranks.
+- Change: corrected copy `reports/final/build/muon_collapse.py` (average ranks for ties; output in
+  `reports/final/build/out/`). The Phase A report and its build stay unchanged, as that report is preserved.
+- Verification: Muon level correlations 0.37–0.93 (was 0.37–0.92), Adam/SOAP math-only −0.79 to −0.36 (was −0.75 to
+  −0.18); signs and conclusions unchanged; matches the reviewer's independent computation.
+- Rule: use average ranks (or scipy.stats.spearmanr) for every rank correlation.
