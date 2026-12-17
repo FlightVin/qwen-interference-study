@@ -2,6 +2,10 @@
 
 This report covers Phase A of the study (Qwen3-1.7B, thinking mode off), which is complete. Phase B (thinking mode on) stopped during item screening, before any training run.
 
+![Overview of Phase A: training success, gradient shares and gradient cosines for Adam, SOAP and Muon](figures/headline.png)
+
+*Overview of Phase A (Qwen3-1.7B, thinking mode off, 128 rounds). One row per optimizer. Columns 1–2: share of correct answers on each round's own training problems. Column 3: in the shared-state runs, the math and puzzle parts of the total gradient size, ‖g_math‖ / (‖g_math‖ + ‖g_puzzle‖), before clipping; an update with no math signal counts as 0% math. Column 4: cosine between the math and puzzle gradients over all weights (+1: same direction; −1: opposite; 0: unrelated); the Muon row has its own y-scale. Lines: mean of the two seeds over 8-round blocks; bands: range of the two seeds. A run's block is left out when fewer than 4 of its 32 updates had both gradients, so late Muon separate-state cosines show seed 1 alone, then stop. Math differences below about 5 points are within the noise between two identical runs (Section 3).*
+
 ## Summary
 
 Reinforcement learning (RL) often trains a language model on several tasks at once, and one task may slow the learning of another. We test this on Qwen3-1.7B, trained with GRPO on hard math problems. We ask whether adding hard, unrelated logic puzzles slows math learning, through which mechanism, and whether the answer depends on the optimizer: Adam, SOAP or Muon.
@@ -435,7 +439,7 @@ SGD with momentum (learning rate 2.5e-3, chosen by the same drift rule) was remo
 
 ## Appendix C. Reproducibility and data
 
-One build script makes every Phase A number, table and figure from the exported logs, dropping rounds that ran twice, without network calls. Further scripts make the Muon analysis (Section 6.3), run the analysis tests, tally the Phase B screening and draw Figure 1. Run from the study folder:
+One build script makes every Phase A number, table and figure from the exported logs, dropping rounds that ran twice, without network calls. Further scripts make the Muon analysis (Section 6.3), run the analysis tests, tally the Phase B screening, and draw Figure 1 and the overview figure. Run from the study folder:
 
 ```
 PYTHONPATH=code ~/.venvs/qis-analysis/bin/python reports/intermediate/build/make_all.py --export artifacts/results/boi-A-export9/export
@@ -443,6 +447,7 @@ PYTHONPATH=code ~/.venvs/qis-analysis/bin/python reports/final/build/muon_collap
 PYTHONPATH=code ~/.venvs/qis-analysis/bin/python reports/intermediate/build/test_analysis.py
 python3 reports/final/build/phaseB_screen.py
 ~/.venvs/qis-analysis/bin/python reports/final/build/noise_figure.py --export artifacts/results/boi-A-export9/export
+PYTHONPATH=code ~/.venvs/qis-analysis/bin/python reports/final/build/headline_figure.py --export artifacts/results/boi-A-export9/export
 ```
 
 The Muon analysis uses a corrected script: an earlier version ranked tied values in arbitrary order when it computed rank correlations; the corrected version gives ties their average rank. On the final rerun, the Phase A tables reproduced byte for byte and all 11 tests passed, also from a clean checkout of the repository. In a clean checkout, the exported logs are in `artifacts/snapshots/latest/results/`; link each folder there into `artifacts/results/` before running the commands. The Phase B tally and the per-layer data need the offline copy described below, which git does not hold.
