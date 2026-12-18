@@ -723,3 +723,5 @@ were not copied; the owner ordered their deletion knowing their sizes.
 Method: CPU-only batch jobs (preempt_cpu_qos, requeue) run `~/cleanup-logs/delete.sh`. Path guard: only under the two
 roots; no symlink following; one file system; read-only folders made writable first. Tested on a dummy tree. Logs in
 `~/cleanup-logs/`. Consequence: the study's remote harness root and clone are gone; `ae-run` needs `ae setup` before reuse.
+
+**Outcome (2026-12-18).** Jobs 11541087, 11541088 and 11541089 completed; all targets deleted, none refused. Home: 7.1 GB used of 100 GB. On the owner's order ("Delete cleanup logs"), `~/cleanup-logs` (deletion script, job logs, bundle copies) was then deleted from Babel. The only copy of the bundles is now `artifacts/babel-export/home-git-bundles/` on the laptop.
