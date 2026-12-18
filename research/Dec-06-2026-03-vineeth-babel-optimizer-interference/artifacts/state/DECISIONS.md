@@ -708,3 +708,18 @@ rewritten after commit, so continuity had to be proven, not assumed.
 - **Copy.** `artifacts/babel-export/` (git-excluded), 1.9 GB: the study data folder without `cache/` (19 GB model download cache) and `venv/` (750 MB; package list kept in `venv-freeze.txt`), and the harness runtime without `code/` (27 GB of per-job worktrees identical to git commits). Verified by file list and byte size against the cluster (23:40Z): every file present with equal size, except 476 terminfo files of the bundled Python toolchain that collide on the case-insensitive laptop disk (not needed). Manifest: `artifacts/EXPORT.md`.
 - **Not copied because not on disk:** Phase A model and optimizer checkpoints (deleted earlier under the 500 GB limit). Training cannot be resumed offline; every logged analysis can be rerun.
 - **Reviews.** Hourly reviews and the job watcher stopped (cron deleted, watcher stopped).
+
+## 2026-12-18 ≈02:45Z — owner: delete Babel home and data folders (cluster back; no experiments restarted)
+Owner, verbatim: "Please submit jobs to efficiently delete the following — From /home/vineethb 1. research/* 2. ae-pdc/
+3. ae 4. ae-qis 5. tmp/ 6. projects/ From /data/user_data/vineethb, 1. research/*"
+Before deletion: a git scan of 703 checkouts found work that existed only on Babel. The old `main` of the
+`projects/qwen-interference-study` clone has 555 commits (to 2026-11-15) with no common history with GitHub `main`,
+and none of it is on the laptop. Also: `Discrete-Critics` branch `inv/v1rec` (1 commit), `OGPO-discrete-critics` branch
+`discrete-critic-inv/dc-advrb` (2 commits), 2 untracked `bitwise_storefix.py` in `ae-pdc/run/storefix/{new,old}`.
+These were saved as git bundles plus copies, checksums matched, in `artifacts/babel-export/home-git-bundles/` (git-excluded)
+and in `~/cleanup-logs/bundles` on Babel. All other hits were stale remote refs or modified `MUJOCO_LOG.TXT` files.
+This study's data and harness results were already copied (EXPORT.md). Other studies' results in `ae-pdc`, `ae` and `ae-qis`
+were not copied; the owner ordered their deletion knowing their sizes.
+Method: CPU-only batch jobs (preempt_cpu_qos, requeue) run `~/cleanup-logs/delete.sh`. Path guard: only under the two
+roots; no symlink following; one file system; read-only folders made writable first. Tested on a dummy tree. Logs in
+`~/cleanup-logs/`. Consequence: the study's remote harness root and clone are gone; `ae-run` needs `ae setup` before reuse.
